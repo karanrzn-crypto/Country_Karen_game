@@ -1,88 +1,86 @@
 "use client";
-// ─── نوار بالا (زمان/خزانه/سرعت) + فید اخبار (WBS: TIM/EVT) ─────────────
+// ─── نوار بالا (WBS: UIF-FE01/07/10) ─────────────────────────────────────
 import type { GameState } from "@/game/types";
 import { fa, faNum, faDate } from "@/game/jalali";
 import { gdpB } from "@/game/engine";
 
-export function TopBar({ s, onSpeed, onMenu, onToggleMode }: {
-  s: GameState; onSpeed: (v: 0 | 1 | 2 | 3) => void; onMenu: () => void; onToggleMode: () => void;
+const MODE_LABEL: Record<GameState["mapMode"], string> = {
+  political: "نمای سیاسی", relations: "نمای روابط", wars: "نمای جنگ‌ها", economy: "نمای اقتصاد", tech: "نمای فناوری", climate: "نمای اقلیم",
+};
+const MODES: GameState["mapMode"][] = ["political", "relations", "wars", "economy", "tech", "climate"];
+
+export function TopBar({ s, onSpeed, onMenu, onCycleMode, onRankings, onSettings, onNotif, onTutorial }: {
+  s: GameState;
+  onSpeed: (v: 0 | 1 | 2 | 3) => void;
+  onMenu: () => void;
+  onCycleMode: (m: GameState["mapMode"]) => void;
+  onRankings: () => void;
+  onSettings: () => void;
+  onNotif: () => void;
+  onTutorial: () => void;
 }) {
   const p = s.countries[s.playerIso];
-  const flag = String.fromCodePoint(...[...p.iso2.toUpperCase()].map(c => 0x1f1e6 + c.charCodeAt(0) - 65));
-  const balance = p.treasury;
-  const speeds: [0 | 1 | 2 | 3, string][] = [[0, "⏸"], [1, "▶"], [2, "⏩"], [3, "⏭"]];
+  if (!p) return null;
+  const unread = s.notifications.filter(n => !n.read).length;
+  const idx = MODES.indexOf(s.mapMode);
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-700 bg-[#0d1626]/95 px-4 py-2 backdrop-blur">
-      <div className="flex items-center gap-2">
-        <span className="text-2xl">{flag}</span>
-        <div className="leading-tight">
-          <div className="text-sm font-black text-white">{p.name}</div>
-          <div className="text-[10px] text-slate-400">GDP: {faNum(gdpB(p), 0)} میلیارد $</div>
+    <div className="flex flex-wrap items-center gap-2 border-b border-slate-700 bg-[#0d1626] px-3 py-1.5">
+      <div className="flex items-center gap-1">
+        <span className="text-lg">👑</span>
+        <span className="text-sm font-black text-white">{p.name}</span>
+      </div>
+      <div className="rounded-lg bg-slate-800/70 px-2.5 py-1 text-[11px] leading-5 text-slate-300">
+        {faDate(s.day)}
+        {s.pending && <span className="ms-1 text-amber-400">· رویداد در انتظار</span>}
+      </div>
+      <div className="hidden items-center gap-2 text-[11px] md:flex">
+        <span className="rounded bg-slate-800/70 px-2 py-1">💰 {faNum(p.treasury, 0)}<span className="text-slate-500"> میلیارد</span></span>
+        <span className="rounded bg-slate-800/70 px-2 py-1">📈 {faNum(gdpB(p), 0)}<span className="text-slate-500"> B$</span></span>
+        <span className="rounded bg-slate-800/70 px-2 py-1">😊 {fa(p.approval, 0)}٪</span>
+        <span className="rounded bg-slate-800/70 px-2 py-1">🛡 {fa(p.stability, 0)}٪</span>
+        <span className={`rounded px-2 py-1 ${p.macro.inflation > 12 ? "bg-red-900/60 text-red-300" : "bg-slate-800/70"}`}>~ {fa(p.macro.inflation, 1)}٪ تورم</span>
+        {p.atWar.length > 0 && <span className="rounded bg-red-900/70 px-2 py-1 text-red-200">⚔ جنگ: {fa(p.atWar.length, 0)}</span>}
+      </div>
+      <div className="ms-auto flex items-center gap-1.5">
+        <button onClick={() => onCycleMode(MODES[(idx + 1) % MODES.length])} title="تغییر نمای نقشه"
+          className="rounded-lg bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 hover:bg-slate-700">
+          🗺 {MODE_LABEL[s.mapMode]}
+        </button>
+        <div className="flex overflow-hidden rounded-lg border border-slate-600">
+          <button onClick={() => onSpeed(0)} className={`px-2 py-1.5 text-xs ${s.speed === 0 ? "bg-amber-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>⏸</button>
+          <button onClick={() => onSpeed(1)} className={`px-2 py-1.5 text-xs ${s.speed === 1 ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>▶</button>
+          <button onClick={() => onSpeed(2)} className={`px-2 py-1.5 text-xs ${s.speed === 2 ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>⏩</button>
+          <button onClick={() => onSpeed(3)} className={`px-2 py-1.5 text-xs ${s.speed === 3 ? "bg-emerald-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}`}>⏭</button>
         </div>
-      </div>
-      <div className="rounded-lg bg-slate-800/80 px-3 py-1 text-center">
-        <div className="text-xs font-bold text-amber-300">{faDate(s.day)}</div>
-        <div className="text-[9px] text-slate-500">{new Date(Date.UTC(2025, 0, 1 + s.day)).toISOString().slice(0, 10)}</div>
-      </div>
-      <div className="flex items-center gap-1 rounded-lg bg-slate-800/80 p-0.5">
-        {speeds.map(([v, icon]) => (
-          <button key={v} onClick={() => onSpeed(v)}
-            className={`rounded px-2.5 py-1 text-xs transition ${s.speed === v ? "bg-emerald-600 text-white" : "text-slate-400 hover:bg-slate-700"}`}>
-            {icon}
-          </button>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-        <span className="text-slate-400">خزانه: <b className={balance > 0 ? "text-emerald-400" : "text-red-400"}>{faNum(balance, 1)}</b> میلیارد $</span>
-        <span className="text-slate-400">بدهی: <b className="text-amber-400">{faNum(p.debt, 0)}</b></span>
-        <span className="text-slate-400">محبوبیت: <b className={p.approval > 45 ? "text-emerald-400" : "text-red-400"}>{fa(p.approval, 0)}٪</b></span>
-        <span className="text-slate-400">ثبات: <b className={p.stability > 45 ? "text-emerald-400" : "text-red-400"}>{fa(p.stability, 0)}٪</b></span>
-        <span className="text-slate-400">ارتش: <b className="text-slate-200">{faNum(p.army, 0)}</b> هزار</span>
-        {p.nuclearArmed && <span className="font-bold text-orange-400" title="قدرت هسته‌ای">🧨</span>}
-        {p.sanctionedBy?.length > 0 && (
-          <span className="rounded bg-red-950/80 px-1.5 py-0.5 font-bold text-red-400" title={p.sanctionedBy.map(x => x).join("، ")}>
-            🚫 تحریم ({fa(p.sanctionedBy.length, 0)})
-          </span>
-        )}
-        {p.atWar.length > 0 && <span className="animate-pulse font-bold text-red-400">⚔ در جنگ ({fa(p.atWar.length, 0)})</span>}
-      </div>
-      <div className="ms-auto flex items-center gap-2">
-        <button onClick={onToggleMode}
-          className="rounded-lg border border-slate-600 px-2.5 py-1 text-[11px] text-slate-300 transition hover:bg-slate-700">
-          {s.mapMode === "political" ? "نمای سیاسی" : "نمای روابط"}
+        <button onClick={onNotif} className="relative rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs hover:bg-slate-700" title="اعلان‌ها">
+          🔔{unread > 0 && <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold text-white">{fa(unread, 0)}</span>}
         </button>
-        <button onClick={onMenu}
-          className="rounded-lg border border-slate-600 px-2.5 py-1 text-[11px] text-slate-300 transition hover:bg-slate-700">
-          ذخیره / منو
-        </button>
+        <button onClick={onRankings} className="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs hover:bg-slate-700" title="رتبه‌بندی جهانی">🏆</button>
+        <button onClick={onTutorial} className="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs hover:bg-slate-700" title="آموزش">❓</button>
+        <button onClick={onSettings} className="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs hover:bg-slate-700" title="تنظیمات">⚙</button>
+        <button onClick={onMenu} className="rounded-lg bg-slate-700 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-slate-600">ذخیره / منو</button>
       </div>
     </div>
   );
 }
 
-const CAT_STYLE: Record<string, { icon: string; color: string }> = {
-  econ: { icon: "💰", color: "border-r-emerald-500" },
-  war: { icon: "⚔", color: "border-r-red-500" },
-  pol: { icon: "🗳", color: "border-r-amber-500" },
-  dip: { icon: "🤝", color: "border-r-sky-500" },
-  world: { icon: "🌍", color: "border-r-indigo-500" },
-};
-
 export function NewsFeed({ s }: { s: GameState }) {
+  const CAT_COLOR: Record<string, string> = {
+    econ: "text-emerald-300", war: "text-red-300", pol: "text-amber-300",
+    dip: "text-sky-300", world: "text-slate-300", intel: "text-violet-300", env: "text-lime-300", tec: "text-cyan-300",
+  };
+  const CAT_ICON: Record<string, string> = {
+    econ: "💼", war: "⚔", pol: "🗳", dip: "🤝", world: "🌐", intel: "🕵", env: "🌪", tec: "🔬",
+  };
   return (
     <div className="flex h-full flex-col">
-      <div className="border-b border-slate-700 px-3 py-2 text-xs font-black text-slate-300">📰 اخبار جهان</div>
-      <div className="flex-1 space-y-1.5 overflow-y-auto p-2">
-        {s.news.map(n => {
-          const st = CAT_STYLE[n.cat];
-          return (
-            <div key={n.id} className={`rounded-md border-r-2 bg-slate-800/50 px-2.5 py-1.5 text-[11px] leading-5 text-slate-300 ${st.color}`}>
-              <span className="me-1">{st.icon}</span>
-              <span className="text-slate-500">[{faDate(n.day).split(" ").slice(0, 2).join(" ")}]</span> {n.text}
-            </div>
-          );
-        })}
-        {s.news.length === 0 && <div className="p-4 text-center text-xs text-slate-600">خبری نیست…</div>}
+      <div className="border-b border-slate-700 px-3 py-1.5 text-xs font-black text-slate-300">📰 خبرگزاری جهان</div>
+      <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-2">
+        {s.news.slice(0, 40).map(n => (
+          <div key={n.id} className="rounded-lg bg-slate-800/50 px-2.5 py-1.5 text-[11px] leading-5">
+            <span className={CAT_COLOR[n.cat] ?? "text-slate-300"}>{CAT_ICON[n.cat] ?? "•"} {n.text}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

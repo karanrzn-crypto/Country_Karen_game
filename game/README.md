@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# فرمانروا — راهنمای توسعه و انتشار (README)
 
-## Getting Started
+شبیه‌ساز استراتژی کلان تک‌نفره با نقشهٔ واقعی زمین — Next.js 16 + React 19 + TypeScript، موتور بازی جدا از UI (پوشهٔ `src/game`).
 
-First, run the development server:
-
+## اجرا
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd game
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ساختار
+```
+src/game/          موتور شبیه‌سازی (بدون وابستگی به React)
+  types.ts         قراردادهای داده
+  data.ts          ۱۷۳ کشور سناریوی ۲۰۲۵
+  data2.ts         استان‌ها، درخت فناوری، ۲۴ سیاست، ۱۱ سازمان، ۸ گلوگاه، زنجیره‌های تولید
+  economy.ts       کلان/بخش‌ها/بدهی/ارز/جمعیت/کشاورزی/منابع/صنعت
+  trade.ts         بازار جهانی ۶ کالا با کندل OHLC + مذاکرهٔ چنددوره + گلوگاه‌ها
+  politics.ts      انتخابات/پارلمان/احزاب/سیاست‌ها/مشروعیت/کودتا/انقلاب + سازمان‌های بین‌المللی
+  military.ts      نیروها/دکترین/جبهه‌های استانی/اشغال/چریکی/صلح + زیرساخت استان‌ها
+  systems.ts       اطلاعات و جاسوسی/اقلیم و بلایا/فناوری/رویدادهای علّی/AI کشورها
+  engine.ts        هماهنگی تیک ماهانه + ~۴۰ اقدام بازیکن + مهاجرت ذخیره
+src/components/    UI: نقشهٔ SVG (۶ حالت)، ۹ پنل، نمودار کندل/خطی، آموزش، تنظیمات
+src/app/api/selftest  آزمایشگاه شبیه‌سازی ۲۰ ساله (ناورداها)
+docs/DESIGN.md     منشتر، معماری، رجیسترهای تصمیم/ریسک/فرضیه
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## بازی کردن
+۱. کشور را انتخاب کنید (کلیک اول = انتخاب، کلیک دوم روی همان کارت یا دکمهٔ سبز = شروع).
+۲. `Space` توقف/ادامه، کلیدهای `1/2/3` سرعت.
+۳. ۹ تب پنل: 💼 اقتصاد · 📈 بازار و تجارت · 🗳 سیاست · ⚔ نظامی · 🤝 دیپلماسی · 🔬 فناوری · 🕵 اطلاعات · 🌪 اقلیم · 🏙 استان‌ها.
+۴. روی هر کشور در نقشه کلیک کنید → کارت کشور → اقدامات دیپلماتیک/اطلاعاتی.
+۵. 🔔 مرکز اعلان، 🏆 رتبه‌بندی جهانی، ⚙ تنظیمات (دسترس‌پذیری/صدا/کارایی).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## تست
+```bash
+npx tsc --noEmit          # نوع‌ها
+curl localhost:3000/api/selftest   # شبیه‌سازی ۵×۲۰ سال + ناورداها
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## انتشار
+`npm run build && npm start` — بازی تک‌صفحه‌ای است و روی هر هاست استاتیک/Node قابل اجراست؛ ذخیره در localStorage مرورگر.

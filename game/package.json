@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "tsc --noEmit && echo TYPE_OK",
+    "selftest": "curl -sf http://localhost:3000/api/selftest"
   },
   "dependencies": {
     "jalaali-js": "^2.0.1",
