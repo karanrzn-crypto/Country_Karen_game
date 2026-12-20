@@ -2,6 +2,8 @@
 // اجرای headless چند سناریو ۲۰ ساله + بررسی ناورداها. GET /api/selftest
 import { NextResponse } from "next/server";
 import { newGame, advanceDay, applyDecision, gdpB, gdpRank, milRank } from "@/game/engine";
+import { validateScenario } from "@/game/scenarioValidate";
+import { runSimTests } from "@/game/sim/tests";
 import { COMMODITIES, MKT_BOUNDS2 } from "@/game/selftest-helpers";
 
 interface ScenarioResult {
@@ -87,6 +89,10 @@ export function GET() {
   })();
   const avgTickMs = +(tickTotal / Math.max(1, ticks)).toFixed(2);
   results.forEach(r => { r.avgTickMs = avgTickMs; });
+  // ── اعتبارسنجی سناریو + تست‌های لایهٔ عمیق (SCN-004/009 + TK006) ──
+  const scenarioReport = validateScenario(newGame("IRN", 20251220));
+  const simTests = runSimTests();
+  const simPass = simTests.filter(t => t.ok).length;
   // ── قطعیت و رفت‌وبرگشت ذخیره (ARC-005/TIM-005/WSV) ──
   const determinism = (() => {
     const seed = 20251220;
@@ -111,13 +117,15 @@ export function GET() {
   })();
 
   return NextResponse.json({
-    ok: allAnomalies.length === 0 && determinism.identical && determinism.roundtripOk,
+    ok: allAnomalies.length === 0 && determinism.identical && determinism.roundtripOk && scenarioReport.errors.length === 0 && simPass === simTests.length,
     determinism,
+    scenario: scenarioReport,
+    simTests: { pass: simPass, total: simTests.length, failures: simTests.filter(t => !t.ok).map(t => t.name + (t.detail ? ` (${t.detail})` : "")) },
     scenarios: results,
     totalAnomalies: allAnomalies.length,
     avgTickMs, wallMs: Date.now() - t0, trace,
-    verdict: allAnomalies.length === 0
+    verdict: allAnomalies.length === 0 && scenarioReport.errors.length === 0 && simPass === simTests.length
       ? "همهٔ ناورداها برقرار — شبیه‌سازی ۲۰ ساله در ۵ سناریو پایدار است."
-      : `${allAnomalies.length} ناوردا شکست — نیازمند اصلاح.`,
+      : `${allAnomalies.length + scenarioReport.errors.length + (simTests.length - simPass)} ناوردا/تست شکست — نیازمند اصلاح.`,
   });
 }

@@ -4,8 +4,10 @@ import { useState } from "react";
 import type { Country, GameState, CommodityKey, Negotiation } from "@/game/types";
 import { GOV_FA, RES_FA, COMMODITIES, COMMODITY_FA, DOCTRINE_FA, TERRAIN_FA } from "@/game/types";
 import { gdpB, power, relGet, gdpRank, milRank, Actions, domesticPrice } from "@/game/engine";
-import { POLICIES, TECH_DOMAINS, TECH_NAMES, CHOKEPOINTS, CHAINS } from "@/game/data2";
+import { POLICIES, TECH_DOMAINS, TECH_NAMES, CHAINS } from "@/game/data2";
 import { fa, faNum } from "@/game/jalali";
+import { simFeeds, mktFeeds, SIM_DOMAINS } from "@/game/sim";
+import type { FeedSection } from "@/game/sim/types";
 import LineChart from "./LineChart";
 import CandleChart from "./CandleChart";
 
@@ -13,19 +15,20 @@ export type Act = (f: (s: GameState) => string | null | void) => void;
 const flagOf = (iso2: string) => iso2?.length === 2 ? String.fromCodePoint(...[...iso2.toUpperCase()].map(c => 0x1f1e6 + c.charCodeAt(0) - 65)) : "🏳";
 
 const Bar = ({ v, color }: { v: number; color: string }) => (
-  <div className="h-2 overflow-hidden rounded-full bg-slate-700">
-    <div className="h-full rounded-full transition-all" style={{ width: `${Math.max(0, Math.min(100, v))}%`, background: color }} />
+  <div className="h-2 overflow-hidden rounded-full bg-slate-900/70 ring-1 ring-inset ring-white/5">
+    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.max(0, Math.min(100, v))}%`, background: color, boxShadow: `0 0 10px -2px ${color}` }} />
   </div>
 );
 const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
-  <div className="flex items-center justify-between py-0.5 text-xs">
-    <span className="text-slate-400">{label}</span>
+  <div className="flex items-center justify-between gap-2 py-0.5 text-xs">
+    <span className="muted shrink-0">{label}</span>
+    <span className="mx-1 hidden flex-1 border-b border-dotted sm:block" style={{ borderColor: "rgba(148,163,184,0.18)" }} />
     <span className="font-bold text-slate-100">{value}</span>
   </div>
 );
 const Sect = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="rounded-xl border border-slate-700/60 bg-slate-800/40 p-2.5">
-    <div className="mb-1.5 text-[11px] font-black text-amber-300/90">{title}</div>
+  <div className="glass rounded-2xl p-3">
+    <div className="sect-title mb-2">{title}</div>
     {children}
   </div>
 );
@@ -172,7 +175,7 @@ export function MarketPanel({ s, act }: { s: GameState; act: Act }) {
         </div>
       </Sect>
       <Sect title="گلوگاه‌های دریایی جهان">
-        {CHOKEPOINTS.map(cp => (
+        {s.chokepoints.map(cp => (
           <div key={cp.id} className="flex items-center justify-between py-0.5 text-[11px]">
             <span className="text-slate-300">{cp.name} <span className="text-slate-500">({s.countries[cp.controller]?.name ?? "—"})</span></span>
             <span className={cp.status === "open" ? "text-green-400" : "text-red-400"}>{cp.status === "open" ? "● باز" : "⛔ مختل"}</span>
@@ -732,4 +735,67 @@ export function CountryCard({ s, iso, act }: { s: GameState; iso: string; act: A
       </div>
     </div>
   );
+}
+
+// ═══ جامعه و شبیه‌سازی عمیق (WBS M2: POP/RES/AGR/IND/MAC/TRD — پنل یکپارچه) ═══
+const TONE_CLASS: Record<string, string> = {
+  good: "text-emerald-300", bad: "text-red-300", warn: "text-amber-300", neutral: "text-slate-200",
+};
+const TONE_DOT: Record<string, string> = { good: "g", bad: "r", warn: "y", neutral: "g" };
+
+function FeedBlock({ sec }: { sec: FeedSection }) {
+  return (
+    <div className="glass rounded-2xl p-3 fade-up">
+      <div className="sect-title mb-2">{sec.title}</div>
+      <div className="space-y-1">
+        {sec.rows.map((r, i) => (
+          <div key={i} className="flex items-center justify-between gap-2 text-[11px] leading-5">
+            <span className="muted flex items-center gap-1.5 shrink-0">
+              <span className={`dot ${TONE_DOT[r.tone ?? "neutral"]}`} />{r.k}
+            </span>
+            <span className="mx-1 hidden flex-1 border-b border-dotted sm:block" style={{ borderColor: "rgba(148,163,184,0.18)" }} />
+            <span className={`font-bold ${TONE_CLASS[r.tone ?? "neutral"]}`}>{r.v}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function SimPanel({ s }: { s: GameState; act?: Act }) {
+  const [dom, setDom] = useState<string>("pop");
+  const p = s.countries[s.playerIso];
+  const feeds = simFeeds(s, p);
+  const DOM_MAP: Record<string, { name: string; icon: string; secs: FeedSection[] }> = {
+    pop: { name: "جمعیت و جامعه", icon: "👥", secs: feeds.pop },
+    res: { name: "منابع و انرژی", icon: "⛏", secs: feeds.res },
+    agr: { name: "کشاورزی و غذا", icon: "🌾", secs: feeds.agr },
+    ind: { name: "صنعت و تولید", icon: "🏭", secs: feeds.ind },
+    mac: { name: "کلان و مالی", icon: "🏦", secs: feeds.mac },
+    trd: { name: "قراردادهای تجاری", icon: "📜", secs: feeds.trd },
+  };
+  return (
+    <div className="space-y-2.5">
+      <div className="glass rounded-2xl p-2">
+        <div className="grid grid-cols-3 gap-1 lg:grid-cols-6">
+          {Object.entries(DOM_MAP).map(([k, d]) => (
+            <button key={k} onClick={() => setDom(k)} className={`tab-btn text-[10px] ${dom === k ? "active" : ""}`}>
+              <span className="text-base leading-none">{d.icon}</span>
+              <span className="tl">{d.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {DOM_MAP[dom].secs.map((sec, i) => <FeedBlock key={i} sec={sec} />)}
+      <div className="glass rounded-2xl p-2.5 text-[10px] leading-5 muted">
+        این پنل داده‌های لایهٔ شبیه‌سازی عمیق (WBS فاز M2) را از موتور بازی می‌خواند:
+        {SIM_DOMAINS.map(d => ` ${d.nameFa} (${d.features} ویژگی)`)} — همه با قواعد یکسان برای بازیکن و AI به‌روزرسانی می‌شوند.
+      </div>
+    </div>
+  );
+}
+
+export function MarketIntegrityBlock({ s }: { s: GameState }) {
+  const secs = mktFeeds(s);
+  return <>{secs.map((sec, i) => <FeedBlock key={i} sec={sec} />)}</>;
 }

@@ -54,16 +54,16 @@ export default function CountryPicker({ onStart, hasSave, onContinue }: {
 
       {hasSave && (
         <button onClick={onContinue}
-          className="mt-6 rounded-xl bg-emerald-600 px-8 py-3 text-sm font-black text-white shadow-lg shadow-emerald-900/50 transition hover:bg-emerald-500">
+          className="btn-gold mt-6 rounded-2xl px-8 py-3 text-sm">
           ادامهٔ بازی ذخیره‌شده ▸
         </button>
       )}
 
-      <div className="mt-6 flex w-full max-w-4xl items-center gap-2">
+      <div className="glass mt-6 flex w-full max-w-4xl items-center gap-2 rounded-2xl p-1.5">
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="جستجوی کشور… (مثلاً ایران)"
-          className="w-full rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-2.5 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-emerald-500" />
-        <label className="flex shrink-0 items-center gap-1.5 text-xs text-slate-400">
-          <input type="checkbox" checked={onlyMajor} onChange={e => setOnlyMajor(e.target.checked)} className="accent-emerald-500" />
+          className="w-full rounded-xl bg-transparent px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:bg-white/5" />
+        <label className="chip shrink-0 cursor-pointer select-none">
+          <input type="checkbox" checked={onlyMajor} onChange={e => setOnlyMajor(e.target.checked)} className="accent-amber-400" />
           فقط قدرت‌های بزرگ
         </label>
       </div>
@@ -75,15 +75,15 @@ export default function CountryPicker({ onStart, hasSave, onContinue }: {
           return (
             <button key={c.iso} onClick={() => cardClick(c.iso)} onMouseEnter={() => setSel(c.iso)} onMouseLeave={() => setSel(null)}
               title={`کلیک کنید و با ${c.name} شروع کنید`}
-              className={`flex items-center justify-between rounded-xl border-2 px-3 py-2.5 text-right transition ${isSel ? "border-emerald-400 bg-emerald-900/40 ring-2 ring-emerald-400/60" : "border-slate-700/60 bg-slate-800/40 hover:border-emerald-400 hover:bg-emerald-900/20"}`}>
+              className={`country-card flex items-center justify-between rounded-2xl px-3 py-2.5 text-right ${isSel ? "!border-[var(--gold)]/60 !bg-[var(--gold-soft)]" : "glass"}`}>
               <span className="flex items-center gap-2">
                 <span className="text-xl">{flag(c.iso2)}</span>
                 <span>
                   <span className="block text-sm font-bold text-slate-100">{c.name}</span>
-                  <span className="block text-[10px] text-slate-500">{REGION_FA[c.region]} · {faNum(c.pop * c.gdpPc, 0)} میلیارد $</span>
+                  <span className="block text-[10px] muted">{REGION_FA[c.region]} · {faNum(c.pop * c.gdpPc, 0)} میلیارد $</span>
                 </span>
               </span>
-              <span className={`text-[10px] font-bold ${isSel ? "text-emerald-300" : ""}`} style={{ color: isSel ? undefined : DIFF_COLOR[d] }}>
+              <span className="text-[10px] font-black" style={{ color: isSel ? "var(--gold)" : DIFF_COLOR[d] }}>
                 {isSel ? "شروع ▸" : "★".repeat(d)}
               </span>
             </button>
@@ -94,13 +94,13 @@ export default function CountryPicker({ onStart, hasSave, onContinue }: {
 
       {/* نوار شروع ثابت — همیشه دیده می‌شود */}
       {selRow && (
-        <div className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-emerald-500/60 bg-slate-950/97 px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,.6)] backdrop-blur">
+        <div className="glass-solid fixed inset-x-0 bottom-0 z-50 border-t px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,.6)]" style={{ borderColor: "rgba(232,194,104,0.4)" }}>
           <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="text-4xl">{flag(selRow.iso2)}</span>
               <div>
                 <div className="text-lg font-black text-white">{selRow.name}</div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-[11px] muted">
                   {GOV_FA[selRow.govt]} · جمعیت {faNum(selRow.pop, 1)} میلیون · ارتش {faNum(selRow.army, 0)} هزار · منابع: {selRow.res.length ? selRow.res.map(r => RES_FA[r]).join("، ") : "ندارد"}
                 </div>
                 <div className="mt-0.5 text-[11px]" style={{ color: DIFF_COLOR[difficulty({ pop: selRow.pop, gdpPc: selRow.gdpPc, res: selRow.res, stability: 60 } as never)] }}>
@@ -109,7 +109,7 @@ export default function CountryPicker({ onStart, hasSave, onContinue }: {
               </div>
             </div>
             <button onClick={() => onStart(selRow.iso)}
-              className="animate-pulse rounded-2xl bg-gradient-to-l from-amber-400 to-emerald-400 px-12 py-4 text-lg font-black text-slate-900 shadow-xl shadow-emerald-500/30 transition hover:brightness-110">
+              className="btn-gold shimmer rounded-2xl px-12 py-4 text-lg">
               شروع بازی با {selRow.name} ▸
             </button>
           </div>

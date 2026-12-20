@@ -188,6 +188,9 @@ export function buildProvinces(rng: () => number = Math.random): Record<string, 
       pop: r[6], gdpShare: r[7], infra: r[8], farmland: r[9], unrest: 0, insurgency: 0, govComp: 40 + Math.floor(rng() * 45),
       resKey: r[10] || undefined, occupiedBy: undefined,
     }));
+    // نرمال‌سازی سهم تولید استان‌ها به جمع ۱ (SCN-004: قاعدهٔ province-share-sum)
+    const sum = out[iso].reduce((a, p) => a + p.gdpShare, 0);
+    if (sum > 0) for (const p of out[iso]) p.gdpShare = p.gdpShare / sum;
   }
   return out;
 }
@@ -242,16 +245,23 @@ export const POLICIES: PolicyDef[] = [
 ];
 
 // ─── گلوگاه‌های دریایی (LOG) ───
-export const CHOKEPOINTS: { id: string; name: string; controller: string; lon: number; lat: number; oilShare: number; traffic: number; status: "open" | "disrupted" | "closed"; disruptor?: string }[] = [
-  { id: "hormuz", name: "تنگهٔ هرمز", controller: "IRN", lon: 56.5, lat: 26.6, oilShare: 0.21, traffic: 0.13, status: "open" },
-  { id: "malacca", name: "تنگهٔ مالاکا", controller: "SGP", lon: 101.3, lat: 2.5, oilShare: 0.17, traffic: 0.16, status: "open" },
-  { id: "suez", name: "کانال سوئز", controller: "EGY", lon: 32.35, lat: 30.0, oilShare: 0.06, traffic: 0.10, status: "open" },
-  { id: "babel", name: "باب‌المندب", controller: "YEM", lon: 43.3, lat: 12.6, oilShare: 0.06, traffic: 0.08, status: "open" },
-  { id: "panama", name: "کانال پاناما", controller: "PAN", lon: -79.7, lat: 9.1, oilShare: 0.02, traffic: 0.05, status: "open" },
-  { id: "gibraltar", name: "تنگهٔ جبل‌الطارق", controller: "ESP", lon: -5.4, lat: 35.97, oilShare: 0.03, traffic: 0.06, status: "open" },
-  { id: "bosporus", name: "تنگهٔ بسفر", controller: "TUR", lon: 29.0, lat: 41.1, oilShare: 0.02, traffic: 0.03, status: "open" },
-  { id: "taiwanstrait", name: "تنگهٔ تایوان", controller: "TWN", lon: 119.5, lat: 24.5, oilShare: 0.05, traffic: 0.10, status: "open" },
+export interface Chokepoint { id: string; name: string; controller: string; lon: number; lat: number; oilShare: number; traffic: number; status: "open" | "disrupted" | "closed"; disruptor?: string; until?: number; adapt?: number; }
+// دادهٔ مرجع فقط-خواندنی؛ حالت زنده در GameState.chokepoints نگه داشته می‌شود (ARC-006)
+export const CHOKEPOINT_DEFS: Omit<Chokepoint, "status" | "disruptor" | "until" | "adapt">[] = [
+  { id: "hormuz", name: "تنگهٔ هرمز", controller: "IRN", lon: 56.5, lat: 26.6, oilShare: 0.21, traffic: 0.13 },
+  { id: "malacca", name: "تنگهٔ مالاکا", controller: "SGP", lon: 101.3, lat: 2.5, oilShare: 0.17, traffic: 0.16 },
+  { id: "suez", name: "کانال سوئز", controller: "EGY", lon: 32.35, lat: 30.0, oilShare: 0.06, traffic: 0.10 },
+  { id: "babel", name: "باب‌المندب", controller: "YEM", lon: 43.3, lat: 12.6, oilShare: 0.06, traffic: 0.08 },
+  { id: "panama", name: "کانال پاناما", controller: "PAN", lon: -79.7, lat: 9.1, oilShare: 0.02, traffic: 0.05 },
+  { id: "gibraltar", name: "تنگهٔ جبل‌الطارق", controller: "ESP", lon: -5.4, lat: 35.97, oilShare: 0.03, traffic: 0.06 },
+  { id: "bosporus", name: "تنگهٔ بسفر", controller: "TUR", lon: 29.0, lat: 41.1, oilShare: 0.02, traffic: 0.03 },
+  { id: "taiwanstrait", name: "تنگهٔ تایوان", controller: "TWN", lon: 119.5, lat: 24.5, oilShare: 0.05, traffic: 0.10 },
 ];
+export function mkChokepoints(): Chokepoint[] {
+  return CHOKEPOINT_DEFS.map(d => ({ ...d, status: "open" as const, until: 0, adapt: 0 }));
+}
+// سازگاری با کد قدیمی — فقط خواندنی؛ برای حالت زنده از s.chokepoints استفاده کنید
+export const CHOKEPOINTS = mkChokepoints();
 
 // ─── زنجیره‌های تولید (IND) ───
 export const CHAINS: { id: string; name: string; input: CommodityKey | null; out: string; need: number }[] = [
@@ -299,5 +309,17 @@ export const DISASTERS: { id: string; name: string; regions: string[]; dmg: numb
 ];
 
 // ─── کشورهای محصور در خشکی (LOG-FE09) ───
-export const LANDLOCKED = new Set(["AFG","ARM","AZE","BLR","BOL","BWA","BFA","BDI","CAF","TCD","CZE","ETH","HUN","KAZ","KGZ","LAO","LSO","MDA","MNG","NPL","NER","PRY","RWA","SVK","SSD","CHE","TJK","TGO","TKM","UGA","UZB","ZMB","ZWE","LUX","MKD","SRB","AUT","SKK"]);
+export const LANDLOCKED = new Set(["AFG","ARM","AZE","BLR","BOL","BWA","BFA","BDI","CAF","TCD","CZE","ETH","HUN","KAZ","KGZ","LAO","LSO","MDA","MNG","NPL","NER","PRY","RWA","SVK","SSD","CHE","TJK","TGO","TKM","UGA","UZB","ZMB","ZWE","LUX","MKD","SRB","AUT","SKK","VAT","SMR"]);
 export const LANDLOCK_FA = "دسترسی به دریا فقط از مسیر همسایه";
+
+// ─── قواعد داده‌ای حالت‌های مرزی نقشه (GEO-011): برون‌بوم‌ها و جزیره‌های خاص ───
+export const ENCLAVES: { iso: string; nameFa: string; surroundedBy: string[]; note: string }[] = [
+  { iso: "VAT", nameFa: "واتیکان", surroundedBy: ["ITA"], note: "کاملاً درون ایتالیا" },
+  { iso: "LSO", nameFa: "لسوتو", surroundedBy: ["ZAF"], note: "کاملاً درون آفریقای جنوبی" },
+  { iso: "SMR", nameFa: "سان‌مارینو", surroundedBy: ["ITA"], note: "کاملاً درون ایتالیا" },
+];
+export const ISLAND_NATIONS = new Set(["ISL","JPN","PHL","IDN","LKA","MDV","MLT","CYP","BRB","FJI","MUS","NZL","CUB","HTI","DOM","JAM","TTO","BHS","KIR","TON","WSM","VUT","SLB","TLS","COM"]);
+export const DIVIDED_ISLANDS: { nameFa: string; parts: string[]; note: string }[] = [
+  { nameFa: "قبرس", parts: ["CYP", "CYP"], note: "جمهوری قبرس / شمال قبرس (به رسمیت‌شناخته‌نشده)" },
+  { nameFa: "ایرلند", parts: ["IRL", "GBR"], note: "ایرلند / ایرلند شمالی" },
+];

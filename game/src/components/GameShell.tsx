@@ -2,26 +2,36 @@
 // ─── پوستهٔ بازی v0.2 (WBS: TIM/SAV/UIF) ─────────────────────────────────
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GameState } from "@/game/types";
-import { newGame, advanceDay, Actions, gdpRank, milRank, applyDecision, migrate, gdpB } from "@/game/engine";
+import { newGame, advanceDay, Actions, gdpRank, milRank, applyDecision, migrate, gdpB, upcomingEvents } from "@/game/engine";
 import { fa, faNum, faDate } from "@/game/jalali";
 import MapView from "./MapView";
 import CountryPicker from "./CountryPicker";
 import { TopBar, NewsFeed } from "./TopBar";
-import { EconomyPanel, MarketPanel, PoliticsPanel, MilitaryPanel, DiplomacyPanel, TechPanel, IntelPanel, EnvPanel, ProvincePanel, CountryCard } from "./panels";
+import { EconomyPanel, MarketPanel, PoliticsPanel, MilitaryPanel, DiplomacyPanel, TechPanel, IntelPanel, EnvPanel, ProvincePanel, CountryCard, SimPanel } from "./panels";
 import type { Act } from "./panels";
 
 const SAVE_KEY = "farmanroo_save_v1";
+const SAVE_BACKUP_KEY = "farmanroo_save_v1_bak"; // ARC-008: چرخش ذخیره — نسل قبل نگه داشته می‌شود
+function persistSave(s: GameState): boolean {
+  // ذخیرهٔ اتمی دو-مرحله‌ای: اول بکاپ از نسخهٔ قبلی، بعد نوشتن نسخهٔ جدید
+  try {
+    const prev = localStorage.getItem(SAVE_KEY);
+    if (prev) localStorage.setItem(SAVE_BACKUP_KEY, prev);
+    localStorage.setItem(SAVE_KEY, JSON.stringify(s));
+    return true;
+  } catch { return false; }
+}
 const SPEED_MS: Record<number, number> = { 0: 0, 1: 600, 2: 250, 3: 90 };
 const flagOf = (iso2: string) => String.fromCodePoint(...[...iso2.toUpperCase()].map(c => 0x1f1e6 + c.charCodeAt(0) - 65));
 
-type Tab = "econ" | "mkt" | "pol" | "mil" | "dip" | "tec" | "int" | "env" | "prov";
-const TABS: [Tab, string][] = [
-  ["econ", "💼"], ["mkt", "📈"], ["pol", "🗳"], ["mil", "⚔"], ["dip", "🤝"],
-  ["tec", "🔬"], ["int", "🕵"], ["env", "🌪"], ["prov", "🏙"],
+type Tab = "econ" | "soc" | "mkt" | "pol" | "mil" | "dip" | "tec" | "int" | "env" | "prov";
+const TABS: [Tab, string, string][] = [
+  ["econ", "💼", "اقتصاد"], ["soc", "👥", "جامعه"], ["mkt", "📈", "بازار"], ["pol", "🗳", "سیاست"], ["mil", "⚔", "نظامی"],
+  ["dip", "🤝", "دیپلماسی"], ["tec", "🔬", "فناوری"], ["int", "🕵", "اطلاعات"], ["env", "🌪", "اقلیم"], ["prov", "🏙", "استان‌ها"],
 ];
 const TAB_TITLE: Record<Tab, string> = {
-  econ: "اقتصاد", mkt: "بازار و تجارت", pol: "سیاست", mil: "نظامی", dip: "دیپلماسی",
-  tec: "فناوری", int: "اطلاعات", env: "اقلیم", prov: "استان‌ها",
+  econ: "اقتصاد و بودجه", soc: "جامعه و شبیه‌سازی عمیق", mkt: "بازار و تجارت", pol: "سیاست داخلی", mil: "نظامی و جنگ", dip: "دیپلماسی",
+  tec: "فناوری", int: "اطلاعات", env: "اقلیم و محیط", prov: "استان‌ها و شهرها",
 };
 
 function beep(freq: number, ms: number) {
@@ -77,7 +87,7 @@ export default function GameShell() {
       advanceDay(s);
       if (s.monthCount !== lastMonth.current) {
         lastMonth.current = s.monthCount;
-        try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); setHasSave(true); } catch { /* پر */ }
+        persistSave(s); setHasSave(true); // ARC-008: ذخیرهٔ خودکار ماهانه با بکاپ
       }
       // صدای اعلان بحرانی
       const crit = s.notifications.find(n => !n.read && n.sev === "critical" && n.id > lastNotifId.current);
@@ -117,13 +127,20 @@ export default function GameShell() {
   };
   const continueGame = () => {
     try {
-      const raw = localStorage.getItem(SAVE_KEY);
+      let raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) raw = localStorage.getItem(SAVE_BACKUP_KEY); // ARC-008: بازیابی از بکاپ
       if (!raw) return;
       ref.current = migrate(JSON.parse(raw) as GameState);
       lastMonth.current = ref.current.monthCount;
       setScreen("game");
       rerender();
-    } catch { showToast("خطا در خواندن ذخیره"); }
+    } catch {
+      try {
+        const bak = localStorage.getItem(SAVE_BACKUP_KEY);
+        if (bak) { ref.current = migrate(JSON.parse(bak) as GameState); lastMonth.current = ref.current.monthCount; setScreen("game"); rerender(); return; }
+      } catch { /* هر دو خراب */ }
+      showToast("خطا در خواندن ذخیره");
+    }
   };
   const act = useCallback((f: (s: GameState) => string | null | void) => {
     const s = ref.current;
@@ -135,8 +152,8 @@ export default function GameShell() {
 
   const save = () => {
     if (!ref.current) return;
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(ref.current)); setHasSave(true); showToast("بازی ذخیره شد ✓"); }
-    catch { showToast("ذخیره‌سازی ناموفق (حافظهٔ مرورگر پر است)"); }
+    if (persistSave(ref.current)) { setHasSave(true); showToast("بازی ذخیره شد ✓ (بکاپ نسل قبل هم هست)"); }
+    else showToast("ذخیره‌سازی ناموفق (حافظهٔ مرورگر پر است)");
   };
 
   if (screen === "picker" || !ref.current) {
@@ -149,7 +166,7 @@ export default function GameShell() {
   const bigFont = s.settings.fontLarge;
 
   return (
-    <div className={`flex h-screen flex-col bg-[#0a1120] text-slate-200 ${bigFont ? "text-[15px]" : ""}`} style={{ fontFamily: "inherit" }}>
+    <div className={`flex h-screen flex-col text-slate-200 ${bigFont ? "text-[15px]" : ""}`} style={{ fontFamily: "inherit" }}>
       <TopBar s={s} onSpeed={v => act(st => Actions.setSpeed(st, v))} onMenu={() => setMenuOpen(true)}
         onCycleMode={m => act(st => Actions.setMapMode(st, m))}
         onRankings={() => setModal("rankings")} onSettings={() => setModal("settings")}
@@ -157,18 +174,23 @@ export default function GameShell() {
 
       <div className="flex min-h-0 flex-1 flex-col-reverse lg:flex-row">
         {/* پنل مدیریت */}
-        <div className="flex w-full flex-col border-slate-700 lg:w-[370px] lg:border-e">
-          <div className="flex border-b border-slate-700 bg-slate-800/40">
-            {TABS.map(([k, icon]) => (
+        <div className="glass flex w-full flex-col lg:w-[380px] lg:border-e" style={{ borderColor: "var(--border)" }}>
+          <div className="grid shrink-0 grid-cols-5 gap-0.5 border-b px-1.5 py-1.5 lg:grid-cols-10" style={{ borderColor: "var(--border)", background: "linear-gradient(180deg, rgba(15,24,42,0.6), transparent)" }}>
+            {TABS.map(([k, icon, label]) => (
               <button key={k} onClick={() => setTab(k)} title={TAB_TITLE[k]}
-                className={`flex-1 py-2 text-sm transition ${tab === k ? "border-b-2 border-emerald-400 text-emerald-300" : "text-slate-400 hover:text-slate-200"}`}>
-                {icon}
+                className={`tab-btn ${tab === k ? "active" : ""}`}>
+                <span className="text-sm leading-none">{icon}</span>
+                <span className="tl">{label}</span>
               </button>
             ))}
           </div>
-          <div className="border-b border-slate-700/50 bg-slate-900/40 px-3 py-1 text-[10px] text-slate-500">{TAB_TITLE[tab]}</div>
-          <div className="min-h-0 flex-1 overflow-y-auto p-3">
+          <div className="flex items-center gap-2 border-b px-3 py-1" style={{ borderColor: "var(--border)" }}>
+            <span className="dot g" />
+            <span className="text-[10px] font-bold text-slate-400">{TAB_TITLE[tab]}</span>
+          </div>
+          <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-2.5">
             {tab === "econ" && <EconomyPanel s={s} act={act} />}
+            {tab === "soc" && <SimPanel s={s} />}
             {tab === "mkt" && <MarketPanel s={s} act={act} />}
             {tab === "pol" && <PoliticsPanel s={s} act={act} />}
             {tab === "mil" && <MilitaryPanel s={s} act={act} />}
@@ -209,14 +231,14 @@ export default function GameShell() {
         </div>
 
         {/* اخبار */}
-        <div className="h-48 w-full shrink-0 border-t border-slate-700 bg-[#0d1626] lg:h-auto lg:w-[290px] lg:border-s lg:border-t-0">
+        <div className="glass h-48 w-full shrink-0 lg:h-auto lg:w-[300px] lg:border-s lg:border-t-0" style={{ borderColor: "var(--border)" }}>
           <NewsFeed s={s} />
         </div>
       </div>
 
       {/* توست */}
       {toast && (
-        <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-red-900/90 px-4 py-2 text-xs font-bold text-white shadow-2xl">
+        <div className="glass-solid fade-up fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-xl px-4 py-2 text-xs font-bold text-amber-200 shadow-2xl">
           {toast}
         </div>
       )}
@@ -356,6 +378,16 @@ export default function GameShell() {
               تورم: {fa(p.macro.inflation, 1)}٪ · بیکاری: {fa(p.macro.unemployment, 1)}٪<br />
               متحدین: {p.allies.length ? p.allies.map(a => s.countries[a]?.name).join("، ") : "—"}<br />
               معاهدات: {fa(s.treaties.length, 0)} · تحریم‌کنندگان: {fa(p.sanctionedBy.length, 0)}
+            </div>
+            {/* TIM-006: رویدادهای پیش‌رو */}
+            <div className="rounded-lg bg-slate-800/40 p-2.5">
+              <div className="mb-1 text-[10px] font-black text-amber-300/90">📅 رویدادهای پیش‌رو</div>
+              {upcomingEvents(s).map((ev, i) => (
+                <div key={i} className="flex items-center justify-between py-0.5 text-[10px] text-slate-300">
+                  <span>{ev.kind === "election" ? "🗳" : ev.kind === "treaty_expiry" ? "🤝" : ev.kind === "harvest" ? "🌾" : ev.kind === "debt_maturity" ? "💰" : "📊"} {ev.label}</span>
+                  <span className="font-bold text-amber-300">{ev.inMonths === 0 ? "این ماه!" : fa(ev.inMonths, 0) + " ماه بعد"}</span>
+                </div>
+              ))}
             </div>
             <button onClick={save} className="w-full rounded-lg bg-emerald-600 py-2 text-xs font-bold text-white hover:bg-emerald-500">ذخیرهٔ بازی</button>
             <button onClick={() => { setMenuOpen(false); setScreen("picker"); }} className="w-full rounded-lg bg-slate-700 py-2 text-xs font-bold text-white hover:bg-slate-600">بازگشت به انتخاب کشور</button>

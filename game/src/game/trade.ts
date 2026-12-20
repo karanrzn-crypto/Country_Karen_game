@@ -70,24 +70,24 @@ export function computeCalibration(s: GameState): Record<CommodityKey, number> {
 
 // ─── پاک‌سازی ماهانهٔ بازار (MKT-FE04/08/09/10) ───
 export function marketMonthly(s: GameState): void {
-  // گلوگاه‌ها: اختلال تصادفی/جنگی (LOG-FE08/11)
+  // گلوگاه‌ها: اختلال تصادفی/جنگی (LOG-FE08/11) — حالت در GameState (ARC-006)
   let oilDisrupt = 0;
-  for (const cp of CHOKEPOINTS) {
+  for (const cp of s.chokepoints) {
     const ctrl = s.countries[cp.controller];
     if (cp.status === "open" && nextRand(s) < 0.012 + (ctrl && ctrl.atWar.length ? 0.05 : 0) + (ctrl && ctrl.stability < 35 ? 0.02 : 0)) {
       cp.status = "disrupted"; cp.disruptor = ctrl && ctrl.atWar.length ? ctrl.iso3 : undefined;
       const dur = 2 + Math.floor(nextRand(s) * 5);
-      (cp as typeof cp & { until?: number }).until = s.monthCount + dur;
+      cp.until = s.monthCount + dur;
       s.news.unshift({ id: s.nextId++, day: s.day, cat: "world", text: `⚠ اختلال در ${cp.name}! مسیر تجاری تا ${dur} ماه مختل شد.` });
-    } else if (cp.status !== "open" && s.monthCount > ((cp as typeof cp & { until?: number }).until ?? 0)) {
+    } else if (cp.status !== "open" && s.monthCount > (cp.until ?? 0)) {
       cp.status = "open";
       s.news.unshift({ id: s.nextId++, day: s.day, cat: "world", text: `${cp.name} دوباره برای ترافیک دریایی باز شد.` });
     }
     if (cp.status !== "open") {
-      const adapt = Math.min(0.65, ((cp as typeof cp & { adapt?: number }).adapt ?? 0));
-      (cp as typeof cp & { adapt?: number }).adapt = adapt + 0.12; // ماه‌به‌ماس مسیر جایگزین
+      const adapt = Math.min(0.65, cp.adapt ?? 0);
+      cp.adapt = adapt + 0.12; // ماه‌به‌ماس مسیر جایگزین
       oilDisrupt += cp.oilShare * (1 - adapt);
-    } else (cp as typeof cp & { adapt?: number }).adapt = 0;
+    } else cp.adapt = 0;
   }
   for (const k of COMMODITIES) {
     let S = 0, D = 0;

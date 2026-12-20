@@ -1,4 +1,7 @@
-// ─── انواع دادهٔ بازی v0.2 (WBS: ARC/CTR/MAC/POP/AGR/RES/IND/MKT/TRD/GOV/ELE/LAW/DIP/ORG/MIL/WAR/LOG/URB/INT/ENV/TEC/EVT/AIF/SAV) ───
+// ─── انواع دادهٔ بازی v0.3 (WBS: ARC/CTR/MAC/POP/AGR/RES/IND/MKT/TRD/GOV/ELE/LAW/DIP/ORG/MIL/WAR/LOG/URB/INT/ENV/TEC/EVT/AIF/SAV) ───
+// لایهٔ شبیه‌سازی عمیق M2 در sim/types.ts — اینجا فقط ارجاع نگه می‌داریم (حلقهٔ import نشکند)
+import type { SimState } from "./sim/types";
+import type { ContractState as TrdContractState } from "./sim/types";
 export type GovType = "democracy" | "hybrid" | "authoritarian" | "monarchy";
 
 // ─── کالاها و بازار (MKT) ───
@@ -170,6 +173,7 @@ export interface Country {
   intel: IntelState;
   env: EnvState;
   personality: { aggression: number; risk: number; ideology: number; loyalty: number };
+  sim?: SimState; // لایهٔ عمیق M2 (جمعیت/منابع/کشاورزی/صنعت/کلان) — v0.3
 }
 
 export interface Province {
@@ -253,6 +257,8 @@ export interface GameState {
   market: Record<CommodityKey, number>;
   mktCal: Record<CommodityKey, number>;
   mktLedger: LedgerEntry[];   // دفتر تراکنش‌های بازار (MKT-FE06)
+  contracts?: TrdContractState[]; // قراردادهای تجاری دوجانبه (TRD v0.3)
+  chokepoints: import("./data2").Chokepoint[]; // حالت زندهٔ گلوگاه‌ها (ARC-006)
   snapshots: { m: number; gdp: Record<string, number> }[]; // خط زمانی مقایسه‌ای (EVT-FE08)
   mktVolume: Record<CommodityKey, number>;
   mktHist: MarketHist;

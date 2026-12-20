@@ -270,7 +270,7 @@ export function econMonthly(s: GameState, c: Country, worldGdpShare: number): vo
 }
 
 const dev2 = (c: Country) => clamp(c.gdpPc / 60, 0.05, 1);
-function addNewsOnce(s: GameState, cat: "econ", text: string, iso: string) {
+function addNewsOnce(s: GameState, cat: import("./types").NewsItem["cat"], text: string, iso?: string) {
   // خبر فقط برای بازیکن یا کشورهای مهم، نرخ محدود برای جلوگیری از سیل اخبار
   if (iso === s.playerIso || nextRand(s) < 0.05) s.news.unshift({ id: s.nextId++, day: s.day, cat, text, iso });
   if (s.news.length > 150) s.news.pop();

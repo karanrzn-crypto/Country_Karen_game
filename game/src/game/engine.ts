@@ -1,6 +1,6 @@
 // ─── موتور شبیه‌سازی v0.2 — هماهنگی همهٔ ماژول‌ها (WBS: ARC/CTR/TIM) ────
 import { COUNTRY_ROWS } from "./data";
-import { buildProvinces, POLICIES } from "./data2";
+import { buildProvinces, POLICIES, mkChokepoints } from "./data2";
 import type { Country, GameState, GovType, War, NewsItem, Decision, CommodityKey, Negotiation } from "./types";
 import { COMMODITIES } from "./types";
 import { nextRand, localRng } from "./rng";
@@ -9,11 +9,14 @@ import { initPolitics, politicsMonthly, initOrgs, orgMonthly, casusBelli } from 
 import { initMilitary, warMonthly, power, aiMilitaryMonthly, urbMonthly, settleWar } from "./military";
 import { marketMonthly, mkInitHist, tradeMonthly, evaluateOffer, aiCounteroffer, concludeTrade, computeCalibration } from "./trade";
 import { envMonthly, globalEnvMonthly, tecMonthly, intelMonthly, makeDecision, chainsMonthly, aiMonthly } from "./systems";
+import { initSim, simMonthly, simMarketMonthly } from "./sim";
 
 export { clamp, gdpB } from "./economy";
 export { power } from "./military";
 export { casusBelli } from "./politics";
 export { domesticPrice, supplyOf, demandOf, MKT_BOUNDS } from "./trade";
+export { simFeeds, mktFeeds, SIM_DOMAINS, marketIntegrity, RES_CATALOG, RECIPES, initSim } from "./sim";
+export { runSimTests } from "./sim/tests";
 
 // ─── داده‌های ثابت سناریوی ۲۰۲۵ (SCN) ───
 const PRESET_REL: [string, string, number][] = [
@@ -85,6 +88,7 @@ function mkCountry(r: (typeof COUNTRY_ROWS)[number], rng: () => number): Country
   initEcon(c, rng);
   initPolitics(c, rng);
   initMilitary(c, rng);
+  c.sim = initSim(c, rng);
   return c;
 }
 
@@ -118,6 +122,7 @@ export function newGame(playerIso: string, seed = (Date.now() % 2147483647) | 0)
     day: 0, speed: 1, playerIso, countries, wars,
     news: [], notifications: [], chains: [], hist: [],
     market, mktCal: computeCalibration({ countries } as unknown as GameState), mktLedger: [], snapshots: [], mktVolume: { oil: 100, gas: 80, food: 120, ore: 90, tech: 140, gold: 30 },
+    chokepoints: mkChokepoints(), contracts: [],
     mktHist: mkInitHist(market, rng),
     treaties: [], negots: [], orgs: initOrgs(),
     provinces: buildProvinces(rng),
@@ -132,6 +137,42 @@ export function newGame(playerIso: string, seed = (Date.now() % 2147483647) | 0)
   addNews(s, "world", "بازارهای جهانی: نفت ۸۰ دلار، تنش‌های تجاری بالا است.");
   return s;
 }
+
+// ─── رویدادهای پیش‌رو — قرارداد داده‌ای UI ساعت/سرعت (TIM-006) ───
+export interface UpcomingEvent { inMonths: number; kind: "election" | "treaty_expiry" | "debt_maturity" | "harvest" | "census"; label: string; iso?: string; }
+export function upcomingEvents(s: GameState, limit = 6): UpcomingEvent[] {
+  const out: UpcomingEvent[] = [];
+  const P = s.countries[s.playerIso];
+  if (!P) return out;
+  if (P.govt === "democracy" || P.govt === "hybrid") out.push({ inMonths: Math.max(0, P.elec), kind: "election", label: `انتخابات ${P.govt === "democracy" ? "ریاست‌جمهوری/پارلمانی" : "عمومی"}`, iso: P.iso3 });
+  for (const t of s.treaties) {
+    if (!t.parties.includes(s.playerIso) || t.duration === 0) continue;
+    const left = t.duration - t.months;
+    if (left <= 12) out.push({ inMonths: Math.max(0, left), kind: "treaty_expiry", label: `پایان معاهده با ${s.countries[t.parties.find(x => x !== s.playerIso) ?? ""]?.name ?? "?"}`, iso: t.parties.find(x => x !== s.playerIso) });
+  }
+  if (P.sim?.debt.avgMaturity !== undefined && P.sim.debt.avgMaturity * 12 - (s.monthCount % 12) < 14) out.push({ inMonths: 12, kind: "debt_maturity", label: "بازپرداخت دفعهٔ بدهی داخلی", iso: P.iso3 });
+  const north = P.region === "NA" || P.region === "EU" || P.region === "AS" || P.region === "ME";
+  const harvestMonth = north ? 8 : 2; // سپتامبر / مارس
+  const m = s.monthCount % 12;
+  const toHarvest = (harvestMonth - m + 12) % 12;
+  out.push({ inMonths: toHarvest, kind: "harvest", label: "فصل برداشت اصلی محصولات", iso: P.iso3 });
+  if (s.monthCount % 36 === 1) out.push({ inMonths: 35, kind: "census", label: "سرشماری عمومی جمعیت", iso: P.iso3 });
+  return out.sort((a, b) => a.inMonths - b.inMonths).slice(0, limit);
+}
+
+// ─── زمان‌بند سیستم‌ها — کلاس‌های بسامد و ترتیب ثابت (TIM-002 + ARC-004) ───
+export const SCHEDULER: { system: string; freq: "monthly" | "bimonthly" | "quarterly"; order: number; note: string }[] = [
+  { system: "marketMonthly", freq: "monthly", order: 1, note: "بازار جهانی + گلوگاه‌ها" },
+  { system: "simMarketMonthly", freq: "monthly", order: 2, note: "تسویهٔ بازار عمیق + قراردادها" },
+  { system: "globalEnvMonthly", freq: "monthly", order: 3, note: "اقلیم جهانی" },
+  { system: "econMonthly+simMonthly", freq: "monthly", order: 4, note: "اقتصاد + شبیه‌سازی عمیق هر کشور" },
+  { system: "politicsMonthly", freq: "monthly", order: 5, note: "سیاست داخلی" },
+  { system: "warMonthly", freq: "monthly", order: 6, note: "جبهه‌ها" },
+  { system: "orgMonthly", freq: "monthly", order: 7, note: "سازمان‌های بین‌المللی" },
+  { system: "tradeMonthly", freq: "monthly", order: 8, note: "معاهدات و مذاکرات" },
+  { system: "intelMonthly", freq: "monthly", order: 9, note: "عملیات اطلاعاتی" },
+  { system: "chainsMonthly+aiMonthly", freq: "monthly", order: 10, note: "زنجیره‌های علّی + AI کشورها" },
+];
 
 // ─── پیشرفت زمان (TIM) ───
 export function monthsSinceStart(day: number): number {
@@ -153,6 +194,8 @@ export function monthlyUpdate(s: GameState): void {
 
   // ۱) بازار جهانی و گلوگاه‌ها
   marketMonthly(s);
+  // ۱٫ب) لایهٔ عمیق M2: بازار تسویه‌ای + قراردادها (TK002 MKT/TRD)
+  simMarketMonthly(s);
   // ۲) اقلیم جهانی
   globalEnvMonthly(s);
   // ۳) سهم جهانی برای ضد-توپُل
@@ -161,6 +204,7 @@ export function monthlyUpdate(s: GameState): void {
   for (const iso in s.countries) {
     const c = s.countries[iso];
     econMonthly(s, c, gdpB(c) / worldGdp);
+    simMonthly(s, c); // لایهٔ عمیق M2 (POP/RES/AGR/IND/MAC + گاردها + AI)
     politicsMonthly(s, c);
     envMonthly(s, c);
     tecMonthly(s, c);
@@ -234,6 +278,8 @@ export function migrate(s: GameState): GameState {
   if (!s.mktVolume) s.mktVolume = { oil: 100, gas: 80, food: 120, ore: 90, tech: 140, gold: 30 };
   if (!s.mktCal) s.mktCal = computeCalibration(s);
   if (!s.mktLedger) s.mktLedger = [];
+  if (!s.contracts) s.contracts = [];
+  if (!s.chokepoints) s.chokepoints = mkChokepoints();
   if (!s.snapshots) s.snapshots = [];
   if (s.rngState === undefined) s.rngState = (Date.now() % 2147483647) | 0;
   if (s.seed === undefined) s.seed = s.rngState;
@@ -242,7 +288,7 @@ export function migrate(s: GameState): GameState {
   if (!s.mktHist || !s.mktHist.oil) s.mktHist = mkInitHist(s.market, () => nextRand(s));
   if (!s.mktHist.gas || !s.mktHist.gold) s.mktHist = mkInitHist(s.market, () => nextRand(s));
   if (s.pending === undefined) s.pending = null;
-  if (typeof s.saveVersion !== "number" || s.saveVersion < 2) {
+  if (typeof s.saveVersion !== "number" || s.saveVersion < 3) {
     for (const iso in s.countries) {
       const c = s.countries[iso] as Country;
       if (c.nuclear === undefined) c.nuclear = 0;
@@ -270,8 +316,9 @@ export function migrate(s: GameState): GameState {
       if (!c.intel) initMilitary(c, () => nextRand(s));
       if (!c.env) initMilitary(c, () => nextRand(s));
       if (!c.personality) initMilitary(c, () => nextRand(s));
+      if (!c.sim) c.sim = initSim(c, () => nextRand(s));
     }
-    s.saveVersion = 2;
+    s.saveVersion = 3;
   }
   // جنگ‌های قدیمی بدون فیلدهای جدید
   for (const w of s.wars) {
