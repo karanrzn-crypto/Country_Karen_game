@@ -3,6 +3,7 @@
 import { newGame, monthlyUpdate, advanceDay } from "../engine";
 import type { GameState } from "../types";
 import { initSim, simMonthly, simMarketMonthly, marketIntegrity } from "./index";
+import { deepTests } from "./deep";
 import { popMonthly } from "./pop";
 import { COMMODITIES } from "../types";
 import { validateScenario, stateCapacity } from "../scenarioValidate";
@@ -201,6 +202,20 @@ export function runSimTests(): TestResult[] {
     try { for (let m = 0; m < 3; m++) simMonthly(s, s.countries["AAA"]); } catch { lifecycleOk = false; }
     T("CTR-009: کشور مصنوعی/جنگ یتیم بدون کرش", lifecycleOk);
   } catch (e) { T("SCN/GEO/CTR: قواعد داده‌ای", false, String(e)); }
+
+  // ── لایهٔ عمیق M3/M4: مجموعهٔ تست ۱۰ دامنهٔ جدید (ELE/LAW/WAR/MIL/LOG/AIF/DIP/ORG/ENV/URB — TK006)
+  try {
+    const sD = newGame("IRN", 4242);
+    for (let m = 0; m < 24; m++) monthlyUpdate(sD); // موتور کامل شامل deepMonthly
+    const deepRes = deepTests(sD);
+    for (const r of deepRes) out.push({ name: r.name, ok: r.ok, detail: r.detail });
+    // یکپارچگی: وضعیت deep روی کشور ذخیره می‌شود و متناهی است
+    const P = sD.countries.IRN;
+    const hasDeep = !!P.deep && !!P.deep.ele && !!P.deep.ai;
+    T("DEEP: وضعیت deep پس از ۲۴ ماه موتور کامل موجود است", hasDeep);
+    const errs2: string[] = []; assertFiniteDeep(P.deep, "deep", errs2);
+    T("DEEP: بدون NaN/Inf در کل لایهٔ عمیق پس از موتور کامل", errs2.length === 0, errs2.slice(0, 3).join(","));
+  } catch (e) { T("DEEP: مجموعهٔ لایهٔ عمیق", false, String(e)); }
 
   return out;
 }

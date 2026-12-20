@@ -6,7 +6,7 @@ import { GOV_FA, RES_FA, COMMODITIES, COMMODITY_FA, DOCTRINE_FA, TERRAIN_FA } fr
 import { gdpB, power, relGet, gdpRank, milRank, Actions, domesticPrice } from "@/game/engine";
 import { POLICIES, TECH_DOMAINS, TECH_NAMES, CHAINS } from "@/game/data2";
 import { fa, faNum } from "@/game/jalali";
-import { simFeeds, mktFeeds, SIM_DOMAINS } from "@/game/sim";
+import { simFeeds, mktFeeds, SIM_DOMAINS, deepFeeds, DEEP_DOMAINS } from "@/game/sim";
 import type { FeedSection } from "@/game/sim/types";
 import LineChart from "./LineChart";
 import CandleChart from "./CandleChart";
@@ -766,6 +766,7 @@ export function SimPanel({ s }: { s: GameState; act?: Act }) {
   const [dom, setDom] = useState<string>("pop");
   const p = s.countries[s.playerIso];
   const feeds = simFeeds(s, p);
+  const deep = deepFeeds(s, p);
   const DOM_MAP: Record<string, { name: string; icon: string; secs: FeedSection[] }> = {
     pop: { name: "جمعیت و جامعه", icon: "👥", secs: feeds.pop },
     res: { name: "منابع و انرژی", icon: "⛏", secs: feeds.res },
@@ -773,12 +774,32 @@ export function SimPanel({ s }: { s: GameState; act?: Act }) {
     ind: { name: "صنعت و تولید", icon: "🏭", secs: feeds.ind },
     mac: { name: "کلان و مالی", icon: "🏦", secs: feeds.mac },
     trd: { name: "قراردادهای تجاری", icon: "📜", secs: feeds.trd },
+    ele: { name: "انتخابات و پارلمان", icon: "🗳", secs: deep.ele ?? [] },
+    law: { name: "قوانین و مشروعیت", icon: "⚖", secs: deep.law ?? [] },
+    war: { name: "جنگ و اشغال", icon: "⚔", secs: deep.war ?? [] },
+    mil: { name: "ساختار نظامی", icon: "🎖", secs: deep.mil ?? [] },
+    log: { name: "لجستیک و حمل‌ونقل", icon: "🚚", secs: deep.log ?? [] },
+    ai: { name: "هوش کشورها", icon: "🧠", secs: deep.ai ?? [] },
+    dip: { name: "دیپلماسی و اعتبار", icon: "🤝", secs: deep.dip ?? [] },
+    org: { name: "سازمان‌های جهانی", icon: "🌐", secs: deep.org ?? [] },
+    env2: { name: "اقلیم و آب", icon: "🌪", secs: deep.env2 ?? [] },
+    urb2: { name: "زیرساخت و شهرسازی", icon: "🏗", secs: deep.urb2 ?? [] },
   };
   return (
     <div className="space-y-2.5">
       <div className="glass rounded-2xl p-2">
+        <div className="mb-1 px-1 text-[9px] font-bold tracking-wide text-slate-400">لایهٔ پایه (M2)</div>
         <div className="grid grid-cols-3 gap-1 lg:grid-cols-6">
-          {Object.entries(DOM_MAP).map(([k, d]) => (
+          {Object.entries(DOM_MAP).slice(0, 6).map(([k, d]) => (
+            <button key={k} onClick={() => setDom(k)} className={`tab-btn text-[10px] ${dom === k ? "active" : ""}`}>
+              <span className="text-base leading-none">{d.icon}</span>
+              <span className="tl">{d.name}</span>
+            </button>
+          ))}
+        </div>
+        <div className="mb-1 mt-2 px-1 text-[9px] font-bold tracking-wide text-slate-400">لایهٔ عمیق حکمرانی و جهان (M3/M4)</div>
+        <div className="grid grid-cols-3 gap-1 lg:grid-cols-5">
+          {Object.entries(DOM_MAP).slice(6).map(([k, d]) => (
             <button key={k} onClick={() => setDom(k)} className={`tab-btn text-[10px] ${dom === k ? "active" : ""}`}>
               <span className="text-base leading-none">{d.icon}</span>
               <span className="tl">{d.name}</span>
@@ -786,10 +807,11 @@ export function SimPanel({ s }: { s: GameState; act?: Act }) {
           ))}
         </div>
       </div>
-      {DOM_MAP[dom].secs.map((sec, i) => <FeedBlock key={i} sec={sec} />)}
+      {(DOM_MAP[dom]?.secs ?? []).map((sec, i) => <FeedBlock key={i} sec={sec} />)}
       <div className="glass rounded-2xl p-2.5 text-[10px] leading-5 muted">
-        این پنل داده‌های لایهٔ شبیه‌سازی عمیق (WBS فاز M2) را از موتور بازی می‌خواند:
-        {SIM_DOMAINS.map(d => ` ${d.nameFa} (${d.features} ویژگی)`)} — همه با قواعد یکسان برای بازیکن و AI به‌روزرسانی می‌شوند.
+        این پنل داده‌های لایهٔ شبیه‌سازی عمیق را از موتور بازی می‌خواند — فاز M2:
+        {SIM_DOMAINS.map(d => ` ${d.nameFa} (${d.features} ویژگی)`)} — فاز M3/M4:
+        {DEEP_DOMAINS.map(d => ` ${d.nameFa} (${d.features} ویژگی)`)} — همه با قواعد یکسان برای بازیکن و AI به‌روزرسانی می‌شوند.
       </div>
     </div>
   );

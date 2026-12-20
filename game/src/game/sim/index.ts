@@ -14,6 +14,7 @@ import { mktMonthlyDeep, mktFeed, marketIntegrity } from "./markets";
 import { contractsMonthly, contractsEdgeGuards, tradeAiDecide, trdFeed } from "./trade";
 
 export * from "./types";
+export { deepMonthly, deepFeeds, deepTests, deepRepair, DEEP_DOMAINS } from "./deep";
 export { RES_CATALOG, RECIPES, marketIntegrity };
 
 const CROP_INIT = [

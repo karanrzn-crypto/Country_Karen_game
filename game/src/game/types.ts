@@ -174,6 +174,7 @@ export interface Country {
   env: EnvState;
   personality: { aggression: number; risk: number; ideology: number; loyalty: number };
   sim?: SimState; // لایهٔ عمیق M2 (جمعیت/منابع/کشاورزی/صنعت/کلان) — v0.3
+  deep?: import("./sim/deep").DeepState; // لایهٔ عمیق M3/M4 (انتخابات/قانون/جنگ/نظامی/لجستیک/AI/دیپلماسی/سازمان‌ها/اقلیم/شهرسازی) — v0.4
 }
 
 export interface Province {

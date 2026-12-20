@@ -10,12 +10,14 @@ import { initMilitary, warMonthly, power, aiMilitaryMonthly, urbMonthly, settleW
 import { marketMonthly, mkInitHist, tradeMonthly, evaluateOffer, aiCounteroffer, concludeTrade, computeCalibration } from "./trade";
 import { envMonthly, globalEnvMonthly, tecMonthly, intelMonthly, makeDecision, chainsMonthly, aiMonthly } from "./systems";
 import { initSim, simMonthly, simMarketMonthly } from "./sim";
+import { deepMonthly, deepFeeds, deepTests, deepRepair, DEEP_DOMAINS } from "./sim/deep";
 
 export { clamp, gdpB } from "./economy";
 export { power } from "./military";
 export { casusBelli } from "./politics";
 export { domesticPrice, supplyOf, demandOf, MKT_BOUNDS } from "./trade";
 export { simFeeds, mktFeeds, SIM_DOMAINS, marketIntegrity, RES_CATALOG, RECIPES, initSim } from "./sim";
+export { deepFeeds, deepTests, DEEP_DOMAINS } from "./sim/deep";
 export { runSimTests } from "./sim/tests";
 
 // ─── داده‌های ثابت سناریوی ۲۰۲۵ (SCN) ───
@@ -210,6 +212,7 @@ export function monthlyUpdate(s: GameState): void {
     tecMonthly(s, c);
     urbMonthly(s, c);
     aiMilitaryMonthly(s, c);
+    deepMonthly(s, c); // لایهٔ عمیق M3/M4 — پس از آینه‌های نظامی و قبل از حلقهٔ جنگ موتور
   }
   // ۵) جنگ‌ها و جبهه‌ها
   warMonthly(s);
@@ -330,6 +333,11 @@ export function migrate(s: GameState): GameState {
     if (!w.aims) w.aims = "limited";
     if (w.blockade === undefined) w.blockade = 0;
     if (w.peaceOffer === undefined) w.peaceOffer = null;
+  }
+  // مهاجرت v4: لایهٔ عمیق M3/M4 — وضعیت‌های خراب حذف تا در اولین تیک بازسازی شوند (SAV)
+  if (s.saveVersion < 4) {
+    for (const iso in s.countries) deepRepair(s, s.countries[iso]);
+    s.saveVersion = 4;
   }
   return s;
 }

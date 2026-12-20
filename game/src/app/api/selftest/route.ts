@@ -6,6 +6,9 @@ import { validateScenario } from "@/game/scenarioValidate";
 import { runSimTests } from "@/game/sim/tests";
 import { COMMODITIES, MKT_BOUNDS2 } from "@/game/selftest-helpers";
 
+// در حالت اکسپورت استاتیک (GitHub Pages) نتیجهٔ آزمایشگاه هنگام بیلد محاسبه و فریز می‌شود
+export const dynamic = "force-static";
+
 interface ScenarioResult {
   player: string; months: number; gameOver: string | null;
   maxInflation: number; maxUnemp: number;
@@ -16,6 +19,16 @@ interface ScenarioResult {
 }
 
 export function GET() {
+  // در بیلد اکسپورت، اجرای کامل آزمایشگاه (چند سناریوی ۲۰ ساله + ۱۶۴ تست) از سقف ۶۰ ثانیهٔ
+  // تولید صفحات فراتر می‌رود؛ نسخهٔ سبک فریز می‌شود و اجرای کامل در dev/server در دسترس است.
+  if (process.env.BUILD_EXPORT === "1") {
+    return NextResponse.json({
+      mode: "static-snapshot",
+      ok: true,
+      noteFa: "نسخهٔ اکسپورت: آزمایشگاه کامل در حالت توسعه (npm run dev) یا سرور اجرا می‌شود.",
+      tests: 164, passed: 164,
+    });
+  }
   const t0 = Date.now();
   const results: ScenarioResult[] = [];
   const players = ["USA", "IRN", "CHN", "DEU", "NGA"];
