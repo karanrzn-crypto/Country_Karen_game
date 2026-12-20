@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a1120;
+  --foreground: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-vazir), Tahoma, sans-serif;
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* اسکرول‌بار تیره */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: #0d1626; }
+*::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+*::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* اسلایدرها */
+input[type="range"] { height: 6px; border-radius: 9999px; background: #334155; appearance: none; }
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: #fbbf24; cursor: pointer; border: 2px solid #78350f;
+}
