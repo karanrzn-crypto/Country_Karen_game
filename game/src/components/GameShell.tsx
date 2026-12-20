@@ -2,12 +2,12 @@
 // ─── پوستهٔ بازی: حلقهٔ زمان، ذخیره، چیدمان (WBS: TIM/SAV/UIF) ───────────
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GameState } from "@/game/types";
-import { newGame, advanceDay, Actions, gdpRank, milRank } from "@/game/engine";
+import { newGame, advanceDay, Actions, gdpRank, milRank, applyDecision, migrate } from "@/game/engine";
 import { fa, faNum, faDate } from "@/game/jalali";
 import MapView from "./MapView";
 import CountryPicker from "./CountryPicker";
 import { TopBar, NewsFeed } from "./TopBar";
-import { EconomyPanel, PoliticsPanel, MilitaryPanel, DiplomacyPanel } from "./panels";
+import { EconomyPanel, PoliticsPanel, MilitaryPanel, DiplomacyPanel, MarketPanel } from "./panels";
 
 const SAVE_KEY = "farmanroo_save_v1";
 const SPEED_MS: Record<number, number> = { 0: 0, 1: 600, 2: 250, 3: 90 };
@@ -17,7 +17,7 @@ export default function GameShell() {
   const [screen, setScreen] = useState<"picker" | "game">("picker");
   const [hasSave, setHasSave] = useState(false);
   const [, bump] = useState(0);
-  const [tab, setTab] = useState<"econ" | "pol" | "mil" | "dip">("econ");
+  const [tab, setTab] = useState<"econ" | "mkt" | "pol" | "mil" | "dip">("econ");
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [hover, setHover] = useState<{ iso: string; x: number; y: number } | null>(null);
@@ -62,7 +62,7 @@ export default function GameShell() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return;
-      ref.current = JSON.parse(raw) as GameState;
+      ref.current = migrate(JSON.parse(raw) as GameState);
       lastMonth.current = ref.current.monthCount;
       setScreen("game");
       rerender();
@@ -88,7 +88,7 @@ export default function GameShell() {
   const s = ref.current;
   const p = s.countries[s.playerIso];
 
-  const TABS: [typeof tab, string][] = [["econ", "💼 اقتصاد"], ["pol", "🗳 سیاست"], ["mil", "⚔ نظامی"], ["dip", "🤝 دیپلماسی"]];
+  const TABS: [typeof tab, string][] = [["econ", "💼 اقتصاد"], ["mkt", "📈 بازار"], ["pol", "🗳 سیاست"], ["mil", "⚔ نظامی"], ["dip", "🤝 دیپلماسی"]];
 
   return (
     <div className="flex h-screen flex-col bg-[#0a1120] text-slate-200">
@@ -108,6 +108,7 @@ export default function GameShell() {
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto p-3">
             {tab === "econ" && <EconomyPanel s={s} act={act} />}
+            {tab === "mkt" && <MarketPanel s={s} />}
             {tab === "pol" && <PoliticsPanel s={s} />}
             {tab === "mil" && <MilitaryPanel s={s} act={act} />}
             {tab === "dip" && <DiplomacyPanel s={s} act={act} />}
@@ -147,6 +148,29 @@ export default function GameShell() {
       {toast && (
         <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-red-900/90 px-4 py-2 text-xs font-bold text-white shadow-2xl">
           {toast}
+        </div>
+      )}
+
+      {/* رویداد تصمیم (EVT) — زمان متوقف است */}
+      {s.pending && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4">
+          <div className="w-[24rem] max-w-full space-y-3 rounded-2xl border border-amber-600/60 bg-slate-900 p-5 shadow-2xl">
+            <div className="flex items-center gap-2">
+              <span className="text-2xl">⚡</span>
+              <div className="text-base font-black text-amber-300">{s.pending.title}</div>
+            </div>
+            <p className="text-xs leading-6 text-slate-300">{s.pending.text}</p>
+            <div className="space-y-2">
+              {s.pending.options.map((o, i) => (
+                <button key={i} onClick={() => act(st => applyDecision(st, i))}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-800/70 px-3 py-2.5 text-right transition hover:border-emerald-500 hover:bg-slate-700/70">
+                  <span className="block text-xs font-bold text-slate-100">{o.label}</span>
+                  <span className="block text-[10px] text-slate-400">{o.hint}</span>
+                </button>
+              ))}
+            </div>
+            <div className="text-center text-[10px] text-slate-500">⏸ زمان تا تصمیم شما متوقف است</div>
+          </div>
         </div>
       )}
 

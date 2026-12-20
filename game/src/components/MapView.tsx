@@ -5,7 +5,7 @@ import type { GameState } from "@/game/types";
 import { GOV_COLOR } from "@/game/types";
 import { relGet } from "@/game/engine";
 
-interface Feature { i: string; n: string; c: number[][][]; }
+interface Feature { i: string; n: string; c: number[][][][]; }
 let cached: Feature[] | null = null;
 
 const W = 1000, H = 500;

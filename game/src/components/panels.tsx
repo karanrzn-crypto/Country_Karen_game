@@ -1,10 +1,12 @@
 "use client";
-// ─── پنل‌های مدیریتی (WBS: MAC/GOV/DIP/MIL/UIF) ─────────────────────────
-import type { Country, GameState } from "@/game/types";
+// ─── پنل‌های مدیریتی (WBS: MAC/GOV/DIP/MIL/UIF/MKT) ─────────────────
+import { useState } from "react";
+import type { Country, GameState, CommodityKey } from "@/game/types";
 import { GOV_FA, RES_FA, REGION_FA } from "@/game/types";
 import { gdpB, power, relGet, gdpRank, milRank, Actions } from "@/game/engine";
 import { fa, faNum } from "@/game/jalali";
 import LineChart from "./LineChart";
+import CandleChart from "./CandleChart";
 
 export type Act = (f: (s: GameState) => string | null | void) => void;
 
@@ -72,9 +74,71 @@ export function EconomyPanel({ s, act }: { s: GameState; act: Act }) {
         پروژهٔ ملی زیرساخت (هزینه: {faNum(gdp * 0.02, 1)} میلیارد $ — ۲۴ ماه رشد تسریع‌شده)
         {p.infBoost > 0 && ` — فعال: ${fa(p.infBoost)} ماه مانده`}
       </button>
+      {p.sanctionedBy.length > 0 && (
+        <div className="rounded-lg border border-red-800/60 bg-red-900/30 p-2.5 text-[11px] leading-5 text-red-300">
+          🚫 تحت تحریم {fa(p.sanctionedBy.length, 0)} کشور
+          ({p.sanctionedBy.slice(0, 4).map(x => s.countries[x]?.name).filter(Boolean).join("، ")}{p.sanctionedBy.length > 4 ? " و…" : ""})
+          — صادرات {fa((1 - Math.max(0.3, 1 - 0.18 * p.sanctionedBy.length)) * 100, 0)}٪ ضربه خورده و رشد کند شده است.
+        </div>
+      )}
       <div className="grid grid-cols-1 gap-2 pt-1">
         <LineChart data={s.hist.map(h => h.gdp)} color="#38bdf8" title="روند تولید ناخالص (میلیارد $)" />
         <LineChart data={s.hist.map(h => h.treasury)} color="#34d399" title="روند خزانه (میلیارد $)" />
+      </div>
+    </div>
+  );
+}
+
+// ─── بازار جهانی (MKT) ───
+const COMMODITIES: { k: CommodityKey; label: string; unit: string }[] = [
+  { k: "oil", label: "نفت", unit: "دلار/بشکه" },
+  { k: "food", label: "غذا", unit: "شاخص جهانی" },
+  { k: "ore", label: "کانه‌ها", unit: "شاخص جهانی" },
+  { k: "tech", label: "فناوری", unit: "شاخص جهانی" },
+];
+export function MarketPanel({ s }: { s: GameState }) {
+  const [com, setCom] = useState<CommodityKey>("oil");
+  const p = s.countries[s.playerIso];
+  const candles = s.mktHist?.[com] ?? [];
+  const meta = COMMODITIES.find(c => c.k === com)!;
+  const price = s.market[com];
+  const relRes: Record<CommodityKey, string[]> = { oil: ["OIL"], food: ["FOOD"], ore: ["ORE"], tech: ["TECH"] };
+  const has = p.res.some(r => relRes[com].includes(r));
+  const anchor = { oil: 80, food: 100, ore: 100, tech: 120 }[com];
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-4 gap-1.5">
+        {COMMODITIES.map(c => (
+          <button key={c.k} onClick={() => setCom(c.k)}
+            className={`rounded-lg px-1 py-1.5 text-[11px] font-bold transition ${com === c.k ? "bg-emerald-600 text-white" : "bg-slate-800/60 text-slate-300 hover:bg-slate-700/60"}`}>
+            {c.label}
+            <span className="block text-[9px] font-normal opacity-70">{faNum(s.market[c.k], 0)}</span>
+          </button>
+        ))}
+      </div>
+      <div className="rounded-lg bg-slate-800/60 p-2.5">
+        <CandleChart candles={candles} title={`قیمت ماهانهٔ ${meta.label} (${meta.unit})`} />
+        <div className="mt-1 text-[10px] text-slate-500">هر کندل = یک ماه · خط‌چین: قیمت فعلی</div>
+      </div>
+      <div className={`rounded-lg p-2.5 text-[11px] leading-5 ${has ? (price > anchor ? "bg-emerald-900/30 text-emerald-300" : "bg-red-900/30 text-red-300") : "bg-slate-800/60 text-slate-400"}`}>
+        {has
+          ? price > anchor
+            ? `صادرات ${meta.label} شما از قیمت بالا سود می‌برد (+${faNum(((price / anchor) - 1) * 100, 0)}٪ نسبت به میانگین).`
+            : `قیمت پایین ${meta.label} به صادرات شما آسیب می‌زند (${faNum(((price / anchor) - 1) * 100, 0)}٪ نسبت به میانگین).`
+          : `شما صادرکنندهٔ ${meta.label} نیستید؛ این کالا بر درآمد شما اثر مستقیم ندارد.`}
+      </div>
+      <div className="rounded-lg bg-slate-800/60 p-2.5">
+        <div className="mb-1 text-[11px] font-bold text-slate-300">منابع صادراتی شما</div>
+        {p.res.length ? p.res.map(r => {
+          const relPrice = r === "OIL" ? s.market.oil / 80 : r === "FOOD" ? s.market.food / 100 : r === "ORE" ? s.market.ore / 100 : r === "TECH" ? s.market.tech / 120 : 1;
+          return (
+            <Row key={r} label={RES_FA[r]} value={
+              <span className={relPrice > 1.05 ? "text-emerald-400" : relPrice < 0.95 ? "text-red-400" : "text-slate-300"}>
+                {faNum(relPrice * 100, 0)}٪ از میانگین {relPrice > 1.05 ? "▲" : relPrice < 0.95 ? "▼" : "="}
+              </span>
+            } />
+          );
+        }) : <div className="text-[11px] text-slate-500">منبع صادراتی ندارید</div>}
       </div>
     </div>
   );
@@ -140,6 +204,25 @@ export function MilitaryPanel({ s, act }: { s: GameState; act: Act }) {
         className="w-full rounded-lg bg-slate-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-500 disabled:opacity-40">
         نوسازی تسلیحات (+۰٫۰۵ فناوری — هزینه {faNum(gdpB(p) * 0.012, 1)} میلیارد $)
       </button>
+      {/* برنامهٔ هسته‌ای (MIL) */}
+      <div className="rounded-lg bg-slate-800/60 p-2.5">
+        <div className="mb-1.5 flex items-center justify-between text-[11px]">
+          <span className="font-bold text-slate-300">🧨 برنامهٔ هسته‌ای</span>
+          {p.nuclearArmed
+            ? <span className="font-bold text-emerald-400">قدرت هسته‌ای ✓</span>
+            : <span className="text-slate-400">پیشرفت: {fa(p.nuclear, 0)}٪</span>}
+        </div>
+        <Bar v={p.nuclear} color={p.nuclearArmed ? "#34d399" : "#f87171"} />
+        {!p.nuclearArmed && (
+          <button onClick={() => act(Actions.nuclearStep)} disabled={p.treasury < gdpB(p) * 0.02}
+            className="mt-2 w-full rounded bg-red-900 py-1.5 text-[11px] font-bold text-white transition hover:bg-red-800 disabled:opacity-40">
+            پیشبرد برنامه (هزینه {faNum(gdpB(p) * 0.02, 1)} میلیارد $ — حدود {fa(Math.ceil((100 - p.nuclear) / 8), 0)} مرحله مانده)
+          </button>
+        )}
+        <div className="mt-1.5 text-[10px] leading-4 text-slate-500">
+          تسلیح هسته‌ای بازدارندگی دائمی در برابر حملهٔ خارجی می‌سازد، اما روابط بسیاری کشورها سرد می‌شود و احتمال تحریم هسته‌ای بالا می‌رود.
+        </div>
+      </div>
       <div className="space-y-2">
         <div className="text-xs font-bold text-slate-300">جنگ‌های فعال</div>
         {myWars.length === 0 && <div className="rounded-lg bg-slate-800/60 p-2.5 text-xs text-slate-500">در حال حاضر در جنگی نیستید.</div>}
@@ -226,6 +309,10 @@ export function CountryCard({ s, c, act }: { s: GameState; c: Country; act: Act 
         <Row label="ارتش" value={`${faNum(c.army, 0)} هزار · فناوری ${faNum(c.tech, 1)}`} />
         <Row label="ثبات" value={`${fa(c.stability, 0)}٪`} />
         <Row label="منابع" value={c.res.length ? c.res.map(x => RES_FA[x]).join("، ") : "—"} />
+        {c.nuclearArmed && <Row label="توان هسته‌ای" value={<span className="text-red-400">دارد 🧨</span>} />}
+        {c.sanctionedBy.length > 0 && (
+          <Row label="تحریم‌شده توسط" value={`${fa(c.sanctionedBy.length, 0)} کشور${c.sanctionedBy.includes(p.iso3) ? " (شامل شما)" : ""}`} />
+        )}
       </div>
       {atWar ? (
         <button onClick={() => act(st => Actions.offerPeace(st, c.iso3))} className={`w-full ${btn} bg-slate-600 hover:bg-slate-500`}>
@@ -249,6 +336,17 @@ export function CountryCard({ s, c, act }: { s: GameState; c: Country; act: Act 
             className={`${btn} bg-red-800 hover:bg-red-700`}>
             اعلان جنگ ⚔
           </button>
+          {c.sanctionedBy.includes(p.iso3) ? (
+            <button onClick={() => act(st => Actions.liftSanction(st, c.iso3))}
+              className={`${btn} bg-slate-600 hover:bg-slate-500`}>
+              لغو تحریم‌ها
+            </button>
+          ) : (
+            <button onClick={() => act(st => Actions.sanction(st, c.iso3))}
+              className={`${btn} bg-yellow-800 hover:bg-yellow-700`}>
+              تحریم اقتصادی 🚫
+            </button>
+          )}
         </div>
       )}
       <button onClick={() => act(st => { st.sel = null; })} className="w-full text-[11px] text-slate-500 hover:text-slate-300">

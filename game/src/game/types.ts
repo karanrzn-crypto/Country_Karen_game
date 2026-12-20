@@ -28,6 +28,9 @@ export interface Country {
   infBoost: number;  // ماه‌های باقی‌ماندهٔ پروژهٔ زیرساختی
   elec: number;      // ماه تا انتخابات (دموکراسی)
   couped: boolean;
+  nuclear: number;       // پیشرفت برنامهٔ هسته‌ای ۰..۱۰۰
+  nuclearArmed: boolean; // دارای سلاح هسته‌ای
+  sanctionedBy: string[]; // کشورهایی که این کشور را تحریم کرده‌اند
 }
 
 export interface War {
@@ -49,6 +52,23 @@ export interface HistPoint {
   m: number; treasury: number; gdp: number; approval: number;
 }
 
+// ─── کندل OHLC بازار جهانی (MKT) ───
+export interface Candle { o: number; h: number; l: number; c: number; }
+export type CommodityKey = "oil" | "food" | "ore" | "tech";
+export type MarketHist = Record<CommodityKey, Candle[]>;
+
+// ─── رویداد تصمیم‌گیری بازیکن (EVT) ───
+export interface DecisionOption { label: string; hint: string; }
+export interface Decision {
+  id: number;
+  kind: string;          // شناسهٔ نوع رویداد برای اعمال اثر
+  title: string;
+  text: string;
+  iso?: string;          // کشور درگیر (در صورت وجود)
+  amount?: number;       // عدد در رویداد
+  options: DecisionOption[];
+}
+
 export interface GameState {
   day: number;        // روز از 2025-01-01
   speed: 0 | 1 | 2 | 3;
@@ -58,6 +78,8 @@ export interface GameState {
   news: NewsItem[];
   hist: HistPoint[];
   market: { oil: number; food: number; ore: number; tech: number };
+  mktHist: MarketHist;   // تاریخچهٔ کندل‌های OHLC
+  pending: Decision | null; // رویداد تصمیم در انتظار (زمان متوقف می‌شود)
   nextId: number;
   sel: string | null;
   mapMode: "political" | "relations";

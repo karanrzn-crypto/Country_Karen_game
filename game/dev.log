@@ -5,20 +5,13 @@
 ▲ Next.js 16.5.3 (Turbopack)
 - Local:         http://localhost:3000
 - Network:       http://0.0.0.0:3000
-✓ Ready in 249ms
-✓ Running next.config.ts took 38ms
-Attention: Next.js now collects completely anonymous telemetry regarding usage.
-This information is used to shape Next.js' roadmap and prioritize features.
-You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-https://nextjs.org/telemetry
-
+✓ Ready in 248ms
+✓ Running next.config.ts took 30ms
 - Cache Components enabled
 - Partial Prefetching enabled
 
- GET / 200 in 264ms (next.js: 118ms, application-code: 146ms)
- GET / 200 in 36ms (next.js: 1.3ms, application-code: 34ms)
- GET / 200 in 272ms (next.js: 30ms, application-code: 242ms)
- GET / 200 in 41ms (next.js: 1.2ms, application-code: 39ms)
-Route / is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev
- GET / 200 in 72ms (next.js: 0.9ms, application-code: 71ms)
- GET / 200 in 33ms (next.js: 1.1ms, application-code: 32ms)
+ GET / 200 in 32ms (next.js: 1.0ms, application-code: 31ms)
+ GET / 200 in 312ms (next.js: 130ms, application-code: 182ms)
+ GET / 200 in 121ms (next.js: 4ms, application-code: 117ms)
+ GET / 200 in 38ms (next.js: 2ms, application-code: 36ms)
+ GET / 200 in 45ms (next.js: 1.9ms, application-code: 43ms)

@@ -38,6 +38,12 @@ export function TopBar({ s, onSpeed, onMenu, onToggleMode }: {
         <span className="text-slate-400">محبوبیت: <b className={p.approval > 45 ? "text-emerald-400" : "text-red-400"}>{fa(p.approval, 0)}٪</b></span>
         <span className="text-slate-400">ثبات: <b className={p.stability > 45 ? "text-emerald-400" : "text-red-400"}>{fa(p.stability, 0)}٪</b></span>
         <span className="text-slate-400">ارتش: <b className="text-slate-200">{faNum(p.army, 0)}</b> هزار</span>
+        {p.nuclearArmed && <span className="font-bold text-orange-400" title="قدرت هسته‌ای">🧨</span>}
+        {p.sanctionedBy?.length > 0 && (
+          <span className="rounded bg-red-950/80 px-1.5 py-0.5 font-bold text-red-400" title={p.sanctionedBy.map(x => x).join("، ")}>
+            🚫 تحریم ({fa(p.sanctionedBy.length, 0)})
+          </span>
+        )}
         {p.atWar.length > 0 && <span className="animate-pulse font-bold text-red-400">⚔ در جنگ ({fa(p.atWar.length, 0)})</span>}
       </div>
       <div className="ms-auto flex items-center gap-2">
