@@ -1,6 +1,6 @@
 "use client";
 // ─── صفحهٔ آغاز و انتخاب کشور (WBS: SCN — سناریوی شروع ۲۰۲۵) ─────────────
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { COUNTRY_ROWS } from "@/game/data";
 import { GOV_FA, REGION_FA, RES_FA } from "@/game/types";
 import type { GovType } from "@/game/types";
@@ -24,7 +24,7 @@ export default function CountryPicker({ onStart, hasSave, onContinue }: {
   onContinue: () => void;
 }) {
   const [q, setQ] = useState("");
-  const [sel, setSel] = useState<string | null>(null);
+  const [sel, setSel] = useState<string | null>(null); // کشور زیر نشانگر (هاور) برای نمایش جزئیات
   const [onlyMajor, setOnlyMajor] = useState(true);
 
   const list = useMemo(() => {
@@ -40,18 +40,8 @@ export default function CountryPicker({ onStart, hasSave, onContinue }: {
 
   const selRow = sel ? rowOf(sel) : null;
 
-  // کلیک روی کارت: بار اول = انتخاب، بار دوم روی همان کارت = شروع فوری
-  const cardClick = (iso: string) => {
-    if (sel === iso) { onStart(iso); return; }
-    setSel(iso);
-  };
-
-  // Enter = شروع
-  useEffect(() => {
-    const h = (e: KeyboardEvent) => { if (e.key === "Enter" && sel) onStart(sel); };
-    window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
-  }, [sel, onStart]);
+  // تک‌کلیک روی کارت = شروع فوری بازی (رفع باگ: قبلاً باید دوبار کلیک می‌شد)
+  const cardClick = (iso: string) => onStart(iso);
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-gradient-to-b from-[#0a1120] via-[#0d1626] to-[#101d33] pb-40 text-slate-200">
@@ -59,7 +49,7 @@ export default function CountryPicker({ onStart, hasSave, onContinue }: {
         <h1 className="bg-gradient-to-l from-amber-300 to-emerald-300 bg-clip-text text-5xl font-black text-transparent">فرمانروا</h1>
         <p className="mt-2 text-sm text-slate-400">شبیه‌ساز استراتژی کلان — نقشهٔ واقعی زمین · ۱۷۳ کشور · اقتصاد، دیپلماسی و جنگ</p>
         <p className="mt-1 text-[11px] text-slate-500">سال آغاز: ۲۰۲۵ | شما ارادهٔ راهبردی ملت هستید؛ از کودتا تا انتخابات، از بحران تا اتحاد.</p>
-        <p className="mt-2 rounded-lg bg-sky-900/40 px-3 py-1 text-[11px] text-sky-300">راهنما: روی کشور یک بار کلیک کنید تا انتخاب شود، دوباره کلیک کنید (یا دکمهٔ سبز پایین) تا بازی شروع شود</p>
+        <p className="mt-2 animate-pulse rounded-lg bg-emerald-900/50 px-3 py-1.5 text-xs font-bold text-emerald-300">▶ برای شروع، فقط یک بار روی کشور دلخواه کلیک کنید — بازی بلافاصله آغاز می‌شود</p>
       </div>
 
       {hasSave && (
@@ -83,8 +73,9 @@ export default function CountryPicker({ onStart, hasSave, onContinue }: {
           const d = difficulty({ pop: c.pop, gdpPc: c.gdpPc, res: c.res, stability: 60 } as never);
           const isSel = sel === c.iso;
           return (
-            <button key={c.iso} onClick={() => cardClick(c.iso)} onDoubleClick={() => onStart(c.iso)}
-              className={`flex items-center justify-between rounded-xl border-2 px-3 py-2.5 text-right transition ${isSel ? "border-emerald-400 bg-emerald-900/40 ring-2 ring-emerald-400/60" : "border-slate-700/60 bg-slate-800/40 hover:border-slate-400"}`}>
+            <button key={c.iso} onClick={() => cardClick(c.iso)} onMouseEnter={() => setSel(c.iso)} onMouseLeave={() => setSel(null)}
+              title={`کلیک کنید و با ${c.name} شروع کنید`}
+              className={`flex items-center justify-between rounded-xl border-2 px-3 py-2.5 text-right transition ${isSel ? "border-emerald-400 bg-emerald-900/40 ring-2 ring-emerald-400/60" : "border-slate-700/60 bg-slate-800/40 hover:border-emerald-400 hover:bg-emerald-900/20"}`}>
               <span className="flex items-center gap-2">
                 <span className="text-xl">{flag(c.iso2)}</span>
                 <span>

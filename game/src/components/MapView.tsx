@@ -33,7 +33,8 @@ export default function MapView({ state, onPick, onHover }: {
 
   useEffect(() => {
     if (cached) return;
-    fetch("/world.json").then(r => r.json()).then((d: Feature[]) => { cached = d; setFeats(d); });
+    const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+    fetch(`${base}/world.json`).then(r => r.json()).then((d: Feature[]) => { cached = d; setFeats(d); });
   }, []);
 
   const fill = useCallback((iso: string): string => {
