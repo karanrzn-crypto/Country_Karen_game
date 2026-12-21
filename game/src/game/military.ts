@@ -63,12 +63,13 @@ export function warMonthly(s: GameState): void {
         const free = provsB.filter(p => !p.occupiedBy).sort((a, b) => b.pop - a.pop).slice(0, 3);
         w.fronts = free.map(p => ({ prov: p.id, side: "b" as const, prog: 0, committedA: Math.floor(100 / Math.max(1, free.length)), committedB: Math.floor(100 / Math.max(1, free.length)) }));
       }
-      // پيمايش مسیر (WAR-FE02 pathfinding-lite): پس از سقوط، نزدیک‌ترین استان آزاد هدف می‌شود
+      // پيمايش مسیر (WAR-FE02 pathfinding-lite): پس از سقوط، نزدیک‌ترین استان آزادِ «هدف‌نگرفته» را برمی‌گزیند
       for (const f of w.fronts) {
         const prov = provsB.find(p => p.id === f.prov);
         if (prov && prov.occupiedBy === w.a && provsB.filter(p => !p.occupiedBy).length > 0) {
           const fallen = provsB.find(p => p.id === f.prov);
-          const nextP = provsB.filter(p => !p.occupiedBy).sort((a, b) => Math.hypot(a.lon - (fallen?.lon ?? 0), a.lat - (fallen?.lat ?? 0)) - Math.hypot(b.lon - (fallen?.lon ?? 0), b.lat - (fallen?.lat ?? 0)))[0];
+          const targeted = new Set(w.fronts.filter(x => x !== f).map(x => x.prov)); // جلوگیری از همگرایی جبهه‌ها روی یک استان
+          const nextP = provsB.filter(p => !p.occupiedBy && !targeted.has(p.id)).sort((a, b) => Math.hypot(a.lon - (fallen?.lon ?? 0), a.lat - (fallen?.lat ?? 0)) - Math.hypot(b.lon - (fallen?.lon ?? 0), b.lat - (fallen?.lat ?? 0)))[0];
           if (nextP) { f.prov = nextP.id; f.prog = 0; }
         }
       }
@@ -149,23 +150,24 @@ export function warMonthly(s: GameState): void {
       s.news.unshift({ id: s.nextId++, day: s.day, cat: "war", text: `گزارش جبهه (${w.months} ماه): برتری با ${lead} · تلفات: ${A.name} ${w.casA.toFixed(0)} هزار / ${B.name} ${w.casB.toFixed(0)} هزار · خستگی جنگی ${w.exA.toFixed(0)}٪/${w.exB.toFixed(0)}٪` });
     }
 
-    // پیشنهاد صلح AI (WAR-FE13)
+    // پیشنهاد صلح AI (WAR-FE13) — اگر بازیکن در جنگ است، «همیشه» تصمیم با بازیکن است
+    // (پیشتر: جنگِ بازیکنِ در حال بردن، ۵۰٪ در ماه بی‌اجازه تمام می‌شد و فتح ناتمام می‌ماند)
     const wantA = w.exA > 62 || (w.score < -45 && w.months > 10);
     const wantB = w.exB > 62 || (w.score > 45 && w.months > 10);
     if (wantA || wantB) {
       const from: "a" | "b" = wantA ? "a" : "b";
-      const agg = from === "a" ? w.a : w.b;
-      if (agg === s.playerIso) {
-        // AI به بازیکن پیشنهاد صلح می‌دهد → تصمیم بازیکن
-        if (!w.peaceOffer) {
+      if (playerIn) {
+        // یکی از طرفین بازیکن است → پیشنهاد صلح به‌صورت رویداد تصمیم بازیکن
+        if (!w.peaceOffer && !s.pending) {
+          const offererIso = from === "a" ? w.b : w.a; // طرفِ مقابلِ خواهانِ صلح، پیشنهاد را می‌دهد
           w.peaceOffer = { from: from === "a" ? "b" : "a", reparations: Math.abs(w.score) > 45 ? gdpB(s.countries[from === "a" ? w.b : w.a]) * 0.03 : 0 };
           s.pending = {
             id: s.nextId++, kind: "peaceOffer", title: "پیشنهاد صلح",
-            text: `${s.countries[from === "a" ? w.b : w.a]?.name} پیشنهاد آتش‌بس داد${w.peaceOffer.reparations > 0 ? " و حاضر است غرامت بپردازد" : ""}.`,
-            iso: from === "a" ? w.b : w.a, amount: w.peaceOffer.reparations,
+            text: `${s.countries[offererIso]?.name} پیشنهاد آتش‌بس داد${w.peaceOffer.reparations > 0 ? " و حاضر است غرامت بپردازد" : ""}. می‌توانید رد کنید و برای الحاق استان‌ها ادامه دهید.`,
+            iso: offererIso, amount: w.peaceOffer.reparations,
             options: [
               { label: "پذیرش آتش‌بس", hint: "پایان جنگ؛ توقف تلفات و خستگی" },
-              { label: "ادامهٔ جنگ", hint: "امید به پیروزی قاطع‌تر" },
+              { label: "ادامهٔ جنگ", hint: "امید به پیروزی قاطع‌تر و الحاق استان‌ها" },
             ],
           };
         }

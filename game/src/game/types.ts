@@ -250,6 +250,9 @@ export interface PlayerSettings {
 
 export interface GameState {
   day: number; speed: 0 | 1 | 2 | 3;
+  objDone?: string[];      // اهداف راهبردی محقق‌شده (GAM)
+  objScore?: number;       // امتیاز راهبردی (GAM)
+  startGdp?: number;       // تولید آغازین برای هدف رونق (GAM)
   playerIso: string;
   countries: Record<string, Country>;
   wars: War[];

@@ -9,6 +9,7 @@ import { initPolitics, politicsMonthly, initOrgs, orgMonthly, casusBelli } from 
 import { initMilitary, warMonthly, power, aiMilitaryMonthly, urbMonthly, settleWar } from "./military";
 import { marketMonthly, mkInitHist, tradeMonthly, evaluateOffer, aiCounteroffer, concludeTrade, computeCalibration } from "./trade";
 import { envMonthly, globalEnvMonthly, tecMonthly, intelMonthly, makeDecision, chainsMonthly, aiMonthly } from "./systems";
+import { checkObjectives } from "./objectives";
 import { initSim, simMonthly, simMarketMonthly } from "./sim";
 import { deepMonthly, deepFeeds, deepTests, deepRepair, DEEP_DOMAINS } from "./sim/deep";
 
@@ -124,6 +125,7 @@ export function newGame(playerIso: string, seed = (Date.now() % 2147483647) | 0)
   const s: GameState = {
     day: 0, speed: 1, playerIso, countries, wars,
     news: [], notifications: [], chains: [], hist: [],
+    objDone: [], objScore: 0, startGdp: countries[playerIso] ? gdpB(countries[playerIso]) : 0,
     market, mktCal: computeCalibration({ countries } as unknown as GameState), mktLedger: [], snapshots: [], mktVolume: { oil: 100, gas: 80, food: 120, ore: 90, tech: 140, gold: 30 },
     chokepoints: mkChokepoints(), contracts: [],
     mktHist: mkInitHist(market, rng),
@@ -131,7 +133,7 @@ export function newGame(playerIso: string, seed = (Date.now() % 2147483647) | 0)
     provinces: buildProvinces(rng),
     pending: null, nextId: 1, sel: null, mapMode: "political", gameOver: null, monthCount: 0,
     co2: 424, tempAnomaly: 1.2,
-    settings: { colorblind: false, fontLarge: false, sound: true, autoPauseCritical: true, perfOverlay: false, tutorialStep: 0 },
+    settings: { colorblind: false, fontLarge: false, sound: true, autoPauseCritical: false, perfOverlay: false, tutorialStep: 0 },
     rngState: gen.state(), seed,
     saveVersion: 2, perfMs: 0,
   };
@@ -241,6 +243,8 @@ export function monthlyUpdate(s: GameState): void {
   // ۱۳) تاریخچه و پایان بازی
   s.hist.push({ m: s.monthCount, treasury: P.treasury, gdp: gdpB(P), approval: P.approval, inflation: P.macro.inflation, unemp: P.macro.unemployment });
   if (s.hist.length > 240) s.hist.shift();
+  // ۱۴) اهداف راهبردی (GAM)
+  checkObjectives(s);
   if (s.notifications.length > 60) s.notifications.splice(0, s.notifications.length - 60);
   if (!s.gameOver && P.stability < 20 && nextRand(s) < 0.08) {
     s.gameOver = "collapse";
@@ -278,7 +282,11 @@ export function migrate(s: GameState): GameState {
   if (!s.provinces) s.provinces = buildProvinces(() => nextRand(s));
   if (s.co2 === undefined) s.co2 = 424;
   if (s.tempAnomaly === undefined) s.tempAnomaly = 1.2;
-  if (!s.settings) s.settings = { colorblind: false, fontLarge: false, sound: true, autoPauseCritical: true, perfOverlay: false, tutorialStep: 5 };
+  if (!s.settings) s.settings = { colorblind: false, fontLarge: false, sound: true, autoPauseCritical: false, perfOverlay: false, tutorialStep: 5 };
+  else if (s.saveVersion < 4 && s.settings.autoPauseCritical) { s.settings.autoPauseCritical = false; s.saveVersion = 4; } // مهاجرت یک‌باره: توقف خودکار دیگر پیش‌فرض نیست
+  if (!s.objDone) s.objDone = [];
+  if (s.objScore === undefined) s.objScore = 0;
+  if (s.startGdp === undefined) s.startGdp = s.hist?.[0]?.gdp ?? (s.countries[s.playerIso] ? gdpB(s.countries[s.playerIso]) : 0);
   if (!s.mktVolume) s.mktVolume = { oil: 100, gas: 80, food: 120, ore: 90, tech: 140, gold: 30 };
   if (!s.mktCal) s.mktCal = computeCalibration(s);
   if (!s.mktLedger) s.mktLedger = [];
@@ -361,7 +369,7 @@ export function applyDecision(s: GameState, opt: number): void {
           if (rep > 0) P.treasury += rep;
           settleWar(s, idx, false);
           addNews(s, "war", "آتش‌بس امضا شد؛ جنگ پایان یافت." + (rep > 0 ? ` غرامت ${Math.round(rep)} میلیارد دلاری دریافت شد.` : ""));
-        } else { addNews(s, "war", "پیشنهاد صلح رد شد — جنگ ادامه دارد."); const w = s.wars[idx]; if (w) { w.exA += 2; w.exB += 2; w.peaceOffer = null; } }
+        } else { addNews(s, "war", "پیشنهاد صلح رد شد — جنگ ادامه دارد. (برای پایان، از دکمهٔ «پیشنهاد صلح» در پنل نظامی استفاده کنید)"); const w = s.wars[idx]; if (w) { w.exA = clamp(w.exA + 2, 0, 100); w.exB = clamp(w.exB + 2, 0, 100); } } // peaceOffer نگه داشته می‌شود تا پیشنهاد تکراری نیاید
       }
       break;
     }
@@ -547,7 +555,7 @@ export const Actions = {
     const nv = clamp((p.rel[iso] ?? 0) + 10, -100, 100);
     p.rel[iso] = nv; t.rel[s.playerIso] = nv;
     addNews(s, "dip", `دیپلماسی فعال: روابط با ${t.name} بهبود یافت.`);
-    return null;
+    return `✓ روابط با ${t.name} +۱۰ شد (فعلی ${Math.round(nv)})`;
   },
   gift(s: GameState, iso: string): string | null {
     const p = s.countries[s.playerIso]; const t = s.countries[iso];
@@ -558,7 +566,7 @@ export const Actions = {
     const nv = clamp((p.rel[iso] ?? 0) + 14, -100, 100);
     p.rel[iso] = nv; t.rel[s.playerIso] = nv;
     addNews(s, "dip", `بستهٔ کمک مالی به ${t.name} — روابط گرم‌تر شد.`);
-    return null;
+    return `✓ روابط با ${t.name} +۱۴ شد (فعلی ${Math.round(nv)})`;
   },
   treaty(s: GameState, iso: string, kind: "nonaggression" | "defense" | "scientific"): string | null {
     const p = s.countries[s.playerIso]; const t = s.countries[iso];
@@ -571,7 +579,7 @@ export const Actions = {
     const nv = clamp((p.rel[iso] ?? 0) + 6, -100, 100);
     p.rel[iso] = nv; t.rel[s.playerIso] = nv;
     addNews(s, "dip", `پیمان ${kind === "defense" ? "دفاع مشترک" : kind === "nonaggression" ? "عدم‌تجاوز" : "همکاری علمی"} با ${t.name} امضا شد.`);
-    return null;
+    return `✓ پیمان با ${t.name} امضا شد`;
   },
   sanction(s: GameState, iso: string): string | null {
     const p = s.countries[s.playerIso]; const t = s.countries[iso];
@@ -583,7 +591,7 @@ export const Actions = {
     p.rel[iso] = clamp((p.rel[iso] ?? 0) - 15, -100, 100);
     t.rel[s.playerIso] = clamp((t.rel[s.playerIso] ?? 0) - 15, -100, 100);
     addNews(s, "dip", `${p.name} علیه ${t.name} تحریم‌های اقتصادی اعمال کرد.`);
-    return null;
+    return `✓ ${t.name} تحریم شد`;
   },
   liftSanction(s: GameState, iso: string): string | null {
     const p = s.countries[s.playerIso]; const t = s.countries[iso];
@@ -594,7 +602,7 @@ export const Actions = {
     p.rel[iso] = clamp((p.rel[iso] ?? 0) + 8, -100, 100);
     t.rel[s.playerIso] = clamp((t.rel[s.playerIso] ?? 0) + 8, -100, 100);
     addNews(s, "dip", `تحریم‌ها علیه ${t.name} لغو شد.`);
-    return null;
+    return `✓ تحریم ${t.name} لغو شد`;
   },
   breakTreaty(s: GameState, id: number): string | null {
     const tr = s.treaties.find(x => x.id === id);
@@ -622,7 +630,7 @@ export const Actions = {
     p.wel = Math.max(1.5, p.wel - 1.5); p.tax = clamp(p.tax + 2, 0, 60);
     p.approval = clamp(p.approval - 5, 0, 100);
     addNews(s, "econ", `بستهٔ وام IMF پذیرفته شد: ${Math.round(loan)} میلیارد دلار در ازای ریاضت.`);
-    return null;
+    return `✓ وام ${Math.round(loan)} میلیارد $ دریافت شد`;
   },
 
   // ── نظامی (MIL/WAR/LOG) ──
@@ -632,7 +640,7 @@ export const Actions = {
     if (p.treasury < cost) return "خزانه کافی نیست";
     p.treasury -= cost; p.army += k;
     addNews(s, "war", `${k.toLocaleString("fa")} نیروی جدید به ارتش پیوستند.`);
-    return null;
+    return `✓ ارتش +${k.toLocaleString("fa")} هزار نفر شد`;
   },
   setDoctrine(s: GameState, d: "mass" | "tech" | "defense" | "naval"): string | null {
     const p = s.countries[s.playerIso]; if (!p) return null;
@@ -642,7 +650,7 @@ export const Actions = {
     p.treasury -= cost;
     p.forces.doctrine = d;
     addNews(s, "war", "دکترین نظامی جدید اتخاذ شد — سازمان یگان‌ها بازطراحی می‌شود.");
-    return null;
+    return `✓ دکترین به «${d === "mass" ? "کثرت‌گرا" : d === "tech" ? "فناورانه" : d === "defense" ? "دفاعی" : "دریامحور"}» تغییر کرد`;
   },
   modernize(s: GameState): string | null {
     const p = s.countries[s.playerIso]; if (!p) return null;
@@ -652,7 +660,7 @@ export const Actions = {
     p.treasury -= cost; p.tech = Math.min(3, p.tech + 0.05);
     p.forces.equipment = clamp(p.forces.equipment + 3, 0, 100);
     addNews(s, "war", "برنامهٔ نوسازی تسلیحاتی آغاز شد.");
-    return null;
+    return `✓ نوسازی: تجهیزات +۳ شد (${Math.round(p.forces.equipment)}٪)`;
   },
   blockade(s: GameState, iso: string): string | null {
     const p = s.countries[s.playerIso]; const t = s.countries[iso];
@@ -667,7 +675,7 @@ export const Actions = {
     p.treasury -= cost;
     w.orderQueue.push({ kind: "blockade", arg: need, monthsLeft: 1 }); // تأخیر فرمان (WAR-FE04)
     addNews(s, "war", `فرمان ${need === 1 ? "بلوکاژ دریایی" : "بلوکاژ کامل"} ${t.name} صادر شد — تا رسیدن به جبهه یک ماه.`);
-    return null;
+    return `✓ فرمان بلوکاژ صادر شد — یک ماه بعد اجرا می‌شود`;
   },
   investInfra(s: GameState): string | null {
     const p = s.countries[s.playerIso]; if (!p) return null;
@@ -676,7 +684,7 @@ export const Actions = {
     if (p.infBoost > 0) return "پروژهٔ زیرساختی قبلی هنوز فعال است";
     p.treasury -= cost; p.infBoost = 24;
     addNews(s, "econ", "پروژهٔ ملی زیرساخت آغاز شد — ۲۴ ماه رشد تسریع‌شده.");
-    return null;
+    return "✓ پروژهٔ ملی زیرساخت آغاز شد (۲۴ ماه رشد سریع‌تر)";
   },
   buildProject(s: GameState, provId: string, cat: string): string | null {
     const p = s.countries[s.playerIso]; if (!p) return null;
@@ -689,7 +697,7 @@ export const Actions = {
     p.treasury -= cost;
     p.urb.projects.push({ id: s.nextId++, cat, prov: provId, monthsLeft: cat === "سد و آب" ? 18 : cat === "بندر" ? 15 : cat === "ریل" ? 20 : 12, cost });
     addNews(s, "econ", `پروژهٔ «${cat}» در استان ${prov.name} آغاز شد (${Math.round(cost)} میلیارد $).`);
-    return null;
+    return `✓ پروژهٔ «${cat}» در ${prov.name} آغاز شد`;
   },
   provinceInvest(s: GameState, provId: string): string | null {
     const p = s.countries[s.playerIso]; if (!p) return null;
@@ -700,7 +708,7 @@ export const Actions = {
     p.treasury -= cost;
     prov.unrest = clamp(prov.unrest - 14, 0, 100);
     prov.infra = clamp(prov.infra + 4, 0, 100);
-    return null;
+    return `✓ ${prov.name}: زیرساخت +۴ و ناآرامی −۱۴`;
   },
   declareWar(s: GameState, iso: string): string | null {
     const p = s.countries[s.playerIso]; const t = s.countries[iso];
@@ -720,7 +728,7 @@ export const Actions = {
     // بهانۀ جنگ روی محبوبیت اثر دارد (DIP-FE10)
     p.approval = clamp(p.approval + (cb.score > 40 ? 4 : relGet(s, p.iso3, iso) < -70 ? 2 : -8), 0, 100);
     addNews(s, "war", `اعلان جنگ! ${p.name} به ${t.name} حمله کرد. بهانه: ${cb.label}.`);
-    return null;
+    return `✓ جنگ با ${t.name} آغاز شد — از پنل ⚔ نظامی، جبهه‌ها را پیش ببرید تا اشغال و الحاق انجام شود`;
   },
   offerPeace(s: GameState, iso: string): string | null {
     const idx = s.wars.findIndex(w => (w.a === s.playerIso && w.b === iso) || (w.b === s.playerIso && w.a === iso));
@@ -742,6 +750,46 @@ export const Actions = {
     p.approval = clamp(p.approval - 5, 0, 100);
     addNews(s, "war", "فرمان بسیج عمومی صادر شد — اقتصاد جنگی از ماه بعد فعال می‌شود.");
     return null;
+  },
+
+  // الحاق رسمی استان اشغال‌شده به خاک کشور (GAM/WAR-FE10) — مسیر مستقیم «گرفتن زمین» برای بازیکن
+  annexProvince(s: GameState, provId: string): string | null {
+    const p = s.countries[s.playerIso]; if (!p) return null;
+    const w = s.wars.find(x => x.a === p.iso3 || x.b === p.iso3);
+    if (!w) return "جنگی در جریان نیست — ابتدا از پنل دیپلماسی جنگ اعلان کنید";
+    const enemyIso = w.a === p.iso3 ? w.b : w.a;
+    const list = s.provinces[enemyIso];
+    if (!list || !list.length) return "دشمن استان مدیریتی ندارد؛ با پیروزی قاطع در صلح، غرامت بگیرید";
+    const prov = list.find(x => x.id === provId);
+    if (!prov) return "استان یافت نشد";
+    if (prov.occupiedBy !== p.iso3) return "این استان هنوز اشغال نشده — پیشروی جبهه را به ۱۰۰٪ برسانید";
+    const myScore = w.a === p.iso3 ? w.score : -w.score;
+    if (myScore < 15) return `برتری جبهه کافی نیست (فعلی ${Math.round(myScore)} — لازم: ۱۵+)؛ جبهه‌ها را پیش ببرید یا نیرو تخصیص دهید`;
+    const cost = gdpB(p) * 0.008;
+    // ادغام همیشه ممکن است: کسری خزانه با استقراض (۱٫۲ برابر) تأمین می‌شود
+    if (p.treasury >= cost) p.treasury -= cost;
+    else { const shortfall = cost - p.treasury; p.treasury = 0; p.debt += shortfall * 1.2; }
+    // انتقال رسمی مالکیت
+    list.splice(list.indexOf(prov), 1);
+    prov.iso = p.iso3; prov.occupiedBy = undefined; prov.unrest = 60; prov.insurgency = 45; prov.govComp = 30;
+    (s.provinces[p.iso3] ??= []).push(prov);
+    p.pop = p.pop + prov.pop;
+    w.score = (w.a === p.iso3 ? 1 : -1) * clamp(myScore - 22, -100, 100); // دفعات الحاق، برتری باقی‌مانده را می‌کاهد
+    // واکنش بین‌المللی
+    let newSanct = 0;
+    for (const iso in s.countries) {
+      const c = s.countries[iso];
+      if (c === p) continue;
+      if (c.govt === "democracy") {
+        c.rel[p.iso3] = clamp((c.rel[p.iso3] ?? 0) - 12, -100, 100);
+        if ((c.rel[p.iso3] ?? 0) < -15 && nextRand(s) < 0.3 && !p.sanctionedBy.includes(iso)) { p.sanctionedBy.push(iso); newSanct++; }
+      }
+    }
+    p.approval = clamp(p.approval + 6, 0, 100);   // موج ملی‌گرایی
+    p.stability = clamp(p.stability - 3, 0, 100);  // بار ادغام
+    addNews(s, "war", `🚩 الحاق: استان «${prov.name}» رسماً بخشی از خاک ${p.name} شد. ${newSanct > 0 ? newSanct + " دموکراسی تحریم اعمال کرد." : "جامعهٔ جهانی محکوم کرد."}`);
+    s.notifications.push({ id: s.nextId++, day: s.day, title: "الحاق استان", body: `«${prov.name}» رسماً ضمیمهٔ خاک شد. ناآرامی بالا — امنیت و زیرساخت آن را مدیریت کنید.`, sev: "critical", read: false });
+    return `✓ استان «${prov.name}» رسماً به خاک شما الحاق شد!`;
   },
 
   // ── اطلاعات (INT) ──

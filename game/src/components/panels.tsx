@@ -5,6 +5,7 @@ import type { Country, GameState, CommodityKey, Negotiation } from "@/game/types
 import { GOV_FA, RES_FA, COMMODITIES, COMMODITY_FA, DOCTRINE_FA, TERRAIN_FA } from "@/game/types";
 import { gdpB, power, relGet, gdpRank, milRank, Actions, domesticPrice } from "@/game/engine";
 import { POLICIES, TECH_DOMAINS, TECH_NAMES, CHAINS } from "@/game/data2";
+import { OBJECTIVES, OBJECTIVE_TOTAL, occupiedByMe, annexedByMe } from "@/game/objectives";
 import { fa, faNum } from "@/game/jalali";
 import { simFeeds, mktFeeds, SIM_DOMAINS, deepFeeds, DEEP_DOMAINS } from "@/game/sim";
 import { aggregate } from "@/game/sim/markets";
@@ -414,8 +415,18 @@ export function MilitaryPanel({ s, act }: { s: GameState; act: Act }) {
   const p = s.countries[s.playerIso];
   const f = p.forces;
   const myWars = s.wars.filter(w => w.a === p.iso3 || w.b === p.iso3);
+  const occN = occupiedByMe(s);
+  const anxN = annexedByMe(s);
   return (
     <div className="space-y-2.5">
+      {/* راهنمای فتح خاک (GAM) — زنجیرهٔ اقدام: جنگ → پیشروی ۱۰۰٪ → اشغال → الحاق */}
+      <div className="rounded-xl border border-sky-800/60 bg-sky-950/30 p-2.5 text-[10px] leading-5 text-sky-200">
+        <b className="text-sky-300">🗺 چگونه سرزمین بگیرم؟</b><br />
+        ۱) در پنل 🤝 دیپلماسی روی کشور هدف کلیک و «اعلان جنگ» کنید<br />
+        ۲) اینجا اسلایدر «تخصیص نیرو» هر جبهه را بالا ببرید تا پیشروی به ۱۰۰٪ برسد و استان <b>اشغال</b> شود<br />
+        ۳) کنار استان اشغالی، دکمهٔ سبز «🚩 الحاق» را بزنید تا رسماً خاک شما شود
+        {occN > 0 && <span className="font-bold text-emerald-300"> — الان {fa(occN, 0)} استان آمادهٔ الحاق دارید!</span>}
+      </div>
       <Sect title="نیروهای مسلح">
         <Row label="ارتش کل (رتبه)" value={`${faNum(p.army, 0)} هزار · #${fa(milRank(s, p.iso3), 0)}`} />
         <Row label="زمینی / دریایی / هوایی" value={`${faNum(f.ground, 0)} / ${faNum(f.navy, 0)} / ${faNum(f.air, 0)}`} />
@@ -446,7 +457,19 @@ export function MilitaryPanel({ s, act }: { s: GameState; act: Act }) {
         <Btn tone={p.nuclearArmed ? "slate" : "amber"} onClick={() => act(Actions.nuclearStep)}>{p.nuclearArmed ? "هسته‌ای ✓" : `برنامهٔ هسته‌ای (${fa(p.nuclear, 0)}٪)`}</Btn>
       </div>
       <Sect title={`جنگ‌های جاری (${fa(myWars.length, 0)})`}>
-        {myWars.length === 0 && <div className="text-[11px] text-slate-500">در صلح هستید.</div>}
+        {myWars.length === 0 && <div className="text-[11px] text-slate-500">در صلح هستید. برای گسترش مرزها: کشور هدف را در نقشه انتخاب → پنل 🤝 دیپلماسی → «اعلان جنگ».</div>}
+        {occN + anxN > 0 && (
+          <div className="mb-2 grid grid-cols-2 gap-1.5">
+            <div className="rounded-lg border border-amber-800/50 bg-amber-950/30 p-1.5 text-center">
+              <div className="text-[9px] text-amber-300/80">استان تحت اشغال</div>
+              <div className="text-sm font-black text-amber-300">{fa(occN, 0)}</div>
+            </div>
+            <div className="rounded-lg border border-emerald-800/50 bg-emerald-950/30 p-1.5 text-center">
+              <div className="text-[9px] text-emerald-300/80">استان الحاق‌شده به خاک</div>
+              <div className="text-sm font-black text-emerald-300">{fa(anxN, 0)}</div>
+            </div>
+          </div>
+        )}
         {myWars.map(w => {
           const A = s.countries[w.a], B = s.countries[w.b];
           const iAmA = w.a === p.iso3;
@@ -456,6 +479,10 @@ export function MilitaryPanel({ s, act }: { s: GameState; act: Act }) {
             const prov = (s.provinces[w.b] ?? []).find(pp => pp.id === ff.prov);
             return { ...ff, name: prov?.name ?? ff.prov, occ: prov?.occupiedBy };
           });
+          // همهٔ استان‌های دشمن که ارتش ما رویشان ایستاده (حتی اگر جبهه جلو رفته) — مسیر الحاق
+          const occupiedNow = iAmA && enemy
+            ? (s.provinces[enemy.iso3] ?? []).filter(pp => pp.occupiedBy === p.iso3)
+            : [];
           return (
             <div key={`${w.a}-${w.b}`} className="mb-2 rounded-lg border border-red-900/50 bg-red-950/30 p-2">
               <div className="flex items-center justify-between text-[11px]">
@@ -482,9 +509,27 @@ export function MilitaryPanel({ s, act }: { s: GameState; act: Act }) {
                         onChange={e => act(st => Actions.reallocFront(st, s.wars.indexOf(w), ff.prov, +e.target.value))}
                         className="w-full accent-amber-400" title={`تخصیص نیرو به جبههٔ ${ff.name} (${fi})`} />
                     </div>
+                    {ff.occ === p.iso3 && iAmA && (
+                      <Btn tone="green" onClick={() => act(st => Actions.annexProvince(st, ff.prov))}>🚩 الحاق استان {ff.name} به خاک ما</Btn>
+                    )}
+                    {!iAmA && ff.occ && ff.occ !== p.iso3 && (
+                      <div className="text-[9px] font-bold text-red-400">⚠ این استانِ ما در اشغال دشمن است — با تخصیص نیرو بالاتر، جبهه را پس بگیرید</div>
+                    )}
                   </div>
                 ))}
               </div>}
+              {occupiedNow.length > 0 && (
+                <div className="mt-1.5 rounded-lg border border-emerald-800/60 bg-emerald-950/30 p-1.5">
+                  <div className="mb-1 text-[10px] font-black text-emerald-300">🚩 استان‌های اشغال‌شدهٔ شما — آمادهٔ الحاق رسمی:</div>
+                  <div className="grid grid-cols-1 gap-1">
+                    {occupiedNow.map(op => (
+                      <Btn key={op.id} tone="green" onClick={() => act(st => Actions.annexProvince(st, op.id))}>
+                        الحاق «{op.name}» به خاک ما {op.insurgency > 50 ? "(⚠ قیام در حال رشد!)" : ""}
+                      </Btn>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="mt-1.5 grid grid-cols-3 gap-1.5">
                 <Btn tone="sky" onClick={() => act(st => Actions.offerPeace(st, w.a === p.iso3 ? w.b : w.a))}>پیشنهاد صلح</Btn>
                 <Btn tone="amber" onClick={() => act(st => Actions.blockade(st, w.a === p.iso3 ? w.b : w.a))}>بلوکاژ</Btn>
@@ -871,4 +916,47 @@ export function SimPanel({ s }: { s: GameState; act?: Act }) {
 export function MarketIntegrityBlock({ s }: { s: GameState }) {
   const secs = mktFeeds(s);
   return <>{secs.map((sec, i) => <FeedBlock key={i} sec={sec} />)}</>;
+}
+
+// ═══ اهداف راهبردی (GAM) ═══
+export function ObjectivesPanel({ s }: { s: GameState }) {
+  const done = s.objDone ?? [];
+  const score = s.objScore ?? 0;
+  const doneCount = OBJECTIVES.filter(o => done.includes(o.id)).length;
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between rounded-2xl border border-amber-700/50 bg-amber-950/30 p-3">
+        <div>
+          <div className="text-xs font-black text-amber-300">🎯 امتیاز راهبردی ملت</div>
+          <div className="text-[10px] text-slate-400">{fa(doneCount, 0)} از {fa(OBJECTIVES.length, 0)} هدف محقق شده</div>
+        </div>
+        <div className="text-2xl font-black text-amber-200">{fa(score, 0)}<span className="text-[10px] font-bold text-slate-400"> / {fa(OBJECTIVE_TOTAL, 0)}</span></div>
+      </div>
+      <div className="rounded-xl border border-slate-700/60 bg-slate-800/40 p-2.5 text-[10px] leading-5 text-slate-400">
+        این اهداف «مأموریت» بازی شما هستند؛ هر ماه پیشرفت بررسی و با محقق شدن هر هدف، امتیاز + اعلان + خبر می‌گیرید.
+        مسیر امپراتوری: جنگ ← پیشروی جبهه تا ۱۰۰٪ ← اشغال ← دکمهٔ «🚩 الحاق».
+      </div>
+      {OBJECTIVES.map(o => {
+        const isDone = done.includes(o.id);
+        const cur = o.current(s), tgt = o.target(s);
+        const prog = isDone ? 100 : Math.max(0, Math.min(100, (cur / Math.max(tgt, 1e-9)) * 100));
+        return (
+          <div key={o.id} className={`rounded-xl border p-2.5 ${isDone ? "border-emerald-700/60 bg-emerald-950/25" : "border-slate-700/60 bg-slate-800/40"}`}>
+            <div className="flex items-center justify-between">
+              <div className="text-xs font-bold text-slate-100">{o.icon} {o.title} {isDone && <span className="text-emerald-400">✓ محقق شد</span>}</div>
+              <span className="shrink-0 rounded bg-amber-950/50 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">+{fa(o.reward, 0)} امتیاز</span>
+            </div>
+            <div className="mt-0.5 text-[10px] leading-5 text-slate-400">{o.desc}</div>
+            <div className="mt-1">
+              <Bar v={prog} color={isDone ? "#34d399" : prog > 60 ? "#34d399" : prog > 25 ? "#fbbf24" : "#f87171"} />
+              <div className="mt-0.5 flex justify-between text-[9px] text-slate-400">
+                <span>{o.show ? o.show(s) : `${fa(Math.min(cur, tgt), 0)}/${fa(tgt, 0)}`}</span>
+                <span>{fa(prog, 0)}٪</span>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
 }

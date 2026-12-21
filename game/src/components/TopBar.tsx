@@ -10,7 +10,7 @@ const MODE_LABEL: Record<GameState["mapMode"], string> = {
 const MODES: GameState["mapMode"][] = ["political", "relations", "wars", "economy", "tech", "climate"];
 const flagOf = (iso2: string) => iso2?.length === 2 ? String.fromCodePoint(...[...iso2.toUpperCase()].map(c => 0x1f1e6 + c.charCodeAt(0) - 65)) : "🏳";
 
-export function TopBar({ s, onSpeed, onMenu, onCycleMode, onRankings, onSettings, onNotif, onTutorial }: {
+export function TopBar({ s, onSpeed, onMenu, onCycleMode, onRankings, onSettings, onNotif, onTutorial, onObjectives }: {
   s: GameState;
   onSpeed: (v: 0 | 1 | 2 | 3) => void;
   onMenu: () => void;
@@ -19,6 +19,7 @@ export function TopBar({ s, onSpeed, onMenu, onCycleMode, onRankings, onSettings
   onSettings: () => void;
   onNotif: () => void;
   onTutorial: () => void;
+  onObjectives: () => void;
 }) {
   const p = s.countries[s.playerIso];
   if (!p) return null;
@@ -43,6 +44,9 @@ export function TopBar({ s, onSpeed, onMenu, onCycleMode, onRankings, onSettings
         <span className={`chip ${p.macro.inflation > 12 ? "!border-red-500/50 !bg-red-950/50 !text-red-300" : ""}`} title="تورم سالانه">~ {fa(p.macro.inflation, 1)}٪ تورم</span>
         <span className={`chip ${p.macro.unemployment > 14 ? "!border-amber-500/50 !bg-amber-950/40 !text-amber-300" : ""}`} title="بیکاری">👥 {fa(p.macro.unemployment, 1)}٪ بیکاری</span>
         {p.atWar.length > 0 && <span className="chip !border-red-500/60 !bg-red-950/60 !text-red-200">⚔ جنگ: {fa(p.atWar.length, 0)}</span>}
+        <button onClick={onObjectives} className="chip cursor-pointer !border-amber-600/50 !bg-amber-950/40 !text-amber-200 hover:!border-amber-500/70" title="اهداف راهبردی — مأموریت بازی">
+          🎯 {fa(s.objScore ?? 0, 0)}<span className="muted"> امتیاز</span>
+        </button>
       </div>
       <div className="ms-auto flex items-center gap-1.5">
         <button onClick={() => onCycleMode(MODES[(idx + 1) % MODES.length])} title="تغییر نمای نقشه"
