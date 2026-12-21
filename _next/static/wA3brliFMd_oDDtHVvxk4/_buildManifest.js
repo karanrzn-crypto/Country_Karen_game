@@ -1,7 +1,12 @@
 self.__BUILD_MANIFEST = {
   "__rewrites": {
     "afterFiles": [],
-    "beforeFiles": [],
+    "beforeFiles": [
+      {
+        "source": "/Country_Karen_game//_next/:path+",
+        "destination": "/Country_Karen_game/_next/:path+"
+      }
+    ],
     "fallback": []
   },
   "sortedPages": [
