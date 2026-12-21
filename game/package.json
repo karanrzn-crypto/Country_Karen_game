@@ -8,7 +8,9 @@
     "start": "next start",
     "test": "tsc --noEmit && echo TYPE_OK",
     "test:engine": "tsx src/game/tests-cli.ts",
-    "selftest": "curl -sf http://localhost:3000/api/selftest"
+    "selftest": "curl -sf http://localhost:3000/api/selftest",
+    "build:pages": "BUILD_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/Country_Karen_game next build && touch out/.nojekyll && echo NOJEKYLL_OK",
+    "deploy": "npm run build:pages && rsync -a --delete --exclude='.git' --exclude='.nojekyll' out/ ../pages-deploy/ && touch ../pages-deploy/.nojekyll"
   },
   "dependencies": {
     "jalaali-js": "^2.0.1",
