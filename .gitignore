@@ -5,3 +5,8 @@ dev.log
 tool-results/
 *.tsbuildinfo
 .DS_Store
+.env
+skills/
+upload/
+download/
+pages-deploy
