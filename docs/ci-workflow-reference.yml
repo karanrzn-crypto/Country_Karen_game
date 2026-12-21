@@ -1,0 +1,33 @@
+# خط لولهٔ CI (ARC-012): بررسی نوع‌ها + ساخت + آزمایش شبیه‌سازی
+name: CI
+on:
+  push:
+    paths: ["game/**", ".github/workflows/ci.yml"]
+  pull_request:
+    paths: ["game/**"]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: game/package-lock.json
+      - name: Install
+        run: npm ci
+        working-directory: game
+      - name: Type check (REL-FE01)
+        run: npx tsc --noEmit
+        working-directory: game
+      - name: Build
+        run: npm run build
+        working-directory: game
+      - name: Simulation invariants (BAL/REL)
+        run: |
+          npm start &
+          sleep 8
+          curl -sf --max-time 300 http://localhost:3000/api/selftest | tee /tmp/selftest.json
+          grep -q '"ok":true' /tmp/selftest.json
+        working-directory: game

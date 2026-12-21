@@ -1,0 +1,30 @@
+{
+  "name": "game",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "tsc --noEmit && echo TYPE_OK",
+    "test:engine": "tsx src/game/tests-cli.ts",
+    "selftest": "curl -sf http://localhost:3000/api/selftest",
+    "build:pages": "BUILD_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/Country_Karen_game next build && touch out/.nojekyll && echo NOJEKYLL_OK",
+    "deploy": "npm run build:pages && rsync -a --delete --exclude='.git' --exclude='.nojekyll' out/ ../pages-deploy/ && touch ../pages-deploy/.nojekyll"
+  },
+  "dependencies": {
+    "jalaali-js": "^2.0.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}
