@@ -1,4 +1,7 @@
-skills/
 node_modules/
-.env
+.next/
+out/
+dev.log
 tool-results/
+*.tsbuildinfo
+.DS_Store

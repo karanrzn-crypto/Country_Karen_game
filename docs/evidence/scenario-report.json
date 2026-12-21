@@ -1,0 +1,327 @@
+{
+ "generatedAt": "2026-12-20T14:35:09.715Z",
+ "scenario": "SCN1-2025",
+ "seed": 20251220,
+ "saveVersion": 2,
+ "countries": 173,
+ "provinces": 184,
+ "wars": 1,
+ "validation": {
+  "passed": 11,
+  "total": 11,
+  "errors": [],
+  "warnings": []
+ },
+ "provenance": [
+  {
+   "field": "country.pop",
+   "source": "UN WPP 2024 (mid-2025 estimates)",
+   "confidence": "high",
+   "note": "میلیون نفر"
+  },
+  {
+   "field": "country.gdpPc",
+   "source": "IMF WEO 2025 (nominal per-capita)",
+   "confidence": "high",
+   "note": "دلار"
+  },
+  {
+   "field": "country.govt",
+   "source": "EIU Democracy Index 2024 categorization",
+   "confidence": "high",
+   "note": "۴ نوع"
+  },
+  {
+   "field": "country.army",
+   "source": "IISS Military Balance 2024 (active personnel)",
+   "confidence": "high",
+   "note": "هزار نفر"
+  },
+  {
+   "field": "country.res",
+   "source": "CIA World Factbook / USGS mineral summaries",
+   "confidence": "medium",
+   "note": "کلیدهای منبع اصلی"
+  },
+  {
+   "field": "deposits.*",
+   "source": "BP Statistical Review + USGS (proved reserves)",
+   "confidence": "medium",
+   "note": "سال-ظرفیت نرمال‌شده"
+  },
+  {
+   "field": "provinces.*",
+   "source": "Natural Earth admin-1 + population-weighted estimates",
+   "confidence": "estimate",
+   "note": "۳۰+ کشور دارای استان"
+  },
+  {
+   "field": "sim.fertility.tfr",
+   "source": "UN WPP 2024 medium variant",
+   "confidence": "medium",
+   "note": "همگرا به باروری مطلوب"
+  },
+  {
+   "field": "sim.deposits.*",
+   "source": "USGS Mineral Commodity Summaries 2024",
+   "confidence": "estimate",
+   "note": "اثبات‌شده/محتمل"
+  },
+  {
+   "field": "market.*",
+   "source": "2025 میانگین قیمت‌های جهانی (EIA/World Bank Pink Sheet)",
+   "confidence": "medium",
+   "note": "لنگر MKT_ANCHOR"
+  }
+ ],
+ "missingDataPolicy": [
+  {
+   "rule": "کشور بدون دادهٔ استان",
+   "handling": "استان‌های تجمیعی مصنوعی با وزن جمعیت ساخته می‌شود (buildProvinces fallback)"
+  },
+  {
+   "rule": "ذخیرهٔ منابع ناموجود",
+   "handling": "صفر فرض + اکتشاف تصادفی محدود در طول بازی"
+  },
+  {
+   "rule": "سهم بخشی نامعین",
+   "handling": "از gdpPc با منحنی توسعه مشتق می‌شود (initEcon)"
+  },
+  {
+   "rule": "نرخ‌های جمعیتی ناموجود",
+   "handling": "درون‌یابی از توسعه‌یافتگی (dev) با کران‌های فیزیکی"
+  },
+  {
+   "rule": "مقدار NaN/Infinity در هر فیلد",
+   "handling": "گاردهای مرزی هر دامنه مقدار را به کران نزدیک برمی‌گردانند (TK003)"
+  },
+  {
+   "rule": "تاریخچهٔ بازار کوتاه",
+   "handling": "کندل‌های اولیه با قیمت مرجع پر می‌شوند (mkInitHist)"
+  }
+ ],
+ "simTests": {
+  "pass": 45,
+  "total": 45,
+  "results": [
+   {
+    "name": "قطعیت: seed یکسان → وضعیت یکسان",
+    "ok": true,
+    "detail": "pop=88.1047 vs 88.1047, oil=52.385 vs 52.385"
+   },
+   {
+    "name": "POP: مجموع کوهورت‌ها = ۱۰۰۰±۲",
+    "ok": true,
+    "detail": "1000.00"
+   },
+   {
+    "name": "POP: TFR در کران [۰٫۸۵، ۷٫۲]",
+    "ok": true,
+    "detail": "4.19"
+   },
+   {
+    "name": "POP: امید زندگی در [۴۵، ۹۳]",
+    "ok": true,
+    "detail": "59.4"
+   },
+   {
+    "name": "POP: HDI در [۰٫۰۵، ۰٫۹۹]",
+    "ok": true,
+    "detail": "0.30"
+   },
+   {
+    "name": "POP: جینی در [۰٫۲، ۰٫۷]",
+    "ok": true,
+    "detail": "0.58"
+   },
+   {
+    "name": "POP: سهم‌های طبقاتی جمع ۱۰۰±۱",
+    "ok": true
+   },
+   {
+    "name": "POP: بدون NaN/Inf در کل شِما",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "RES: ذخیرهٔ اثبات‌شده منفی نمی‌شود",
+    "ok": true
+   },
+   {
+    "name": "RES: ترکیب انرژی جمع = ۱±۰٫۰۲",
+    "ok": true,
+    "detail": "1.000"
+   },
+   {
+    "name": "RES: تنش آبی در [۰، ۱۰۰]",
+    "ok": true,
+    "detail": "20.2"
+   },
+   {
+    "name": "RES: بدون NaN/Inf",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "AGR: FSI در [۱، ۱۰۰]",
+    "ok": true,
+    "detail": "100.0"
+   },
+   {
+    "name": "AGR: خروجی گندم ≈ مساحت×عملکرد",
+    "ok": true
+   },
+   {
+    "name": "AGR: ذخایر غلهٔ مثبت",
+    "ok": true,
+    "detail": "492.68"
+   },
+   {
+    "name": "AGR: کالری سرانه در [۱۵۰۰، ۴۰۰۰]",
+    "ok": true,
+    "detail": "2390"
+   },
+   {
+    "name": "AGR: بدون NaN/Inf",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "IND: OEE در [۵، ۹۵]",
+    "ok": true,
+    "detail": "78.5"
+   },
+   {
+    "name": "IND: کارکرد ظرفیت در [۳، ۱۰۰]",
+    "ok": true,
+    "detail": "25.7"
+   },
+   {
+    "name": "IND: وابستگی وارداتی در [۵، ۹۵]",
+    "ok": true,
+    "detail": "33"
+   },
+   {
+    "name": "IND: بدون NaN/Inf",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MAC: C+I+G در [۰٫۸، ۱٫۲]",
+    "ok": true,
+    "detail": "1.00"
+   },
+   {
+    "name": "MAC: رتبهٔ اعتباری معتبر",
+    "ok": true,
+    "detail": "AAA-"
+   },
+   {
+    "name": "MAC: نرخ سیاستی مثبت",
+    "ok": true,
+    "detail": "4.18"
+   },
+   {
+    "name": "MAC: شاخص تنش مالی در [۰، ۱۰۰]",
+    "ok": true,
+    "detail": "8.7"
+   },
+   {
+    "name": "MAC: CDS در [۱۵، ۵۰۰۰]",
+    "ok": true,
+    "detail": "181"
+   },
+   {
+    "name": "MAC: بدون NaN/Inf",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MKT: همهٔ نامتغیرهای یکپارچگی برقرار",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MKT: OHLC سازگار (h≥max, l≤min)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MKT: قیمت‌ها مثبت و متناهی",
+    "ok": true
+   },
+   {
+    "name": "MKT: دفتر تراکنش پر شده",
+    "ok": true,
+    "detail": "206 tx"
+   },
+   {
+    "name": "TRD: تحویل ≤ حجم قرارداد",
+    "ok": true,
+    "detail": "10.00"
+   },
+   {
+    "name": "TRD: پرداخت جمع شده",
+    "ok": true
+   },
+   {
+    "name": "TRD: بدون NaN/Inf در قراردادها",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "CTR: قواعد یکسان بازیکن/AI (کوهورت همگرا)",
+    "ok": true,
+    "detail": "0.000"
+   },
+   {
+    "name": "GEO/SCN: داده‌های استان معتبر",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "SCN: جمعیت/GDP سرانهٔ مثبت برای همهٔ کشورها",
+    "ok": true,
+    "detail": "173 کشور"
+   },
+   {
+    "name": "TIM: ۳۶۵ روز = ۱۲ ماه",
+    "ok": true,
+    "detail": "12"
+   },
+   {
+    "name": "TIM: تاریخ درست پس از ۳۶۵ روز",
+    "ok": true,
+    "detail": "2026-01-01"
+   },
+   {
+    "name": "SCN-004: موتور اعتبارسنجی — صفر خطا",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "SCN-004: گزارش کامل (۱۱ قاعده)",
+    "ok": true,
+    "detail": "11/11"
+   },
+   {
+    "name": "GEO-011: برون‌بوم‌ها در فهرست محصورند",
+    "ok": true
+   },
+   {
+    "name": "GEO-011: جزیره‌ای‌ها محصور در خشکی نیستند",
+    "ok": true
+   },
+   {
+    "name": "CTR-004: ظرفیت دولت همه در [۱، ۱۰۰]",
+    "ok": true,
+    "detail": "min=40 max=77"
+   },
+   {
+    "name": "CTR-009: کشور مصنوعی/جنگ یتیم بدون کرش",
+    "ok": true
+   }
+  ]
+ },
+ "worldJsonSha256": "823fcb59119b02a32e82878d7d571b4e2b6910902b51ddb2a3846cd8b44cff48"
+}
