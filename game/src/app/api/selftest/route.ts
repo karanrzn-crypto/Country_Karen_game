@@ -6,8 +6,8 @@ import { validateScenario } from "@/game/scenarioValidate";
 import { runSimTests } from "@/game/sim/tests";
 import { COMMODITIES, MKT_BOUNDS2 } from "@/game/selftest-helpers";
 
-// در حالت اکسپورت استاتیک (GitHub Pages) خروجی route به‌طور خودکار هنگام بیلد فریز می‌شود؛
-// در Next 16 با cacheComponents پیکربندی segment «force-static» مجاز نیست و حذف شد.
+// در حالت اکسپورت استاتیک (GitHub Pages) نتیجهٔ آزمایشگاه هنگام بیلد محاسبه و فریز می‌شود
+export const dynamic = "force-static";
 
 interface ScenarioResult {
   player: string; months: number; gameOver: string | null;

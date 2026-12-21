@@ -99,6 +99,34 @@ try {
   if (r3 === null) throw new Error("الحاق بدون اشغال نباید موفق شود");
   console.log(`  ✓ GAM گارد: الحاق بدون اشغال رد شد («${r3.slice(0, 28)}…»)`);
 
+  // ۳.۵) GEO-005 رگرسیون: جنگ با کشورِ «فقط-رویه‌ای» (مثل عراق — بدون PROV_ROWS)
+  // باید جبهه بسازد، پیشروی مثبت بگیرد و به اشغال برسد (باگ «نمی‌شود سرزمین گرفت»)
+  {
+    const s2b = newGame("IRN");
+    const handWritten = new Set(["IRN","USA","CHN","RUS","DEU","GBR","FRA","IND","JPN","TUR","BRA","SAU","UKR","POL","EGY","PAK","TWN","KOR","ITA","ESP","CAN","AUS","MEX","IDN","NGA","ZAF","ARG","KAZ","VNM","THA","PRK","ISR","ARE"]);
+    const target2 = Object.values(s2b.countries).find(c => !handWritten.has(c.iso3) && !c.nuclearArmed && s2b.provinces[c.iso3]?.length >= 3)!;
+    if (!target2) throw new Error("کشور فقط-رویه‌ای برای تست پیدا نشد");
+    Actions.declareWar(s2b, target2.iso3);
+    const w2b = s2b.wars.find(x => x.a === "IRN" || x.b === "IRN")!;
+    for (let m = 0; m < 4; m++) for (let d = 0; d < 30; d++) advanceDay(s2b);
+    if (!w2b.fronts.length) throw new Error(`GEO-005: جبهه برای ${target2.iso3} (رویه‌ای) ساخته نشد`);
+    // تخصیص کامل نیرو + برتری قاطع → باید در ~۱۸ ماه به اشغال برسد
+    s2b.countries[target2.iso3].army = 1;
+    for (const f of w2b.fronts) { f.committedA = 90; f.committedB = 10; }
+    let occupied = 0, guard = 0;
+    while (occupied === 0 && guard++ < 20 * 30) {
+      advanceDay(s2b);
+      occupied = (s2b.provinces[target2.iso3] ?? []).filter(pp => pp.occupiedBy === "IRN").length;
+      if (s2b.pending) applyDecision(s2b, s2b.wars.some(x => x.a === "IRN" || x.b === "IRN") ? 1 : 0); // رد پیشنهاد صلح
+    }
+    if (occupied === 0) throw new Error("GEO-005: پیشروی جبهه به اشغال نرسید");
+    const occProv = s2b.provinces[target2.iso3].find(pp => pp.occupiedBy === "IRN")!;
+    const r2b = Actions.annexProvince(s2b, occProv.id);
+    if (r2b !== null && !r2b.startsWith("✓")) throw new Error("GEO-005: الحاق استان رویه‌ای ناموفق: " + r2b);
+    if (!occupiedByMe(s2b) || !annexedByMe(s2b)) throw new Error("GEO-005: شمارنده‌های اشغال/الحاق صفر ماندند");
+    console.log(`  ✓ GEO-005 فتح کشور فقط-رویه‌ای: ${target2.name} — جبهه=${w2b.fronts.length}، اشغال=${occupied}، الحاق «${occProv.name}» موفق (${guard / 30 | 0} ماه)`);
+  }
+
   // ۴) همهٔ اهداف باید قابل ارزیابی باشند (بدون استثنا/NaN)
   for (const o of OBJECTIVES) {
     const cur = o.current(s2), tgt = o.target(s2);

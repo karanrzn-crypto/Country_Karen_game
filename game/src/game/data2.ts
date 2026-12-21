@@ -1,5 +1,7 @@
 // ─── دیتاست‌های v0.2 (WBS: GEO/CTR/TEC/LAW/ORG/LOG/IND/URB/SCN) ──────────
 import type { Organization, Province, CommodityKey } from "./types";
+import { COUNTRY_ROWS } from "./data";
+import { CENTROIDS } from "./centroids.generated";
 
 // ─── GEO-003: رستِر اقلیم استان — طبقه‌بندی خالصِ عرض‌جغرافیایی ───
 // تقریب کوپن‌گونه با تقارن نیمکره‌ای (مدل دما):
@@ -192,6 +194,59 @@ const PROV_ROWS: Record<string, ProvRow[]> = {
   SAU2: [], // (حذفی — برای جلوگیری از کلید تکراری)
 };
 
+// ─── GEO-005: استان‌های رویه‌ای برای کشورهای فاقد دادهٔ دستی ───
+// پیش‌تر فقط ۳۳ کشور استان داشتند؛ جنگ با هر کشور دیگر (مثل عراق) هیچ‌گاه جبهه نمی‌ساخت
+// و «فتح سرزمین» ناممکن بود. اکنون هر ۱۷۳ کشور استان دارد: کشورهای PROV_ROWS با دادهٔ
+// دستی (نام واقعی استان‌ها) و بقیه با تولید رویه‌ای از مرکز جغرافیایی (CENTROIDS) —
+// نام‌گذاری جهت‌دار (مرکزی/شمالی/…) به‌جای نام‌های جعلی. ساده‌سازی آگاهانه، مستند در docs/.
+const PROC_DIRS: [string, number, number][] = [
+  // [جهت، جابه‌جایی lon، جابه‌جایی lat] — برحسب درجه
+  ["مرکزی", 0, 0], ["شمالی", 0, 1], ["جنوبی", 0, -1], ["شرقی", 1, 0], ["غربی", -1, 0], ["شمال‌شرقی", 1, 1],
+];
+const RES_MAP: Record<string, CommodityKey> = { OIL: "oil", GAS: "gas", ORE: "ore", FOOD: "food", TECH: "tech", FIN: "gold" };
+
+function proceduralProvinces(
+  iso: string, nameFa: string, pop: number, gdpPcK: number, res: string[], rng: () => number,
+): Province[] {
+  const c = CENTROIDS[iso] ?? [0, 0];
+  const n = pop >= 100 ? 6 : pop >= 30 ? 5 : pop >= 10 ? 4 : 3;
+  const spread = Math.min(4, 0.7 + Math.sqrt(Math.max(pop, 1)) / 7); // کشور بزرگ‌تر = پراکندگی بیشتر
+  const aLat = Math.abs(c[1]);
+  const resKey = res.length ? RES_MAP[res[0]] : undefined;
+  const weights: number[] = [];
+  const provs: Province[] = [];
+  for (let i = 0; i < n; i++) {
+    const [dir, dx, dy] = PROC_DIRS[i];
+    // پوشش زمین از عرض جغرافیایی + تصادف (بیابان‌های حاره‌ای/میان‌بند، کوهستان میان‌بند)
+    const terrain: Province["terrain"] =
+      aLat < 15 ? (rng() < 0.55 ? "forest" : "plain")
+        : aLat < 33 ? (rng() < 0.4 ? "desert" : rng() < 0.5 ? "plain" : "mountain")
+          : (rng() < 0.35 ? "mountain" : "plain");
+    const farmland = terrain === "desert" ? 0.02 + rng() * 0.04 : aLat < 23.5 ? 0.08 + rng() * 0.1 : 0.06 + rng() * 0.12;
+    const w = (i === 0 ? 1.7 : 0.8 + rng() * 0.5); // استان مرکزی پرجمعیت‌تر
+    weights.push(w);
+    provs.push({
+      id: `${iso}-P${i}`, name: `${nameFa} (${dir})`, iso,
+      city: `${nameFa} ${dir === "مرکزی" ? "— مرکز" : dir}`,
+      lon: +(c[0] + dx * spread).toFixed(2), lat: +(c[1] + dy * spread).toFixed(2),
+      terrain,
+      climate: terrain === "desert" ? "arid" : provinceZone(c[1] + dy * spread),
+      pop: 0, gdpShare: 0, // در پاس بعد از نرمال‌سازی
+      infra: Math.round(Math.min(88, Math.max(30, 34 + gdpPcK * 0.85 + rng() * 12))),
+      farmland: +farmland.toFixed(3), unrest: 0, insurgency: 0,
+      govComp: 40 + Math.floor(rng() * 45),
+      resKey: i === 1 && resKey ? resKey : undefined, occupiedBy: undefined,
+    });
+  }
+  const wSum = weights.reduce((a, b) => a + b, 0);
+  provs.forEach((p, i) => {
+    const share = weights[i] / wSum;
+    p.pop = +(pop * share).toFixed(2);
+    p.gdpShare = +share.toFixed(4);
+  });
+  return provs;
+}
+
 export function buildProvinces(rng: () => number = Math.random): Record<string, Province[]> {
   const out: Record<string, Province[]> = {};
   for (const iso in PROV_ROWS) {
@@ -206,6 +261,12 @@ export function buildProvinces(rng: () => number = Math.random): Record<string, 
     // نرمال‌سازی سهم تولید استان‌ها به جمع ۱ (SCN-004: قاعدهٔ province-share-sum)
     const sum = out[iso].reduce((a, p) => a + p.gdpShare, 0);
     if (sum > 0) for (const p of out[iso]) p.gdpShare = p.gdpShare / sum;
+  }
+  // GEO-005: استان رویه‌ای برای هر کشورِ فاقد دادهٔ دستی — تا «فتح» برای همه ممکن باشد
+  for (const row of COUNTRY_ROWS) {
+    // قالب Row: [iso3, iso2, نام, منطقه, جمعیت, سرانه, رشد, حکومت, ارتش, منابع]
+    const [iso, , nameFa, , pop, gdpPcK, , , , res] = row;
+    if (!out[iso]) out[iso] = proceduralProvinces(iso, nameFa, pop, gdpPcK, res, rng);
   }
   return out;
 }

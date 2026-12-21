@@ -14,7 +14,9 @@ const nextConfig: NextConfig = {
         trailingSlash: true,
       }
     : {}),
-  ...(isExport ? {} : { cacheComponents: true, partialPrefetching: true, devIndicators: false }),
+  // cacheComponents/partialPrefetching حذف شد: با dynamic="force-static" مسیر /api/selftest
+  // (لازم برای اکسپورت استاتیک GitHub Pages) ناسازگار بود. بازی کاملاً کلاینت‌ساید است
+  // و به prefetch سرور نیاز ندارد.
   turbopack: {
     rules: {
       "*.css": {
