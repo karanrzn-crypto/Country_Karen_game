@@ -115,8 +115,15 @@ html, body {
 .fade-up { animation: fadeUp 0.25s ease both; }
 
 @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-.shimmer {
-  background: linear-gradient(110deg, transparent 30%, rgba(232, 194, 104, 0.18) 50%, transparent 70%);
+/* درخشش متحرک رویه‌ای — با پس‌زمینهٔ هر دکمه‌ای ترکیب می‌شود (باگ: قبلاً
+   background دکمهٔ طلایی را بازنویسی می‌کرد و دکمه تاریک می‌شد) */
+.shimmer { position: relative; overflow: hidden; }
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 244, 214, 0.28) 50%, transparent 68%);
   background-size: 200% 100%;
   animation: shimmer 2.8s linear infinite;
 }

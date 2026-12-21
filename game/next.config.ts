@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
         trailingSlash: true,
       }
     : {}),
-  ...(isExport ? {} : { cacheComponents: true, partialPrefetching: true }),
+  ...(isExport ? {} : { cacheComponents: true, partialPrefetching: true, devIndicators: false }),
   turbopack: {
     rules: {
       "*.css": {
