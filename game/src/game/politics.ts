@@ -3,6 +3,7 @@ import type { GameState, Country, Party, Bill } from "./types";
 import { PARTY_TEMPLATES, ORG_DEFS } from "./data2";
 import { clamp, gdpB } from "./economy";
 import { nextRand, localRng } from "./rng";
+import { MKT_BOUNDS } from "./trade";
 
 const clampP = (v: number, a = 0, b = 100) => clamp(v, a, b);
 const POLICY_GOV: Record<string, string> = {
@@ -342,13 +343,13 @@ export function orgMonthly(s: GameState): void {
       s.news.unshift({ id: s.nextId++, day: s.day, cat: "dip", text: `${F.name} با متحدانش سازمان منطقه‌ای جدیدی تأسیس کرد.` });
     }
   }
-  // اوپک: تنظیم عرضه (ORG-FE08)
+  // اوپک: تنظیم عرضه (ORG-FE08) — نوشتن قیمت با کران یگانهٔ MKT_BOUNDS (ISS-MKT-FE13-2)
   const opec = s.orgs.find(o => o.id === "OPEC");
   if (opec && nextRand(s) < 0.5) {
     const dir = s.market.oil < 65 ? 1 : s.market.oil > 105 ? -1 : 0;
     if (dir !== 0) {
-      s.market.oil = clamp(s.market.oil * (1 + dir * 0.035), 22, 240);
-      s.market.gas *= 1 + dir * 0.02;
+      s.market.oil = clamp(s.market.oil * (1 + dir * 0.035), MKT_BOUNDS.oil[0], MKT_BOUNDS.oil[1]);
+      s.market.gas = clamp(s.market.gas * (1 + dir * 0.02), MKT_BOUNDS.gas[0], MKT_BOUNDS.gas[1]);
       if (nextRand(s) < 0.3) s.news.unshift({ id: s.nextId++, day: s.day, cat: "econ", text: dir > 0 ? "اوپک+: کاهش عرضه برای حمایت از قیمت نفت." : "اوپک+: افزایش تولید برای مهار قیمت‌ها." });
     }
   }

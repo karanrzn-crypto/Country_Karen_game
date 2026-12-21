@@ -4,10 +4,13 @@ import { COMMODITIES } from "./types";
 import { CHOKEPOINTS } from "./data2";
 import { clamp, gdpB } from "./economy";
 import { nextRand } from "./rng";
+import { MKT_GOODS } from "./sim/markets";
 
-export const MKT_BOUNDS: Record<CommodityKey, [number, number]> = {
-  oil: [22, 240], gas: [15, 180], food: [55, 260], ore: [45, 240], tech: [60, 320], gold: [900, 4200],
-};
+// ISS-MKT-FE08-2/FE13-2 — منبع یگانهٔ حقیقت: کران‌ها و لنگرها از جدول MKT_GOODS
+// (لایهٔ عمیق sim/markets.ts) مشتق می‌شوند؛ هیچ جدول موازی‌ای مجاز نیست.
+export const MKT_BOUNDS: Record<CommodityKey, [number, number]> = Object.fromEntries(
+  MKT_GOODS.map(g => [g.key, g.bounds]),
+) as Record<CommodityKey, [number, number]>;
 export const MKT_VOL: Record<CommodityKey, number> = { oil: 0.09, gas: 0.1, food: 0.06, ore: 0.06, tech: 0.07, gold: 0.05 };
 
 export function mkInitHist(market: Record<CommodityKey, number>, rng: () => number): MarketHist {
@@ -22,6 +25,14 @@ export function mkInitHist(market: Record<CommodityKey, number>, rng: () => numb
       arr.push({ o, h: hi, l: lo, c, v: 40 + rng() * 60 });
       p = c;
     }
+    // دادهٔ پس‌زمینهٔ آغاز بازی: close کندل آخر دقیقاً روی قیمت آغاز سنجیده می‌شود تا
+    // نامتغیر «هم‌خوانی کندل↔قیمت جاری» از روز صفر برقرار باشد (ISS-MKT-FE13-4-ه‌)
+    const last = arr[arr.length - 1];
+    const anchor = market[k];
+    last.o = arr[arr.length - 2].c;
+    last.c = anchor;
+    last.h = Math.max(last.h, last.o, anchor);
+    last.l = Math.min(last.l, last.o, anchor);
     h[k] = arr;
   }
   return h;
@@ -55,7 +66,9 @@ export function demandOf(s: GameState, c: Country, k: CommodityKey): number {
 }
 
 // ─── قیمت‌های مرجع و لنگر (MKT-FE01) ───
-export const MKT_ANCHOR: Record<CommodityKey, number> = { oil: 80, gas: 75, food: 100, ore: 100, tech: 120, gold: 2050 };
+export const MKT_ANCHOR: Record<CommodityKey, number> = Object.fromEntries(
+  MKT_GOODS.map(g => [g.key, g.ref]),
+) as Record<CommodityKey, number>;
 
 // ─── کالیبراسیون اولیهٔ بازار: نسبت تقاضا/عرضهٔ جهان در سناریوی ۲۰۲۵ (MKT-FE01/04) ───
 export function computeCalibration(s: GameState): Record<CommodityKey, number> {
@@ -113,17 +126,9 @@ export function marketMonthly(s: GameState): void {
     let price = prev * (1 + clamp(excess * 0.1, -0.06, 0.06)) + (MKT_ANCHOR[k] - prev) * 0.06 + (nextRand(s) - 0.5) * MKT_VOL[k] * 0.5;
     price = clamp(price, MKT_BOUNDS[k][0], MKT_BOUNDS[k][1]);
     const vol = Math.min(S, D);
-    // کندل OHLC از ۴ زیرگام (MKT-FE08)
-    let hi = prev, lo = prev, cur = prev;
-    for (let i = 0; i < 4; i++) { cur += (price - cur) * 0.3 + (nextRand(s) - 0.5) * MKT_VOL[k] * 0.4; hi = Math.max(hi, cur); lo = Math.min(lo, cur); }
-    const arr = s.mktHist[k];
-    arr.push({ o: prev, h: Math.max(hi, price), l: Math.min(lo, price), c: price, v: vol * 10 });
-    if (arr.length > 84) arr.shift();
+    // ⚠ نویسندهٔ کندل/دفتر/حجم فقط لایهٔ عمیق sim/markets است (ISS-MKT-FE08-1):
+    // این ماژول فقط قیمت، گلوگاه‌ها و خبر جهش را می‌نویسد — کندل ساختگی نمی‌سازد.
     s.market[k] = price;
-    s.mktVolume[k] = vol * 10;
-    // دفتر تراکنش‌های بازار (MKT-FE06)
-    s.mktLedger.push({ id: s.nextId++, day: s.day, k, price: +price.toFixed(1), vol: +vol.toFixed(0) });
-    if (s.mktLedger.length > 120) s.mktLedger.splice(0, s.mktLedger.length - 120);
     if (Math.abs(price - prev) / prev > 0.09 && (k === "oil" || k === "food")) {
       s.news.unshift({ id: s.nextId++, day: s.day, cat: "econ", text: `جهش بازار: قیمت ${k === "oil" ? "نفت" : "سبد غذا"} به ${price.toFixed(0)} رسید ${price > prev ? "▲" : "▼"}` });
       if (s.news.length > 150) s.news.pop();

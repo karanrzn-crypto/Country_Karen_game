@@ -7,6 +7,7 @@ import { gdpB, power, relGet, gdpRank, milRank, Actions, domesticPrice } from "@
 import { POLICIES, TECH_DOMAINS, TECH_NAMES, CHAINS } from "@/game/data2";
 import { fa, faNum } from "@/game/jalali";
 import { simFeeds, mktFeeds, SIM_DOMAINS, deepFeeds, DEEP_DOMAINS } from "@/game/sim";
+import { aggregate } from "@/game/sim/markets";
 import type { FeedSection } from "@/game/sim/types";
 import LineChart from "./LineChart";
 import CandleChart from "./CandleChart";
@@ -138,11 +139,47 @@ export function EconomyPanel({ s, act }: { s: GameState; act: Act }) {
 }
 
 // ═══ بازار و تجارت ═══
+// MKT-FE10-TK056: تجمیع کندل و بازه‌های زمانی — پنل فقط از وضعیت مرجع می‌خواند
+const TF_FA: { per: 1 | 3 | 12; label: string }[] = [
+  { per: 1, label: "ماهانه" },
+  { per: 3, label: "فصلی" },
+  { per: 12, label: "سالانه" },
+];
 export function MarketPanel({ s, act }: { s: GameState; act: Act }) {
   const [selK, setSelK] = useState<CommodityKey>("oil");
+  const [tf, setTf] = useState<1 | 3 | 12>(1);
+  const [showExplain, setShowExplain] = useState(false);
+  const raw = s.mktHist[selK];
+  const shown = tf === 1 ? raw : aggregate(raw, tf);
+  const lastAgg = shown[shown.length - 1];
   return (
     <div className="space-y-2.5">
-      <CandleChart candles={s.mktHist[selK]} title={`قیمت جهانی: ${COMMODITY_FA[selK]}`} />
+      {/* بازهٔ زمانی + انتخاب کالا */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-1 rounded-xl border border-slate-700/70 bg-slate-900/50 p-0.5">
+          {TF_FA.map(t => (
+            <button key={t.per} onClick={() => setTf(t.per)}
+              className={`rounded-lg px-3 py-1 text-[11px] font-bold transition ${tf === t.per ? "bg-emerald-500/25 text-emerald-200" : "text-slate-400 hover:text-slate-200"}`}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="text-[10px] text-slate-500">{fa(shown.length, 0)} کندل · منبع: حراج ماهانهٔ معاملات اجراشده</div>
+      </div>
+      <CandleChart candles={shown} title={`قیمت جهانی: ${COMMODITY_FA[selK]} (${TF_FA.find(t => t.per === tf)!.label})`} />
+      {/* خوانش OHLCV کندل آخر (تجمیع‌شده در بازهٔ انتخابی) */}
+      {lastAgg && (
+        <div className="grid grid-cols-5 gap-1 rounded-xl border border-slate-700/60 bg-slate-900/40 p-1.5 text-center">
+          {["افتتاح", "بیشینه", "کمینه", "بسته", "حجم"].map((l, i) => (
+            <div key={l}>
+              <div className="text-[9px] text-slate-500">{l}</div>
+              <div className={`text-[11px] font-bold ${i === 4 ? "text-sky-300" : lastAgg.c >= lastAgg.o ? "text-green-400" : "text-red-400"}`}>
+                {i === 4 ? faNum(lastAgg.v, 0) : faNum([lastAgg.o, lastAgg.h, lastAgg.l, lastAgg.c][i], 1)}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
       <div className="grid grid-cols-3 gap-1.5">
         {COMMODITIES.map(k => {
           const arr = s.mktHist[k];
@@ -157,6 +194,20 @@ export function MarketPanel({ s, act }: { s: GameState; act: Act }) {
             </button>
           );
         })}
+      </div>
+      {/* توضیح علّی (MKT-FE10: پنل با توضیح پیامدها) */}
+      <div>
+        <button onClick={() => setShowExplain(v => !v)} className="w-full rounded-lg border border-slate-700/60 bg-slate-900/30 px-3 py-1.5 text-[11px] text-slate-400 transition hover:text-slate-200">
+          {showExplain ? "▲ بستن توضیح" : "▼ این نمودار چیست و چگونه ساخته می‌شود؟"}
+        </button>
+        {showExplain && (
+          <div className="mt-1 space-y-1.5 rounded-lg border border-slate-700/60 bg-slate-900/40 p-2.5 text-[10.5px] leading-5 text-slate-400">
+            <p><b className="text-slate-300">کندل OHLC:</b> هر کندل چهار قیمت دارد — افتتاح (بستهٔ دورهٔ قبل)، بیشینه، کمینه و بسته. بدنهٔ سبز یعنی قیمتِ پایانی بالاتر از آغازین (صعودی) و قرمز یعنی نزولی.</p>
+            <p><b className="text-slate-300">ساخت داده:</b> کندل‌ها از معاملات اجراشدهٔ حراج ماهانهٔ بازار جهانی ساخته می‌شوند، نه از دادهٔ جعلی؛ چون حراج «قیمت یکنواخت» است، همهٔ معاملات ماه با یک قیمت تسویه می‌شوند و سایهٔ کندل ≈ فاصلهٔ افتتاح تا بسته است. <b className="text-slate-300">۳۶ کندل نخست، دادهٔ پس‌زمینهٔ آغاز بازی‌اند.</b></p>
+            <p><b className="text-slate-300">تجمیع:</b> در حالت فصلی/سالانه، کندل‌های ماهانه تجمیع می‌شوند: افتتاح = اولین، بیشینه/کمینه = بیشینه/کمینه‌ها، بسته = آخرین، حجم = مجموع. حجم = مجموع مقدار معاملات اجراشده (نه دلار).</p>
+            <p><b className="text-slate-300">چرا مهم است:</b> روند بلندمدت قیمت‌ها هزینهٔ واردات، درآمد صادرات و تورم داخلی شما را تعیین می‌کند؛ جهش‌های ناگهانی (شوک عرضه/تقاضا یا گلوگاه‌های دریایی) در سایه‌ها دیده می‌شوند.</p>
+          </div>
+        )}
       </div>
       <Sect title={`قیمت داخلی ما (جهانی × تعرفه/تحریم) — ${COMMODITY_FA[selK]}`}>
         <Row label="قیمت جهانی" value={faNum(s.market[selK], 1)} />

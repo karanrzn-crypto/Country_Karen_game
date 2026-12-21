@@ -182,6 +182,8 @@ export interface Province {
   govComp: number; // شایستگی استاندار (URB-FE09)
   city: string; lon: number; lat: number;
   terrain: "mountain" | "plain" | "desert" | "forest" | "coast";
+  // GEO-003: رستِر اقلیم در تفکیک استان — هم‌ارز ساختاری ClimateZone ماژول اقلیم
+  climate: "tropical" | "arid" | "temperate" | "continental" | "polar";
   pop: number;       // میلیون
   gdpShare: number;  // ۰..۱
   infra: number;     // ۰..۱۰۰

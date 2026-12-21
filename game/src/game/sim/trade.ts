@@ -37,11 +37,11 @@ export function effectivePrice(terms: ContractTerms, worldPrice: number): number
   return worldPrice + (terms.premium ?? 0); // spot_plus_premium
 }
 
-// TRD-FE05/07: اجرای ماهانهٔ قراردادها — تحویل، تأخیر، نکول، پرداخت
+// TRD-FE05/07: اجرای ماهانهٔ قراردادها — تحویل، تأخیر، نکول، پرداخت + تسویهٔ موجودی (TRD-FE06)
 export function contractsMonthly(s: GameState): void {
   for (const ct of (s as GameState & { contracts?: ContractState[] }).contracts ?? []) {
     const from = s.countries[ct.from], to = s.countries[ct.to];
-    if (!from || !to) { ct.status = "suspended"; continue; }
+    if (!from || !to) { ct.status = "suspended"; ct.endedAtMonth ??= s.monthCount; continue; }
     // تحریم → تعلیق
     if (from.sanctionedBy.includes(ct.to) || to.sanctionedBy.includes(ct.from)) {
       if (ct.status === "active") { ct.status = "suspended"; addNewsOnce(s, "dip", `قرارداد ${from.name}–${to.name} به دلیل تحریم تعلیق شد.`, ct.from); }
@@ -49,15 +49,15 @@ export function contractsMonthly(s: GameState): void {
     }
     // جنگ بین طرفین → نکول
     if (from.atWar.includes(ct.to)) {
-      ct.status = "defaulted"; ct.breachCount += 1;
+      ct.status = "defaulted"; ct.breachCount += 1; ct.endedAtMonth ??= s.monthCount;
       addNewsOnce(s, "war", `نکول قرارداد تجاری ${from.name}–${to.name} با شروع جنگ.`, ct.from);
       continue;
     }
     if (ct.status === "suspended" && !from.sanctionedBy.includes(ct.to)) ct.status = "renegotiating";
     if (ct.status !== "active" && ct.status !== "renegotiating") continue;
-    // تحویل ماه جاری
-    const monthIdx = ct.terms.durationMonths - (ct.schedule.filter(d => d.shipped >= d.qty).length);
-    const sched = ct.schedule[Math.min(ct.schedule.length - 1, Math.max(0, monthIdx))];
+    // تحویل ماه جاری — ISS-TRD-FE06-2: قلمِ «بعدی» = تعداد قلم‌های کامل‌شده (نه تفاضل از طول مدت)
+    const doneCount = ct.schedule.filter(d => d.shipped >= d.qty).length;
+    const sched = ct.schedule[Math.min(ct.schedule.length - 1, doneCount)];
     const worldP = s.market[ct.terms.good as CommodityKey] ?? 100;
     const price = effectivePrice(ct.terms, worldP);
     const atWarFrom = from.atWar.length > 0, blocked = from.atWar.some(x => { const w = s.wars.find(w2 => (w2.a === from.iso3 && w2.b === x) || (w2.b === from.iso3 && w2.a === x)); return w?.blockade; });
@@ -65,23 +65,58 @@ export function contractsMonthly(s: GameState): void {
     if (atWarFrom) deliveryRate -= 0.25;
     if (blocked) deliveryRate -= 0.45;
     if (from.stability < 40) deliveryRate -= 0.15;
-    deliveryRate = clamp(deliveryRate, 0.1, 1);
-    const qty = sched.qty * deliveryRate;
+    // TRD-FE06: نرخ تحویل به موجودی قابل‌صادرات فروشنده هم محدود است (ISS-TRD-FE06-1-ب)
+    const gKey = ct.terms.good;
+    const fromSim = from.sim;
+    const exportCapacity = fromSim?.ops[gKey]?.output ?? 0;
+    const capByInventory = exportCapacity > 0 ? clamp((exportCapacity * 3) / Math.max(0.01, sched.qty), 0.15, 1) : 0.5;
+    deliveryRate = clamp(Math.min(deliveryRate, capByInventory), 0.1, 1);
+    // سقف تحویل = حجم باقی‌ماندهٔ قرارداد (ISS-TRD-FE06-2: عبور ممنوع از terms.volume)
+    const remaining = Math.max(0, ct.terms.volume - ct.delivered);
+    const qty = Math.min(remaining, sched.qty * deliveryRate);
     sched.shipped += qty; sched.inTransit = sched.qty - sched.shipped > 0 ? (sched.qty - sched.shipped) * 0.3 : 0;
-    if (deliveryRate < 0.9) { sched.delayed += sched.qty - qty; ct.breachCount += deliveryRate < 0.6 ? 1 : 0; ct.goodwill = clamp(ct.goodwill - 8, 0, 100); }
+    if (deliveryRate < 0.9) { sched.delayed += deliveryRate < 1 ? Math.max(0, sched.qty - qty) : 0; ct.breachCount += deliveryRate < 0.6 ? 1 : 0; ct.goodwill = clamp(ct.goodwill - 8, 0, 100); }
     else ct.goodwill = clamp(ct.goodwill + 2, 0, 100);
     ct.delivered += qty;
-    // پرداخت و تبدیل ارز (TRD-FE08)
+    // پرداخت و تبدیل ارز (TRD-FE08) — ردیف حسابرسی (ISS-TRD-FE06-9-ج)
     const gross = qty * price / 1000; // میلیارد $ تقریبی
     const fxCost = (ct.terms.currency !== "USD" ? gross * 0.012 : 0) + (to.macro.freeFloat ? 0 : gross * 0.008);
-    ct.paid += gross - fxCost;
+    // ISS-TRD-FE06-6: ورشکستگی واردکننده → نکول پرداخت (نه پرداخت بی‌انتها از خزانهٔ منفی)
+    if (to.treasury + gdpB(to) * 0.05 < gross) {
+      ct.status = "defaulted"; ct.breachCount += 1; ct.endedAtMonth = s.monthCount;
+      addNewsOnce(s, "econ", `${to.name} قادر به پرداخت قرارداد ${from.name} نیست — نکول مالی.`, ct.to);
+      continue;
+    }
+    ct.paid += gross;
     from.treasury += gross - fxCost * 0.4; to.treasury -= gross;
+    ct.lastSettle = { grossB: gross, netB: gross - fxCost * 0.4, fxCostB: fxCost, qty, price };
+    // ═══ TRD-FE06: تسویهٔ موجودی قرارداد×بازار (ISS-TRD-FE06-1 — جابه‌جایی واقعی کالا) ═══
+    if (qty > 0) {
+      const toSim = to.sim;
+      // (الف) صادرکننده: کالای تحویل‌شده از ظرفیت صادراتی ماه جاری او کسر می‌شود
+      if (fromSim) {
+        if (!fromSim.committedExports || fromSim.committedExports.month !== s.monthCount) fromSim.committedExports = { month: s.monthCount, qty: {} };
+        fromSim.committedExports.qty[gKey] = (fromSim.committedExports.qty[gKey] ?? 0) + qty;
+      }
+      // (ب) واردکننده: واردات قراردادی نیاز نقدی او را می‌پوشاند + ذخیرهٔ راهبردی پر می‌شود
+      if (toSim) {
+        if (!toSim.contractImports || toSim.contractImports.month !== s.monthCount) toSim.contractImports = { month: s.monthCount, qty: {} };
+        toSim.contractImports.qty[gKey] = (toSim.contractImports.qty[gKey] ?? 0) + qty;
+        const st = toSim.stockpiles[gKey];
+        if (st) st.current = clamp(st.current + qty * 0.08, 0, st.target * 1.6);
+      }
+    }
     // تسویهٔ موجودی: مازاد دوره‌ای به بازار نقد می‌شود
-    if (ct.delivered >= ct.terms.volume) { ct.status = "completed"; ct.goodwill = clamp(ct.goodwill + 10, 0, 100); }
+    if (ct.delivered >= ct.terms.volume) { ct.status = "completed"; ct.goodwill = clamp(ct.goodwill + 10, 0, 100); ct.endedAtMonth = s.monthCount; }
   }
-  // حذف قراردادهای کامل/نکول قدیمی
+  // حذف قراردادهای تمام‌شده — ISS-TRD-FE06-3/4: بر اساس ماهِ مطلقِ پایان + نکول قدیمی + طرف ناموجود
   const arr = (s as GameState & { contracts?: ContractState[] }).contracts;
-  if (arr) (s as GameState & { contracts?: ContractState[] }).contracts = arr.filter(ct => ct.status !== "completed" || ct.schedule.at(-1)?.month === undefined || s.monthCount - (ct.schedule.at(-1)?.month ?? 0) < 12);
+  if (arr) (s as GameState & { contracts?: ContractState[] }).contracts = arr.filter(ct => {
+    if (ct.status === "completed") return s.monthCount - (ct.endedAtMonth ?? 0) < 12;   // نگهداشت ۱۲ ماه پس از تکمیل
+    if (ct.status === "defaulted") return s.monthCount - (ct.endedAtMonth ?? 0) < 6;    // نکول: ۶ ماه برای شفافیت تاریخی
+    if (ct.status === "suspended") return !!(s.countries[ct.from] && s.countries[ct.to]); // طرف حذف‌شده → پاک فوری
+    return true;
+  });
 }
 
 // TRD-FE09: AI — استراتژی تجاری و ذخایر
@@ -153,7 +188,10 @@ export function contractsEdgeGuards(s: GameState): void {
     if (!["draft", "active", "suspended", "defaulted", "completed", "renegotiating"].includes(ct.status)) ct.status = "active";
     if (!isFinite(ct.paid)) ct.paid = 0;
   }
-  if (arr.length > 120) arr.length = 120;
+  if (arr.length > 120) {
+    // ISS-TRD-FE06-4: از ابتدای آرایه (قدیمی‌ترین) حذف می‌شود تا جدیدترین قراردادهای زنده حفظ شوند
+    arr.splice(0, arr.length - 120);
+  }
 }
 
 // ═══ TK005 — فید UI ═══

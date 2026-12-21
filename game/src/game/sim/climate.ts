@@ -108,12 +108,31 @@ export interface EnvState2 {
   lastEventText: string;   // شرح فارسی آخرین رویداد
 }
 
-// ═══ ENV-FE01/02/03/07: مقداردهی اولیه از مشخصات کشور ═══
-export function initEnv2(c: Country, rng: () => number): EnvState2 {
+// ═══ GEO-003: رستِر اقلیم در تفکیک استان ═══
+// تعریف مرجع در لایهٔ داده (data2.ts) است؛ برای API پایدار اینجا باز‌صادر می‌شود.
+export { provinceZone } from "../data2";
+
+// تجمیع استان→کشور: ناحیهٔ اقلیمی کشور = ناحیهٔ غالب با وزنِ جمعیت استان‌ها
+// (هر استان یک سلول رستِر است؛ وزن هر سلول = جمعیت استان)
+// روش تجمیع کامل: docs/geo-province-raster.md
+export function aggregateProvinceZones(provs: { climate: string; pop: number }[]): ClimateZone {
+  const w: Record<string, number> = {};
+  for (const p of provs) {
+    const key = ["tropical", "arid", "temperate", "continental", "polar"].includes(p.climate) ? p.climate : "temperate";
+    w[key] = (w[key] ?? 0) + Math.max(0, isFinite(p.pop) ? p.pop : 0);
+  }
+  let best: ClimateZone = "temperate", bw = -1;
+  for (const k of Object.keys(w)) if (w[k] > bw) { bw = w[k]; best = k as ClimateZone; }
+  return best;
+}
+
+export function initEnv2(c: Country, rng: () => number, provs?: { climate: string; pop: number }[]): EnvState2 {
   const r = rng();
   const band = REGION_LAT[c.region] ?? [10, 45];
   const lat = clamp(band[0] + (band[1] - band[0]) * (isoHash(c.iso3) * 0.65 + r * 0.35), -60, 72);
-  const zone = zoneOf(lat, c.region, rng());
+  // GEO-003: اگر رستِر استان‌ها موجود باشد، ناحیهٔ کشور = ناحیهٔ غالبِ جمعیت‌وزنی استان‌ها
+  // (روش تجمیع مستندشده — docs/geo-province-raster.md)؛ در غیر این صورت تقریب منطقه‌ای قدیمی.
+  const zone = provs && provs.length ? aggregateProvinceZones(provs) : zoneOf(lat, c.region, rng());
   const Z = ZONE_DATA[zone];
   const dev = clamp(c.gdpPc / 60, 0.04, 1);
   return {

@@ -26,7 +26,7 @@ export function GET() {
       mode: "static-snapshot",
       ok: true,
       noteFa: "نسخهٔ اکسپورت: آزمایشگاه کامل در حالت توسعه (npm run dev) یا سرور اجرا می‌شود.",
-      tests: 164, passed: 164,
+      tests: 192, passed: 192,
     });
   }
   const t0 = Date.now();

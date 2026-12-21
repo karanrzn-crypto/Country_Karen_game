@@ -2,9 +2,25 @@
 import type { Country, GameState, CommodityKey } from "../types";
 import type { SimState, ResKey, ResCatalogEntry, FeedSection } from "./types";
 import { clamp, gdpB, addNewsOnce } from "../economy";
+import { faNum } from "../jalali";
 import { nextRand } from "../rng";
 
 const dev = (c: Country) => clamp(c.gdpPc / 60, 0.04, 1);
+
+// ═══ TK050 (RES-FE10): پارامترهای برون‌خطیِ جایگزینی/بازیافت/بهره‌وری — قابل کالیبراسیون ═══
+export const SUBST_PARAMS = {
+  scarcityThreshold: 1.35, // نسبت قیمت به مرجع که «کمیابی» تلقی می‌شود
+  priceGapMin: 0.08,        // حداقل صرفهٔ قیمتی جایگزین برای شروع جابه‌جایی
+  substSpeed: 0.08,         // سرعت حرکت سهم جایگزینی در ماه (تدریجی)
+  maxSubstShare: 0.55,      // سقف سهم جایگزینی ورودی
+  substCostPenalty: 0.004,  // جریمهٔ هزینهٔ تبدیل (کسری از رشد ماهانه به‌ازای هر سهم جایگزینی)
+  recycleSpeed: 0.06,       // سرعت رشد بازیافت در کمیابی
+  recycleBase: 0.35,        // سهم پایهٔ بازیافت از پتانسیل کاتالوگ در شرایط عادی
+  recycleScarcityBoost: 0.45, // افزایش سهم در کمیابی
+  recycleMax: 85,           // سقف نرخ بازیافت ٪
+  effSpeed: 0.006,          // سرعت بهبود بهره‌وری مصرف در کمیابی پیوسته
+  effGainMax: 0.18,         // حداکثر بهبود بهره‌وری انباشته
+} as const;
 
 // ═══ TK001 data-model: کاتالوگ منابع (RES-FE01) ═══
 export const RES_CATALOG: ResCatalogEntry[] = [
@@ -60,8 +76,61 @@ export function resMonthly(s: GameState, c: Country): void {
   // آینهٔ خروجی نفت برای اقتصاد قدیمی
   (c as Country & { oilOut?: number }).oilOut = sim.ops.oil ? sim.ops.oil.output * 8 : 0;
 
-  // RES-FE04: بازیافت و فرسایش‌پذیری — سنگ‌آهن/مس بازیافت می‌شود
+  // RES-FE04/TK050: بازیافت و فرسایش‌پذیری — نرخ کل فلزات (قدیمی، برای فید)
   sim.recycling = clamp(sim.recycling + ((sim.ops.ore ? 32 : 0) + d * 28 + c.tec.lv.ind * 1.5 - sim.recycling) * 0.01, 0, 72);
+
+  // ═══ TK050 (RES-FE10): جایگزینی، بازیافت و بهره‌وری در پاسخ به کمیابی ═══
+  // برای هر منبعِ کاتالوگ: کمیابی = نسبت قیمت جهانی به مرجع. سه پاسخ:
+  // (۱) جایگزینی ورودی به منبع ارزان‌تر (substitutableBy) — تدریجی، با جریمهٔ هزینه
+  // (۲) عرضهٔ ثانویهٔ بازیافتی — با کمیابی شتاب می‌گیرد (سقف = پتانسیل کاتالوگ)
+  // (۳) بهره‌وری مصرف — در کمیابی پیوسته بهبود می‌یابد (سقف effGainMax)
+  for (const k of RES_KEYS) {
+    const cat = RES_CATALOG.find(x => x.key === k)!;
+    const worldPx = (s.market as unknown as Record<string, number>)[k] ?? cat.priceRef;
+    const scarcity = worldPx / cat.priceRef;
+    // (۱) جایگزینی ورودی — صرفهٔ قیمت «نسبی به مرجع هر کالا» سنجیده می‌شود
+    // (واحدهای قیمتی کالاهای مختلف ناهم‌جنس‌اند: بشکه/MMBtu/تن → مقایسهٔ مطلق بی‌معناست)
+    if (cat.substitutableBy) {
+      const altKey = cat.substitutableBy as ResKey;
+      const altCat = RES_CATALOG.find(x => x.key === altKey);
+      const altPx = altCat ? ((s.market as unknown as Record<string, number>)[altKey] ?? altCat.priceRef) : Infinity;
+      const altScarcity = altPx / (altCat?.priceRef ?? altPx);
+      const relGap = (scarcity - altScarcity) / Math.max(0.01, scarcity); // گران‌تر بودن نسبی کالای کمیاب
+      const target = scarcity > SUBST_PARAMS.scarcityThreshold && relGap > SUBST_PARAMS.priceGapMin
+        ? clamp(relGap * 1.2, 0, SUBST_PARAMS.maxSubstShare) : 0;
+      const cur = sim.substShare?.[k] ?? 0;
+      if (!sim.substShare) sim.substShare = {};
+      sim.substShare[k] = clamp(cur + (target - cur) * SUBST_PARAMS.substSpeed, 0, SUBST_PARAMS.maxSubstShare);
+      // جریمهٔ هزینهٔ تبدیل: جایگزینی رایگان نیست — اثر کوچک منفی بر رشد از طریق آلودگی/اتلاف
+      c.env.pollution = clamp(c.env.pollution + (sim.substShare[k] ?? 0) * SUBST_PARAMS.substCostPenalty, 0, 100);
+    }
+    // (۲) عرضهٔ ثانویهٔ بازیافتی (سهمی از مصرف)
+    const recycleTarget = clamp(
+      cat.recyclable * (SUBST_PARAMS.recycleBase + (scarcity > 1.2 ? SUBST_PARAMS.recycleScarcityBoost : 0)) / 100 * (0.55 + d * 0.45),
+      0, SUBST_PARAMS.recycleMax / 100,
+    );
+    if (!sim.secondarySupply) sim.secondarySupply = {};
+    const curSS = sim.secondarySupply[k] ?? 0;
+    sim.secondarySupply[k] = clamp(curSS + (recycleTarget - curSS) * SUBST_PARAMS.recycleSpeed, 0, 1);
+    // (۳) بهره‌وری مصرف در کمیابی پیوسته
+    if (!sim.demandEfficiency) sim.demandEfficiency = {};
+    const curEff = sim.demandEfficiency[k] ?? 0;
+    if (scarcity > SUBST_PARAMS.scarcityThreshold) {
+      sim.demandEfficiency[k] = Math.min(curEff + SUBST_PARAMS.effSpeed, SUBST_PARAMS.effGainMax);
+    } else {
+      sim.demandEfficiency[k] = Math.max(0, curEff - SUBST_PARAMS.effSpeed * 0.4); // بازگشت آرام
+    }
+  }
+  // اتصال جایگزینی به ترکیب انرژی: سهم جایگزینی گاز → سهم نفت در سهم فسیلی (مکمل مسیر بالا)
+  const gasSubst = sim.substShare?.gas ?? 0;
+  if (gasSubst > 0.01) {
+    const e2 = sim.energy;
+    const shift = gasSubst * 0.06; // تدریجی؛ حداکثر ~۳٫۳٪ ماهانه در سقف جایگزینی
+    e2.oil = clamp(e2.oil + shift * (1 - e2.renewables), 0.01, 0.95);
+    e2.gas = clamp(e2.gas - shift * (1 - e2.renewables), 0, 0.95);
+    const mixSum2 = e2.oil + e2.gas + e2.coal + e2.hydro + e2.nuclear + e2.renewables;
+    e2.oil /= mixSum2; e2.gas /= mixSum2; e2.coal /= mixSum2; e2.hydro /= mixSum2; e2.nuclear /= mixSum2; e2.renewables /= mixSum2;
+  }
 
   // RES-FE05: اکتشاف — احتمال کشف با بودجهٔ انباشته
   if (c.treasury > gdpB(c) * 0.03) {
@@ -159,6 +228,12 @@ export function resEdgeGuards(c: Country): void {
   sim.water.withdrawal = Math.max(0, sim.water.withdrawal || 0);
   sim.gold.tonnes = clamp(sim.gold.tonnes, 0, 40000);
   sim.recycling = clamp(sim.recycling, 0, 80);
+  // TK050: گاردهای فیلدهای جایگزینی/بازیافت/بهره‌وری
+  if (sim.substShare) for (const k of Object.keys(sim.substShare)) sim.substShare[k as ResKey] = clamp(sim.substShare[k as ResKey] ?? 0, 0, 1);
+  if (sim.secondarySupply) for (const k of Object.keys(sim.secondarySupply)) sim.secondarySupply[k as ResKey] = clamp(sim.secondarySupply[k as ResKey] ?? 0, 0, 1);
+  if (sim.demandEfficiency) for (const k of Object.keys(sim.demandEfficiency)) sim.demandEfficiency[k as ResKey] = clamp(sim.demandEfficiency[k as ResKey] ?? 0, 0, 0.5);
+  if (sim.committedExports && !isFinite(sim.committedExports.month)) sim.committedExports = { month: 0, qty: {} };
+  if (sim.contractImports && !isFinite(sim.contractImports.month)) sim.contractImports = { month: 0, qty: {} };
   for (const k of ["oil", "gas", "food"] as const) { const st = sim.stockpiles[k]; if (st) { st.current = clamp(st.current, 0, st.target * 2); st.target = clamp(st.target, 0.5, 36); } }
 }
 
@@ -188,6 +263,19 @@ export function resFeed(c: Country): FeedSection[] {
     rows.push({ k: ent.unitFa + " — " + (k === "oil" ? "نفت" : k === "gas" ? "گاز" : k === "ore" ? "کانه" : k === "gold" ? "طلا" : k === "lithium" ? "لیتیوم" : "خاک کمیاب"), v: `ذخیره ${dep.proved.toFixed(0)} / تولید ${((op?.output ?? 0) * 12).toFixed(1)} در سال`, tone: dep.proved < 6 ? "warn" : "neutral" });
   }
   const e = sim.energy;
+  // TK050: سطرهای جایگزینی/بازیافت/بهره‌وری (فقط منابع دارای دینامیک معنادار)
+  const substRows: { k: string; v: string; tone?: "good" | "bad" | "warn" | "neutral" }[] = [];
+  for (const k of ["gas", "coal", "copper"] as ResKey[]) {
+    const cat = RES_CATALOG.find(x => x.key === k)!;
+    const subst = (sim.substShare?.[k] ?? 0) * 100;
+    const ss = (sim.secondarySupply?.[k] ?? 0) * 100;
+    const eff = (sim.demandEfficiency?.[k] ?? 0) * 100;
+    if (subst > 0.5 || ss > 1) substRows.push({
+      k: (cat.substitutableBy ? `جایگزینی ${k === "gas" ? "گاز" : k === "coal" ? "زغال" : "مس"}` : `بازیافت ${k === "copper" ? "مس" : k}`),
+      v: `${subst > 0.5 ? `جایگزینی ${faNum(subst, 0)}٪` : "—"} · ثانویه ${faNum(ss, 0)}٪ · بهره‌وری +${faNum(eff, 1)}٪`,
+      tone: ss > 30 ? "good" : "neutral",
+    });
+  }
   return [
     { title: "ذخایر و استخراج", rows: rows.length ? rows : [{ k: "—", v: "بدون ذخایر قابل‌استخراج", tone: "neutral" }] },
     {
@@ -201,6 +289,7 @@ export function resFeed(c: Country): FeedSection[] {
         { k: "بازیافت مواد", v: sim.recycling.toFixed(0) + "٪", tone: sim.recycling > 45 ? "good" : "warn" },
       ],
     },
+    ...(substRows.length ? [{ title: "جایگزینی و بازیافت (پاسخ به کمیابی)", rows: substRows }] : []),
     {
       title: "آب و طلا",
       rows: [

@@ -3,6 +3,11 @@
 import { newGame, monthlyUpdate, advanceDay } from "../engine";
 import type { GameState } from "../types";
 import { initSim, simMonthly, simMarketMonthly, marketIntegrity } from "./index";
+import { mkCandle, aggregate } from "./markets";
+import { contractsMonthly, effectivePrice } from "./trade";
+import { SUBST_PARAMS, RES_CATALOG } from "./resources";
+import { provinceZone } from "../data2";
+import { aggregateProvinceZones } from "./climate";
 import { deepTests } from "./deep";
 import { popMonthly } from "./pop";
 import { COMMODITIES } from "../types";
@@ -109,39 +114,182 @@ export function runSimTests(): TestResult[] {
     T("MAC: بدون NaN/Inf", errs.length === 0, errs.slice(0, 3).join(","));
   } catch (e) { T("MAC: بدون NaN/Inf", false, String(e)); }
 
-  // ── MKT: نامتغیرهای یکپارچگی؛ OHLC h≥max(o,c) و l≤min(o,c)؛ کران قیمت
+  // ── MKT: پایپ‌لاین کامل ماهانه (ISS-MKT-FE13-5): همهٔ نویسندگان قیمت/کندل با هم اجرا می‌شوند
   try {
     const s = newGame("CHN", 2024);
-    for (let m = 0; m < 18; m++) { for (const iso in s.countries) simMonthly(s, s.countries[iso]); simMarketMonthly(s); }
+    for (let m = 0; m < 18; m++) monthlyUpdate(s);
     const integ = marketIntegrity(s as GameState);
-    T("MKT: همهٔ نامتغیرهای یکپارچگی برقرار", integ.invariants.every(i => i.ok), integ.invariants.filter(i => !i.ok).map(i => i.name).join(","));
+    T("MKT: همهٔ نامتغیرهای یکپارچگی برقرار (پایپ‌لاین کامل)", integ.invariants.every(i => i.ok), integ.invariants.filter(i => !i.ok).map(i => i.name).join(","));
+    // اسکن نامتغیر OHLC روی کل تاریخچه، شامل ماه‌های ۱–۳ (ISS-MKT-FE08-5)
     let ohlcOk = true, detail = "";
     for (const k of COMMODITIES) {
       const h = s.mktHist[k];
-      for (const c of h.slice(-12)) if (!(c.h >= Math.max(c.o, c.c) - 1e-9 && c.l <= Math.min(c.o, c.c) + 1e-9)) { ohlcOk = false; detail = k; break; }
+      for (let i = 0; i < h.length; i++) {
+        const c = h[i];
+        if (!(isFinite(c.o) && isFinite(c.h) && isFinite(c.l) && isFinite(c.c) && c.h >= Math.max(c.o, c.c) - 1e-9 && c.l <= Math.min(c.o, c.c) + 1e-9)) { ohlcOk = false; detail = `${k}[${i}]`; break; }
+      }
+      if (!ohlcOk) break;
     }
-    T("MKT: OHLC سازگار (h≥max, l≤min)", ohlcOk, detail);
+    T("MKT: OHLC سازگار روی کل تاریخچه (h≥max, l≤min)", ohlcOk, detail);
+    // تک‌نویسندهٔ کندل (ISS-MKT-FE08-1): هر ماه دقیقاً ۱ کندل → ۳۶ + ۱۸ = ۵۴
+    const candleCountOk = COMMODITIES.every(k => s.mktHist[k].length === 36 + 18);
+    T("MKT: تک‌نویسندهٔ کندل — هر ماه دقیقاً یک کندل", candleCountOk, `oil=${s.mktHist.oil.length} (انتظار ۵۴)`);
     const inBounds = COMMODITIES.every(k => s.market[k] > 0 && isFinite(s.market[k]));
     T("MKT: قیمت‌ها مثبت و متناهی", inBounds);
     T("MKT: دفتر تراکنش پر شده", s.mktLedger.length > 0, s.mktLedger.length + " tx");
+    // گاز از روز صفر در کران یگانه (ISS-MKT-FE13-2)
+    const s2 = newGame("NOR", 11);
+    const gasOk = s2.market.gas >= 0.8 && s2.market.gas <= 40;
+    T("MKT: قیمت آغازین گاز در کران یگانه [۰٫۸، ۴۰]", gasOk, s2.market.gas.toFixed(2));
   } catch (e) { T("MKT: نامتغیرها", false, String(e)); }
 
-  // ── TRD: قراردادها — تحویل ≤ حجم؛ اعتبار ساده؛ نکول در جنگ
+  // ── MKT: تست واحد mkCandle + تجمیع + حمله‌ای یکپارچگی (ISS-MKT-FE08-5 / FE13-5)
   try {
-    const s = newGame("RUS", 5);
+    const s = newGame("CHN", 2024);
+    // بدون معامله → کندل تخت روی بستهٔ قبل
+    const flat = mkCandle(s, "oil", [], 85);
+    T("MKT-u: بدون معامله → کندل تخت", flat.o === 85 && flat.c === 85 && flat.h === 85 && flat.l === 85 && flat.v === 0, JSON.stringify(flat));
+    // o خارج از کران clamp می‌شود (ISS-MKT-FE08-2)
+    const clamped = mkCandle(s, "gas", [], 75);
+    T("MKT-u: «o» خارج از کران به کران clamp می‌شود", clamped.o <= 40 && clamped.o >= 0.8, clamped.o.toFixed(2));
+    // v = مجموع qty معاملات
+    const txs = [
+      { id: 1, month: 1, good: "oil" as const, buyer: "A", seller: "B", qty: 2, price: 90, kind: "spot" as const },
+      { id: 2, month: 1, good: "oil" as const, buyer: "A", seller: "C", qty: 3, price: 95, kind: "spot" as const },
+    ];
+    const withTx = mkCandle(s, "oil", txs, 85);
+    T("MKT-u: حجم = مجموع qty؛ h/l شامل o و c", withTx.v === 5 && withTx.h === 95 && withTx.l === 85 && withTx.c === 95, JSON.stringify(withTx));
+    // prevCloses نامعتبر (۰/NaN) → مرجع کالا
+    const badPrev = mkCandle(s, "gold", [], NaN);
+    T("MKT-u: prevCloses نامعتبر → مرجع کالا", badPrev.o === 2050, String(badPrev.o));
+    // تجمیع: semantics حفظ می‌شود
+    const series = Array.from({ length: 6 }, (_, i) => ({ o: 100 + i, h: 105 + i, l: 95 + i, c: 102 + i, v: 10 }));
+    const agg = aggregate(series, 3);
+    T("MKT-u: تجمیع ۳تایی — o اول، c آخر، v جمع", agg.length === 2 && agg[0].o === 100 && agg[0].c === 104 && agg[0].v === 30 && agg[0].h === 107 && agg[0].l === 95, JSON.stringify(agg[0]));
+    // حمله‌ای: قیمت خارج از کران → نقض؛ NaN در close → نقض (نه پاس بی‌صدا)
+    const s3 = newGame("CHN", 2024);
+    for (const iso in s3.countries) if (!s3.countries[iso].sim) s3.countries[iso].sim = initSim(s3.countries[iso], () => 0.5);
+    s3.market.gas = 999;
+    const bad1 = marketIntegrity(s3);
+    T("MKT-u: قیمت خارج از کران → نامتغیر نقض می‌شود", bad1.invariants.some(i => !i.ok));
+    const s4 = newGame("CHN", 2024);
+    (s4.mktHist.gold[s4.mktHist.gold.length - 1] as { c: number }).c = NaN;
+    const bad2 = marketIntegrity(s4);
+    T("MKT-u: NaN در close کندل → نقض تشخیص داده می‌شود (نه پاس بی‌صدا)", bad2.invariants.some(i => !i.ok), bad2.invariants.filter(i => !i.ok).map(i => i.name).join(","));
+  } catch (e) { T("MKT: تست واحد mkCandle", false, String(e)); }
+
+  // ── TRD: قراردادها — ترتیب جدول، سقف حجم، تقارن خزانه، تسویهٔ موجودی، نکول مالی
+  try {
+    const s = newGame("DEU", 5);
+    for (const iso in s.countries) if (!s.countries[iso].sim) s.countries[iso].sim = initSim(s.countries[iso], () => 0.5);
+    // جدول شیب‌دار [1,2,3] با حجم ۶ — باید از قلم اول شروع شود و از حجم عبور نکند (ISS-TRD-FE06-2)
     s.contracts = [{
-      id: 1, from: "RUS", to: "CHN",
-      terms: { good: "oil", volume: 10, price: 80, priceModel: "fixed", durationMonths: 6, paymentTerms: "lc", currency: "USD", sanctionsClause: true, forceMajeure: true },
-      schedule: Array.from({ length: 6 }, (_, i) => ({ month: i + 1, qty: 10 / 6, shipped: 0, route: "دریایی", inTransit: 0, delayed: 0 })),
+      id: 1, from: "DEU", to: "FRA",
+      terms: { good: "oil", volume: 6, price: 80, priceModel: "fixed", durationMonths: 3, paymentTerms: "lc", currency: "USD", sanctionsClause: true, forceMajeure: true },
+      schedule: [{ month: 1, qty: 1, shipped: 0, route: "دریایی", inTransit: 0, delayed: 0 }, { month: 2, qty: 2, shipped: 0, route: "دریایی", inTransit: 0, delayed: 0 }, { month: 3, qty: 3, shipped: 0, route: "دریایی", inTransit: 0, delayed: 0 }],
       delivered: 0, paid: 0, status: "active", breachCount: 0, goodwill: 60,
-    }] as never;
-    for (let m = 0; m < 12; m++) { simMarketMonthly(s); }
-    const ct = (s.contracts as unknown as { delivered: number }[])[0];
-    T("TRD: تحویل ≤ حجم قرارداد", (ct.delivered ?? 0) <= 10.01, (ct.delivered ?? 0).toFixed(2));
-    T("TRD: پرداخت جمع شده", (s.contracts as unknown as { paid: number }[])[0].paid >= 0);
+    }];
+    const DEU = s.countries.DEU, FRA = s.countries.FRA;
+    const t0 = { from: DEU.treasury, to: FRA.treasury };
+    contractsMonthly(s);
+    const ct = s.contracts[0];
+    T("TRD: قلم اول جدول اول تحویل می‌شود (نه آخر)", ct.schedule[0].shipped > 0 && ct.schedule[2].shipped === 0, `shipped=[${ct.schedule.map(d => d.shipped.toFixed(2)).join(",")}]`);
+    T("TRD: تحویل ≤ حجم قرارداد", ct.delivered <= 6.0001, ct.delivered.toFixed(2));
+    // تقارن خزانه: Δfrom + Δto = −0.4×fxCost (مقدار فرو بردهٔ ارز)
+    const dF = DEU.treasury - t0.from, dT = FRA.treasury - t0.to;
+    const fxCost = ct.lastSettle?.fxCostB ?? 0;
+    T("TRD: تقارن خزانه (ضد خلق پول)", Math.abs(dF + dT + fxCost * 0.4) < 1e-9, `Δ=${(dF + dT).toFixed(4)} vs −${(fxCost * 0.4).toFixed(4)}`);
+    // تسویهٔ موجودی (ISS-TRD-FE06-1): تعهد صادراتی فروشنده و واردات خریدار ثبت شد
+    T("TRD: تسویهٔ موجودی — تعهد صادراتی ثبت شد", (DEU.sim?.committedExports?.qty?.oil ?? 0) > 0, String(DEU.sim?.committedExports?.qty?.oil));
+    T("TRD: تسویهٔ موجودی — واردات قراردادی ثبت شد", (FRA.sim?.contractImports?.qty?.oil ?? 0) > 0, String(FRA.sim?.contractImports?.qty?.oil));
+    // ادامه تا تکمیل + پاک‌سازی با ماه مطلق (ISS-TRD-FE06-3)
+    for (let m = 0; m < 12; m++) { s.monthCount += 1; contractsMonthly(s); }
+    const done = s.contracts.find(x => x.id === 1);
+    T("TRD: قرارداد تکمیل و تا ۱۲ ماه نگه داشته می‌شود", done?.status === "completed" && done?.endedAtMonth !== undefined, done?.status);
+    // نکول مالی: واردکنندهٔ ورشکسته (ISS-TRD-FE06-6)
+    s.contracts = [{
+      id: 2, from: "DEU", to: "FRA",
+      terms: { good: "oil", volume: 50, price: 90, priceModel: "fixed", durationMonths: 6, paymentTerms: "lc", currency: "USD", sanctionsClause: true, forceMajeure: true },
+      schedule: Array.from({ length: 6 }, () => ({ month: 1, qty: 50 / 6, shipped: 0, route: "دریایی", inTransit: 0, delayed: 0 })),
+      delivered: 0, paid: 0, status: "active", breachCount: 0, goodwill: 60,
+    }];
+    FRA.treasury = -500; // ورشکسته
+    contractsMonthly(s);
+    const ct2 = s.contracts.find(x => x.id === 2);
+    T("TRD: واردکنندهٔ ورشکسته → نکول مالی", ct2?.status === "defaulted", ct2?.status);
     const errs: string[] = []; assertFiniteDeep(s.contracts, "contracts", errs);
     T("TRD: بدون NaN/Inf در قراردادها", errs.length === 0, errs.slice(0, 3).join(","));
+    // قیمت مؤثر هر سه مدل (ISS-TRD-FE06-7)
+    const p1 = effectivePrice({ good: "oil", volume: 1, price: 90, priceModel: "fixed", durationMonths: 1, paymentTerms: "lc", currency: "USD", sanctionsClause: true, forceMajeure: true }, 200);
+    const p2 = effectivePrice({ good: "oil", volume: 1, price: 90, priceModel: "floor_ceiling", durationMonths: 1, paymentTerms: "lc", currency: "USD", sanctionsClause: true, forceMajeure: true, floor: 85, ceiling: 125 }, 200);
+    const p3 = effectivePrice({ good: "oil", volume: 1, price: 90, priceModel: "spot_plus_premium", durationMonths: 1, paymentTerms: "lc", currency: "USD", sanctionsClause: true, forceMajeure: true, premium: 3 }, 80);
+    T("TRD: قیمت مؤثر — fixed/floor_ceiling/spot+premium", p1 === 90 && p2 === 125 && p3 === 83, `${p1}/${p2}/${p3}`);
   } catch (e) { T("TRD: قراردادها", false, String(e)); }
+
+  // ── GEO-003: رستِر زمین و اقلیم در تفکیک استان — پوشش کامل + نمونه‌گیری + قطعیت
+  try {
+    const s = newGame("IRN", 42);
+    const terrains = new Set(["mountain", "plain", "desert", "forest", "coast"]);
+    const zones = new Set(["tropical", "arid", "temperate", "continental", "polar"]);
+    let total = 0, bad = 0;
+    for (const iso in s.provinces) for (const p of s.provinces[iso]) {
+      total++;
+      if (!terrains.has(p.terrain) || !zones.has(p.climate)) bad++;
+    }
+    T("GEO: هر استان terrain و climate معتبر دارد", total >= 150 && bad === 0, `${total} استان، ${bad} نامعتبر`);
+    // قطعیت: seed یکسان → رستِر یکسان
+    const s2b = newGame("IRN", 42);
+    const same = JSON.stringify(s.provinces.IRN.map(p => [p.id, p.climate])) === JSON.stringify(s2b.provinces.IRN.map(p => [p.id, p.climate]));
+    T("GEO: رستِر اقلیم قطعی است (seed یکسان)", same);
+    // نمونه‌گیری — سازگار با مدل مستند (docs/geo-province-raster.md):
+    // مصر (بیابان غالب) → خشک؛ روسیه (جمعیت‌وزنی مسکو/پترزبورگ ۵۵–۶۰°) → قاره‌ای
+    const zEGY = aggregateProvinceZones(s.provinces.EGY);
+    const zRUS = aggregateProvinceZones(s.provinces.RUS);
+    T("GEO: نمونه‌گیری — مصر خشک، روسیه قاره‌ای", zEGY === "arid" && zRUS === "continental", `${zEGY}/${zRUS}`);
+    // تنوع درون‌کشوری: برزیل هم حاره‌ای هم معتدل دارد؛ همهٔ استان‌های بیابانی خشک‌اند
+    const braZones = new Set(s.provinces.BRA.map(p => p.climate));
+    T("GEO: برزیل هم اقلیم حاره‌ای هم معتدل دارد", braZones.has("tropical") && braZones.has("temperate"), [...braZones].join(","));
+    const desertsOk = Object.values(s.provinces).flat().every(p => p.terrain !== "desert" || p.climate === "arid");
+    T("GEO: هر استان بیابانی اقلیم خشک دارد", desertsOk);
+    // شمالی‌ترین استان سردترین کلاس را دارد
+    const all = Object.values(s.provinces).flat();
+    const northmost = all.reduce((a, b) => (b.lat > a.lat ? b : a));
+    T("GEO: شمالی‌ترین استان قطبی است", northmost.climate === "polar", `${northmost.id} @${northmost.lat}°`);
+    // تناقض‌سنجی: provinceZone با باند عرضی سازگار است
+    const zoneOk = [0, 10, 20, 30, 35, 50, 57, 70, -5, -20, -30, -47, -65].every(lat => {
+      const z = provinceZone(lat); const a = Math.abs(lat);
+      return (a < 23.5) === (z === "tropical") && (a >= 23.5 && a < 45) === (z === "temperate") && (a >= 45 && a < 60) === (z === "continental") && a >= 60 === (z === "polar");
+    });
+    T("GEO: باندهای عرضی provinceZone سازگارند", zoneOk);
+  } catch (e) { T("GEO: رستِر استان", false, String(e)); }
+
+  // ── RES-TK050: جایگزینی/بازیافت/بهره‌وری در پاسخ به کمیابی — پارامترهای برون‌خطی
+  try {
+    const s = newGame("JPN", 77);
+    const JPN = s.countries.JPN;
+    for (const iso in s.countries) if (!s.countries[iso].sim) s.countries[iso].sim = initSim(s.countries[iso], () => 0.5);
+    // کمیابی مصنوعی: گاز ۳× مرجع → جایگزینی و بازیافت و بهره‌وری باید بالا بروند
+    s.market.gas = 4.2 * 3; // گران‌تر از مرجع ۴٫۲
+    s.market.oil = 40;      // ارزان‌تر از گاز (صرفهٔ جایگزینی مثبت)
+    for (let m = 0; m < 24; m++) simMonthly(s, JPN);
+    const subst = JPN.sim?.substShare?.gas ?? 0;
+    const ss = JPN.sim?.secondarySupply?.ore ?? 0;
+    const eff = JPN.sim?.demandEfficiency?.gas ?? 0;
+    T("RES: کمیابی گاز → سهم جایگزینی بالا می‌رود", subst > 0.02, subst.toFixed(3));
+    T("RES: عرضهٔ ثانویهٔ بازیافتی فعال است", ss > 0.05, ss.toFixed(3));
+    T("RES: کمیابی پیوسته → بهبود بهره‌وری مصرف", eff > 0.02, eff.toFixed(3));
+    T("RES: سقف‌ها رعایت می‌شوند", subst <= SUBST_PARAMS.maxSubstShare && eff <= SUBST_PARAMS.effGainMax + 1e-9, `${subst.toFixed(2)}/${eff.toFixed(2)}`);
+    // پارامترها برون‌خطی‌اند: مقدار پیش‌فرض در بازهٔ منطقی و در کاتالوگ قابل تغییر
+    T("RES: پارامترهای SUBST_PARAMS برون‌خطی و منطقی", SUBST_PARAMS.substSpeed > 0 && SUBST_PARAMS.substSpeed < 1 && SUBST_PARAMS.maxSubstShare <= 1 && RES_CATALOG.every(x => x.priceRef > 0));
+    // بدون کمیابی: جایگزینی به صفر بازمی‌گردد
+    const s5 = newGame("JPN", 78);
+    const J2 = s5.countries.JPN;
+    for (const iso in s5.countries) if (!s5.countries[iso].sim) s5.countries[iso].sim = initSim(s5.countries[iso], () => 0.5);
+    s5.market.gas = 4.2; s5.market.oil = 80;
+    J2.sim!.substShare = { gas: 0.3 };
+    for (let m = 0; m < 30; m++) simMonthly(s5, J2);
+    T("RES: بدون کمیابی → جایگزینی به صفر میل می‌کند", (J2.sim?.substShare?.gas ?? 1) < 0.05, (J2.sim?.substShare?.gas ?? 1).toFixed(3));
+  } catch (e) { T("RES: جایگزینی/بازیافت", false, String(e)); }
 
   // ── CTR-007: بازیکن و AI قواعد یکسان — simMonthly یکسان روی دو کشور همسان
   try {

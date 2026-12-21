@@ -1,6 +1,19 @@
 // ─── دیتاست‌های v0.2 (WBS: GEO/CTR/TEC/LAW/ORG/LOG/IND/URB/SCN) ──────────
 import type { Organization, Province, CommodityKey } from "./types";
 
+// ─── GEO-003: رستِر اقلیم استان — طبقه‌بندی خالصِ عرض‌جغرافیایی ───
+// تقریب کوپن‌گونه با تقارن نیمکره‌ای (مدل دما):
+// حاره‌ای |لات| < ۲۳٫۵° (مدار رأس‌السرطان/جدی) · معتدل ۲۳٫۵–۴۵° · قاره‌ای ۴۵–۶۰° · قطبی ≥ ۶۰°
+// خشکی (مدل رطوبت) در buildProvinces از terrain استان می‌آید: بیابان → خشک.
+// ساده‌سازی آگاهانه: جریان‌های اقیانوسی (مثل گلف‌استریم) مدل نمی‌شوند؛ مستند در docs/geo-province-raster.md.
+export function provinceZone(lat: number): Province["climate"] {
+  const a = Math.abs(lat);
+  if (a >= 60) return "polar";
+  if (a >= 45) return "continental";
+  if (a >= 23.5) return "temperate";
+  return "tropical";
+}
+
 // ─── استان‌ها و شهرهای اصلی کشورهای بزرگ (GEO: لایهٔ استان/شهر) ───
 // [id, نام استان, شهر مرکزی, lon, lat, پوشش، جمعیت(م)، سهم تولید, زیرساخت, زمین‌کشاورزی, منبع]
 type ProvRow = [string, string, string, number, number, Province["terrain"], number, number, number, number, CommodityKey | ""];
@@ -185,6 +198,8 @@ export function buildProvinces(rng: () => number = Math.random): Record<string, 
     if (!PROV_ROWS[iso].length) continue;
     out[iso] = PROV_ROWS[iso].map(r => ({
       id: `${iso}-${r[0]}`, name: r[1], iso, city: r[2], lon: r[3], lat: r[4], terrain: r[5],
+      // GEO-003: رستِر اقلیم استان — دما از عرض جغرافیایی + خشکی از terrain (بیابان → خشک)
+      climate: r[5] === "desert" ? "arid" : provinceZone(r[4]),
       pop: r[6], gdpShare: r[7], infra: r[8], farmland: r[9], unrest: 0, insurgency: 0, govComp: 40 + Math.floor(rng() * 45),
       resKey: r[10] || undefined, occupiedBy: undefined,
     }));

@@ -119,7 +119,8 @@ export function newGame(playerIso: string, seed = (Date.now() % 2147483647) | 0)
     if (!countries[target]) continue;
     for (const by of SANCTION_PRESET[target]) if (countries[by] && !countries[target].sanctionedBy.includes(by)) countries[target].sanctionedBy.push(by);
   }
-  const market = { oil: 80, gas: 75, food: 100, ore: 100, tech: 120, gold: 2050 } as Record<CommodityKey, number>;
+  // قیمت‌های آغازین = مرجع‌های MKT_GOODS (منبع یگانه — ISS-MKT-FE13-2)؛ گاز بر مبنای واقع‌گرایانهٔ $/MMBtu
+  const market = { oil: 80, gas: 4.2, food: 100, ore: 100, tech: 120, gold: 2050 } as Record<CommodityKey, number>;
   const s: GameState = {
     day: 0, speed: 1, playerIso, countries, wars,
     news: [], notifications: [], chains: [], hist: [],

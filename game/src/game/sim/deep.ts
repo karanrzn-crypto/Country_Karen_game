@@ -70,7 +70,7 @@ export function deepMonthly(s: GameState, c: Country): void {
   if (!d.war) d.war = initWar2(c, rng);
   if (!d.mil) d.mil = initMil2(c, rng);
   if (!d.log) d.log = initLog(c, rng);
-  if (!d.env2) d.env2 = initEnv2(c, rng);
+  if (!d.env2) d.env2 = initEnv2(c, rng, s.provinces?.[c.iso3]); // GEO-003: تجمیع جمعیت‌وزنی رستِر استان‌ها
   if (!d.urb2) d.urb2 = initUrb2(c, rng);
 
   // ۱) دیپلماسی و سازمان‌ها (قبل از AI تا زمینهٔ تصمیم آماده باشد)

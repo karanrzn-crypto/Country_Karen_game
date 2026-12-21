@@ -17,11 +17,16 @@ export const MKT_GOODS: { key: CommodityKey; nameFa: string; unitFa: string; ref
 
 // ═══ TK002 — مکانیک هسته: عرضه/تقاضا → تسویه → OHLC ═══
 // MKT-FE03: ثبت نیت‌های عرضه/تقاضا (کشورها بر اساس مازاد/کمبود)
+// ⚠ تک‌نویسندهٔ کندل: این ماژول یگانه نویسندهٔ s.mktHist پس از شروع بازی است (ISS-MKT-FE08-1).
 export function collectIntentions(s: GameState): Intention[] {
   const out: Intention[] = [];
   for (const iso in s.countries) {
     const c = s.countries[iso];
     const sim = c.sim; if (!sim) continue;
+    // TRD-FE06 (دوطرفه): صادرات متعهد و واردات قراردادی، نیت نقدی را کم می‌کند
+    // (تعهدات ماه قبل معتبرند چون قراردادها پس از بازارِ همان ماه تسویه می‌شوند — پنجرهٔ ۱ ماهه)
+    const committed = sim.committedExports && s.monthCount - sim.committedExports.month <= 1 ? sim.committedExports.qty : undefined;
+    const contracted = sim.contractImports && s.monthCount - sim.contractImports.month <= 1 ? sim.contractImports.qty : undefined;
     for (const k of COMMODITIES) {
       const price = s.market[k];
       let surplus = 0;
@@ -30,7 +35,11 @@ export function collectIntentions(s: GameState): Intention[] {
       else if (k === "ore") surplus = (sim.ops.ore?.output ?? 0) * 8 - c.pop * 0.05;
       else if (k === "food") surplus = (sim.foodSec.selfSufficiency - 100) / 100 * c.pop * 0.5;
       else if (k === "tech") surplus = c.tec.lv.inf * 6 - 4 - c.pop * 0.012;
-      else if (k === "gold") surplus = (sim.gold.production ?? 0) * 0.02;
+      else if (k === "gold") surplus = (sim.gold.production ?? 0) * 0.02 - c.pop * 0.006 - (c.macro.fxReserves > 250 ? 0.4 : 0); // ISS-MKT-FE08-4: بانک‌های مرکزی/جواهر تقاضای طلا
+      surplus -= committed?.[k] ?? 0;         // کالای تحویل‌شدهٔ قراردادی دیگر در بازار نقد عرضه نمی‌شود
+      surplus += contracted?.[k] ?? 0;         // واردکنندهٔ قراردادی دیگر در بازار نقد نمی‌خرد
+      // RES-FE10: عرضهٔ ثانویهٔ بازیافتی کمبود را می‌پوشاند
+      surplus += (sim.secondarySupply?.[k] ?? 0) * c.pop * 0.045;
       surplus *= clamp(1 - c.sanctionedBy.length * 0.13, 0.15, 1);
       if (surplus > 0.05) out.push({ iso, good: k, side: "ask", qty: clamp(surplus, 0.05, 60), limitPrice: price * (0.9 + nextRand(s) * 0.12) });
       else if (surplus < -0.05) out.push({ iso, good: k, side: "bid", qty: clamp(-surplus, 0.05, 60), limitPrice: price * (1.02 + nextRand(s) * 0.12) });
@@ -64,14 +73,20 @@ export function clearMarket(s: GameState, good: CommodityKey, intents: Intention
 }
 
 // MKT-FE08: OHLC از معاملات اجراشده
+// نکتهٔ semantics (ISS-MKT-FE08-3): در حراش قیمت یکنواخت، همهٔ معاملات ماه با قیمت تعادلی مهر می‌خورند؛
+// بنابراین wick کندل ≡ فاصلهٔ o تا c است و جعل حرکت قیمت رخ نمی‌دهد (طراحی §۸: «never invent price movement»).
 export function mkCandle(s: GameState, good: CommodityKey, txs: Transaction[], prevCloses: number): { o: number; h: number; l: number; c: number; v: number } {
+  void s; // قطعیت تضمین‌شده در سطح فراخواننده؛ پارامتر برای ثابت نگه‌داشتن امضای عمومی حفظ شده
   const mine = txs.filter(t => t.good === good);
   const prices = mine.map(t => t.price);
   const g = MKT_GOODS.find(x => x.key === good)!;
-  const o = prevCloses || g.ref, c = prices.length ? prices[prices.length - 1] : o;
-  const h = Math.max(o, c, ...prices), l = Math.min(o, c, ...prices);
+  // ISS-MKT-FE08-2/7: «o» هم باید clamp شود و fallback فقط برای ورودی‌های نامعتبر
+  const o = isFinite(prevCloses) && prevCloses > 0 ? clamp(prevCloses, g.bounds[0], g.bounds[1]) : g.ref;
+  const c = prices.length ? clamp(prices[prices.length - 1], g.bounds[0], g.bounds[1]) : o;
+  const h = Math.max(o, c, ...prices.map(p => clamp(p, g.bounds[0], g.bounds[1])));
+  const l = Math.min(o, c, ...prices.map(p => clamp(p, g.bounds[0], g.bounds[1])));
   const v = mine.reduce((a, t) => a + t.qty, 0);
-  return { o, h: clamp(h, g.bounds[0], g.bounds[1]), l: clamp(l, g.bounds[0], g.bounds[1]), c: clamp(c, g.bounds[0], g.bounds[1]), v };
+  return { o, h: clamp(h, g.bounds[0], g.bounds[1]), l: clamp(l, g.bounds[0], g.bounds[1]), c, v: isFinite(v) && v >= 0 ? v : 0 };
 }
 
 // MKT-FE13: تجمیع کندل (ماهانه → فصلی/سالانه)
@@ -110,7 +125,7 @@ export function mktMonthlyDeep(s: GameState): void {
   // MKT-FE07: دفتر تراکنش (تبدیل به فرمت LedgerEntry)
   const ledgerTxs = txs.map(t => ({ id: t.id, day: s.day, k: t.good, price: t.price, vol: t.qty }));
   s.mktLedger = [...ledgerTxs, ...s.mktLedger].slice(0, 400);
-  // MKT-FE09: OHLC ماهانه
+  // MKT-FE09: OHLC ماهانه — این یگانه push کندلِ ماهانه است (ISS-MKT-FE08-1)
   for (const k of COMMODITIES) {
     const candle = mkCandle(s, k, txs, s.mktHist[k].length ? s.mktHist[k][s.mktHist[k].length - 1].c : MKT_GOODS.find(g => g.key === k)!.ref);
     s.mktHist[k].push(candle);
@@ -124,24 +139,48 @@ export function mktMonthlyDeep(s: GameState): void {
     const g = MKT_GOODS.find(x => x.key === k)!;
     addNewsOnce(s, "econ", `بازار جهانی: ${g.nameFa} ${shock > 0 ? "جهش" : "سقوط"} ${Math.abs(shock * 100).toFixed(0)}٪ی — ${shock > 0 ? "تقاضای هراس‌آلود" : "عرضهٔ مازاد"}.`);
   }
+  // MKT-FE17 (ISS-MKT-FE13-1): دستکاری/ناهنجاری پیامد واقعی دارد — اصلاح قیمت + رویداد نظارتی
+  const integ = marketIntegrity(s);
+  if (integ.manipulationDetected || integ.anomalyScore >= 36) {
+    const broken = integ.invariants.filter(i => !i.ok);
+    for (const g of MKT_GOODS) s.market[g.key] = clamp(s.market[g.key], g.bounds[0], g.bounds[1]); // بازگرداندن قیمت‌های خارج از کران
+    addNewsOnce(s, "econ", `⚠ نهاد ناظر بازار جهانی: ناهنجاری جدی در ${broken.slice(0, 2).map(b => b.name).join(" و ")} تشخیص داده شد؛ قیمت‌ها اصلاح و معاملات مشکوک محدود شد (امتیاز ناهنجاری ${integ.anomalyScore.toFixed(0)}/۱۰۰).`);
+  }
 }
 
 // MKT-FE17: نامتغیرهای یکپارچگی و ضد-باسته (anti-exploit)
+// کالیبراسیون آستانه‌ها (ISS-MKT-FE13-7): بیشینهٔ حرکت قانونی ماهانه ≈ ±۱۷٪ (فرمول imb×0.045×1.3)
+// + شوک FE18 تا ±۱۸٪ → تلورانس ۳ جهش/۲۴ ماه برای نویز؛ آستانهٔ دستکاری ۴ نقض = هم‌ارز ۴ خانوادهٔ مستقل.
 export function marketIntegrity(s: GameState): { invariants: { name: string; ok: boolean; detail?: string }[]; anomalyScore: number; manipulationDetected: boolean } {
   const inv: { name: string; ok: boolean; detail?: string }[] = [];
   for (const g of MKT_GOODS) {
     const p = s.market[g.key];
-    inv.push({ name: `قیمت ${g.nameFa} در کران‌ها`, ok: p >= g.bounds[0] && p <= g.bounds[1], detail: p.toFixed(2) });
+    inv.push({ name: `قیمت ${g.nameFa} در کران‌ها`, ok: isFinite(p) && p >= g.bounds[0] && p <= g.bounds[1], detail: isFinite(p) ? p.toFixed(2) : "NaN" });
     const hist = s.mktHist[g.key];
     let jumps = 0;
     const recent = hist.slice(-24);
     for (let i = 1; i < recent.length; i++) {
       const prev = recent[i - 1].c, cur = recent[i].c;
-      if (Math.abs(cur - prev) / Math.max(0.01, prev) > 0.35) jumps++;
+      if (!isFinite(cur) || !isFinite(prev) || prev <= 0) { jumps++; continue; } // ISS-MKT-FE13-3: NaN = نقض، نه پاس بی‌صدا
+      if (Math.abs(cur - prev) / prev > 0.35) jumps++;
     }
     inv.push({ name: `جهش‌های غیرعادی ${g.nameFa} (<۳۵٪)`, ok: jumps <= 3, detail: jumps + " مورد" });
-    const vOk = hist.slice(-6).every(c => isFinite(c.v) && c.v >= 0);
-    inv.push({ name: `حجم ${g.nameFa} عددی معتبر`, ok: vOk });
+    // اعتبار عددی کل OHLC (نه فقط v) — ISS-MKT-FE13-3
+    const last6 = hist.slice(-6);
+    const vOk = last6.every(c => isFinite(c.v) && c.v >= 0 && isFinite(c.o) && isFinite(c.h) && isFinite(c.l) && isFinite(c.c) && c.h >= Math.min(c.o, c.c) - 1e-9 && c.l <= Math.max(c.o, c.c) + 1e-9);
+    inv.push({ name: `OHLCV ${g.nameFa} عددی معتبر و سازگار`, ok: vOk });
+    // ISS-MKT-FE13-4-الف: بازار خاموش — ۳ کندل آخر همگی حجم صفر
+    if (recent.length >= 3) inv.push({ name: `بازار ${g.nameFa} خاموش نیست (حجم > ۰)`, ok: !recent.slice(-3).every(c => c.v <= 0.001), detail: "۳ کندل آخر v=0" });
+    // ISS-MKT-FE13-4-ب: قیمت گیرکرده — ۳ close یکسان پشت‌سرهم
+    if (recent.length >= 3) {
+      const [a, b, d] = recent.slice(-3).map(c => c.c);
+      inv.push({ name: `قیمت ${g.nameFa} تخت نمانده`, ok: !(a === b && b === d && a > 0), detail: "۳ close یکسان" });
+    }
+    // ISS-MKT-FE13-4-هـ: کندل آخر با قیمت جاری هم‌خوان (ضد fake-chart-data در runtime)
+    const lastC = hist[hist.length - 1];
+    if (lastC && isFinite(lastC.c) && lastC.c > 0 && isFinite(p) && p > 0) {
+      inv.push({ name: `close کندل آخر ${g.nameFa} ≈ قیمت جاری`, ok: Math.abs(lastC.c - p) / lastC.c <= 0.25, detail: `${lastC.c.toFixed(1)} vs ${p.toFixed(1)}` });
+    }
   }
   const anomaly = inv.filter(i => !i.ok).length;
   return { invariants: inv, anomalyScore: clamp(anomaly * 12, 0, 100), manipulationDetected: anomaly >= 4 };

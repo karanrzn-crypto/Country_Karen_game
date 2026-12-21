@@ -287,6 +287,8 @@ export interface ContractState {
   delivered: number; paid: number;
   status: "draft" | "active" | "suspended" | "defaulted" | "completed" | "renegotiating";
   breachCount: number; goodwill: number; // ۰..۱۰۰
+  endedAtMonth?: number; // ماه مطلقِ بازی هنگام تکمیل/نکول (برای پاک‌سازی درست — ISS-TRD-FE06-3)
+  lastSettle?: { grossB: number; netB: number; fxCostB: number; qty: number; price: number }; // ردیف آخرین تسویه (شاهد حسابرسی)
 }
 export interface PaymentSettlement { grossB: number; netB: number; fxCostB: number; defaultB: number; swapUsed: boolean; }
 export interface TradeAnalytics { partnerShares: Record<string, number>; hhi: number; coverageRatio: number; termsOfTrade: number; negotiationWins: number; }
@@ -305,6 +307,13 @@ export interface SimState {
   stockpiles: Record<string, StockpilePolicy>;
   water: WaterState; energy: EnergyMix; gold: GoldState;
   recycling: number;            // ٪ میانگین بازیافت فلزات
+  // RES-FE10: جایگزینی/بازیافت/بهره‌وری در پاسخ به کمیابی (TK050)
+  substShare?: Partial<Record<string, number>>;        // سهم جایگزینی ورودی هر منبع (۰..۱)
+  secondarySupply?: Partial<Record<string, number>>;   // عرضهٔ ثانویهٔ بازیافتی هر منبع (۰..۱ مصرف)
+  demandEfficiency?: Partial<Record<string, number>>;  // بهبود بهره‌وری مصرف انباشته (۰..۱)
+  // TRD-FE06: اتصال دوطرفهٔ قرارداد↔بازار (ISS-TRD-FE06-1)
+  committedExports?: { month: number; qty: Partial<Record<string, number>> };  // صادرات متعهد‌شدهٔ ماه جاری
+  contractImports?: { month: number; qty: Partial<Record<string, number>> };   // واردات قراردادی ماه جاری
   // AGR
   land: LandState; crops: CropState[]; livestock: LivestockState; fisheries: FisheriesState;
   forestry: ForestryState; storage: StorageState; distribution: DistributionState;
