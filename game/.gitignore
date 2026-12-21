@@ -43,3 +43,4 @@ dev.log
 build.log
 dev.log
 *.tsbuildinfo
+dev.log
