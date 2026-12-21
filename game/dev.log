@@ -5,17 +5,23 @@
 ▲ Next.js 16.5.3 (Turbopack)
 - Local:         http://localhost:3000
 - Network:       http://0.0.0.0:3000
-✓ Ready in 231ms
-✓ Running next.config.ts took 33ms
+✓ Ready in 247ms
+✓ Running next.config.ts took 37ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
 - Cache Components enabled
 - Partial Prefetching enabled
 
- GET / 200 in 272ms (next.js: 111ms, application-code: 161ms)
- GET / 200 in 33ms (next.js: 1.3ms, application-code: 31ms)
- GET / 200 in 36ms (next.js: 1.1ms, application-code: 35ms)
- GET / 200 in 33ms (next.js: 1.2ms, application-code: 32ms)
+ GET / 200 in 280ms (next.js: 112ms, application-code: 168ms)
+ GET / 200 in 40ms (next.js: 1.3ms, application-code: 38ms)
 Route / is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev
- GET / 200 in 37ms (next.js: 1.6ms, application-code: 36ms)
+ GET / 200 in 39ms (next.js: 1.3ms, application-code: 38ms)
+ GET / 200 in 34ms (next.js: 1.5ms, application-code: 32ms)
+ GET / 200 in 109ms (next.js: 3ms, application-code: 107ms)
+ GET / 200 in 68ms (next.js: 0.8ms, application-code: 67ms)
 ⚠ Blocked cross-origin request to Next.js dev resource /__nextjs_font/geist-latin.woff2 from "preview-chat-1751345e-7953-4cff-8c75-4546827ddfc2.space-z.ai".
 Cross-origin access to Next.js dev resources is blocked by default for safety.
 
@@ -27,128 +33,23 @@ module.exports = {
 }
 
 Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
- GET / 200 in 39ms (next.js: 1.5ms, application-code: 37ms)
- GET / 200 in 36ms (next.js: 1.5ms, application-code: 35ms)
- GET / 200 in 36ms (next.js: 1.0ms, application-code: 35ms)
- GET / 200 in 36ms (next.js: 1.5ms, application-code: 35ms)
- GET / 200 in 34ms (next.js: 1.1ms, application-code: 33ms)
- GET / 200 in 47ms (next.js: 1.0ms, application-code: 46ms)
- GET / 200 in 32ms (next.js: 1.1ms, application-code: 31ms)
- GET / 200 in 32ms (next.js: 1.7ms, application-code: 30ms)
- GET / 200 in 30ms (next.js: 0.9ms, application-code: 29ms)
- GET / 200 in 37ms (next.js: 0.8ms, application-code: 36ms)
- GET / 200 in 58ms (next.js: 0.8ms, application-code: 58ms)
- GET / 200 in 29ms (next.js: 0.7ms, application-code: 29ms)
- GET / 200 in 56ms (next.js: 0.9ms, application-code: 55ms)
-✓ Compiled in 378ms
-✓ Compiled in 51ms
-✓ Compiled in 37ms
-✓ Compiled in 62ms
-✓ Compiled in 193ms
-✓ Compiled in 286ms
-✓ Compiled in 27ms
- GET / 200 in 85ms (next.js: 20ms, application-code: 65ms)
- GET / 200 in 20ms (next.js: 1.9ms, application-code: 19ms)
-✓ Compiled in 32ms
-⨯ The directory at "/home/z/my-project/game/.next/dev" was deleted.
-
-Deleting this directory removes caches and will cause slower performance.
-
-Deleting this directory while Next.js is running can lead to undefined behavior. Restarting the server to recover...
-▲ Next.js 16.5.3 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://0.0.0.0:3000
-✓ Ready in 393ms
-✓ Running next.config.ts took 55ms
-Attention: Next.js now collects completely anonymous telemetry regarding usage.
-This information is used to shape Next.js' roadmap and prioritize features.
-You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-https://nextjs.org/telemetry
-
-- Cache Components enabled
-- Partial Prefetching enabled
-
-○ Compiling / ...
- GET / 200 in 566ms (next.js: 294ms, application-code: 271ms)
- GET / 200 in 118ms (next.js: 1.2ms, application-code: 117ms)
-⨯ The directory at "/home/z/my-project/game/.next/dev" was deleted.
-
-Deleting this directory removes caches and will cause slower performance.
-
-Deleting this directory while Next.js is running can lead to undefined behavior. Restarting the server to recover...
-▲ Next.js 16.5.3 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://0.0.0.0:3000
-✓ Ready in 342ms
-✓ Running next.config.ts took 29ms
-Attention: Next.js now collects completely anonymous telemetry regarding usage.
-This information is used to shape Next.js' roadmap and prioritize features.
-You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-https://nextjs.org/telemetry
-
-- Cache Components enabled
-- Partial Prefetching enabled
-
-○ Compiling / ...
- GET / 200 in 538ms (next.js: 209ms, application-code: 329ms)
- GET / 200 in 244ms (next.js: 2ms, application-code: 241ms)
-⨯ The directory at "/home/z/my-project/game/.next/dev" was deleted.
-
-Deleting this directory removes caches and will cause slower performance.
-
-Deleting this directory while Next.js is running can lead to undefined behavior. Restarting the server to recover...
-▲ Next.js 16.5.3 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://0.0.0.0:3000
-✓ Ready in 321ms
-✓ Running next.config.ts took 28ms
-Attention: Next.js now collects completely anonymous telemetry regarding usage.
-This information is used to shape Next.js' roadmap and prioritize features.
-You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-https://nextjs.org/telemetry
-
-- Cache Components enabled
-- Partial Prefetching enabled
-
-○ Compiling / ...
- GET / 200 in 744ms (next.js: 200ms, application-code: 544ms)
- GET / 200 in 121ms (next.js: 1.2ms, application-code: 119ms)
-⨯ The directory at "/home/z/my-project/game/.next/dev" was deleted.
-
-Deleting this directory removes caches and will cause slower performance.
-
-Deleting this directory while Next.js is running can lead to undefined behavior. Restarting the server to recover...
-▲ Next.js 16.5.3 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://0.0.0.0:3000
-✓ Ready in 343ms
-✓ Running next.config.ts took 56ms
-Attention: Next.js now collects completely anonymous telemetry regarding usage.
-This information is used to shape Next.js' roadmap and prioritize features.
-You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-https://nextjs.org/telemetry
-
-- Cache Components enabled
-- Partial Prefetching enabled
-
-○ Compiling / ...
- GET / 200 in 598ms (next.js: 302ms, application-code: 295ms)
- GET / 200 in 152ms (next.js: 1.3ms, application-code: 150ms)
- GET / 200 in 42ms (next.js: 1.3ms, application-code: 41ms)
- GET / 200 in 39ms (next.js: 1.7ms, application-code: 38ms)
- GET / 200 in 35ms (next.js: 1.4ms, application-code: 34ms)
- GET / 200 in 37ms (next.js: 2ms, application-code: 34ms)
-Route / is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev
- GET / 200 in 66ms (next.js: 1.1ms, application-code: 64ms)
- GET / 200 in 30ms (next.js: 0.8ms, application-code: 29ms)
-⚠ Blocked cross-origin request to Next.js dev resource /__nextjs_font/geist-latin.woff2 from "preview-chat-1751345e-7953-4cff-8c75-4546827ddfc2.space-z.ai".
-Cross-origin access to Next.js dev resources is blocked by default for safety.
-
-To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
-
-// next.config.js
-module.exports = {
-  allowedDevOrigins: ['preview-chat-1751345e-7953-4cff-8c75-4546827ddfc2.space-z.ai'],
-}
-
-Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+✓ Compiled in 622ms
+ GET / 200 in 68ms (next.js: 35ms, application-code: 32ms)
+ GET / 200 in 19ms (next.js: 1.6ms, application-code: 17ms)
+✓ Compiled in 252ms
+ GET / 200 in 28ms (next.js: 7ms, application-code: 21ms)
+ GET / 200 in 22ms (next.js: 1.7ms, application-code: 20ms)
+✓ Compiled in 31ms
+✓ Compiled in 29ms
+✓ Compiled in 154ms
+✓ Compiled in 13ms
+ GET / 200 in 33ms (next.js: 4ms, application-code: 29ms)
+✓ Compiled in 72ms
+ GET / 200 in 28ms (next.js: 2ms, application-code: 26ms)
+ GET / 200 in 18ms (next.js: 1.4ms, application-code: 16ms)
+ GET / 200 in 21ms (next.js: 1.4ms, application-code: 20ms)
+ GET / 200 in 75ms (next.js: 1.0ms, application-code: 74ms)
+ GET / 200 in 37ms (next.js: 0.9ms, application-code: 36ms)
+ GET / 200 in 38ms (next.js: 1.8ms, application-code: 36ms)
+ GET / 200 in 39ms (next.js: 0.9ms, application-code: 38ms)
+ GET / 200 in 52ms (next.js: 0.7ms, application-code: 52ms)

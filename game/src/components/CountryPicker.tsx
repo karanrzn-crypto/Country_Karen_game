@@ -6,6 +6,7 @@ import { GOV_FA, REGION_FA, RES_FA } from "@/game/types";
 import type { GovType } from "@/game/types";
 import { difficulty } from "@/game/engine";
 import { fa, faNum } from "@/game/jalali";
+import StartupSelfTest from "./StartupSelfTest";
 
 const flag = (iso2: string) =>
   iso2.length === 2 ? String.fromCodePoint(...[...iso2.toUpperCase()].map(c => 0x1f1e6 + c.charCodeAt(0) - 65)) : "🏳";
@@ -51,6 +52,9 @@ export default function CountryPicker({ onStart, hasSave, onContinue }: {
         <p className="mt-1 text-[11px] text-slate-500">سال آغاز: ۲۰۲۵ | شما ارادهٔ راهبردی ملت هستید؛ از کودتا تا انتخابات، از بحران تا اتحاد.</p>
         <p className="mt-2 animate-pulse rounded-lg bg-emerald-900/50 px-3 py-1.5 text-xs font-bold text-emerald-300">▶ برای شروع، فقط یک بار روی کشور دلخواه کلیک کنید — بازی بلافاصله آغاز می‌شود</p>
       </div>
+
+      {/* BUG-REP-04: خودآزمایی زندهٔ موتور هنگام شروع */}
+      <StartupSelfTest />
 
       {hasSave && (
         <button onClick={onContinue}

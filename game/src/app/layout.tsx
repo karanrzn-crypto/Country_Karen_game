@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import "./globals.css";
+import ErrorReporter from "@/components/ErrorReporter";
 
 const vazir = Vazirmatn({
   variable: "--font-vazir",
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fa" dir="rtl" className={`${vazir.variable} h-full antialiased`}>
       <body className="min-h-full bg-[#0a1120] font-sans" style={{ fontFamily: "var(--font-vazir), Tahoma, sans-serif" }}>
         {children}
+        <ErrorReporter />
       </body>
     </html>
   );
