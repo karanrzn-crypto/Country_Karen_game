@@ -10,3 +10,6 @@ skills/
 upload/
 download/
 pages-deploy
+src/
+public/
+tsconfig.json
