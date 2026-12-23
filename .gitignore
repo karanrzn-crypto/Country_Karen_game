@@ -10,6 +10,7 @@ skills/
 upload/
 download/
 pages-deploy
-src/
-public/
+# فقط نسخهٔ کهنهٔ سطح ریشه (از ادغام) نادیده گرفته شود — نه game/src و game/public
+/src/
+/public/
 tsconfig.json
