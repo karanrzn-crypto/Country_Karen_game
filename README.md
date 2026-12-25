@@ -39,8 +39,22 @@ Built strictly according to the WBS roadmap (`docs/plan/Game_Roadmap_latest.xlsx
   Remaining (2): WBS-038031/038032 — their verification requires the
   reference machine (Iris Xe class); run `npm install && npm run gates:all`
   on the target laptop to finish them and finalise the ADR-0007 gate table.
-  Real progress: 787 / 2,705 tasks = 29.1%.
-  Workbook: `docs/plan/Game_Roadmap_latest.xlsx` (v1.3, CHG-010).
+- **P03 — Engineering infrastructure & tooling: 15/36 counted (2026-12-26).**
+  Waves A-E (2026-12-25): coding standards, docs system + link checker,
+  licence audit process, diagnostics policy, issue conventions, design-review
+  process, pnpm monorepo scaffold (7 ADR-0002 members), strict TS + ESLint
+  determinism rules, 27 boundary rules, 4-stage verify script, perf-smoke,
+  audit gate, NOTICE generator (205 entries).
+  Wave F (2026-12-26): **CI is live and green on GitHub Actions** — ci
+  (lint+type-check+boundary / unit), perf-smoke (x3 + variance gate),
+  security (audit gate + nightly + NOTICE reproducibility); red-path proven
+  on the live runner (run 51821130385); engineering-baseline clean-clone
+  test PASS (`docs/release/baseline-test.md`). Perf estimator upgraded to
+  median-of-5 + warm-up (PERF-SMOKE-v2) after a real jitter failure.
+  Remaining in P03: TST test-utils suite (WBS-006021…006039, 19 tasks —
+  unlocks WBS-001048/001057), plus WBS-006030…006039 tooling.
+  Real progress: 802 / 2,705 tasks = 29.6%.
+  Workbook: `docs/plan/Game_Roadmap_latest.xlsx` (v1.4, CHG-013).
 
 ## Layout
 - `docs/spec/` — system specifications (one `<SYS>.md` per system + `_template.md`)
