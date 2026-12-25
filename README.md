@@ -8,9 +8,18 @@ Built strictly according to the WBS roadmap (`docs/plan/Game_Roadmap_latest.xlsx
 - **P01 — Design completion & spec freeze: COMPLETE (741/741 tasks, 2026-12-25).**
   All 40 system specs + the docs/release set are written, independently reviewed
   (RV-1…RV-10) and frozen; gate WBS-001023 recorded with the user's explicit
-  approval. Real progress: 741 / 2,705 tasks = 27.4%.
-- **Next: P02 — Architecture, tech selection & feasibility spikes** (48 tasks,
-  55 ready to start). Workbook: `docs/plan/Game_Roadmap_latest.xlsx` (v1.1).
+  approval.
+- **P02 — Architecture, tech selection & feasibility spikes: IN PROGRESS
+  (27/48 tasks, 2026-12-25).** Done: tech criteria, 10 ADRs (0001-0006,
+  0008-0011), architecture map, benchmark harness (self-test 10/10) and 8
+  headless spikes with real measurements — SoA 1.745 ms, worker messaging
+  0.254/0.060 ms (SharedArrayBuffer NOT required), determinism 100/100 +
+  libm divergence 2.17e-16, scheduler 1,343 days/s, save 2.36 s / load 1.00 s
+  (GO, deflate-6), UIX messaging p95 0.275 ms, trace 0.35 µs/event.
+  Remaining: GPU render gates (MapLibre/PixiJS 60 FPS) — need the reference
+  machine; then ADR-0007/0012, review gate WBS-001040/041.
+  Real progress: 768 / 2,705 tasks = 28.4%.
+  Workbook: `docs/plan/Game_Roadmap_latest.xlsx` (v1.1, CHG-008).
 
 ## Layout
 - `docs/spec/` — system specifications (one `<SYS>.md` per system + `_template.md`)
