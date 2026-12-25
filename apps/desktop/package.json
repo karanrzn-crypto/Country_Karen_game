@@ -1,0 +1,15 @@
+{
+  "name": "@farmandeh/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Electron shell: main process, renderer host, simulation Worker bootstrap, native menu, save-file gateway (ADR-0002; owner UIX). Empty shell scaffolded by WBS-001056; no game logic, no external dependencies (boundary per task).",
+  "dependencies": {
+    "@farmandeh/contracts": "workspace:*",
+    "@farmandeh/sim-core": "workspace:*",
+    "@farmandeh/render-map": "workspace:*",
+    "@farmandeh/ui": "workspace:*",
+    "@farmandeh/data-scenario": "workspace:*",
+    "@farmandeh/perf": "workspace:*"
+  }
+}

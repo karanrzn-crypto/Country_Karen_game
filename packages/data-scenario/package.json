@@ -1,0 +1,10 @@
+{
+  "name": "@farmandeh/data-scenario",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scenario data pipeline: source registry (AUTO-044), topology validation, loadable data package (ADR-0002; owner SCN). Empty shell scaffolded by WBS-001056; no game logic, no external dependencies (boundary per task).",
+  "dependencies": {
+    "@farmandeh/contracts": "workspace:*"
+  }
+}

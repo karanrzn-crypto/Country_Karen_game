@@ -1,0 +1,7 @@
+{
+  "name": "@farmandeh/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Versioned contracts: Worker message envelope, BattleOutcome (DEF-001), save chunk schemas, view-model types (ADR-0002; owner FND). Empty shell scaffolded by WBS-001056; no game logic, no external dependencies (boundary per task)."
+}

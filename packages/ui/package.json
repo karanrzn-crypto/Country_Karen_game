@@ -1,0 +1,11 @@
+{
+  "name": "@farmandeh/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "React/Zustand shell: panels, charts, read-only view-model binding (ADR-0002; owner UIX). Empty shell scaffolded by WBS-001056; no game logic, no external dependencies (boundary per task).",
+  "dependencies": {
+    "@farmandeh/contracts": "workspace:*",
+    "@farmandeh/render-map": "workspace:*"
+  }
+}

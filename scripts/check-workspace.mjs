@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+/**
+ * scripts/check-workspace.mjs — structural test for the pnpm monorepo
+ * scaffold (WBS-001056 acceptance):
+ *   1. pnpm-workspace.yaml lists EXACTLY the 7 packages of ADR-0002;
+ *   2. every member has package.json and a tsconfig.json extending the base;
+ *   3. member-to-member dependencies are workspace:* links and match the
+ *      ADR-0002 allowed-direction matrix (zero forbidden edges, zero cycles);
+ *   4. root dependencies are within the pinned stack set (ADR-0001 tools +
+ *      the P02 spike libraries recorded by WBS-038038); member shells carry
+ *      no external dependencies at all;
+ *   5. every version everywhere is exact — no ^ ~ > < ranges (CS-12).
+ * Exit 0 = structure OK; 1 = violations; 2 = usage error.
+ */
+import { readFileSync, existsSync } from "node:fs";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+
+// ---- 1. workspace file ------------------------------------------------
+const ws = readFileSync(ROOT + "pnpm-workspace.yaml", "utf8");
+const members = [...ws.matchAll(/^\s+-\s+((?:apps|packages)\/[a-z-]+(?:\/[a-z-]+)*)\s*$/gm)].map((m) => m[1]);
+const EXPECTED = [
+  "apps/desktop", "packages/contracts", "packages/sim-core", "packages/render-map",
+  "packages/ui", "packages/data-scenario", "packages/tools/perf",
+];
+const errors = [];
+if (members.length !== 7) errors.push(`workspace lists ${members.length} packages, expected exactly 7`);
+for (const m of EXPECTED) if (!members.includes(m)) errors.push(`workspace missing member ${m}`);
+for (const m of members) if (!EXPECTED.includes(m)) errors.push(`workspace has unexpected member ${m}`);
+
+// ---- 2. shells --------------------------------------------------------
+for (const m of members) {
+  if (!existsSync(ROOT + m + "/package.json")) errors.push(`${m}: no package.json`);
+  if (!existsSync(ROOT + m + "/tsconfig.json")) errors.push(`${m}: no tsconfig.json`);
+  else {
+    const ts = JSON.parse(readFileSync(ROOT + m + "/tsconfig.json", "utf8"));
+    if (!/tsconfig\.base\.json$/.test(ts.extends ?? "")) errors.push(`${m}: tsconfig does not extend the base`);
+  }
+}
+
+// ---- 3. dependency directions (ADR-0002 matrix) -----------------------
+const ALLOWED = {
+  "@farmandeh/contracts": [],
+  "@farmandeh/sim-core": ["@farmandeh/contracts"],
+  "@farmandeh/render-map": ["@farmandeh/contracts"],
+  "@farmandeh/ui": ["@farmandeh/contracts", "@farmandeh/render-map"],
+  "@farmandeh/data-scenario": ["@farmandeh/contracts"],
+  "@farmandeh/perf": ["@farmandeh/contracts", "@farmandeh/sim-core", "@farmandeh/render-map", "@farmandeh/ui"],
+  "@farmandeh/desktop": ["@farmandeh/contracts", "@farmandeh/sim-core", "@farmandeh/render-map", "@farmandeh/ui", "@farmandeh/data-scenario", "@farmandeh/perf"],
+};
+const RANGE = /[\^~><]| \*$/;
+
+for (const m of members) {
+  const pkg = JSON.parse(readFileSync(ROOT + m + "/package.json", "utf8"));
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  for (const [name, ver] of Object.entries(deps)) {
+    if (ver !== "workspace:*") {
+      errors.push(`${m}: non-workspace dependency ${name}@${ver} (empty shells carry no external deps)`);
+      continue;
+    }
+    if (!(ALLOWED[pkg.name] ?? []).includes(name)) {
+      errors.push(`${m}: forbidden dependency edge ${pkg.name} -> ${name} (ADR-0002 matrix)`);
+    }
+  }
+}
+
+// ---- 4+5. root deps within pinned stack, exact versions ---------------
+const root = JSON.parse(readFileSync(ROOT + "package.json", "utf8"));
+const PINNED_RUNTIME = new Set(["earcut", "lightweight-charts", "maplibre-gl", "pixi.js", "react", "react-dom", "uplot", "zustand"]); // WBS-038038 decision set
+const PINNED_TOOLS = new Set(["@eslint/js", "dependency-cruiser", "esbuild", "eslint", "typescript"]); // ADR-0001 tool baseline (exact pins)
+for (const [name, ver] of Object.entries({ ...root.dependencies, ...root.devDependencies })) {
+  if (RANGE.test(ver)) errors.push(`root: floating version range ${name}@${ver} (CS-12)`);
+  if (!PINNED_RUNTIME.has(name) && !PINNED_TOOLS.has(name)) {
+    errors.push(`root: dependency ${name} outside the pinned stack lists (ADR-0001 / WBS-038038)`);
+  }
+}
+
+// ---- report -----------------------------------------------------------
+console.log(`workspace check: ${members.length} members, ${Object.keys(ALLOWED).length} in matrix`);
+if (errors.length) {
+  console.error(`WORKSPACE VIOLATIONS: ${errors.length}`);
+  for (const e of errors) console.error("  - " + e);
+  process.exit(1);
+}
+console.log("workspace check: structure OK — PASS (7 members, matrix-clean, deps within pinned stack, exact versions only)");

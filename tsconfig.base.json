@@ -1,0 +1,15 @@
+{
+  "_comment": "Base TypeScript config for all workspace packages (WBS-001056 scaffold). Strict-mode flags (strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes) are switched on by WBS-001044 with its lint/type-check fixtures.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "types": [],
+    "noEmit": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true
+  }
+}

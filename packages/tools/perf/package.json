@@ -1,0 +1,13 @@
+{
+  "name": "@farmandeh/perf",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Benchmark harness (PRF#harness-spike) and P02 spikes (ADR-0002; owner PRF; devDependency of root only, not shipped). Empty shell scaffolded by WBS-001056; no game logic, no external dependencies (boundary per task).",
+  "dependencies": {
+    "@farmandeh/contracts": "workspace:*",
+    "@farmandeh/render-map": "workspace:*",
+    "@farmandeh/sim-core": "workspace:*",
+    "@farmandeh/ui": "workspace:*"
+  }
+}

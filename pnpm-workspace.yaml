@@ -1,0 +1,21 @@
+# pnpm workspace — scaffold WBS-001056, layout per ADR-0002 (6 packages + 1 app).
+# Exactly these 7 members at scaffold time; later phases add their own
+# (e.g. packages/test-utils in P03/TST WBS-006021) by editing this list.
+packages:
+  - apps/desktop
+  - packages/contracts
+  - packages/sim-core
+  - packages/render-map
+  - packages/ui
+  - packages/data-scenario
+  - packages/tools/perf
+
+# pnpm 12 settings home (https://pnpm.io/settings). Only esbuild is allowed to
+# run install scripts: its postinstall links the pinned platform binary
+# (@esbuild/linux-x64 etc., itself an exact-pinned optional dependency).
+allowBuilds:
+  esbuild: true
+
+permissions:
+  pixi.js:
+    skills: false

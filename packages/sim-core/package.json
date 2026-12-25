@@ -1,0 +1,10 @@
+{
+  "name": "@farmandeh/sim-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulation engine: scheduler DAG (AUTO-052), SoA stores, domain systems, deterministic PRNG and state hash (ADR-0002; owner KRN). Empty shell scaffolded by WBS-001056; no game logic, no external dependencies (boundary per task).",
+  "dependencies": {
+    "@farmandeh/contracts": "workspace:*"
+  }
+}

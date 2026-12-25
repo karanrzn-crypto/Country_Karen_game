@@ -1,0 +1,10 @@
+{
+  "name": "@farmandeh/render-map",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RenderMap interface + MapLibre implementation + PixiJS fallback (AUTO-053) + display CRS conversion (ADR-0002; owner GEO). Empty shell scaffolded by WBS-001056; no game logic, no external dependencies (boundary per task).",
+  "dependencies": {
+    "@farmandeh/contracts": "workspace:*"
+  }
+}
