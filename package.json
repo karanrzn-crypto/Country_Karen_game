@@ -7,11 +7,12 @@
   "scripts": {
     "gates:charts": "node packages/ui/spikes/charts/run-all.ts",
     "gates:maplibre": "node packages/render-map/spikes/maplibre/world-gates.ts",
+    "gates:maplibre-uix": "node packages/render-map/spikes/maplibre/uix-gates.ts",
     "gates:pixijs": "node packages/render-map/spikes/pixijs/world-gates.ts",
     "gates:city": "node packages/render-map/spikes/city-zoom/city-gates.ts",
     "gates:symbols": "node packages/tools/perf/spikes/map-symbols/symbols-bench.ts",
     "gates:shell": "node packages/ui/spikes/shell/shell-spike.ts",
-    "gates:all": "npm run gates:charts && npm run gates:maplibre && npm run gates:pixijs && npm run gates:city && npm run gates:symbols && npm run gates:shell"
+    "gates:all": "bash scripts/run-p02-gates.sh"
   },
   "dependencies": {
     "earcut": "3.2.4",

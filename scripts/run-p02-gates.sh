@@ -1,7 +1,12 @@
 #!/bin/bash
 # scripts/run-p02-gates.sh — run the full P02 browser-gate suite sequentially
 # (exclusive CPU per benchmark: no parallel browser runs, per PRF#hardware
-# "no background load" rule). Logs to artifacts/gate-suite.log.
+# "no background load" rule). Logs to /tmp/p02-gates/gate-suite.log and
+# copies the log to packages/tools/perf/artifacts/gate-suite.log.
+#
+# A gate exiting 1 (a recorded FAIL verdict) does NOT stop the suite: every
+# spike must rewrite its artifact in the same reference run. Only a crash
+# (exit 2) is reported per-gate; the suite itself always runs to completion.
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p /tmp/p02-gates
@@ -18,11 +23,14 @@ run() {
   fi
 }
 
-run "symbols-stub (WBS-005011)"  node packages/tools/perf/spikes/map-symbols/symbols-bench.ts
 run "charts (WBS-038034/035)"    node packages/ui/spikes/charts/run-all.ts
 run "city-zoom (WBS-008046)"     node packages/render-map/spikes/city-zoom/city-gates.ts
 run "pixijs-world (WBS-008045)"  node packages/render-map/spikes/pixijs/world-gates.ts
 run "maplibre-world (WBS-008009)" node packages/render-map/spikes/maplibre/world-gates.ts
+run "maplibre-uix (WBS-038031/038032)" node packages/render-map/spikes/maplibre/uix-gates.ts
+run "symbols-stub (WBS-005011)"  node packages/tools/perf/spikes/map-symbols/symbols-bench.ts
 run "shell (WBS-038030)"         node packages/ui/spikes/shell/shell-spike.ts
 
-echo "=== [$(date +%H:%M:%S)] SUITE COMPLETE ===" | tee -a "$LOG"
+mkdir -p packages/tools/perf/artifacts
+cp "$LOG" packages/tools/perf/artifacts/gate-suite.log
+echo "=== [$(date +%H:%M:%S)] SUITE COMPLETE (log: packages/tools/perf/artifacts/gate-suite.log) ===" | tee -a "$LOG"
