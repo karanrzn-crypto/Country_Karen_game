@@ -1,0 +1,101 @@
+{
+  "benchmarkId": "SAV-SPIKE",
+  "seed": {
+    "hex": "0xb6",
+    "scenarioId": "SAV-SPIKE-v1"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class — budgets indicative)",
+    "platform": "linux x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "n/a",
+    "buildId": "a0defef",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "sav-spike/0.1.0"
+  },
+  "protocol": {
+    "provinces": 4500,
+    "countryCount": 200,
+    "historyCandles": 483600,
+    "chunkCount": 182,
+    "worldBytes": 21795200,
+    "runs": 3,
+    "budgets": {
+      "saveSeconds": 10,
+      "loadSeconds": 15,
+      "fileCapMB": 250
+    },
+    "compression": {
+      "chosen": "deflate-6 (zlib)",
+      "ratioOnProbe": 0.41,
+      "level1Ratio": 0.425
+    }
+  },
+  "runStatistics": {
+    "saveSeconds": {
+      "warmups": 0,
+      "runs": 3,
+      "unit": "s",
+      "median": 2.36,
+      "p95": 2.390393616,
+      "min": 2.322894344,
+      "max": 2.390393616
+    },
+    "loadSeconds": {
+      "warmups": 0,
+      "runs": 3,
+      "unit": "s",
+      "median": 1.004,
+      "p95": 1.031374424,
+      "min": 0.994207001,
+      "max": 1.031374424
+    },
+    "compressedSizeMB": {
+      "warmups": 0,
+      "runs": 3,
+      "unit": "MB",
+      "median": 8.1,
+      "p95": 0,
+      "min": 0,
+      "max": 0
+    },
+    "uncompressedSizeMB": {
+      "warmups": 0,
+      "runs": 1,
+      "unit": "MB",
+      "median": 20.8,
+      "p95": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  "verdict": {
+    "save-median<=10s": {
+      "result": "pass",
+      "measured": 2.36,
+      "threshold": 10,
+      "unit": "s"
+    },
+    "load-median<=15s": {
+      "result": "pass",
+      "measured": 1.004,
+      "threshold": 15,
+      "unit": "s"
+    },
+    "checksum-verified": {
+      "result": "pass",
+      "measured": 1,
+      "threshold": 1,
+      "unit": "bool",
+      "note": "per-chunk FNV-1a 64 verified on load"
+    },
+    "size<=250MB(ASM-PRF-09)": {
+      "result": "pass",
+      "measured": 8.1,
+      "threshold": 250,
+      "unit": "MB"
+    }
+  }
+}

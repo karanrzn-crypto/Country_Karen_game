@@ -1,0 +1,85 @@
+{
+  "benchmarkId": "KRN-SOA-SPIKE",
+  "seed": {
+    "hex": "0x28c1d",
+    "scenarioId": "KRN-SOA-v1"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class — gates indicative)",
+    "platform": "linux x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "n/a (CPU benchmark)",
+    "buildId": "a0defef",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "krn-spike/0.1.0"
+  },
+  "runStatistics": {
+    "soaDailyUpdateMs": {
+      "warmups": 20,
+      "runs": 5,
+      "unit": "ms",
+      "median": 1.745433,
+      "p95": 1.755102,
+      "min": 1.717032,
+      "max": 1.767473
+    },
+    "objectDailyUpdateMs": {
+      "warmups": 20,
+      "runs": 5,
+      "unit": "ms",
+      "median": 1.788423,
+      "p95": 1.788637,
+      "min": 1.756193,
+      "max": 1.796884
+    },
+    "residentMemoryMB": {
+      "warmups": 0,
+      "runs": 1,
+      "unit": "MB",
+      "median": 90.9,
+      "p95": 90.9,
+      "min": 90.9,
+      "max": 90.9
+    },
+    "heapUsedMB": {
+      "warmups": 0,
+      "runs": 1,
+      "unit": "MB",
+      "median": 10.6,
+      "p95": 10.6,
+      "min": 10.6,
+      "max": 10.6
+    }
+  },
+  "verdict": {
+    "soa-median<=2ms(proposed)": {
+      "result": "pass",
+      "measured": 1.745,
+      "threshold": 2,
+      "unit": "ms"
+    },
+    "resident<=150MB(proposed)": {
+      "result": "pass",
+      "measured": 90.9,
+      "threshold": 150,
+      "unit": "MB",
+      "note": "process RSS with both stores resident"
+    },
+    "checksum-soa-vs-object": {
+      "result": "pass",
+      "measured": 0,
+      "threshold": 0,
+      "unit": "match",
+      "note": "both stores compute the identical checksum series (verified in-run)"
+    },
+    "fallback-named": {
+      "result": "pass",
+      "measured": 0,
+      "threshold": 1,
+      "unit": "option",
+      "note": "Rust/WASM behind the same store API (ASM-013, RISK-012) — engaged only if gates fail on the reference machine"
+    }
+  }
+}

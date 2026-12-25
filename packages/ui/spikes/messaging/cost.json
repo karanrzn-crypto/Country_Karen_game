@@ -1,0 +1,59 @@
+{
+  "benchmarkId": "UIX-MESSAGING-COST",
+  "seed": {
+    "hex": "0x0243f6a8885a308d3",
+    "scenarioId": "UIX-MESSAGING-v1"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class)",
+    "platform": "linux x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "none (CPU-only sandbox)",
+    "buildId": "a0defef",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "ui-spike/0.1.0"
+  },
+  "runStatistics": {
+    "snapshot200": {
+      "warmups": 1,
+      "runs": 1000,
+      "unit": "ms",
+      "median": 0.229519,
+      "p95": 0.275169,
+      "min": 0.216845,
+      "max": 25.893109
+    },
+    "delta1pct": {
+      "warmups": 1,
+      "runs": 1000,
+      "unit": "ms",
+      "median": 0.022141,
+      "p95": 0.028447,
+      "min": 0.020795,
+      "max": 0.556584
+    }
+  },
+  "verdict": {
+    "snapshot-p95<=8ms(proposed)": {
+      "result": "pass",
+      "measured": 0.275,
+      "threshold": 8,
+      "unit": "ms",
+      "note": "batched post of 1000 messages; per-message p95"
+    },
+    "delta-p95<=8ms(proposed)": {
+      "result": "pass",
+      "measured": 0.028,
+      "threshold": 8,
+      "unit": "ms"
+    },
+    "messages-counted": {
+      "result": "pass",
+      "measured": 2000,
+      "threshold": 2000,
+      "unit": "messages"
+    }
+  }
+}

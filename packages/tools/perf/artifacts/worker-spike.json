@@ -1,0 +1,59 @@
+{
+  "benchmarkId": "PRF-WORKER-SPIKE",
+  "seed": {
+    "hex": "0x1cfbe37ef9e9311c",
+    "scenarioId": "WORKER-MESSAGING-v1"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class — absolute-gate verdicts are indicative)",
+    "platform": "linux x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "none (CPU-only sandbox; render gates need the reference machine)",
+    "buildId": "a0defef+PRF-WORKER-SPIKE",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "perf-harness/0.1.0 (P02 skeleton)"
+  },
+  "runStatistics": {
+    "commandRoundTrip": {
+      "warmups": 50,
+      "runs": 1000,
+      "unit": "ms",
+      "median": 0.021198,
+      "p95": 0.030427,
+      "min": 0.009817,
+      "max": 0.563442
+    },
+    "deltaSizePerDay": {
+      "warmups": 0,
+      "runs": 365,
+      "unit": "KiB/day",
+      "median": 15.5712890625,
+      "p95": 15.5712890625,
+      "min": 15.5712890625,
+      "max": 15.5712890625
+    }
+  },
+  "verdict": {
+    "command-rt-p95<=1.0ms(proposed)": {
+      "result": "pass",
+      "measured": 0.03,
+      "threshold": 1,
+      "unit": "ms",
+      "note": "sandbox environment — see environment.hardwareClass"
+    },
+    "delta-size<=256KiB/day(proposed)": {
+      "result": "pass",
+      "measured": 15.6,
+      "threshold": 256,
+      "unit": "KiB/day"
+    },
+    "delta-bytes-counted-365d": {
+      "result": "pass",
+      "measured": 365,
+      "threshold": 365,
+      "unit": "days"
+    }
+  }
+}

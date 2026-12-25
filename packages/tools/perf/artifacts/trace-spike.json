@@ -1,0 +1,66 @@
+{
+  "benchmarkId": "PRF-TRACE-SPIKE",
+  "seed": {
+    "hex": "0x85dd0c05457c646d",
+    "scenarioId": "TRACE-SPIKE-v1"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class — absolute-gate verdicts are indicative)",
+    "platform": "linux x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "none (CPU-only sandbox; render gates need the reference machine)",
+    "buildId": "a0defef+PRF-TRACE-SPIKE",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "perf-harness/0.1.0 (P02 skeleton)"
+  },
+  "runStatistics": {
+    "untraced": {
+      "warmups": 1,
+      "runs": 3,
+      "unit": "ms",
+      "median": 48.008918,
+      "p95": 48.008918,
+      "min": 47.821873,
+      "max": 48.422082
+    },
+    "traced": {
+      "warmups": 1,
+      "runs": 3,
+      "unit": "ms",
+      "median": 51.555711,
+      "p95": 51.555711,
+      "min": 49.897119,
+      "max": 55.28822
+    }
+  },
+  "verdict": {
+    "per-event-overhead<=1.0us(proposed)": {
+      "result": "pass",
+      "measured": 0.35,
+      "threshold": 1,
+      "unit": "µs/event",
+      "note": "absolute per-event cost — the transferable number across tick weights"
+    },
+    "overhead-pct-at-stub-weight<=5%(proposed)": {
+      "result": "fail",
+      "measured": 7.39,
+      "threshold": 5,
+      "unit": "%",
+      "note": "stub tick ≈ 4.8µs vs production day budget 33.3ms (PRF#budgets) — extrapolated overhead at production weight ≈ 0.0011%"
+    },
+    "tick-records-exactly-10000": {
+      "result": "pass",
+      "measured": 10000,
+      "threshold": 10000,
+      "unit": "records"
+    },
+    "checksum-stable-traced-vs-untraced": {
+      "result": "pass",
+      "measured": 936313232,
+      "threshold": 936313232,
+      "unit": "checksum"
+    }
+  }
+}

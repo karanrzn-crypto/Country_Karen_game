@@ -1,0 +1,181 @@
+{
+  "benchmarkId": "TIM-SCHEDULER-SPIKE",
+  "seed": {
+    "hex": "0xd43",
+    "scenarioId": "TIM-SCHED-v1"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class — gate indicative)",
+    "platform": "linux x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "n/a",
+    "buildId": "a0defef",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "tim-spike/0.1.0"
+  },
+  "runStatistics": {
+    "daysPerSecond": {
+      "warmups": 20,
+      "runs": 1,
+      "unit": "days/s",
+      "median": 1343.2,
+      "p95": 0,
+      "min": 0,
+      "max": 0
+    },
+    "msPerDay": {
+      "warmups": 20,
+      "runs": 365,
+      "unit": "ms",
+      "median": 0.737947,
+      "p95": 0,
+      "min": 0.722946,
+      "max": 0.909381
+    }
+  },
+  "perSystemOverheadShare": [
+    {
+      "system": "SYS01",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS02",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS03",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS04",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS05",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS06",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS07",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS08",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS09",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS10",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS11",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS12",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS13",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS14",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS15",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS16",
+      "sharePct": 0.8
+    },
+    {
+      "system": "SYS17",
+      "sharePct": 10.7
+    },
+    {
+      "system": "SYS18",
+      "sharePct": 10.7
+    },
+    {
+      "system": "SYS19",
+      "sharePct": 10.7
+    },
+    {
+      "system": "SYS20",
+      "sharePct": 10.8
+    },
+    {
+      "system": "SYS21",
+      "sharePct": 10.8
+    },
+    {
+      "system": "SYS22",
+      "sharePct": 10.8
+    },
+    {
+      "system": "SYS23",
+      "sharePct": 10.8
+    },
+    {
+      "system": "SYS24",
+      "sharePct": 10.8
+    },
+    {
+      "system": "SYS25",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS26",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS27",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS28",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS29",
+      "sharePct": 0.5
+    },
+    {
+      "system": "SYS30",
+      "sharePct": 0.5
+    }
+  ],
+  "verdict": {
+    "days-per-sec>=60(proposed)": {
+      "result": "pass",
+      "measured": 1343.2,
+      "threshold": 60,
+      "unit": "days/s",
+      "note": "minimum acceptance is 12 d/s (AUTO-058); gate leaves 5x headroom"
+    },
+    "systems-count=30": {
+      "result": "pass",
+      "measured": 30,
+      "threshold": 30,
+      "unit": "systems"
+    },
+    "days-count=365": {
+      "result": "pass",
+      "measured": 365,
+      "threshold": 365,
+      "unit": "days"
+    }
+  }
+}

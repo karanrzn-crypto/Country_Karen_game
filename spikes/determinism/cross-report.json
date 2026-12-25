@@ -1,0 +1,10 @@
+{
+  "benchmarkId": "KRN-DETERMINISM-CROSS",
+  "runtimeA": "node-v24.23.0",
+  "runtimeB": "CPython-3.12.16 glibc libm on Linux x86_64",
+  "samples": 4096,
+  "samplesDiffering": 147,
+  "maxRelativeError": 2.1702670620529407e-16,
+  "maxAbsoluteError": 1.1102230246251565e-16,
+  "conclusion": "V8 and glibc libm sin() diverge on real bit patterns (maxRelErr=2.170e-16). State hashes that fold transcendental results WILL differ across runtimes/platforms; custom deterministic exp/log/pow (ADR-0004 DET-R4) is REQUIRED for cross-platform replay."
+}

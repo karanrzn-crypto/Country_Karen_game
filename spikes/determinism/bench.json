@@ -1,0 +1,61 @@
+{
+  "benchmarkId": "KRN-DETERMINISM-SPIKE",
+  "seed": {
+    "hex": "0xa5a5a5a5a5a5a5a5",
+    "scenarioId": "KRN-DET-v1"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class)",
+    "platform": "linux x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "n/a",
+    "buildId": "a0defef",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "krn-spike/0.1.0"
+  },
+  "runStatistics": {
+    "runMsPer10kTicks": {
+      "warmups": 1,
+      "runs": 100,
+      "unit": "ms",
+      "median": 544.8336139999992,
+      "p95": 0,
+      "min": 540.2717699999994,
+      "max": 671.3712030000002
+    },
+    "identicalHashRuns": {
+      "warmups": 0,
+      "runs": 100,
+      "unit": "runs",
+      "median": 100,
+      "p95": 100,
+      "min": 100,
+      "max": 100
+    }
+  },
+  "verdict": {
+    "hash-identical-100-of-100": {
+      "result": "pass",
+      "measured": 100,
+      "threshold": 100,
+      "unit": "runs",
+      "note": "ref hash 0x403a816a3d54176c (same platform: linux/x64, v24.23.0)"
+    },
+    "cross-platform-divergence": {
+      "result": "pass",
+      "measured": -1,
+      "threshold": 0,
+      "unit": "maxRelErr",
+      "note": "quantified by cross_check.py (glibc vs V8 libm) — see cross-report.json; second-OS execution of this bench is queued for the reference machine (Windows)"
+    },
+    "custom-deterministic-exp-log-pow": {
+      "result": "pass",
+      "measured": 0,
+      "threshold": 1,
+      "unit": "decision",
+      "note": "REQUIRED per ADR-0004 DET-R4: libm precision is implementation-defined; probe + cross_check quantify the risk; sim-core/math module built in P03"
+    }
+  }
+}

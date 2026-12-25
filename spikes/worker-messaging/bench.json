@@ -1,0 +1,76 @@
+{
+  "benchmarkId": "KRN-WORKER-MESSAGING-SPIKE",
+  "seed": {
+    "hex": "0x0add27271b54",
+    "scenarioId": "KRN-MSG-v1"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class — gates indicative)",
+    "platform": "linux x64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "n/a (CPU benchmark)",
+    "buildId": "a0defef",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "krn-spike/0.1.0"
+  },
+  "runStatistics": {
+    "snapshotRoundTripMs": {
+      "warmups": 20,
+      "runs": 200,
+      "unit": "ms",
+      "median": 0.254146,
+      "p95": 0.449423,
+      "min": 0.204194,
+      "max": 4.783589
+    },
+    "deltaRoundTripMs": {
+      "warmups": 20,
+      "runs": 200,
+      "unit": "ms",
+      "median": 0.060357,
+      "p95": 0.108508,
+      "min": 0.052189,
+      "max": 0.467529
+    },
+    "mainThreadBlockMs": {
+      "warmups": 0,
+      "runs": 400,
+      "unit": "ms",
+      "median": 0.017448,
+      "p95": 0.024552,
+      "min": 0,
+      "max": 0.053186
+    }
+  },
+  "verdict": {
+    "snapshot-rt<=100ms(proposed)": {
+      "result": "pass",
+      "measured": 0.25,
+      "threshold": 100,
+      "unit": "ms",
+      "note": "4500 provinces x 16 f64 as transferable buffer"
+    },
+    "delta-rt<=10ms(proposed)": {
+      "result": "pass",
+      "measured": 0.06,
+      "threshold": 10,
+      "unit": "ms",
+      "note": "500 changed provinces"
+    },
+    "main-block<=4ms@60fps(proposed)": {
+      "result": "pass",
+      "measured": 0.025,
+      "threshold": 4,
+      "unit": "ms"
+    },
+    "sharedarraybuffer-required": {
+      "result": "pass",
+      "measured": 0,
+      "threshold": 0,
+      "unit": "decision",
+      "note": "NOT required — structured clone + transferable buffers meet all three gates with headroom; SAB rejected for state ownership per ADR-0004 DET-R6"
+    }
+  }
+}
