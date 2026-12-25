@@ -1,0 +1,9 @@
+{
+  "_comment": "Forward references: paths cited in frozen P01 specs / policy docs whose creating task has not run yet. The doc link checker (scripts/check-docs-links.mjs) skips these as 'known forward references' and reports their count instead of failing. Every entry must name the WBS task that will create the file; when that task lands, the entry is removed.",
+  "forward": [
+    { "path": "packages/tools/a11y/cvd-check.ts", "creatingTask": "WBS-009017", "reason": "ART/UIX specs cite the CVD palette checker as a P05 CI script; spec text explicitly says execution is in P05" },
+    { "path": "packages/tools/assets/validate.ts", "creatingTask": "WBS-009018", "reason": "ART spec cites the asset validator as a future CI script" },
+    { "path": "packages/ui/theme/text-scale.ts", "creatingTask": "WBS-009042", "reason": "ART spec cites text-scale tokens implementation as a future task output" },
+    { "path": "tools/notice/generate-notice.mjs", "creatingTask": "WBS-001051", "reason": "LICENCE_AUDIT.md process references the NOTICE generator built by WBS-001051 (P03 wave)" }
+  ]
+}
