@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-25T16:33:09.517Z",
+  "ranAt": "2026-12-25T16:39:57.009Z",
   "checks": [
     {
       "name": "seeded fixture (3 packages + 1 asset) produces exactly 4 entries",

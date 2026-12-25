@@ -21,13 +21,15 @@
 ## قالب رکورد ممیزی (۶ فیلد — دقیقاً)
 
 ```
-audit-id:      LA-YYYY-NNN
-source:        <نام بسته/منبع>
-version:       <نسخهٔ دقیق>  |  kind: <code|data|asset>  |  origin: <URL/مسیر>
-licence:       <SPDX id>  (provenance: <مسیر فایل مجوز داخل منبع>)
-verdict:       <approved Lx | rejected <دلیل> | needs-adr <شماره ADR اصلاحی>>
-reviewer:      <نام/نقش بازبین>  |  date: <YYYY-MM-DD>
+1. audit-id:      LA-YYYY-NNN
+2. source:        <نام بسته/منبع>@<نسخهٔ دقیق> | kind: <code|data|asset> | origin: <URL/مسیر> | sha256: <hash>
+3. licence:       <SPDX id>  (provenance: <مسیر فایل مجوز داخل منبع>)
+4. verdict:       <approved Lx | rejected <دلیل> | needs-adr <شماره ADR اصلاحی>>
+5. reviewer:      <نام/نقش بازبین>
+6. date:          <YYYY-MM-DD>
 ```
+
+هر رکورد دقیقاً ۶ فیلد شماره‌گذاری‌شده دارد؛ فیلد ۲ یک بلوک مرکب «منبع» است (نام، نسخه، نوع، مبدأ و hash یکتایی منبع را یکجا می‌آورد تا شمار فیلدها دقیق بماند). رجیستر (`docs/release/licence-audit-registry.md`) همین ۶ ستون را با همین ترتیب دارد.
 
 **قاعدهٔ شکست:** هر رکورد با فیلد `licence` خالی یا `verdict` خالی = ممیزی نامعتبر؛ مولد NOTICE با کد خروجی غیرصفر متوقف می‌شود (پذیرش WBS-001051).
 

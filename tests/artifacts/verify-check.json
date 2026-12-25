@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-25T16:26:42.445Z",
+  "ranAt": "2026-12-25T16:46:04.629Z",
   "seeds": [
     {
       "stage": "type-check",
@@ -15,9 +15,9 @@
     },
     {
       "stage": "boundary",
-      "seededExit": 2,
+      "seededExit": 1,
       "ok": true,
-      "tail": "=== verify: type-check === | packages/contracts/src/__seed_boundary_fail.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of '../../../ui/src/index.ts'. | verify: stage \"type-check\" FAILED (exit 2) — stopping (fixed stage order)"
+      "tail": "  error MONO-E03: packages/contracts/src/__seed_boundary_fail.ts → packages/ui/src/index.ts | x 1 dependency violations (1 errors, 0 warnings). 9 modules, 1 dependencies cruised. | verify: stage \"boundary\" FAILED (exit 1) — stopping (fixed stage order)"
     },
     {
       "stage": "unit",
@@ -29,6 +29,6 @@
   "cleanRun": {
     "status": 0,
     "ok": true,
-    "tail": "doc link check: 0 broken links — PASS | === verify: unit OK === | verify: ALL 4 STAGES GREEN (type-check, lint, boundary, unit)"
+    "tail": "doc link check: 0 broken links — PASS | === verify: unit OK === | verify: ALL 4 SELECTED STAGE(S) GREEN (type-check, lint, boundary, unit)"
   }
 }

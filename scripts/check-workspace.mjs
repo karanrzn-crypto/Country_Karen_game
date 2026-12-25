@@ -66,7 +66,7 @@ for (const m of members) {
 
 // ---- 4+5. root deps within pinned stack, exact versions ---------------
 const root = JSON.parse(readFileSync(ROOT + "package.json", "utf8"));
-const PINNED_RUNTIME = new Set(["earcut", "lightweight-charts", "maplibre-gl", "pixi.js", "react", "react-dom", "uplot", "zustand"]); // WBS-038038 decision set
+const PINNED_RUNTIME = new Set(["earcut", "lightweight-charts", "maplibre-gl", "pixi.js", "react", "react-dom", "uplot", "zustand"]); // WBS-038038 decision set (react-dom = same-version React companion used by the shell spike)
 const PINNED_TOOLS = new Set([
   // ADR-0001 tool baseline
   "@eslint/js", "dependency-cruiser", "esbuild", "eslint", "typescript",

@@ -95,20 +95,41 @@ documented review record), per the evidence policy (17_EVIDENCE_POLICY).
 
 | Rule | Enforcing check id | Enforced by (task that wires it) |
 |---|---|---|
-| CS-01 single language / no native addons | MONO-002 (dependency-cruiser: forbid native addon packages) | WBS-001045 |
-| CS-02 English code artifacts | RV-DOC-01 (review-gate checklist item) | WBS-001055 |
-| CS-03 naming | LINT-NAMING (ESLint `@typescript-eslint/naming-convention`) | WBS-001044 |
-| CS-04 module layout / no deep imports | MONO-001 (ESLint zones + dependency-cruiser) | WBS-001045 |
-| CS-05 no wall clock in sim-core | LINT-DET-DATE (ESLint `no-restricted-properties`+`no-restricted-globals` on sim-core paths, seeded fixture) | WBS-001044 |
+| CS-01 single language / no native addons / deps only from the pinned stack | STACK-01 (scripts/check-workspace.mjs pinned-stack + exact-version check; native addons would be dependencies outside the pinned list) | WBS-001056 |
+| CS-02 English code artifacts | RV-DOC-01 (review-gate checklist item, §3 below) | WBS-001055 |
+| CS-03 naming — JS-visible subset (camelCase identifiers) | LINT-NAMING-CORE (ESLint core `camelcase`, properties exempt for snake_case artifact keys) | WBS-001044 (wired) |
+| CS-03 naming — TS-aware part (PascalCase types via @typescript-eslint/naming-convention) | LINT-NAMING-TS — DEFERRED, tracked condition: typescript-eslint 8.77.0 peers typescript <6.1.0 vs pinned 7.1.2 (ADR-0001 note); revisit when TS-7 support ships | deferred (tracked in ADR-0001) |
+| CS-04 module layout / no deep cross-package imports | MONO-001 (dependency-cruiser forbidden edges; deep-import pattern covered by the same from→to rules) | WBS-001045 |
+| CS-05 no wall clock in sim-core | LINT-DET-DATE (ESLint `no-restricted-globals`+`no-restricted-properties` on sim-core paths, seeded fixture) | WBS-001044 |
 | CS-06 no entropy outside seeded PRNG | LINT-DET-RAND (ESLint `no-restricted-properties` on `Math.random`, seeded fixture) | WBS-001044 |
 | CS-07 package boundary matrix | MONO-001 (dependency-cruiser forbidden edges, 3 seeded violations) | WBS-001045 |
-| CS-08 strict TypeScript | TYPE-STRICT (tsc with `tsconfig.base.json`, CI stage) | WBS-001044 / 001047 |
+| CS-08 strict TypeScript | TYPE-STRICT (tsc with `tsconfig.base.json`, verify stage 1) | WBS-001044 / 001047 |
 | CS-09 no swallowed errors | LINT-CATCH (ESLint `no-empty` on catch blocks) | WBS-001044 |
-| CS-10 commit format | RV-CMT-01 (review-gate checklist; commit lint wiring is a P03+ follow-up when adopted) | WBS-001055 |
+| CS-10 commit format | RV-CMT-01 (review-gate checklist item, §3 below) | WBS-001055 |
 | CS-11 high-risk review tick | WB-RV-H (workbook integrity formula flags H/C without review tick) | workbook (P01) |
-| CS-12 pinned deps only | DEP-PIN (CI: `pnpm dedupe --check` + lockfile range scan) | WBS-001047 |
-| CS-13 contracts versioning | RV-CONTRACT-01 (review-gate checklist item) | WBS-001055 |
+| CS-12 pinned deps only | DEP-PIN (verify unit stage: check-workspace exact-version scan; CI adds `pnpm dedupe --check`) | WBS-001046 / 001047 |
+| CS-13 contracts versioning | RV-CONTRACT-01 (review-gate checklist item, §3 below) | WBS-001055 |
 | CS-14 verification shipped | WB-EVID (workbook counted-done formula requires evidence text) | workbook (P01) |
 
 Every rule above names exactly one enforcing check id; there are no rules
 without a check (acceptance WBS-001042).
+
+## 3. Review-gate checklist items (applied at merge review / the design-review gate of WBS-001055)
+
+- **RV-DOC-01 (CS-02):** identifiers, comments, commit subjects and branch
+  names in the diff are English; Persian appears only in i18n resources and
+  the Persian design corpus under `docs/`.
+- **RV-CMT-01 (CS-10):** commit follows Conventional Commits with an English
+  subject ≤ 72 chars, a package scope, and a WBS id reference in the body.
+- **RV-CONTRACT-01 (CS-13):** changes under `packages/contracts` bump its
+  version and changelog; save-format changes cite an ADR-0006 amendment.
+
+## 4. Developer verify (usage note — WBS-001046)
+
+`pnpm verify` (or `node scripts/verify.mjs`) runs every local check in one
+fixed order — 1) type-check (strict tsc over all 7 packages), 2) lint,
+3) boundary rules (dependency-cruiser), 4) unit suite (lint/boundary fixture
+tests, workspace structure, doc links) — and stops at the first failing
+stage with a non-zero exit. CI jobs run stage subsets via
+`node scripts/verify.mjs --stages <list>`; no check exists outside verify.
+Before every push, run `pnpm verify` and fix what it reports.

@@ -34,7 +34,7 @@ const SEEDS = [
   },
   {
     stage: "boundary",
-    files: { "packages/contracts/src/__seed_boundary_fail.ts": "// contracts -> ui is forbidden by ADR-0002 (MONO-E rule)\nimport \"../../../ui/src/index.ts\";\n" },
+    files: { "packages/contracts/src/__seed_boundary_fail.ts": "// contracts -> ui is forbidden by ADR-0002 (MONO-E rule); the named import is\n// type-clean so the failure surfaces in the BOUNDARY stage, not type-check\nimport * as seededUiImport from \"../../ui/src/index.ts\";\nexport const seededBoundaryProbe = seededUiImport;\n" },
   },
   {
     stage: "unit",

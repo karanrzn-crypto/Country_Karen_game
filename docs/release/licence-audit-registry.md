@@ -2,6 +2,6 @@
 
 > این رجیستر خروجی گام ۴ فرایند `docs/LICENCE_AUDIT.md` (وظیفهٔ WBS-001050) است. هر منبع پذیرفته‌شده (کد/داده/دارایی) دقیقاً یک رکورد با قالب ۶فیلدی دارد؛ حذف رکورد تنها با ADR اصلاحی. وضعیت در زمان ایجاد رجیستر (P03): **صفر منبع ممیزی‌شده** — مرز وظیفهٔ WBS-001050 صریحاً «هیچ منبعی در همین وظیفه ممیزی نمی‌شود» است؛ نخستین رکوردها هنگام پذیرش وابستگی‌های اسکافولد monorepo (WBS-001056 به بعد) ثبت می‌شوند.
 
-| audit-id | source / version / kind / origin | licence (SPDX + provenance) | verdict | reviewer | date |
+| audit-id | source (name@version \| kind \| origin \| sha256) | licence (SPDX + provenance) | verdict | reviewer | date |
 |---|---|---|---|---|---|
 | — (خالی؛ صف پذیرش در P03+) | — | — | — | — | — |
