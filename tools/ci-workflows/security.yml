@@ -1,0 +1,48 @@
+# security.yml — dependency vulnerability audit stage (WBS-001052).
+# Threshold per ADR-0011 (the FND.033 policy reference): any high or critical
+# finding fails the job; medium findings are tracked with the next release
+# deadline, not gated. Runs on every push/PR and nightly (ADR-0011 scan cadence).
+name: security
+on:
+  push:
+  pull_request:
+    branches: [main, v2]
+  schedule:
+    - cron: "0 3 * * *"   # nightly scan
+
+jobs:
+  dependency-audit:
+    name: "dependency audit (high/critical gate, WBS-001052)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: audit — production dependencies (high/critical fails)
+        run: pnpm audit --audit-level high --prod
+      - name: audit — full tree (report only, medium tracked not gated)
+        run: pnpm audit --audit-level high || true
+
+  licence-notice:
+    name: "licence NOTICE reproducibility (WBS-001051 / ADR-0010)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: regenerate NOTICE and compare against the committed file
+        run: |
+          node tools/notice/generate-notice.mjs
+          git diff --exit-code NOTICE || (echo "NOTICE drifted from the committed file — regenerate and commit (ADR-0010: manual edits forbidden)"; exit 1)

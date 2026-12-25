@@ -1,0 +1,39 @@
+# perf.yml — CI perf-smoke stage (WBS-001049): fixed small benchmark,
+# JSON artifact with 4 timing fields + environment block, 3 repeated runs
+# with < 15% (proposed) spread. No optimisation here; budgets are judged on
+# the PRF#hardware reference class, this stage only monitors drift/variance.
+name: perf-smoke
+on:
+  push:
+    branches: [v2, main]
+  pull_request:
+    branches: [v2, main]
+  workflow_dispatch:
+
+jobs:
+  perf-smoke:
+    name: "perf smoke x3 + variance gate (WBS-001049)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: run 1
+        run: node scripts/perf-smoke.mjs tests/artifacts/perf-smoke.1.json
+      - name: run 2
+        run: node scripts/perf-smoke.mjs tests/artifacts/perf-smoke.2.json
+      - name: run 3
+        run: node scripts/perf-smoke.mjs tests/artifacts/perf-smoke.3.json
+      - name: variance gate (3 runs, < 15% per field)
+        run: node scripts/perf-smoke.mjs --check tests/artifacts/perf-smoke.1.json tests/artifacts/perf-smoke.2.json tests/artifacts/perf-smoke.3.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perf-smoke-json
+          path: tests/artifacts/perf-smoke.*.json
+          retention-days: 30

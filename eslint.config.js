@@ -63,7 +63,9 @@ export default defineConfig([
   {
     rules: {
       "no-empty": "error",          // LINT-CATCH (CS-09): no swallowed errors
-      camelcase: "error",           // LINT-NAMING-CORE (CS-03, JS-visible subset)
+      // LINT-NAMING-CORE (CS-03): camelCase identifiers; property/JSON-key
+      // names exempt (artifact schemas use snake_case, e.g. perf-smoke fields)
+      camelcase: ["error", { properties: "never" }],
     },
   },
   {

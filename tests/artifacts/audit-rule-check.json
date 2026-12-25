@@ -1,0 +1,24 @@
+{
+  "ranAt": "2026-12-25T16:30:17.685Z",
+  "checks": [
+    {
+      "name": "security.yml gates with --audit-level high (ADR-0011/FND.033 threshold)",
+      "ok": true
+    },
+    {
+      "name": "seeded fixture installs (lockfile created)",
+      "ok": true,
+      "detail": "pnpm install exit 0"
+    },
+    {
+      "name": "seeded high-severity fixture fails the audit gate",
+      "ok": true,
+      "detail": "exit 1"
+    },
+    {
+      "name": "clean fixture (repo production deps) passes the audit gate",
+      "ok": true,
+      "detail": "exit 0"
+    }
+  ]
+}

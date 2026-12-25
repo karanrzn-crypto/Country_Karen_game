@@ -1,0 +1,29 @@
+{
+  "ranAt": "2026-12-25T16:33:09.517Z",
+  "checks": [
+    {
+      "name": "seeded fixture (3 packages + 1 asset) produces exactly 4 entries",
+      "ok": true,
+      "detail": "exit 0, entries 4"
+    },
+    {
+      "name": "0 entries without licence",
+      "ok": true,
+      "detail": "0 without"
+    },
+    {
+      "name": "missing licence field -> generator exits non-zero",
+      "ok": true,
+      "detail": "exit 1"
+    },
+    {
+      "name": "missing licence -> no NOTICE file written",
+      "ok": true
+    },
+    {
+      "name": "reproducible output (LIC-002): two runs byte-identical",
+      "ok": true,
+      "detail": "sha256 4781d82fb1c0 vs 4781d82fb1c0"
+    }
+  ]
+}

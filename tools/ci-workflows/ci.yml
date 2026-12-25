@@ -1,0 +1,41 @@
+# ci.yml — lint + type-check + boundary stage (WBS-001047) and
+# unit/property/golden stage (WBS-001048). Runs the developer verify script
+# (WBS-001046) stage subsets — CI adds no checks beyond verify.
+name: ci
+on:
+  push:
+  pull_request:
+    branches: [main, v2]
+
+jobs:
+  lint-typecheck-boundary:
+    name: "lint + type-check + boundary (WBS-001047)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4          # reads packageManager: pnpm@12.30.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: "verify stages: type-check, lint, boundary"
+        run: node scripts/verify.mjs --stages type-check,lint,boundary
+
+  unit-property-golden:
+    name: "unit + property + golden (WBS-001048)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: "verify stage: unit (incl. property + golden suites as they land)"
+        run: node scripts/verify.mjs --stages unit
