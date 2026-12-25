@@ -1,0 +1,26 @@
+{
+  "name": "farmandeh",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "description": "Farmandeh — 2D grand-strategy geopolitical simulation (P02 spike dependencies, pinned per WBS-038038: every version >= 2 weeks old at pinning date 2026-12-25)",
+  "scripts": {
+    "gates:charts": "node packages/ui/spikes/charts/run-all.ts",
+    "gates:maplibre": "node packages/render-map/spikes/maplibre/world-gates.ts",
+    "gates:pixijs": "node packages/render-map/spikes/pixijs/world-gates.ts",
+    "gates:city": "node packages/render-map/spikes/city-zoom/city-gates.ts",
+    "gates:symbols": "node packages/tools/perf/spikes/map-symbols/symbols-bench.ts",
+    "gates:shell": "node packages/ui/spikes/shell/shell-spike.ts",
+    "gates:all": "npm run gates:charts && npm run gates:maplibre && npm run gates:pixijs && npm run gates:city && npm run gates:symbols && npm run gates:shell"
+  },
+  "dependencies": {
+    "earcut": "3.2.4",
+    "lightweight-charts": "5.4.0",
+    "maplibre-gl": "6.22.0",
+    "pixi.js": "8.23.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "uplot": "1.6.32",
+    "zustand": "5.1.0"
+  }
+}

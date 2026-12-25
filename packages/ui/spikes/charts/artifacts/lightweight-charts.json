@@ -1,0 +1,66 @@
+{
+  "benchmarkId": "CHART-LWC-v1",
+  "seed": {
+    "hex": "0x21986f99be75e84c",
+    "scenarioId": "CHART-LWC-v1 (50 markets x 1040 weekly OHLC+volume candles)"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class; per PRF#gates these numbers are pre-reference early-evaluation — final ADR-0007 gate verdicts require the target-class run)",
+    "platform": "linux x64 (Chromium headless via Playwright 1.57.0, viewport 1280x800, DPR 1)",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) — WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buildId": "02f54d1+CHARTS-SPIKES-v1",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "perf-harness/0.1.0 (P02 skeleton)"
+  },
+  "runStatistics": {
+    "render-50-markets-ms": {
+      "warmups": 1,
+      "runs": 1,
+      "unit": "ms",
+      "median": 1066.2,
+      "p95": 1066.2,
+      "min": 1066.2,
+      "max": 1066.2
+    }
+  },
+  "verdict": {
+    "determinism-check": {
+      "result": "pass",
+      "measured": 52000,
+      "threshold": 52000,
+      "unit": "candles (50 markets x 1040 weekly)"
+    },
+    "render-all-50-in-500ms": {
+      "result": "fail",
+      "measured": 1066.2,
+      "threshold": 500,
+      "unit": "ms total for 50 market chart views (proposed)"
+    },
+    "attribution-100-percent": {
+      "result": "pass",
+      "measured": 50,
+      "threshold": 50,
+      "unit": "chart views with visible TradingView attribution (AUTO-055, RISK-053)"
+    }
+  },
+  "page": {
+    "engine": "lightweight-charts",
+    "protocol": {
+      "markets": 50,
+      "candlesPerMarket": 1040,
+      "series": "OHLC candlestick + volume histogram per view",
+      "viewSize": "600x300"
+    },
+    "totalRenderMs": 1066.2000000029802,
+    "attributionVisible": 50,
+    "attributionViews": 50,
+    "determinism": {
+      "marketCount": 50,
+      "candleCount": 52000
+    },
+    "licence": "Apache-2.0 (lightweight-charts 5.4.0) — TradingView attribution shown in 100% of chart views per AUTO-055/RISK-053"
+  }
+}

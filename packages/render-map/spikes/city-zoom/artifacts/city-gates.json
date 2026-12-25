@@ -1,0 +1,96 @@
+{
+  "benchmarkId": "MAP-CITY-GATES-v1",
+  "seed": {
+    "hex": "0xcedd30f6a8815608",
+    "scenarioId": "MAP-CITY-GATES-v1 (5000 building polygons + 2000 symbols per-frame, full-district view, 3 x 60 s per engine)"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class; per PRF#gates these numbers are pre-reference early-evaluation — final ADR-0007 gate verdicts require the target-class run)",
+    "platform": "linux x64 (Chromium headless via Playwright 1.57.0, viewport 1280x800, DPR 1)",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) — WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buildId": "02f54d1+MAP-CITY-GATES-v1",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "perf-harness/0.1.0 (P02 skeleton)"
+  },
+  "runStatistics": {
+    "city-fps-maplibre-gl": {
+      "warmups": 1,
+      "runs": 3,
+      "unit": "fps",
+      "median": 3.202979268592374,
+      "p95": 3.202979268592374,
+      "min": 3.098554008129578,
+      "max": 3.4965092906063213
+    },
+    "city-fps-pixi.js": {
+      "warmups": 1,
+      "runs": 3,
+      "unit": "fps",
+      "median": 60.00366587239507,
+      "p95": 60.00366587239507,
+      "min": 60.003465904170014,
+      "max": 60.022029184504326
+    }
+  },
+  "verdict": {
+    "determinism-check": {
+      "result": "pass",
+      "measured": 5000,
+      "threshold": 5000,
+      "unit": "buildings/checksum stable"
+    },
+    "gate5-city-fps-maplibre-gl": {
+      "result": "fail",
+      "measured": 3.2,
+      "threshold": 30,
+      "unit": "fps (median over 3 x 60 s city runs)",
+      "note": "p5=3.1 fps (recorded; median decides per ADR-0007 gate 5)"
+    },
+    "gate5-city-fps-pixi.js": {
+      "result": "pass",
+      "measured": 60,
+      "threshold": 30,
+      "unit": "fps (median over 3 x 60 s city runs)",
+      "note": "p5=60 fps (recorded; median decides per ADR-0007 gate 5)"
+    }
+  },
+  "page": {
+    "protocol": {
+      "runs": 3,
+      "runSeconds": 60,
+      "buildings": 5000,
+      "symbols": 2000,
+      "zoom": 15.46,
+      "spanDeg": 0.02,
+      "symbolUpdate": "every frame (worst case) + slow pan"
+    },
+    "determinism": {
+      "buildingCount": 5000,
+      "vertexTotal": 25029,
+      "symbolChecksum100": 279860704
+    },
+    "engines": [
+      {
+        "engine": "maplibre-gl",
+        "version": "6.22.0 (package.json pinned)",
+        "fps": [
+          3.4965092906063213,
+          3.098554008129578,
+          3.202979268592374
+        ]
+      },
+      {
+        "engine": "pixi.js",
+        "version": "8.23.0",
+        "fps": [
+          60.022029184504326,
+          60.00366587239507,
+          60.003465904170014
+        ]
+      }
+    ]
+  }
+}

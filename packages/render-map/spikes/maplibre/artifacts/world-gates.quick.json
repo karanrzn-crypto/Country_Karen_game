@@ -1,0 +1,301 @@
+{
+  "benchmarkId": "MAP-WORLD-GATES-v1/maplibre",
+  "seed": {
+    "hex": "0xf1ff015b76c12771",
+    "scenarioId": "MAP-WORLD-GATES-v1 (maplibre-gl; 4500 provinces/8-32 verts, 2000 symbols per-frame, 8vs24 layers, recolour x100, 10-min soak)"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class; per PRF#gates these numbers are pre-reference early-evaluation — final ADR-0007 gate verdicts require the target-class run)",
+    "platform": "linux x64 (Chromium headless via Playwright 1.57.0, viewport 1280x800, DPR 1)",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) — WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buildId": "02f54d1+MAP-WORLD-GATES-v1/maplibre",
+    "nodeVersion": "v24.23.0",
+    "harnessVersion": "perf-harness/0.1.0 (P02 skeleton)"
+  },
+  "runStatistics": {
+    "world-fps-8layers": {
+      "warmups": 1,
+      "runs": 2,
+      "unit": "fps",
+      "median": 0.8728136019271727,
+      "p95": 0.8728136019271727,
+      "min": 0.8728136019271727,
+      "max": 0.8761784600290817
+    },
+    "world-fps-static-symbols": {
+      "warmups": 0,
+      "runs": 1,
+      "unit": "fps",
+      "median": 0.9014693951143989,
+      "p95": 0.9014693951143989,
+      "min": 0.9014693951143989,
+      "max": 0.9014693951143989
+    },
+    "world-fps-24layers": {
+      "warmups": 0,
+      "runs": 2,
+      "unit": "fps",
+      "median": 0.5455934237808945,
+      "p95": 0.5455934237808945,
+      "min": 0.5455934237808945,
+      "max": 0.9623898063673094
+    },
+    "setdata-2000-symbols-ms": {
+      "warmups": 1,
+      "runs": 10,
+      "unit": "ms",
+      "median": 0.19999999925494194,
+      "p95": 0.30000000074505806,
+      "min": 0.09999999776482582,
+      "max": 0.5
+    },
+    "recolour-batch-ms": {
+      "warmups": 1,
+      "runs": 35,
+      "unit": "ms",
+      "median": 0.6999999992549419,
+      "p95": 1.0999999977648258,
+      "min": 0.5,
+      "max": 2.399999998509884
+    },
+    "recolour-applied-ms": {
+      "warmups": 1,
+      "runs": 35,
+      "unit": "ms",
+      "median": 62,
+      "p95": 1107.5999999977648,
+      "min": 27.300000000745058,
+      "max": 1279
+    },
+    "soak-heap-mb": {
+      "warmups": 0,
+      "runs": 6,
+      "unit": "MB",
+      "median": 51.021575927734375,
+      "p95": 51.021575927734375,
+      "min": 51.021575927734375,
+      "max": 51.021575927734375
+    }
+  },
+  "verdict": {
+    "determinism-check": {
+      "result": "pass",
+      "measured": 41648,
+      "threshold": 4500,
+      "unit": "provinces/checksum stable"
+    },
+    "gate1-world-fps-8layer": {
+      "result": "fail",
+      "measured": 0.87,
+      "threshold": 60,
+      "unit": "fps (median of 3 x 60 s, 2000 symbols/frame)"
+    },
+    "gate2-layer-count-24layer": {
+      "result": "fail",
+      "measured": 37.49,
+      "threshold": 5,
+      "unit": "% FPS drop 8->24 layers (median must also stay >= 60)",
+      "note": "median24=0.5 fps"
+    },
+    "gate3-recolour-median30": {
+      "result": "pass",
+      "measured": 0.7,
+      "threshold": 16,
+      "unit": "ms (median of 30 setLayerColors batches = 4500 setFeatureState calls; paint cost is gate 1)",
+      "note": "applied-median30=61.9 ms; recolourFrame=16.6 ms vs idle 16.7 ms"
+    },
+    "uix-038032-recolour-p95-100": {
+      "result": "pass",
+      "measured": 1.1,
+      "threshold": 16,
+      "unit": "ms (p95 over 100 update batches, recolour path only)"
+    },
+    "gate4-memory-10min": {
+      "result": "pass",
+      "measured": 51,
+      "threshold": 512,
+      "unit": "MB max JS heap over 10-min interaction",
+      "note": "growthRatio=1.000 (<=1.10 required); performance.memory is Chromium-only, JS heap not RSS"
+    }
+  },
+  "page": {
+    "engine": "maplibre-gl",
+    "engineVersion": "6.22.0 (package.json pinned)",
+    "protocol": {
+      "fpsRuns": 2,
+      "runSeconds": 5,
+      "symbolsPerFrame": 2000,
+      "provinces": 4500,
+      "vertexTotal": 41648,
+      "symbolUpdate": "every frame (worst case) + slow pan 0.9 deg/s",
+      "layers8": 8,
+      "layers24": 24,
+      "recolourRuns": 35
+    },
+    "determinism": {
+      "vertexTotal": 41648,
+      "symbolChecksum100": 2049454488,
+      "provinceCount": 4500,
+      "countryCount": 173
+    },
+    "fps8": [
+      0.8761784600290817,
+      0.8728136019271727
+    ],
+    "fpsStatic": [
+      0.9014693951143989
+    ],
+    "fps24": [
+      0.5455934237808945,
+      0.9623898063673094
+    ],
+    "fps20": null,
+    "setDataMs": [
+      0.10000000149011612,
+      0.19999999925494194,
+      0.19999999925494194,
+      0.30000000074505806,
+      0.20000000298023224,
+      0.5,
+      0.09999999776482582,
+      0.19999999925494194,
+      0.19999999925494194,
+      0.30000000074505806
+    ],
+    "setDataMs24": [
+      0.19999999925494194,
+      0.3999999985098839,
+      0.4000000022351742,
+      0.4000000022351742,
+      0.5,
+      0.19999999925494194,
+      0.30000000074505806,
+      0.30000000074505806
+    ],
+    "recolourBatch": [
+      2.399999998509884,
+      0.5999999977648258,
+      0.7000000029802322,
+      0.6999999992549419,
+      0.6999999992549419,
+      0.8000000007450581,
+      0.6999999992549419,
+      2.199999999254942,
+      1,
+      1.0999999977648258,
+      0.5,
+      1,
+      0.7000000029802322,
+      0.8000000007450581,
+      0.6999999992549419,
+      0.6000000014901161,
+      0.6999999992549419,
+      1,
+      0.6999999992549419,
+      0.5,
+      0.5999999977648258,
+      0.6000000014901161,
+      0.5999999977648258,
+      0.5,
+      0.6000000014901161,
+      0.5,
+      0.6000000014901161,
+      0.6000000014901161,
+      0.5999999977648258,
+      0.8999999985098839,
+      0.6999999992549419,
+      0.5,
+      0.5999999977648258,
+      0.5,
+      0.8000000007450581
+    ],
+    "recolourApplied": [
+      1279,
+      1266.5,
+      81.20000000298023,
+      61.899999998509884,
+      79.39999999850988,
+      37.100000001490116,
+      80.69999999925494,
+      109.60000000149012,
+      58.100000001490116,
+      38,
+      60.5,
+      34.099999997764826,
+      64.70000000298023,
+      36.80000000074506,
+      70.19999999925494,
+      72.69999999925494,
+      50,
+      31.899999998509884,
+      69.89999999850988,
+      39.599999997764826,
+      44.599999997764826,
+      75.60000000149012,
+      62,
+      38.899999998509884,
+      63.80000000074506,
+      72.19999999925494,
+      27.300000000745058,
+      70.69999999925494,
+      42,
+      45.399999998509884,
+      74.5,
+      68.19999999925494,
+      28.199999999254942,
+      1107.5999999977648,
+      51.5
+    ],
+    "recolourFrameIsolation": {
+      "idleFrameMs": 16.69999999999709,
+      "recolourFrameMs": [
+        16.70000000001164,
+        16.60000000000582,
+        16.69999999999709,
+        16.60000000000582,
+        16.69999999999709,
+        16.60000000000582,
+        16.60000000000582,
+        16.60000000000582,
+        16.69999999999709,
+        16.69999999999709
+      ],
+      "median": 16.60000000000582
+    },
+    "soak": {
+      "samples": [
+        {
+          "t": 5001,
+          "mb": 51.021575927734375
+        },
+        {
+          "t": 10000,
+          "mb": 51.021575927734375
+        },
+        {
+          "t": 15000,
+          "mb": 51.021575927734375
+        },
+        {
+          "t": 20000,
+          "mb": 51.021575927734375
+        },
+        {
+          "t": 25000,
+          "mb": 51.021575927734375
+        },
+        {
+          "t": 30000,
+          "mb": 51.021575927734375
+        }
+      ],
+      "maxMB": 51.021575927734375,
+      "firstFifthAvgMB": 51.021575927734375,
+      "lastFifthAvgMB": 51.021575927734375,
+      "growthRatio": 1
+    }
+  }
+}

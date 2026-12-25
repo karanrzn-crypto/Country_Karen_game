@@ -6,7 +6,7 @@
 - **مالک:** KRN
 - **مراجع:** AUTO-048 (شبیه‌سازی Worker-محور)، ADR-0002، اسپایک WBS-002051 (SharedArrayBuffer لازم نیست)، FND#harness-spike
 
-## تصمید
+## تصمیم
 
 **همهٔ حالت شبیه‌سازی مالک یک Worker است؛ UI فقط‌خواندنی view-model می‌گیرد.** مرز فقط پیام است (structured clone + transferable buffers)؛ صفر شیء مشترک قابل‌تغییر بین رشته‌ها؛ SharedArrayBuffer برای مالکیت حالت ممنوع (نتیجهٔ اسپایک WBS-002051: هر سه گیت با clone/transfer با حاشیهٔ >۱۶۰× برآورده شد).
 

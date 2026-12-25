@@ -1,0 +1,16 @@
+{
+  "benchmarkId": "MAP-SYMBOLS-STUB-v1/isolation",
+  "note": "Engineering isolation for the symbols-stub FAIL (22.26 fps median): same page with scene parts disabled, 5 s runs, SwiftShader sandbox, seed stream 12345 (isolation harness, not the FNV-1a scenario stream — disclosed). Purpose: attribute the cost between the stub background and the 2000-symbol workload before recording the pre-reference verdict.",
+  "environment": "same as symbols-bench.json (sandbox SwiftShader, 2 cores, headless Chromium 1280x800)",
+  "measurements": [
+    { "variant": "empty scene (vsync ceiling)", "fps": 60.0 },
+    { "variant": "graticule lines only (22 strokes, 1 Graphics)", "fps": 59.8 },
+    { "variant": "60 blended landmass rects only (no symbols)", "fps": 35.8 },
+    { "variant": "60 opaque rects (alpha=1)", "fps": 34.3 },
+    { "variant": "2000 moving sprites only (no background)", "fps": 45.2 },
+    { "variant": "full stub (rects + lines + 2000 sprites)", "fps": 24.3 }
+  ],
+  "conclusion": "On the software renderer the cost is dominated by per-draw-call and blended-fill overhead of the stub background (60 individual rects), NOT by the 2000-symbol workload: symbols alone add ~5.5 ms/frame over the empty ceiling (16.7 -> ~22.2 ms). A real GPU executes draw calls in ~1-2 microseconds (vs ~0.4 ms here), so the absolute fps does not transfer to the target class; the transferable signal is the symbol-update cost itself (also measured directly: 0.2 ms median for 2000 sprite position updates, pixijs/world-gates.json runStatistics.symbol-update-2000-ms).",
+  "task": "WBS-005011 pre-reference engineering annex",
+  "date": "2026-12-25"
+}

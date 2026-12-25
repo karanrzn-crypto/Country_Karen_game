@@ -9,25 +9,34 @@ Built strictly according to the WBS roadmap (`docs/plan/Game_Roadmap_latest.xlsx
   All 40 system specs + the docs/release set are written, independently reviewed
   (RV-1…RV-10) and frozen; gate WBS-001023 recorded with the user's explicit
   approval.
-- **P02 — Architecture, tech selection & feasibility spikes: IN PROGRESS
-  (33/48 tasks, 2026-12-25).** Done (wave 1): tech criteria, 10 ADRs
-  (0001-0006, 0008-0011), architecture map, benchmark harness (self-test
-  10/10) and 8 headless spikes with real measurements — SoA 1.745 ms, worker
-  messaging 0.254/0.060 ms (SharedArrayBuffer NOT required), determinism
-  100/100 + libm divergence 2.17e-16, scheduler 1,343 days/s, save 2.36 s /
-  load 1.00 s (GO, deflate-6), UIX messaging p95 0.275 ms, trace 0.35 µs/event.
-  Done (wave 2): ADR-0007 map engine (5 numeric gates (proposed) + PixiJS
-  fallback behind RenderMap), ADR-0012 performance strategy (9 budgets each
-  tied to 1 benchmark id + hot-spot-only optimisation rule), harness public
-  API `index.ts` (3 entry points; `ci-run.ts` GREEN: 2 spikes + self-test,
-  0 failures), GEO RenderMap interface (6 typed methods + 5 events), GEO CRS
-  decision (planar measurement rejected; numbers reproduced in
-  `spikes/crs/`), GEO picking rules (tolerances 12/8/0 px, stable-ID
-  tie-break, 8 overlap cases).
-  Remaining: GPU render gates (MapLibre/PixiJS 60 FPS — reference machine),
-  UIX shell/chart spikes, then review gate WBS-001040/041.
-  Real progress: 774 / 2,705 tasks = 28.6%.
-  Workbook: `docs/plan/Game_Roadmap_latest.xlsx` (v1.2, CHG-009).
+- **P02 — Architecture, tech selection & feasibility spikes: 46/48 (2026-12-25)
+  — only the two reference-machine UIX runs remain.** Done (wave 1): tech
+  criteria, 10 ADRs, architecture map, benchmark harness and 8 headless
+  spikes — SoA 1.745 ms, worker messaging 0.254/0.060 ms
+  (SharedArrayBuffer NOT required), determinism 100/100, scheduler
+  1,343 days/s, save 2.382 s / load 1.021 s (GO, deflate-6), trace
+  0.18 µs/event. Done (wave 2): ADR-0007 (5 numeric gates + PixiJS fallback),
+  ADR-0012 (9 budgets), harness public API, RenderMap interface, CRS
+  decision, picking rules. Done (wave 3, this session): the FULL browser-gate
+  suite on SwiftShader with pre-reference labels per PRF#gates — MapLibre
+  world 0.82 FPS / recolour 0.6 ms / 45.2 MB; PixiJS world 60.0 FPS (vsync
+  ceiling, single-draw-call mesh) / recolour 0.3 ms / 19.6 MB; city zoom
+  MapLibre 3.2 vs PixiJS 60.0 FPS; symbols stub 22.3 FPS + isolation annex;
+  uPlot 5.3 ms render / 0.4 ms hover (both PASS 38-40x under budget);
+  lightweight-charts 50 markets 1,066 ms (recorded FAIL vs proposed 500 ms;
+  attribution 50/50 visible) with the virtualisation fallback listed; shell
+  spike React+Zustand 1.2 ms delta-apply median + 0 renderer errors over a
+  10-minute soak. Decision records: engine switch WBS-008011 (3 numeric
+  criteria), P02 feasibility + "SharedArrayBuffer not required" WBS-005014,
+  5 UIX gates + 7 pinned versions (all >= 2 weeks old) WBS-038038. Review
+  gate WBS-001040 (independent ARCH-RV-3: 14 rows — after in-session fixes
+  0 fails open) and architecture-baseline approval WBS-001041 (ADR index,
+  0 ADRs proposed at anchor).
+  Remaining (2): WBS-038031/038032 — their verification requires the
+  reference machine (Iris Xe class); run `npm install && npm run gates:all`
+  on the target laptop to finish them and finalise the ADR-0007 gate table.
+  Real progress: 787 / 2,705 tasks = 29.1%.
+  Workbook: `docs/plan/Game_Roadmap_latest.xlsx` (v1.3, CHG-010).
 
 ## Layout
 - `docs/spec/` — system specifications (one `<SYS>.md` per system + `_template.md`)
