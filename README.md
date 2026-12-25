@@ -1,5 +1,9 @@
 # Farmandeh — 2D Grand-Strategy Geopolitical Simulation
 
+[![ci](https://github.com/karanrzn-crypto/Country_Karen_game/actions/workflows/ci.yml/badge.svg?branch=v2)](https://github.com/karanrzn-crypto/Country_Karen_game/actions/workflows/ci.yml?query=branch%3Av2)
+[![perf-smoke](https://github.com/karanrzn-crypto/Country_Karen_game/actions/workflows/perf.yml/badge.svg?branch=v2)](https://github.com/karanrzn-crypto/Country_Karen_game/actions/workflows/perf.yml?query=branch%3Av2)
+[![security](https://github.com/karanrzn-crypto/Country_Karen_game/actions/workflows/security.yml/badge.svg?branch=v2)](https://github.com/karanrzn-crypto/Country_Karen_game/actions/workflows/security.yml?query=branch%3Av2)
+
 Single-player 2D grand-strategy living-world simulation on the real Earth map.
 Built strictly according to the WBS roadmap (`docs/plan/Game_Roadmap_latest.xlsx`,
 2,705 tasks, 40 systems, 33 phases). Progress is tracked only in that workbook.
