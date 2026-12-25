@@ -11,7 +11,7 @@
     "cores": 2,
     "totalMemGB": 4,
     "gpuDriver": "n/a",
-    "buildId": "a0defef",
+    "buildId": "bb3ec8f",
     "nodeVersion": "v24.23.0",
     "harnessVersion": "sav-spike/0.1.0"
   },
@@ -38,19 +38,19 @@
       "warmups": 0,
       "runs": 3,
       "unit": "s",
-      "median": 2.36,
-      "p95": 2.390393616,
-      "min": 2.322894344,
-      "max": 2.390393616
+      "median": 2.382,
+      "p95": 2.393943304,
+      "min": 2.350654199,
+      "max": 2.393943304
     },
     "loadSeconds": {
       "warmups": 0,
       "runs": 3,
       "unit": "s",
-      "median": 1.004,
-      "p95": 1.031374424,
-      "min": 0.994207001,
-      "max": 1.031374424
+      "median": 1.021,
+      "p95": 1.073664473,
+      "min": 1.019132106,
+      "max": 1.073664473
     },
     "compressedSizeMB": {
       "warmups": 0,
@@ -74,13 +74,13 @@
   "verdict": {
     "save-median<=10s": {
       "result": "pass",
-      "measured": 2.36,
+      "measured": 2.382,
       "threshold": 10,
       "unit": "s"
     },
     "load-median<=15s": {
       "result": "pass",
-      "measured": 1.004,
+      "measured": 1.021,
       "threshold": 15,
       "unit": "s"
     },

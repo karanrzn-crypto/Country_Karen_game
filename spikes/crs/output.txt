@@ -1,0 +1,7 @@
+PAIRS (distance, meters):
+  تهران → مسکو: geodesic=2464.3 km, planar3857=3596.0 km, diff=+45.93%
+  قاهره → استانبول: geodesic=1234.1 km, planar3857=1526.0 km, diff=+23.65%
+  نیویورک → لس‌آنجلس: geodesic=3943.9 km, planar3857=5011.5 km, diff=+27.07%
+
+AREA box 2°x2° @lat35: equal-area=40511.0 km², mercator-planar=60517.6 km², diff=+49.4%
+AREA box WGS84 authalic=80835.3 km² (spherical equal-area diff -49.88%)
