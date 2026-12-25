@@ -83,7 +83,8 @@ export async function launchBrowser() {
 }
 
 export interface PageHandle {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // any is deliberate here: the Playwright Page type is resolved from the
+  // global tool install, not from a project dependency (spike harness only)
   page: any;
   errors: string[];
 }
@@ -121,6 +122,7 @@ export async function waitForResult(handle: PageHandle, timeoutMs = 600_000): Pr
       throw new Error(
         `page evaluate failed (${(e as Error).message.split("\n")[0]}); ` +
         `collected errors: ${handle.errors.slice(0, 8).join(" | ") || "none"}`,
+        { cause: e },
       );
     }
     if (state.error) throw new Error(`page spike error: ${JSON.stringify(state.error)}`);

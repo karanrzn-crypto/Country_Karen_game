@@ -1,0 +1,64 @@
+/**
+ * .dependency-cruiser.cjs — package boundary rules (WBS-001045).
+ *
+ * Rule set = EXACTLY the 27 forbidden edges of the ADR-0002 dependency
+ * matrix (7 members -> 42 ordered pairs - 15 allowed = 27 forbidden; see
+ * scripts/test-boundary-rules.mjs for the fixture suite: 3 violations +
+ * 2 clean cases). One rule per forbidden edge, named MONO-E01..E27.
+ *
+ * Main product run (scripts/verify.mjs boundary stage):
+ *   depcruise <7 package src dirs> --config .dependency-cruiser.cjs
+ * Fixture run (scripts/test-boundary-rules.mjs):
+ *   depcruise packages/ui/fixtures/boundary packages/render-map/fixtures/boundary
+ *             --config .dependency-cruiser.cjs   (expects the 3 seeded edges)
+ *
+ * Generated from the matrix: contracts -> none | sim-core -> contracts |
+ * render-map -> contracts | ui -> contracts, render-map | data-scenario ->
+ * contracts | perf -> contracts, sim-core, render-map, ui | desktop -> all.
+ */
+const P = {
+  contracts: "^packages/contracts",
+  "sim-core": "^packages/sim-core",
+  "render-map": "^packages/render-map",
+  ui: "^packages/ui",
+  "data-scenario": "^packages/data-scenario",
+  perf: "^packages/tools/perf",
+  desktop: "^apps/desktop",
+};
+const ALLOWED = {
+  contracts: [],
+  "sim-core": ["contracts"],
+  "render-map": ["contracts"],
+  ui: ["contracts", "render-map"],
+  "data-scenario": ["contracts"],
+  perf: ["contracts", "sim-core", "render-map", "ui"],
+  desktop: ["contracts", "sim-core", "render-map", "ui", "data-scenario", "perf"],
+};
+
+const forbidden = [];
+let n = 0;
+for (const [from, tos] of Object.entries(ALLOWED)) {
+  for (const to of Object.keys(ALLOWED)) {
+    if (to === from || tos.includes(to)) continue;
+    n++;
+    forbidden.push({
+      name: `MONO-E${String(n).padStart(2, "0")}`,
+      severity: "error",
+      comment: `ADR-0002 matrix forbids ${from} -> ${to}`,
+      from: { path: P[from] },
+      to: { path: P[to] },
+    });
+  }
+}
+if (n !== 27) throw new Error(`matrix generation bug: expected 27 forbidden edges, got ${n}`);
+
+module.exports = {
+  forbidden,
+  options: {
+    doNotFollow: { path: "node_modules" },
+    // NOTE: no tsConfig option — the shared tsconfig.base.json intentionally
+    // has no include/files (each package owns its own), and passing a config
+    // without a file list makes dep-cruiser's TS resolver resolve nothing.
+    // Default enhanced-resolve handles .ts/.tsx fine for these boundary rules.
+  },
+};

@@ -67,7 +67,14 @@ for (const m of members) {
 // ---- 4+5. root deps within pinned stack, exact versions ---------------
 const root = JSON.parse(readFileSync(ROOT + "package.json", "utf8"));
 const PINNED_RUNTIME = new Set(["earcut", "lightweight-charts", "maplibre-gl", "pixi.js", "react", "react-dom", "uplot", "zustand"]); // WBS-038038 decision set
-const PINNED_TOOLS = new Set(["@eslint/js", "dependency-cruiser", "esbuild", "eslint", "typescript"]); // ADR-0001 tool baseline (exact pins)
+const PINNED_TOOLS = new Set([
+  // ADR-0001 tool baseline
+  "@eslint/js", "dependency-cruiser", "esbuild", "eslint", "typescript",
+  // ESLint toolchain (WBS-001044): babel-based TS parser for lint + Node
+  // globals table. typescript-eslint is NOT installable here: 8.77.0 peers
+  // typescript <6.1.0 while ADR-0001 pins 7.1.2 (would break MONO-002).
+  "@babel/core", "@babel/eslint-parser", "globals",
+]);
 for (const [name, ver] of Object.entries({ ...root.dependencies, ...root.devDependencies })) {
   if (RANGE.test(ver)) errors.push(`root: floating version range ${name}@${ver} (CS-12)`);
   if (!PINNED_RUNTIME.has(name) && !PINNED_TOOLS.has(name)) {

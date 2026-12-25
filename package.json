@@ -13,7 +13,8 @@
     "gates:city": "node packages/render-map/spikes/city-zoom/city-gates.ts",
     "gates:symbols": "node packages/tools/perf/spikes/map-symbols/symbols-bench.ts",
     "gates:shell": "node packages/ui/spikes/shell/shell-spike.ts",
-    "gates:all": "bash scripts/run-p02-gates.sh"
+    "gates:all": "bash scripts/run-p02-gates.sh",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "earcut": "3.2.4",
@@ -26,10 +27,13 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
+    "@babel/core": "8.1.9",
+    "@babel/eslint-parser": "8.1.8",
     "@eslint/js": "10.0.1",
     "dependency-cruiser": "17.4.2",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
+    "globals": "17.15.1",
     "typescript": "7.1.2"
   }
 }

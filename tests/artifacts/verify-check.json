@@ -1,0 +1,34 @@
+{
+  "ranAt": "2026-12-25T16:26:42.445Z",
+  "seeds": [
+    {
+      "stage": "type-check",
+      "seededExit": 2,
+      "ok": true,
+      "tail": "=== verify: type-check === | packages/contracts/src/__seed_type_fail.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'. | verify: stage \"type-check\" FAILED (exit 2) — stopping (fixed stage order)"
+    },
+    {
+      "stage": "lint",
+      "seededExit": 1,
+      "ok": true,
+      "tail": "  2:10  error  'Math.random' is restricted from being used. LINT-DET-RAND (CS-06): Math.random is forbidden; entropy flows only through the seeded KRN PRNG streams (ADR-0004)  no-restricted-properties | ✖ 1 problem (1 error, 0 warnings) | verify: stage \"lint\" FAILED (exit 1) — stopping (fixed stage order)"
+    },
+    {
+      "stage": "boundary",
+      "seededExit": 2,
+      "ok": true,
+      "tail": "=== verify: type-check === | packages/contracts/src/__seed_boundary_fail.ts(2,8): error TS2882: Cannot find module or type declarations for side-effect import of '../../../ui/src/index.ts'. | verify: stage \"type-check\" FAILED (exit 2) — stopping (fixed stage order)"
+    },
+    {
+      "stage": "unit",
+      "seededExit": 1,
+      "ok": true,
+      "tail": "doc link check: 0 broken links — PASS | seeded unit failure (WBS-001046 test) | verify: stage \"unit\" FAILED (exit 1) — stopping (fixed stage order)"
+    }
+  ],
+  "cleanRun": {
+    "status": 0,
+    "ok": true,
+    "tail": "doc link check: 0 broken links — PASS | === verify: unit OK === | verify: ALL 4 STAGES GREEN (type-check, lint, boundary, unit)"
+  }
+}

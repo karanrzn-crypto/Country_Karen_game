@@ -1,0 +1,60 @@
+{
+  "ranAt": "2026-12-25T16:26:48.391Z",
+  "ruleCount": 27,
+  "ruleNames": [
+    "MONO-E01",
+    "MONO-E02",
+    "MONO-E03",
+    "MONO-E04",
+    "MONO-E05",
+    "MONO-E06",
+    "MONO-E07",
+    "MONO-E08",
+    "MONO-E09",
+    "MONO-E10",
+    "MONO-E11",
+    "MONO-E12",
+    "MONO-E13",
+    "MONO-E14",
+    "MONO-E15",
+    "MONO-E16",
+    "MONO-E17",
+    "MONO-E18",
+    "MONO-E19",
+    "MONO-E20",
+    "MONO-E21",
+    "MONO-E22",
+    "MONO-E23",
+    "MONO-E24",
+    "MONO-E25",
+    "MONO-E26",
+    "MONO-E27"
+  ],
+  "totalCruised": 9,
+  "allFixturesCruised": true,
+  "violations": [
+    {
+      "from": "v-rendermap-to-ui.fixture.ts",
+      "to": "index.ts",
+      "rule": "MONO-E13"
+    },
+    {
+      "from": "v-ui-to-simcore.fixture.ts",
+      "to": "index.ts",
+      "rule": "MONO-E17"
+    },
+    {
+      "from": "v-ui-to-data-scenario.fixture.ts",
+      "to": "index.ts",
+      "rule": "MONO-E18"
+    }
+  ],
+  "fired": [
+    "v-ui-to-simcore.fixture.ts",
+    "v-ui-to-data-scenario.fixture.ts",
+    "v-rendermap-to-ui.fixture.ts"
+  ],
+  "falsePositives": [],
+  "extraViolations": [],
+  "ok": true
+}
