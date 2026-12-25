@@ -18,6 +18,13 @@
  *                                                 vary < 15% (proposed) per
  *                                                 timing field (WBS-001049)
  * Exit 0 = ok; 1 = variance exceeded / missing fields; 2 = usage error.
+ *
+ * Estimator (benchmarkId PERF-SMOKE-v2): each timing field reports the MEDIAN
+ * of 5 in-run samples after 1 warm-up pass. v1 took a single sample and the
+ * short fnv1a64_8m field (~40 ms) proved fragile on shared CI runners: one
+ * scheduler jitter spike moved the 3-run spread to 30.8% (all other fields
+ * 1.5–4.2%). Workload sizes, field names and the 15% gate are UNCHANGED —
+ * only the measurement robustness improved (classic median-of-N practice).
  */
 import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { cpus, totalmem } from "node:os";
@@ -26,6 +33,8 @@ import { dirname } from "node:path";
 
 const FIELDS = ["prng_1m_ms", "fnv1a64_8m_ms", "clone_roundtrip_ms", "sort_aggregate_ms"];
 const VARIANCE_LIMIT = 0.15; // (proposed) WBS-001049 acceptance
+const SAMPLES = 5;           // median-of-5 per field per run (v2 estimator)
+const WARMUP = 1;
 
 // ---- deterministic workloads ----------------------------------------------
 const MASK64 = (1n << 64n) - 1n;
@@ -42,15 +51,24 @@ function timeMs(fn) {
   return Number(process.hrtime.bigint() - t0) / 1e6;
 }
 
+/** median-of-SAMPLES after WARMUP passes — robust to one-off scheduler jitter */
+function timeMsMedian(fn) {
+  for (let i = 0; i < WARMUP; i++) fn();
+  const samples = [];
+  for (let i = 0; i < SAMPLES; i++) samples.push(timeMs(fn));
+  const sorted = [...samples].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+}
+
 function buildTimings() {
-  const prngOneMDrawsMs = timeMs(() => {
+  const prngOneMDrawsMs = timeMsMedian(() => {
     let s = 0x12345678n;
     for (let i = 0; i < 1_000_000; i++) s = splitmix64(s);
     if (s === 0n) throw new Error("impossible");
   });
   const bytes = new BigUint64Array(1_000_000); // 8,000,000 bytes
   for (let i = 0; i < bytes.length; i++) bytes[i] = BigInt(i) * 0x0101010101010101n;
-  const fnvOneaSixtyFour8MBMs = timeMs(() => {
+  const fnvOneaSixtyFour8MBMs = timeMsMedian(() => {
     let h = 0xcbf29ce484222325n;
     for (let i = 0; i < bytes.length; i++) {
       h ^= bytes[i];
@@ -62,7 +80,7 @@ function buildTimings() {
   for (let c = 0; c < 200; c++) {
     state.countries.push({ id: c, gdp: c * 1.7, approval: (c % 100) / 100, stability: (c % 50) / 50, tags: [c % 7, c % 3] });
   }
-  const cloneRoundtripMs = timeMs(() => {
+  const cloneRoundtripMs = timeMsMedian(() => {
     for (let i = 0; i < 100; i++) {
       const copy = structuredClone(state);
       if (copy.countries.length !== 200) throw new Error("impossible");
@@ -71,7 +89,7 @@ function buildTimings() {
   const floats = new Float64Array(1_000_000);
   let seed = 0xdeadbeefn;
   for (let i = 0; i < floats.length; i++) { seed = splitmix64(seed); floats[i] = Number(seed >> 11n) / Number(1n << 53n); }
-  const sortAggregateMs = timeMs(() => {
+  const sortAggregateMs = timeMsMedian(() => {
     const copy = Array.from(floats).sort((a, b) => a - b);
     let acc = 0;
     for (let i = 0; i < copy.length; i++) acc += copy[i];
@@ -120,7 +138,7 @@ if (args[0] === "--check") {
 }
 
 const out = args[0] ?? "tests/artifacts/perf-smoke.json";
-const artifact = { benchmarkId: "PERF-SMOKE-v1", timings: buildTimings(), environment: environment() };
+const artifact = { benchmarkId: "PERF-SMOKE-v2", timings: buildTimings(), environment: environment() };
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(artifact, null, 2) + "\n");
 console.log(`perf-smoke: wrote ${out}`);
