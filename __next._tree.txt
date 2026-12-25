@@ -2,4 +2,4 @@
 :HL["/Country_Karen_game/_next/static/media/3146272aa7a4924e-s.p.21se6xk6bxqs6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/Country_Karen_game/_next/static/media/413d8ff922cbc3a2-s.p.2avnhkksosb5d.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"Hskj0TJE0Gjrz503DmECD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"U-TV3sQnL52teKfjszLSm","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
