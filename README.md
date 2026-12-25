@@ -5,10 +5,12 @@ Built strictly according to the WBS roadmap (`docs/plan/Game_Roadmap_latest.xlsx
 2,705 tasks, 40 systems, 33 phases). Progress is tracked only in that workbook.
 
 ## Current phase
-- **P01 — Design completion & spec freeze** (741 tasks): authoring the frozen
-  16-section specification for each of the 40 systems under `docs/spec/`.
-- Implementation starts only after phase gate WBS-001023 (explicit user approval
-  of the design), per the roadmap governance rules.
+- **P01 — Design completion & spec freeze: COMPLETE (741/741 tasks, 2026-12-25).**
+  All 40 system specs + the docs/release set are written, independently reviewed
+  (RV-1…RV-10) and frozen; gate WBS-001023 recorded with the user's explicit
+  approval. Real progress: 741 / 2,705 tasks = 27.4%.
+- **Next: P02 — Architecture, tech selection & feasibility spikes** (48 tasks,
+  55 ready to start). Workbook: `docs/plan/Game_Roadmap_latest.xlsx` (v1.1).
 
 ## Layout
 - `docs/spec/` — system specifications (one `<SYS>.md` per system + `_template.md`)
