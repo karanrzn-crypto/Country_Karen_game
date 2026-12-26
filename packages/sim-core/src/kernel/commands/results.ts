@@ -250,8 +250,11 @@ export function parseCommandResult(text: string): CommandResult {
       throw new Error(`E-CORRUPT: missing command result field "${key}"`);
     }
   }
-  if (typeof obj.commandId !== "number" || !Number.isInteger(obj.commandId) || obj.commandId < 1) {
-    throw new Error("E-CORRUPT: commandId must be a positive integer");
+  if (typeof obj.commandId !== "number" || !Number.isInteger(obj.commandId) || obj.commandId < 0) {
+    // 0 is the boundary-rejection sentinel: a malformed packet's id is
+    // unknown, so the bus stamps 0 (validateEnvelope rejects before the
+    // envelope's id is trusted) — the serialised form must round-trip
+    throw new Error("E-CORRUPT: commandId must be a non-negative integer (0 = boundary rejection of a malformed packet)");
   }
   if (!(COMMAND_STATUSES as readonly string[]).includes(obj.status as string)) {
     throw new Error(`E-CORRUPT: unknown command status ${JSON.stringify(obj.status)}`);

@@ -191,6 +191,118 @@ export class LedgerJournal {
     while (end < this.length && (this.dayCol[end] as number) === day) end += 1;
     return { start, end };
   }
+
+  /**
+   * Serialisable image of the journal (WBS-002043 serializer hook): every
+   * record in append order plus the record-id counter and the current day.
+   */
+  snapshotState(): LedgerJournalImage {
+    const records: LedgerJournalImage["records"][number][] = [];
+    for (let i = 0; i < this.length; i++) {
+      records.push({
+        recordId: this.recordIdCol[i] as number,
+        day: this.dayCol[i] as number,
+        fromAccountId: this.fromCol[i] as number,
+        toAccountId: this.toCol[i] as number,
+        amount: this.amountCol[i] as number,
+        causeRef: this.causeRefs[i] as string,
+      });
+    }
+    return { nextRecordId: this.nextRecordId, currentDay: this.currentDay, records };
+  }
+
+  /**
+   * Rebuild a journal from an image (WBS-002043 serializer-hook restore).
+   * Whole-image validation BEFORE any mutation; the restored journal
+   * continues record ids at `nextRecordId` and keeps its day cursor.
+   */
+  static restore(image: unknown): LedgerJournal {
+    if (typeof image !== "object" || image === null || Array.isArray(image)) {
+      throw new Error("E-CORRUPT: journal image must be a plain object");
+    }
+    const img = image as Partial<LedgerJournalImage>;
+    if (typeof img.nextRecordId !== "number" || !Number.isInteger(img.nextRecordId) || img.nextRecordId < 0 || img.nextRecordId > 0xffff_ffff) {
+      throw new Error(`E-CORRUPT: journal image nextRecordId must be a u32, got ${String(img.nextRecordId)}`);
+    }
+    if (typeof img.currentDay !== "number" || !Number.isInteger(img.currentDay) || img.currentDay < -1) {
+      throw new Error(`E-CORRUPT: journal image currentDay must be an integer >= -1, got ${String(img.currentDay)}`);
+    }
+    if (!Array.isArray(img.records)) {
+      throw new Error("E-CORRUPT: journal image needs a records array");
+    }
+    if (img.records.length > img.nextRecordId) {
+      throw new Error(`E-CORRUPT: journal image holds ${img.records.length} records but only ${String(img.nextRecordId)} ids were handed out`);
+    }
+    let prevDay = -1;
+    for (let i = 0; i < img.records.length; i++) {
+      const rec = img.records[i];
+      if (typeof rec !== "object" || rec === null) {
+        throw new Error(`E-CORRUPT: journal image records[${i}] must be an object`);
+      }
+      if (typeof rec.recordId !== "number" || !Number.isInteger(rec.recordId) || rec.recordId < 0 || rec.recordId !== i) {
+        throw new Error(`E-CORRUPT: journal image records[${i}].recordId must equal its append index (${i}), got ${String(rec.recordId)}`);
+      }
+      if (typeof rec.day !== "number" || !Number.isInteger(rec.day) || rec.day < 0) {
+        throw new Error(`E-CORRUPT: journal image records[${i}].day must be a non-negative integer, got ${String(rec.day)}`);
+      }
+      if (rec.day < prevDay) {
+        throw new Error(`E-CORRUPT: journal image records must be day-monotonic (day ${rec.day} after ${prevDay} at index ${i})`);
+      }
+      prevDay = rec.day;
+      if (rec.day > img.currentDay) {
+        throw new Error(`E-CORRUPT: journal image records[${i}].day ${rec.day} is beyond the current day cursor ${img.currentDay} — the cursor can never lag the journal`);
+      }
+      if (typeof rec.fromAccountId !== "number" || !Number.isInteger(rec.fromAccountId) || rec.fromAccountId < 0) {
+        throw new Error(`E-CORRUPT: journal image records[${i}].fromAccountId must be a u32, got ${String(rec.fromAccountId)}`);
+      }
+      if (typeof rec.toAccountId !== "number" || !Number.isInteger(rec.toAccountId) || rec.toAccountId < 0) {
+        throw new Error(`E-CORRUPT: journal image records[${i}].toAccountId must be a u32, got ${String(rec.toAccountId)}`);
+      }
+      if (typeof rec.amount !== "number" || !Number.isFinite(rec.amount) || rec.amount <= 0) {
+        throw new Error(`E-CORRUPT: journal image records[${i}].amount must be a finite number > 0, got ${String(rec.amount)}`);
+      }
+      if (typeof rec.causeRef !== "string") {
+        throw new Error(`E-CORRUPT: journal image records[${i}].causeRef must be a string, got ${String(rec.causeRef)}`);
+      }
+    }
+    // ---- commit: rebuild (validation above cannot fail anymore) ----
+    const journal = new LedgerJournal(Math.max(img.records.length, 1));
+    for (let i = 0; i < img.records.length; i++) {
+      const rec = img.records[i] as LedgerJournalImage["records"][number];
+      const dense = i;
+      journal.recordIdCol[dense] = rec.recordId;
+      journal.dayCol[dense] = rec.day;
+      journal.fromCol[dense] = rec.fromAccountId;
+      journal.toCol[dense] = rec.toAccountId;
+      journal.amountCol[dense] = rec.amount;
+      journal.causeRefs[dense] = rec.causeRef;
+    }
+    journal.length = img.records.length;
+    journal.nextRecordId = img.nextRecordId;
+    journal.currentDay = img.currentDay;
+    return journal;
+  }
+}
+
+/**
+ * Serialisable image of the transfer journal (the WBS-002043 serializer-hook
+ * surface): every record in append order (recordId === append index), the
+ * record-id counter and the current day cursor.
+ */
+export interface LedgerJournalImage {
+  /** Next record id — the journal continues from here. */
+  readonly nextRecordId: number;
+  /** Current day cursor (-1 before the first beginDay). */
+  readonly currentDay: number;
+  /** Records in append order (day-monotonic). */
+  readonly records: readonly {
+    readonly recordId: number;
+    readonly day: number;
+    readonly fromAccountId: number;
+    readonly toAccountId: number;
+    readonly amount: number;
+    readonly causeRef: string;
+  }[];
 }
 
 /** Options for the transfer primitive. */

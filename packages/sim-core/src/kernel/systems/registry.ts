@@ -413,6 +413,15 @@ export class SystemRegistry {
     return entry.def.cadence;
   }
 
+  /** The systemCode a system was registered with (the PRNG level-1 key). */
+  systemCodeOf(name: string): SystemCode {
+    const entry = this.byName.get(name);
+    if (entry === undefined) {
+      throw new CorruptInputError("E-REG-UNKNOWN", `no system named ${JSON.stringify(name)} is registered`);
+    }
+    return entry.def.systemCode;
+  }
+
   /** The declared read keys (defensive copy, declaration order preserved). */
   readsOf(name: string): readonly AccessKey[] {
     const entry = this.byName.get(name);

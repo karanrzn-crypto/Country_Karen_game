@@ -13,7 +13,10 @@
  * taxonomy and fault envelope, the structured diagnostics log and
  * explanation records, system registration with read/write sets and the
  * scheduler DAG, and the read-only view-model snapshot/delta encoder.
- * Later waves add the SAV container hook and the domain systems.
+ * P04 wave 4 (WBS-002043, WBS-002038/002040): the versioned serializer
+ * hooks (entity stores, ledger accounts + journal, PRNG streams) and the
+ * day-stepping scheduler wired to the registry DAG (P06/TIM groundwork).
+ * Later waves add the remaining SAV integration and the domain systems.
  */
 export * from "./kernel/schema.ts";
 export * from "./kernel/detmath.ts";
@@ -34,3 +37,5 @@ export * from "./kernel/ledger/conservation.ts";
 export * from "./kernel/modifiers/aggregate.ts";
 export * from "./kernel/invariants/registry.ts";
 export * from "./kernel/hash/stateHash.ts";
+export * from "./kernel/serde.ts";
+export * from "./kernel/systems/scheduler.ts";

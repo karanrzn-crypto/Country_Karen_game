@@ -117,11 +117,34 @@ export function validateAccountKey(
 }
 
 /**
+ * Serialisable image of the account store (the WBS-002043 serializer-hook
+ * surface): the allocator count, the tombstone population, the interned
+ * asset keys (sorted — the u16 assetIdx values index into this array) and
+ * the account rows in ascending accountId order.
+ */
+export interface AccountStoreImage {
+  /** Account ids handed out so far — the next createAccount continues here. */
+  readonly allocated: number;
+  /** Removed account ids, strictly ascending (never reused). */
+  readonly tombstones: readonly number[];
+  /** Interned asset keys in sorted order — assetIdx references this array. */
+  readonly assets: readonly string[];
+  /** Account rows, ascending accountId (balances are finite or NaN-free). */
+  readonly rows: readonly {
+    readonly accountId: number;
+    readonly owner: number;
+    readonly assetIdx: number;
+    readonly balance: number;
+    readonly boundary: boolean;
+  }[];
+}
+
+/**
  * The account store. One instance holds all three families; accounts are
  * addressed by stable accountId and iterated in ascending accountId order.
  */
 export class AccountStore {
-  private readonly allocator = new StableIdAllocator();
+  private allocator = new StableIdAllocator();
   private readonly registry = new DenseIndexRegistry();
   // dense columns (SoA)
   private accountIdCol: Uint32Array;
@@ -177,6 +200,17 @@ export class AccountStore {
       throw new Error("E-FAULT: asset key space exhausted (65535 distinct assets — raise the column kind)");
     }
     this.assets.splice(lo, 0, assetId);
+    // the sorted insert SHIFTS every interned index >= lo by one — remap the
+    // stored assetIdx column so existing rows keep pointing at their key
+    // (index-corruption bug found by the WBS-002040 round-trip test: an
+    // account created before a lexicographically-smaller asset silently
+    // changed family after the splice)
+    if (lo < this.assets.length - 1) {
+      for (let i = 0; i < this.length; i++) {
+        const idx = this.assetIdxCol[i] as number;
+        if (idx >= lo) this.assetIdxCol[i] = idx + 1;
+      }
+    }
     return lo;
   }
 
@@ -367,5 +401,150 @@ export class AccountStore {
    */
   balanceColumnView(): Float64Array {
     return this.balanceCol;
+  }
+
+  /**
+   * Serialisable image of the whole account store (WBS-002043): accounts
+   * in ascending accountId order with their interned asset index, the
+   * asset table itself, the allocator count and the tombstones.
+   */
+  snapshotState(): AccountStoreImage {
+    const rows: AccountStoreImage["rows"][number][] = [];
+    this.forEachAccountAscending((accountId, info) => {
+      rows.push({
+        accountId,
+        owner: info.owner,
+        assetIdx: this.internAsset(`${info.family}:${info.assetId}`),
+        balance: info.balance,
+        boundary: info.boundary,
+      });
+    });
+    const { tombstones } = this.registry.snapshotState();
+    return { allocated: this.allocator.allocated, tombstones, assets: this.assets.slice(), rows };
+  }
+
+  /**
+   * Rebuild an account store from an image (WBS-002043 serializer-hook
+   * restore path). Whole-image validation BEFORE any mutation; the restored
+   * store continues its id sequence at `allocated`, keeps every tombstone
+   * dead and rebuilds the (family, owner, assetId) → accountId index.
+   */
+  static restore(image: unknown): AccountStore {
+    if (typeof image !== "object" || image === null || Array.isArray(image)) {
+      throw new Error("E-CORRUPT: account store image must be a plain object");
+    }
+    const img = image as Partial<AccountStoreImage>;
+    if (typeof img.allocated !== "number" || !Number.isInteger(img.allocated) || img.allocated < 0 || img.allocated > 0xffff_ffff + 1) {
+      throw new Error(`E-CORRUPT: account image allocated must be an integer in [0, 2^32], got ${String(img.allocated)}`);
+    }
+    if (!Array.isArray(img.tombstones) || !Array.isArray(img.assets) || !Array.isArray(img.rows)) {
+      throw new Error("E-CORRUPT: account image needs tombstones/assets/rows arrays");
+    }
+    // assets: sorted, unique, well-formed "family:assetId" keys
+    let prevAsset = "";
+    for (let i = 0; i < img.assets.length; i++) {
+      const a = img.assets[i];
+      if (typeof a !== "string" || a.length === 0 || (i > 0 && a <= prevAsset)) {
+        throw new Error(`E-CORRUPT: account image assets must be sorted unique non-empty strings (index ${i}: ${JSON.stringify(a)})`);
+      }
+      prevAsset = a;
+      if (i >= 0xffff) {
+        throw new Error("E-CORRUPT: account image asset table exceeds the u16 index space");
+      }
+    }
+    // tombstones: strictly ascending u32
+    let prevTomb = -1;
+    for (let i = 0; i < img.tombstones.length; i++) {
+      const t = img.tombstones[i];
+      if (typeof t !== "number" || !Number.isInteger(t) || t < 0 || t > 0xffff_ffff) {
+        throw new Error(`E-CORRUPT: account image tombstones[${i}] must be a u32, got ${String(t)}`);
+      }
+      if (t <= prevTomb) {
+        throw new Error(`E-CORRUPT: account image tombstones must be strictly ascending (got ${t} after ${prevTomb})`);
+      }
+      prevTomb = t;
+    }
+    // rows: shape + ordering + value rules
+    const seen = new Set<number>();
+    let prevId = -1;
+    let maxId = -1;
+    for (let r = 0; r < img.rows.length; r++) {
+      const row = img.rows[r];
+      if (typeof row !== "object" || row === null) {
+        throw new Error(`E-CORRUPT: account image rows[${r}] must be an object`);
+      }
+      const { accountId, owner, assetIdx, balance, boundary } = row as Partial<AccountStoreImage["rows"][number]>;
+      if (typeof accountId !== "number" || !Number.isInteger(accountId) || accountId < 0 || accountId > 0xffff_ffff) {
+        throw new Error(`E-CORRUPT: account image rows[${r}].accountId must be a u32, got ${String(accountId)}`);
+      }
+      if (accountId <= prevId) {
+        throw new Error(`E-CORRUPT: account image rows must be strictly ascending by accountId (got ${accountId} after ${prevId})`);
+      }
+      prevId = accountId;
+      if (seen.has(accountId)) {
+        throw new Error(`E-CORRUPT: account image rows[${r}].accountId ${accountId} is duplicated`);
+      }
+      seen.add(accountId);
+      if (accountId > maxId) maxId = accountId;
+      if (typeof owner !== "number" || !Number.isInteger(owner) || owner < 0 || owner > 0xffff_ffff) {
+        throw new Error(`E-CORRUPT: account image rows[${r}].owner must be a u32, got ${String(owner)}`);
+      }
+      if (typeof assetIdx !== "number" || !Number.isInteger(assetIdx) || assetIdx < 0 || assetIdx >= img.assets.length) {
+        throw new Error(`E-CORRUPT: account image rows[${r}].assetIdx must index the asset table, got ${String(assetIdx)}`);
+      }
+      if (typeof balance !== "number" || !Number.isFinite(balance)) {
+        throw new Error(`E-CORRUPT: account image rows[${r}].balance must be a finite number, got ${String(balance)}`);
+      }
+      if (typeof boundary !== "boolean") {
+        throw new Error(`E-CORRUPT: account image rows[${r}].boundary must be a boolean, got ${String(boundary)}`);
+      }
+    }
+    for (let i = 0; i < img.tombstones.length; i++) {
+      const t = img.tombstones[i] as number;
+      if (seen.has(t)) {
+        throw new Error(`E-CORRUPT: account id ${t} is both live and a tombstone in the image`);
+      }
+    }
+    if (img.rows.length + img.tombstones.length !== img.allocated) {
+      throw new Error(`E-CORRUPT: account image partition broken — |rows| + |tombstones| (${img.rows.length} + ${img.tombstones.length}) must equal allocated (${img.allocated})`);
+    }
+    if (maxId >= img.allocated) {
+      throw new Error(`E-CORRUPT: account image live id ${maxId} >= allocated ${img.allocated}`);
+    }
+    // asset keys must carry a canonical unit (the family shape check)
+    for (let i = 0; i < img.assets.length; i++) {
+      const key = img.assets[i] as string;
+      const sep = key.indexOf(":");
+      if (sep < 1) {
+        throw new Error(`E-CORRUPT: account image asset key ${JSON.stringify(key)} must be "family:assetId"`);
+      }
+      const family = key.slice(0, sep) as AccountFamily;
+      const assetId = key.slice(sep + 1);
+      if (unitForAsset(family, assetId) === null) {
+        throw new Error(`E-CORRUPT: account image asset key ${JSON.stringify(key)} has no canonical unit`);
+      }
+    }
+    // ---- commit: rebuild (validation above cannot fail anymore) ----
+    const store = new AccountStore(Math.max(img.rows.length, 1));
+    store.allocator = StableIdAllocator.fromAllocated(img.allocated);
+    store.assets = img.assets.slice();
+    for (let r = 0; r < img.rows.length; r++) {
+      const row = img.rows[r] as AccountStoreImage["rows"][number];
+      const dense = r; // rows are ascending accountId — dense order matches
+      store.accountIdCol[dense] = row.accountId;
+      store.ownerCol[dense] = row.owner;
+      store.assetIdxCol[dense] = row.assetIdx;
+      store.balanceCol[dense] = row.balance;
+      store.boundaryCol[dense] = row.boundary ? 1 : 0;
+      store.registry.insert(row.accountId, dense);
+      const key = img.assets[row.assetIdx] as string;
+      const sep = key.indexOf(":");
+      store.byKey.set(`${key.slice(0, sep)}:${row.owner}:${key.slice(sep + 1)}`, row.accountId);
+    }
+    store.length = img.rows.length;
+    for (let i = 0; i < img.tombstones.length; i++) {
+      store.registry.markTombstone(img.tombstones[i] as number);
+    }
+    return store;
   }
 }
