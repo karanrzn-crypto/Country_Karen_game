@@ -16,6 +16,9 @@
  * P04 wave 4 (WBS-002043, WBS-002038/002040): the versioned serializer
  * hooks (entity stores, ledger accounts + journal, PRNG streams) and the
  * day-stepping scheduler wired to the registry DAG (P06/TIM groundwork).
+ * P04 wave 5 (WBS-002044): the stable PUBLIC API anchor — the frozen
+ * four-group facade (commands, queries, snapshots, diagnostics) with the
+ * versioned Worker message contract.
  * Later waves add the remaining SAV integration and the domain systems.
  */
 export * from "./kernel/schema.ts";
@@ -39,3 +42,4 @@ export * from "./kernel/invariants/registry.ts";
 export * from "./kernel/hash/stateHash.ts";
 export * from "./kernel/serde.ts";
 export * from "./kernel/systems/scheduler.ts";
+export * from "./kernel/api/index.ts";

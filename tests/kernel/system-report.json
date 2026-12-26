@@ -1,0 +1,465 @@
+{
+  "task": "WBS-002045",
+  "title": "Kernel system-test suite anchor — close of the P04 KRN main phase",
+  "commit": "c4d80d5330c76c29d863b0dc8b27f95c0c687a77",
+  "verdict": "PASS",
+  "acceptance": {
+    "failures": 0,
+    "skipped": 0,
+    "seeds": {
+      "replaySeeds": 200,
+      "replayDaysPerSeed": 365,
+      "replayCheckpointsPerRun": 12,
+      "goldenHashes": 2400
+    },
+    "taskCoveragePercent": 100
+  },
+  "suite": {
+    "testFiles": 27,
+    "tests": 166,
+    "failures": 0,
+    "skipped": 0
+  },
+  "classes": {
+    "unit": {
+      "files": 21,
+      "tests": 148,
+      "passed": 148
+    },
+    "golden": {
+      "files": 1,
+      "tests": 2,
+      "passed": 2
+    },
+    "replay-integration": {
+      "files": 3,
+      "tests": 11,
+      "passed": 11
+    },
+    "property": {
+      "files": 2,
+      "tests": 5,
+      "passed": 5
+    },
+    "lint-determinism": {
+      "files": 1,
+      "tests": 1,
+      "passed": 1
+    }
+  },
+  "files": [
+    {
+      "file": "kernel.accounts.test.ts",
+      "class": "unit",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.api.contract.test.ts",
+      "class": "unit",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.commands.golden.test.ts",
+      "class": "golden",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.commands.test.ts",
+      "class": "unit",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.conservation.test.ts",
+      "class": "unit",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.detmath.test.ts",
+      "class": "unit",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.diagnostics.test.ts",
+      "class": "unit",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.errors.test.ts",
+      "class": "unit",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.hash.replay.test.ts",
+      "class": "replay-integration",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.invariants.test.ts",
+      "class": "unit",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.ledger.property.test.ts",
+      "class": "property",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.modifiers.property.test.ts",
+      "class": "property",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.modifiers.test.ts",
+      "class": "unit",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.ordered.test.ts",
+      "class": "unit",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.prng-ids.test.ts",
+      "class": "unit",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.registry.test.ts",
+      "class": "unit",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.save-roundtrip.test.ts",
+      "class": "replay-integration",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.scheduler.test.ts",
+      "class": "replay-integration",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.schema.test.ts",
+      "class": "unit",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.serde.test.ts",
+      "class": "unit",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.snapshot.test.ts",
+      "class": "unit",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.soa.test.ts",
+      "class": "unit",
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.statehash.test.ts",
+      "class": "unit",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.streams.test.ts",
+      "class": "unit",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.systems.test.ts",
+      "class": "unit",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.transfer.test.ts",
+      "class": "unit",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "kernel.tunables.test.ts",
+      "class": "unit",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "lint": {
+    "command": "node scripts/test-lint-rules.mjs",
+    "result": "pass",
+    "rules": [
+      "farmandeh/no-unordered-collection-iteration",
+      "farmandeh/no-unordered-float-reduction",
+      "LINT-DET-DATE",
+      "LINT-DET-RAND"
+    ]
+  },
+  "tasks": [
+    {
+      "wbs": "WBS-002016",
+      "title": "Entity schema descriptors and validators",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.schema.test.ts"
+    },
+    {
+      "wbs": "WBS-002017",
+      "title": "SoA store allocator with fixed-capacity growth",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.soa.test.ts"
+    },
+    {
+      "wbs": "WBS-002018",
+      "title": "Stable ID allocator and dense index registry",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.registry.test.ts"
+    },
+    {
+      "wbs": "WBS-002019",
+      "title": "Seeded PRNG streams per system and per entity",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.streams.test.ts"
+    },
+    {
+      "wbs": "WBS-002020",
+      "title": "Deterministic math helpers for sensitive paths",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.detmath.test.ts"
+    },
+    {
+      "wbs": "WBS-002021",
+      "title": "ID-ordered iteration utilities over entity stores",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.ordered.test.ts"
+    },
+    {
+      "wbs": "WBS-002022",
+      "title": "Command Bus envelope and five-stage pipeline",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.commands.test.ts"
+    },
+    {
+      "wbs": "WBS-002023",
+      "title": "Command result and typed rejection reason records",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.commands.golden.test.ts"
+    },
+    {
+      "wbs": "WBS-002024",
+      "title": "Ledger account types for goods, money and people",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.accounts.test.ts"
+    },
+    {
+      "wbs": "WBS-002025",
+      "title": "Atomic two-sided ledger transfer operations",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.transfer.test.ts"
+    },
+    {
+      "wbs": "WBS-002026",
+      "title": "Conservation check with 1e-9 relative tolerance",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.conservation.test.ts"
+    },
+    {
+      "wbs": "WBS-002027",
+      "title": "Effect-modifier aggregation with provenance and caps",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.modifiers.test.ts"
+    },
+    {
+      "wbs": "WBS-002028",
+      "title": "Invariant registry and day-end checker hook",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.invariants.test.ts"
+    },
+    {
+      "wbs": "WBS-002029",
+      "title": "State hash over authoritative stores in ID order",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.statehash.test.ts"
+    },
+    {
+      "wbs": "WBS-002030",
+      "title": "Read-only view-model snapshot builder and delta encoder",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.snapshot.test.ts"
+    },
+    {
+      "wbs": "WBS-002031",
+      "title": "System registration with read/write sets and DAG build",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.systems.test.ts"
+    },
+    {
+      "wbs": "WBS-002032",
+      "title": "Structured diagnostics log and explanation record schema",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.diagnostics.test.ts"
+    },
+    {
+      "wbs": "WBS-002033",
+      "title": "Typed error taxonomy and fault envelope",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.errors.test.ts"
+    },
+    {
+      "wbs": "WBS-002034",
+      "title": "sim-core determinism ESLint rules with negative fixtures",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "scripts/test-lint-rules.mjs"
+    },
+    {
+      "wbs": "WBS-002035",
+      "title": "Kernel tunables config for tolerances and hash cadence",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.tunables.test.ts"
+    },
+    {
+      "wbs": "WBS-002036",
+      "title": "PRNG stream independence and ID uniqueness properties",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.prng-ids.test.ts"
+    },
+    {
+      "wbs": "WBS-002037",
+      "title": "Ledger conservation under random transfer sequences",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.ledger.property.test.ts"
+    },
+    {
+      "wbs": "WBS-002038",
+      "title": "Command pipeline rejection codes with golden fixtures",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.commands.golden.test.ts"
+    },
+    {
+      "wbs": "WBS-002039",
+      "title": "State hash replay equality across 200 seeded runs",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.hash.replay.test.ts"
+    },
+    {
+      "wbs": "WBS-002040",
+      "title": "Kernel state round-trip through the SAV container hook",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.save-roundtrip.test.ts"
+    },
+    {
+      "wbs": "WBS-002041",
+      "title": "Kernel module documentation with completed checklist",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "docs/kernel/README.md"
+    },
+    {
+      "wbs": "WBS-002042",
+      "title": "Effect-modifier order independence and cap properties",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.modifiers.property.test.ts"
+    },
+    {
+      "wbs": "WBS-002043",
+      "title": "Kernel schema contract with validators and serializer hooks",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.serde.test.ts"
+    },
+    {
+      "wbs": "WBS-002044",
+      "title": "Public API anchor: commands, queries, snapshots, diagnostics",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "kernel.api.contract.test.ts"
+    },
+    {
+      "wbs": "WBS-002045",
+      "title": "Kernel system-test suite anchor (this report)",
+      "status": "COMPLETED & VERIFIED",
+      "evidence": "tests/kernel/system-report.json"
+    }
+  ],
+  "taskCoverage": {
+    "total": 30,
+    "completed": 30,
+    "percent": 100
+  }
+}
