@@ -1,6 +1,13 @@
 {
   "extends": "../../tsconfig.base.json",
   "include": [
-    "src"
-  ]
+    "src",
+    "tests"
+  ],
+  "compilerOptions": {
+    "resolveJsonModule": true,
+    "paths": {
+      "@farmandeh/test-utils": ["../test-utils/src/index.ts"]
+    }
+  }
 }

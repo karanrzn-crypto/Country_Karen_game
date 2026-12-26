@@ -96,6 +96,13 @@ const PINNED_TOOLS = new Set([
 ]);
 for (const [name, ver] of Object.entries({ ...root.dependencies, ...root.devDependencies })) {
   if (RANGE.test(ver)) errors.push(`root: floating version range ${name}@${ver} (CS-12)`);
+  // Workspace links of repo members are NOT external dependencies — they
+  // carry no version discipline (the link is exact by construction) and no
+  // ADR-0002 edge (the root is not a product member; direction rules apply
+  // to the 12 member packages above). Shared dev tooling like
+  // @farmandeh/test-utils (P04 wave 1: domain tests consume the frozen test
+  // API from the root link) is therefore exempt from the pinned stacks.
+  if (name.startsWith("@farmandeh/") && ver === "workspace:*") continue;
   if (!PINNED_RUNTIME.has(name) && !PINNED_TOOLS.has(name)) {
     errors.push(`root: dependency ${name} outside the pinned stack lists (ADR-0001 / WBS-038038)`);
   }

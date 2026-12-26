@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "description": "Test utilities for all domains (P03/TST WBS-006021..006039): seeded test PRNG, fixture loader + mini-scenario registry, canonical state-hash snapshots, golden update workflow with named approval, property-test wrapper, named invariant registry (8 TST.003 families), mutation sanity injector, performance hooks, and the frozen test API surface. Dev-only leaf per the ADR-0002 amendment: product packages must never depend on it (dependency-cruiser MONO-E rules), so nothing here ships in the sim build. No external dependencies; the test toolchain (vitest, fast-check) is pinned at the workspace root (WBS-006022).",
   "dependencies": {}
 }

@@ -1,0 +1,18 @@
+{
+ "benchmarkId": "krn-soa-allocator-4500rows-100k-swap",
+ "environment": {
+  "node": "v24.23.0",
+  "cpus": 2
+ },
+ "workload": "4500 rows x 8 columns through the 0.8-doubling path + full column sweep + 100000 copyRow/popRow churn",
+ "rounds": [
+  8.5852,
+  5.250761000000011,
+  4.11350800000001,
+  3.220273000000006,
+  2.507376000000008
+ ],
+ "medianMs": 4.11350800000001,
+ "budgetMs": 250,
+ "verdict": "PASS"
+}

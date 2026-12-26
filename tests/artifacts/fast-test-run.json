@@ -3,7 +3,7 @@
   "command": "vitest run --config packages/test-utils/vitest.config.ts",
   "include": "packages/**/tests/**/*.test.ts",
   "exitCode": 0,
-  "durationMs": 6342,
+  "durationMs": 21276,
   "budgetMinutes": 10,
   "withinBudget": true,
   "verdict": "PASS",
