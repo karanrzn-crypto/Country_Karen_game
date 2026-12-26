@@ -19,6 +19,13 @@
  * P04 wave 5 (WBS-002044): the stable PUBLIC API anchor — the frozen
  * four-group facade (commands, queries, snapshots, diagnostics) with the
  * versioned Worker message contract.
+ * P04 wave 6 (WBS-004013..004018, WBS-004022): the SAV container block —
+ * the 128-byte versioned header with the forward-incompatibility refusal,
+ * the 48-byte chunk table with overlap rejection, the generic SoA chunk
+ * serializer in stable-ID order, per-chunk compression with the
+ * stored-uncompressed flag (deflate-6, the spike-recorded method), the
+ * three-layer integrity checksums with first-failing-chunk reporting and
+ * the fail-fast domain-chunk registry.
  * Later waves add the remaining SAV integration and the domain systems.
  */
 export * from "./kernel/schema.ts";
@@ -43,3 +50,11 @@ export * from "./kernel/hash/stateHash.ts";
 export * from "./kernel/serde.ts";
 export * from "./kernel/systems/scheduler.ts";
 export * from "./kernel/api/index.ts";
+// ── SAV container block (P04 wave 6) ─────────────────────────────────────
+export * from "./save/checksum.ts";
+export * from "./save/compression.ts";
+export * from "./save/header.ts";
+export * from "./save/chunkTable.ts";
+export * from "./save/soa.ts";
+export * from "./save/registry.ts";
+export * from "./save/container.ts";
