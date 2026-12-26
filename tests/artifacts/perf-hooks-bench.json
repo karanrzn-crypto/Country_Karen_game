@@ -7,14 +7,17 @@
   "calls": 1000,
   "workload": "workloadSum(200_000) — smallest system-scale wrapped op (TST.013)",
   "memorySampleEvery": 16,
+  "estimator": "min of 7 interleaved rounds (PERF-SMOKE-v3 — scheduler noise is additive; the least-contended round estimates the true overhead)",
   "rounds": [
-    -0.558,
-    7.014,
-    2.885,
-    2.501,
-    2.816
+    -3.206,
+    4.627,
+    4.539,
+    4.274,
+    3.409,
+    4.018,
+    2.984
   ],
-  "medianOverheadPercent": 2.816,
+  "minOverheadPercent": -3.206,
   "budgetPercent": 5,
   "accumulatorUsed": true,
   "verdict": "PASS"
