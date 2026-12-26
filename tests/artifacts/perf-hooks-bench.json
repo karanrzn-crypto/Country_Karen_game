@@ -8,13 +8,13 @@
   "workload": "workloadSum(200_000) — smallest system-scale wrapped op (TST.013)",
   "memorySampleEvery": 16,
   "rounds": [
-    -1.468,
-    5.662,
-    -7.916,
-    2.712,
-    1.968
+    -0.558,
+    7.014,
+    2.885,
+    2.501,
+    2.816
   ],
-  "medianOverheadPercent": 1.968,
+  "medianOverheadPercent": 2.816,
   "budgetPercent": 5,
   "accumulatorUsed": true,
   "verdict": "PASS"
