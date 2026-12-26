@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-26T15:08:29.721Z",
+  "ranAt": "2026-12-26T15:47:57.731Z",
   "cases": [
     {
       "file": "packages/sim-core/fixtures/lint/no-date-violation.fixture.ts",
@@ -40,6 +40,186 @@
       "messages": [
         "no-restricted-properties: 'Math.random' is restricted from being used. LINT-DET-RAND (CS-06):..."
       ]
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/performance-now-violation.fixture.ts",
+      "ok": true,
+      "errorCount": 1,
+      "rules": [
+        "no-restricted-globals"
+      ],
+      "messages": [
+        "no-restricted-globals: Unexpected use of 'performance'. LINT-DET-DATE (CS-05): performance.now() is..."
+      ]
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/map-set-iteration-violation.fixture.ts",
+      "ok": true,
+      "errorCount": 2,
+      "rules": [
+        "farmandeh/no-unordered-collection-iteration",
+        "farmandeh/no-unordered-collection-iteration"
+      ],
+      "messages": [
+        "farmandeh/no-unordered-collection-iteration: LINT-DET-ORDER (WBS-002034, ADR-0004 DET-R2): iterating a Map/Set is...",
+        "farmandeh/no-unordered-collection-iteration: LINT-DET-ORDER (WBS-002034, ADR-0004 DET-R2): iterating a Map/Set is..."
+      ]
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/float-reduction-violation.fixture.ts",
+      "ok": true,
+      "errorCount": 1,
+      "rules": [
+        "farmandeh/no-unordered-float-reduction"
+      ],
+      "messages": [
+        "farmandeh/no-unordered-float-reduction: LINT-DET-ORDER (WBS-002034, ADR-0004 DET-R2): unordered floating reductions are..."
+      ]
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-01-ordered-loop-sum.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-02-canonical-sort-then-loop.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-03-map-point-lookup.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-04-set-point-lookup.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-05-for-of-array.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-06-object-keys-walk.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-07-array-map-filter.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-08-reduce-max.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-09-typed-array-indexed.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-10-ascending-id-walk.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-11-class-map-fields.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-12-ordered-product-loop.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-13-frozen-view-rows.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-14-json-roundtrip.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-15-while-index-walk.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-16-nested-matrix-walk.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-17-reduce-object-merge.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-18-pure-math-functions.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-19-number-guards.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
+    },
+    {
+      "file": "packages/sim-core/fixtures/lint/approved/approved-20-nullish-defaults.fixture.ts",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
     }
-  ]
+  ],
+  "baseline": {
+    "ok": true,
+    "files": 20,
+    "withErrors": []
+  }
 }

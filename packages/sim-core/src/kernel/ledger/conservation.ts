@@ -140,14 +140,30 @@ export class ConservationChecker {
     }
 
     // 1 — single ascending-id pass over live accounts: per-asset sums
+    // (key list kept sorted alongside the point-lookup maps — the
+    // emission walk runs over the LIST, never over the unordered
+    // containers — LINT-DET-ORDER, WBS-002034)
     const today = new Map<string, AssetSums>();
     const assetMeta = new Map<string, { family: AccountFamily; assetId: string }>();
-    accounts.forEachAccountAscending((accountId, info) => {
-      const key = `${info.family}:${info.assetId}`;
+    const sortedKeys: string[] = [];
+    const touchKey = (key: string): AssetSums => {
       let sums = today.get(key);
       if (sums === undefined) {
         sums = { boundary: 0, nonBoundary: 0, debit: 0, credit: 0, gross: 0 };
         today.set(key, sums);
+        const pos = sortedKeys.findIndex((k: string) => k >= key);
+        if (pos < 0) {
+          sortedKeys.push(key);
+        } else {
+          sortedKeys.splice(pos, 0, key);
+        }
+      }
+      return sums;
+    };
+    accounts.forEachAccountAscending((accountId, info) => {
+      const key = `${info.family}:${info.assetId}`;
+      const sums = touchKey(key);
+      if (assetMeta.get(key) === undefined) {
         assetMeta.set(key, { family: info.family, assetId: info.assetId });
       }
       if (info.boundary) sums.boundary += info.balance;
@@ -165,23 +181,24 @@ export class ConservationChecker {
         // transfer() guarantees both legs share (family, asset); the key is
         // derived from either side
         const key = `${from.family}:${from.assetId}`;
-        const sums = today.get(key);
-        if (sums === undefined) {
+        const existing = today.get(key);
+        if (existing === undefined) {
           // a journal record whose accounts vanished mid-day — the drift
           // check below flags the balance side; here we still count the flow
+          touchKey(key);
           today.set(key, { boundary: 0, nonBoundary: 0, debit: rec.amount, credit: rec.amount, gross: rec.amount });
           assetMeta.set(key, { family: from.family, assetId: from.assetId });
         } else {
-          sums.debit += rec.amount;
-          sums.credit += rec.amount;
-          sums.gross += rec.amount;
+          existing.debit += rec.amount;
+          existing.credit += rec.amount;
+          existing.gross += rec.amount;
         }
         void to;
       }
     }
 
-    // 3 — deterministic emission order: sorted asset keys (lexicographic)
-    const keys = [...today.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    // 3 — deterministic emission order: the sorted key list (lexicographic)
+    const keys = sortedKeys;
     const violations: ConservationViolation[] = [];
     const disclosures: BoundaryFlowDisclosure[] = [];
 

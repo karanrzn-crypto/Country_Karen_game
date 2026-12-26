@@ -98,7 +98,8 @@ describe("TC-0027 PRNG streams x stable ids (WBS-002036)", () => {
         const script = createSystemStream(BigInt(scriptSeed), "TST").entityStream("script", master);
         const store = new EntityStore({ ...SCHEMA });
         const allocated = new Set<number>();
-        const removed = new Set<number>();
+        const removed = new Set<number>(); // membership oracle (point lookups only)
+        const removedList: number[] = []; // the same ids as a plain ARRAY — iteration order is irrelevant for the check below, but LINT-DET-ORDER (WBS-002034) forbids walking the Set
         const live: number[] = []; // oracle live ids (unsorted; sorted on compare)
 
         for (let step = 0; step < length; step++) {
@@ -117,10 +118,11 @@ describe("TC-0027 PRNG streams x stable ids (WBS-002036)", () => {
             const id = live.splice(i, 1)[0] as number;
             if (!store.remove(id)) return false; // oracle/store disagreement
             removed.add(id);
+            removedList.push(id);
           }
           // never recycled: every removed id stays dead and unallocated-again
-          for (const dead of removed) {
-            if (store.has(dead)) return false;
+          for (let d = 0; d < removedList.length; d++) {
+            if (store.has(removedList[d] as number)) return false;
           }
           // resolvable: every live id maps into the dense prefix
           const idsCol = store.store.column("id") as Uint32Array;

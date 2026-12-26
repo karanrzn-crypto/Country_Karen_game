@@ -21,11 +21,14 @@
  * Determinism-rule fixtures live under packages/<pkg>/fixtures and are
  * excluded from the product lint run (they are test inputs for
  * scripts/test-lint-rules.mjs, which lints them with ignore:false).
+ * The local farmandeh plugin (eslint-rules/) carries the WBS-002034
+ * order rules — Map/Set iteration and floating-reduction bans.
  */
 import js from "@eslint/js";
 import { defineConfig, globalIgnores } from "eslint/config";
 import babelParser from "@babel/eslint-parser";
 import globals from "globals";
+import farmandehRules from "./eslint-rules/index.mjs";
 
 export default defineConfig([
   globalIgnores([
@@ -81,8 +84,10 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.node } },
   },
   {
-    // LINT-DET-DATE + LINT-DET-RAND: simulation core (WBS-001044).
+    // LINT-DET-DATE + LINT-DET-RAND + LINT-DET-ORDER: simulation core
+    // (WBS-001044; order rules added by WBS-002034).
     files: ["packages/sim-core/**/*.ts", "packages/contracts/**/*.ts", "packages/data-scenario/**/*.ts"],
+    plugins: { farmandeh: farmandehRules },
     rules: {
       "no-restricted-globals": ["error",
         { name: "Date", message: "LINT-DET-DATE (CS-05): wall-clock time is forbidden in the simulation core; consume the simulation clock (KRN/TIM, ADR-0004)." },
@@ -93,6 +98,13 @@ export default defineConfig([
       "no-restricted-properties": ["error",
         { object: "Math", property: "random", message: "LINT-DET-RAND (CS-06): Math.random is forbidden; entropy flows only through the seeded KRN PRNG streams (ADR-0004)." },
       ],
+      // LINT-DET-ORDER (WBS-002034, ADR-0004 DET-R2): unordered Map/Set
+      // iteration and unordered floating reductions — the 2 constructs
+      // beyond no-restricted-* expressiveness, each with negative fixtures
+      // under packages/sim-core/fixtures/lint (asserted by
+      // scripts/test-lint-rules.mjs with ignore:false).
+      "farmandeh/no-unordered-collection-iteration": "error",
+      "farmandeh/no-unordered-float-reduction": "error",
     },
   },
   {

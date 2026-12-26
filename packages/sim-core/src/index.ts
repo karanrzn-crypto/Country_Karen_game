@@ -9,8 +9,11 @@
  * three-family ledger (accounts / atomic transfer / conservation check),
  * effect-modifier aggregation with provenance and caps, invariant registry
  * with the day-end checker, and the canonical FNV-1a state hash.
- * Later waves add system registration (read/write sets + scheduler DAG),
- * view-model snapshots and the SAV container hook.
+ * P04 wave 3 (WBS-002030..002034, WBS-002039/002042): the typed error
+ * taxonomy and fault envelope, the structured diagnostics log and
+ * explanation records, system registration with read/write sets and the
+ * scheduler DAG, and the read-only view-model snapshot/delta encoder.
+ * Later waves add the SAV container hook and the domain systems.
  */
 export * from "./kernel/schema.ts";
 export * from "./kernel/detmath.ts";
@@ -19,6 +22,10 @@ export * from "./kernel/soa.ts";
 export * from "./kernel/registry.ts";
 export * from "./kernel/ordered.ts";
 export * from "./kernel/tunables.ts";
+export * from "./kernel/errors/taxonomy.ts";
+export * from "./kernel/diagnostics/log.ts";
+export * from "./kernel/systems/registry.ts";
+export * from "./kernel/views/snapshot.ts";
 export * from "./kernel/commands/results.ts";
 export * from "./kernel/commands/bus.ts";
 export * from "./kernel/ledger/accounts.ts";
