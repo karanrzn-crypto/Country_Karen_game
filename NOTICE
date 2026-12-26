@@ -2,8 +2,8 @@ NOTICE — Farmandeh attribution file
 GENERATED FILE — do not edit manually (WBS-001051; ADR-0010: manual edits
 are forbidden; regenerate with `node tools/notice/generate-notice.mjs`).
 Generated at commit/build: dev
-Entries: 205 (205 dependencies, 0 assets)
-Skipped (optional platform binaries not installed on this platform — 45; regenerate on the release machine for its shipping tree): @esbuild/aix-ppc64@0.28.2, @esbuild/android-arm@0.28.2, @esbuild/android-arm64@0.28.2, @esbuild/android-x64@0.28.2, @esbuild/darwin-arm64@0.28.2, @esbuild/darwin-x64@0.28.2, @esbuild/freebsd-arm64@0.28.2, @esbuild/freebsd-x64@0.28.2, @esbuild/linux-arm@0.28.2, @esbuild/linux-arm64@0.28.2, @esbuild/linux-ia32@0.28.2, @esbuild/linux-loong64@0.28.2, @esbuild/linux-mips64el@0.28.2, @esbuild/linux-ppc64@0.28.2, @esbuild/linux-riscv64@0.28.2, @esbuild/linux-s390x@0.28.2, @esbuild/netbsd-arm64@0.28.2, @esbuild/netbsd-x64@0.28.2, @esbuild/openbsd-arm64@0.28.2, @esbuild/openbsd-x64@0.28.2, @esbuild/openharmony-arm64@0.28.2, @esbuild/sunos-x64@0.28.2, @esbuild/win32-arm64@0.28.2, @esbuild/win32-ia32@0.28.2, @esbuild/win32-x64@0.28.2, @typescript/typescript-aix-ppc64@7.1.2, @typescript/typescript-android-arm64@7.1.2, @typescript/typescript-darwin-arm64@7.1.2, @typescript/typescript-darwin-x64@7.1.2, @typescript/typescript-freebsd-arm64@7.1.2, @typescript/typescript-freebsd-x64@7.1.2, @typescript/typescript-linux-arm@7.1.2, @typescript/typescript-linux-arm64@7.1.2, @typescript/typescript-linux-loong64@7.1.2, @typescript/typescript-linux-mips64el@7.1.2, @typescript/typescript-linux-ppc64@7.1.2, @typescript/typescript-linux-riscv64@7.1.2, @typescript/typescript-linux-s390x@7.1.2, @typescript/typescript-netbsd-arm64@7.1.2, @typescript/typescript-netbsd-x64@7.1.2, @typescript/typescript-openbsd-arm64@7.1.2, @typescript/typescript-openbsd-x64@7.1.2, @typescript/typescript-sunos-x64@7.1.2, @typescript/typescript-win32-arm64@7.1.2, @typescript/typescript-win32-x64@7.1.2
+Entries: 249 (249 dependencies, 0 assets)
+Skipped (optional platform binaries not installed on this platform — 72; regenerate on the release machine for its shipping tree): @esbuild/aix-ppc64@0.28.2, @esbuild/android-arm@0.28.2, @esbuild/android-arm64@0.28.2, @esbuild/android-x64@0.28.2, @esbuild/darwin-arm64@0.28.2, @esbuild/darwin-x64@0.28.2, @esbuild/freebsd-arm64@0.28.2, @esbuild/freebsd-x64@0.28.2, @esbuild/linux-arm@0.28.2, @esbuild/linux-arm64@0.28.2, @esbuild/linux-ia32@0.28.2, @esbuild/linux-loong64@0.28.2, @esbuild/linux-mips64el@0.28.2, @esbuild/linux-ppc64@0.28.2, @esbuild/linux-riscv64@0.28.2, @esbuild/linux-s390x@0.28.2, @esbuild/netbsd-arm64@0.28.2, @esbuild/netbsd-x64@0.28.2, @esbuild/openbsd-arm64@0.28.2, @esbuild/openbsd-x64@0.28.2, @esbuild/openharmony-arm64@0.28.2, @esbuild/sunos-x64@0.28.2, @esbuild/win32-arm64@0.28.2, @esbuild/win32-ia32@0.28.2, @esbuild/win32-x64@0.28.2, fsevents@2.3.3, lightningcss-android-arm64@1.33.0, lightningcss-darwin-arm64@1.33.0, lightningcss-darwin-x64@1.33.0, lightningcss-freebsd-x64@1.33.0, lightningcss-linux-arm-gnueabihf@1.33.0, lightningcss-linux-arm64-gnu@1.33.0, lightningcss-linux-arm64-musl@1.33.0, lightningcss-linux-x64-musl@1.33.0, lightningcss-win32-arm64-msvc@1.33.0, lightningcss-win32-x64-msvc@1.33.0, napi-windows-process-start-time@0.1.0, @rolldown/binding-android-arm-eabi@1.6.0, @rolldown/binding-android-arm64@1.6.0, @rolldown/binding-darwin-arm64@1.6.0, @rolldown/binding-darwin-x64@1.6.0, @rolldown/binding-freebsd-x64@1.6.0, @rolldown/binding-linux-arm-gnueabihf@1.6.0, @rolldown/binding-linux-arm64-gnu@1.6.0, @rolldown/binding-linux-arm64-musl@1.6.0, @rolldown/binding-linux-ppc64-gnu@1.6.0, @rolldown/binding-linux-s390x-gnu@1.6.0, @rolldown/binding-linux-x64-musl@1.6.0, @rolldown/binding-openharmony-arm64@1.6.0, @rolldown/binding-wasm32-wasi@1.6.0, @rolldown/binding-win32-arm64-msvc@1.6.0, @rolldown/binding-win32-x64-msvc@1.6.0, @typescript/typescript-aix-ppc64@7.1.2, @typescript/typescript-android-arm64@7.1.2, @typescript/typescript-darwin-arm64@7.1.2, @typescript/typescript-darwin-x64@7.1.2, @typescript/typescript-freebsd-arm64@7.1.2, @typescript/typescript-freebsd-x64@7.1.2, @typescript/typescript-linux-arm@7.1.2, @typescript/typescript-linux-arm64@7.1.2, @typescript/typescript-linux-loong64@7.1.2, @typescript/typescript-linux-mips64el@7.1.2, @typescript/typescript-linux-ppc64@7.1.2, @typescript/typescript-linux-riscv64@7.1.2, @typescript/typescript-linux-s390x@7.1.2, @typescript/typescript-netbsd-arm64@7.1.2, @typescript/typescript-netbsd-x64@7.1.2, @typescript/typescript-openbsd-arm64@7.1.2, @typescript/typescript-openbsd-x64@7.1.2, @typescript/typescript-sunos-x64@7.1.2, @typescript/typescript-win32-arm64@7.1.2, @typescript/typescript-win32-x64@7.1.2
 
 [dependency] @babel/code-frame@8.1.8 — MIT
 [dependency] @babel/compat-data@8.1.7 — MIT
@@ -12,14 +12,19 @@ Skipped (optional platform binaries not installed on this platform — 45; regen
 [dependency] @babel/generator@8.1.9 — MIT
 [dependency] @babel/helper-compilation-targets@8.1.5 — MIT
 [dependency] @babel/helper-globals@8.1.7 — MIT
+[dependency] @babel/helper-string-parser@7.29.20 — MIT
 [dependency] @babel/helper-string-parser@8.1.8 — MIT
+[dependency] @babel/helper-validator-identifier@7.29.20 — MIT
 [dependency] @babel/helper-validator-identifier@8.1.8 — MIT
 [dependency] @babel/helper-validator-option@8.1.5 — MIT
 [dependency] @babel/helpers@8.1.8 — MIT
+[dependency] @babel/parser@7.29.21 — MIT
 [dependency] @babel/parser@8.1.9 — MIT
 [dependency] @babel/template@8.1.5 — MIT
 [dependency] @babel/traverse@8.1.8 — MIT
+[dependency] @babel/types@7.29.20 — MIT
 [dependency] @babel/types@8.1.8 — MIT
+[dependency] @bcoe/v8-coverage@1.0.2 — MIT
 [dependency] @cacheable/memory@2.2.2 — MIT
 [dependency] @cacheable/utils@2.5.2 — MIT
 [dependency] @esbuild/linux-x64@0.28.2 — MIT
@@ -52,14 +57,25 @@ Skipped (optional platform binaries not installed on this platform — 45; regen
 [dependency] @maplibre/maplibre-gl-style-spec@27.7.0 — ISC
 [dependency] @maplibre/mlt@1.6.1 — (MIT OR Apache-2.0)
 [dependency] @maplibre/vt-pbf@4.3.5 — MIT
+[dependency] @oxc-project/types@0.164.0 — MIT
+[dependency] @rolldown/binding-linux-x64-gnu@1.6.0 — MIT
+[dependency] @rolldown/pluginutils@1.1.2 — MIT
+[dependency] @types/chai@5.2.3 — MIT
 [dependency] @types/convert-source-map@2.0.3 — MIT
+[dependency] @types/deep-eql@4.0.2 — MIT
 [dependency] @types/earcut@3.0.0 — MIT
 [dependency] @types/estree@1.0.11 — MIT
 [dependency] @types/gensync@1.0.5 — MIT
 [dependency] @types/geojson@7946.0.16 — MIT
 [dependency] @types/jsesc@3.0.3 — MIT
 [dependency] @types/json-schema@7.0.15 — MIT
+[dependency] @types/node@24.19.5 — MIT
 [dependency] @typescript/typescript-linux-x64@7.1.2 — Apache-2.0
+[dependency] @vitest/coverage-v8@5.1.2 — MIT
+[dependency] @vitest/istanbul-lib-coverage@2.2.0 — MIT
+[dependency] @vitest/istanbul-lib-report@2.2.0 — MIT
+[dependency] @vitest/mocker@5.1.2 — MIT
+[dependency] @vitest/spy@5.1.2 — MIT
 [dependency] @webgpu/types@0.1.74 — BSD-3-Clause
 [dependency] @xmldom/xmldom@0.8.15 — MIT
 [dependency] acorn-jsx-walk@2.0.0 — MIT
@@ -70,6 +86,8 @@ Skipped (optional platform binaries not installed on this platform — 45; regen
 [dependency] acorn@8.19.2 — MIT
 [dependency] ajv@6.15.0 — MIT
 [dependency] ansi-styles@4.3.0 — MIT
+[dependency] assertion-error@2.0.1 — MIT
+[dependency] ast-v8-to-istanbul@1.1.1 — MIT
 [dependency] balanced-match@4.0.4 — MIT
 [dependency] baseline-browser-mapping@2.11.46 — Apache-2.0
 [dependency] bidi-js@1.1.0 — MIT
@@ -77,6 +95,7 @@ Skipped (optional platform binaries not installed on this platform — 45; regen
 [dependency] browserslist@4.30.0 — MIT
 [dependency] cacheable@2.6.0 — MIT
 [dependency] caniuse-lite@1.0.30001835 — CC-BY-4.0
+[dependency] chai@6.3.0 — MIT
 [dependency] chalk@4.1.2 — MIT
 [dependency] color-convert@2.0.1 — MIT
 [dependency] color-name@1.1.4 — MIT
@@ -87,11 +106,13 @@ Skipped (optional platform binaries not installed on this platform — 45; regen
 [dependency] debug@4.4.3 — MIT
 [dependency] deep-is@0.1.4 — MIT
 [dependency] dependency-cruiser@17.4.2 — MIT
+[dependency] detect-libc@2.1.2 — Apache-2.0
 [dependency] earcut@3.2.4 — ISC
 [dependency] electron-to-chromium@1.5.514 — ISC
 [dependency] empathic@2.1.0 — MIT
 [dependency] enhanced-resolve@5.22.0 — MIT
 [dependency] es-errors@1.3.0 — MIT
+[dependency] es-module-lexer@2.3.2 — MIT
 [dependency] esbuild@0.28.2 — MIT
 [dependency] escalade@3.2.0 — MIT
 [dependency] escape-string-regexp@4.0.0 — MIT
@@ -102,12 +123,16 @@ Skipped (optional platform binaries not installed on this platform — 45; regen
 [dependency] espree@11.2.0 — BSD-2-Clause
 [dependency] esquery@1.7.0 — BSD-3-Clause
 [dependency] estraverse@5.3.0 — BSD-2-Clause
+[dependency] estree-walker@3.0.3 — MIT
 [dependency] esutils@2.0.3 — BSD-2-Clause
 [dependency] eventemitter3@5.0.4 — MIT
+[dependency] expect-type@1.4.0 — Apache-2.0
 [dependency] fancy-canvas@2.1.0 — MIT
+[dependency] fast-check@5.0.1 — MIT
 [dependency] fast-deep-equal@3.1.3 — MIT
 [dependency] fast-json-stable-stringify@2.1.0 — MIT
 [dependency] fast-levenshtein@2.0.6 — MIT
+[dependency] fdir@6.5.0 — MIT
 [dependency] file-entry-cache@11.1.7 — MIT
 [dependency] find-up@5.0.0 — MIT
 [dependency] flat-cache@6.1.25 — MIT
@@ -151,13 +176,18 @@ Skipped (optional platform binaries not installed on this platform — 45; regen
 [dependency] keyv@5.6.0 — MIT
 [dependency] kleur@3.0.3 — MIT
 [dependency] levn@0.4.1 — MIT
+[dependency] lightningcss-linux-x64-gnu@1.33.0 — MPL-2.0
+[dependency] lightningcss@1.33.0 — MPL-2.0
 [dependency] lightweight-charts@5.4.0 — Apache-2.0
 [dependency] locate-path@6.0.0 — MIT
+[dependency] magic-string@1.5.3 — MIT
+[dependency] magicast@0.5.5 — MIT
 [dependency] maplibre-gl@6.22.0 — BSD-3-Clause
 [dependency] minimatch@11.0.22 — BlueOak-1.0.0
 [dependency] minimist@1.2.8 — MIT
 [dependency] ms@2.1.3 — MIT
 [dependency] murmurhash-js@1.0.0 — MIT
+[dependency] nanoid@3.3.20 — MIT
 [dependency] natural-compare@1.4.0 — MIT
 [dependency] node-releases@2.0.71 — MIT
 [dependency] obug@3.0.0 — MIT
@@ -171,12 +201,15 @@ Skipped (optional platform binaries not installed on this platform — 45; regen
 [dependency] pbf@5.2.1 — BSD-3-Clause
 [dependency] picocolors@1.1.1 — ISC
 [dependency] picomatch@4.0.4 — MIT
+[dependency] picomatch@4.0.7 — MIT
 [dependency] pixi.js@8.23.0 — MIT
+[dependency] postcss@8.5.35 — MIT
 [dependency] potpack@2.1.0 — ISC
 [dependency] prelude-ls@1.2.1 — MIT
 [dependency] prompts@2.4.2 — MIT
 [dependency] protocol-buffers-schema@3.6.1 — MIT
 [dependency] punycode@2.3.1 — MIT
+[dependency] pure-rand@8.4.2 — MIT
 [dependency] qified@0.13.4 — MIT
 [dependency] quickselect@3.0.0 — ISC
 [dependency] react-dom@19.2.9 — MIT
@@ -185,28 +218,39 @@ Skipped (optional platform binaries not installed on this platform — 45; regen
 [dependency] regexp-tree@0.1.27 — MIT
 [dependency] require-from-string@2.0.2 — MIT
 [dependency] resolve@1.22.14 — MIT
+[dependency] rolldown@1.6.0 — MIT
 [dependency] safe-regex@2.1.1 — MIT
 [dependency] scheduler@0.27.0 — MIT
 [dependency] semver@7.8.1 — ISC
 [dependency] shebang-command@2.0.0 — MIT
 [dependency] shebang-regex@3.0.0 — MIT
 [dependency] sisteransi@1.0.5 — MIT
+[dependency] source-map-js@1.3.0 — BSD-3-Clause
+[dependency] std-env@4.3.0 — MIT
 [dependency] strip-bom@3.0.0 — MIT
 [dependency] supports-color@7.2.0 — MIT
 [dependency] supports-preserve-symlinks-flag@1.0.0 — MIT
 [dependency] tapable@2.3.6 — MIT
 [dependency] tiny-lru@11.4.7 — BSD-3-Clause
+[dependency] tinybench@6.2.6 — MIT
+[dependency] tinyexec@1.6.0 — MIT
+[dependency] tinyglobby@0.2.17 — MIT
 [dependency] tinyqueue@3.0.0 — ISC
+[dependency] tinyrainbow@3.2.1 — MIT
 [dependency] tsconfig-paths-webpack-plugin@4.2.0 — MIT
 [dependency] tsconfig-paths@4.2.0 — MIT
 [dependency] type-check@0.4.0 — MIT
 [dependency] typescript@7.1.2 — Apache-2.0
+[dependency] undici-types@7.24.6 — MIT
 [dependency] update-browserslist-db@1.4.1 — MIT
 [dependency] uplot@1.6.32 — MIT
 [dependency] uri-js@4.4.1 — BSD-2-Clause
 [dependency] verkit@0.5.0 — MIT
+[dependency] vite@8.4.6 — MIT
+[dependency] vitest@5.1.2 — MIT
 [dependency] watskeburt@5.0.3 — MIT
 [dependency] which@2.0.2 — ISC
+[dependency] why-is-node-running@3.2.1 — MIT
 [dependency] word-wrap@1.2.5 — MIT
 [dependency] yocto-queue@0.1.0 — MIT
 [dependency] zustand@5.1.0 — MIT
