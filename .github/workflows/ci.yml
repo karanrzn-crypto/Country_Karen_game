@@ -1,6 +1,8 @@
-# ci.yml — lint + type-check + boundary stage (WBS-001047) and
-# unit/property/golden stage (WBS-001048). Runs the developer verify script
-# (WBS-001046) stage subsets — CI adds no checks beyond verify.
+# ci.yml — lint + type-check + boundary stage (WBS-001047),
+# unit/property/golden stage (WBS-001048), fast test stage with time
+# budget (WBS-006030) and coverage stage with threshold gate
+# (WBS-006031). Runs the developer verify script (WBS-001046) stage
+# subsets — CI adds no checks beyond verify.
 name: ci
 on:
   push:
@@ -39,3 +41,35 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: "verify stage: unit (incl. property + golden suites as they land)"
         run: node scripts/verify.mjs --stages unit
+
+  fast-test:
+    name: "fast test stage — UT + PT with time budget (WBS-006030)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15   # stage budget is 10 min (build/ci/test-fast.yml); job headroom for install
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: "verify stage: fast-test (any red test or budget breach fails)"
+        run: node scripts/verify.mjs --stages fast-test
+
+  coverage:
+    name: "coverage report + threshold gate (WBS-006031)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: "verify stage: coverage (80% lines / 70% branches gate for sim-core)"
+        run: node scripts/verify.mjs --stages coverage

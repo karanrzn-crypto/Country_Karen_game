@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /**
  * scripts/check-workspace.mjs — structural test for the pnpm monorepo
- * scaffold (WBS-001056 acceptance):
- *   1. pnpm-workspace.yaml lists EXACTLY the 7 packages of ADR-0002;
+ * scaffold (WBS-001056 acceptance; amended WBS-006021..006039):
+ *   1. pnpm-workspace.yaml lists EXACTLY the 12 members of ADR-0002
+ *      (7 product/scaffold members + 5 P03/TST dev-only leaf members);
  *   2. every member has package.json and a tsconfig.json extending the base;
  *   3. member-to-member dependencies are workspace:* links and match the
  *      ADR-0002 allowed-direction matrix (zero forbidden edges, zero cycles);
  *   4. root dependencies are within the pinned stack set (ADR-0001 tools +
- *      the P02 spike libraries recorded by WBS-038038); member shells carry
+ *      the P02 spike libraries recorded by WBS-038038 + the P03/TST test
+ *      toolchain recorded by WBS-006022); member shells carry
  *      no external dependencies at all;
  *   5. every version everywhere is exact — no ^ ~ > < ranges (CS-12).
  * Exit 0 = structure OK; 1 = violations; 2 = usage error.
@@ -22,9 +24,12 @@ const members = [...ws.matchAll(/^\s+-\s+((?:apps|packages)\/[a-z-]+(?:\/[a-z-]+
 const EXPECTED = [
   "apps/desktop", "packages/contracts", "packages/sim-core", "packages/render-map",
   "packages/ui", "packages/data-scenario", "packages/tools/perf",
+  // P03/TST dev-only leaf members (ADR-0002 amendment, WBS-006021..006039)
+  "packages/test-utils", "packages/tools/flaky", "packages/tools/evidence",
+  "packages/tools/regression", "packages/tools/catalog",
 ];
 const errors = [];
-if (members.length !== 7) errors.push(`workspace lists ${members.length} packages, expected exactly 7`);
+if (members.length !== 12) errors.push(`workspace lists ${members.length} packages, expected exactly 12`);
 for (const m of EXPECTED) if (!members.includes(m)) errors.push(`workspace missing member ${m}`);
 for (const m of members) if (!EXPECTED.includes(m)) errors.push(`workspace has unexpected member ${m}`);
 
@@ -47,6 +52,13 @@ const ALLOWED = {
   "@farmandeh/data-scenario": ["@farmandeh/contracts"],
   "@farmandeh/perf": ["@farmandeh/contracts", "@farmandeh/sim-core", "@farmandeh/render-map", "@farmandeh/ui"],
   "@farmandeh/desktop": ["@farmandeh/contracts", "@farmandeh/sim-core", "@farmandeh/render-map", "@farmandeh/ui", "@farmandeh/data-scenario", "@farmandeh/perf"],
+  // P03/TST dev-only leaves: allowed to import nothing (test code only —
+  // product packages must never depend on them, ADR-0002 amendment).
+  "@farmandeh/test-utils": [],
+  "@farmandeh/flaky": [],
+  "@farmandeh/evidence": [],
+  "@farmandeh/regression": [],
+  "@farmandeh/catalog": [],
 };
 const RANGE = /[\^~><]| \*$/;
 
@@ -74,6 +86,13 @@ const PINNED_TOOLS = new Set([
   // globals table. typescript-eslint is NOT installable here: 8.77.0 peers
   // typescript <6.1.0 while ADR-0001 pins 7.1.2 (would break MONO-002).
   "@babel/core", "@babel/eslint-parser", "globals",
+  // P03/TST test toolchain (WBS-006022): Vitest runner + fast-check
+  // property engine + the v8 coverage provider, all exact-pinned.
+  // @types/node (WBS-006039 type-check stage): the test toolchain's own
+  // type surface — test code legitimately uses node:fs/node:crypto/process;
+  // enabled ONLY in the dev-only leaf packages' tsconfigs, never in
+  // sim-core/contracts/data-scenario (the sim keeps types: []).
+  "vitest", "fast-check", "@vitest/coverage-v8", "@types/node",
 ]);
 for (const [name, ver] of Object.entries({ ...root.dependencies, ...root.devDependencies })) {
   if (RANGE.test(ver)) errors.push(`root: floating version range ${name}@${ver} (CS-12)`);
@@ -89,4 +108,4 @@ if (errors.length) {
   for (const e of errors) console.error("  - " + e);
   process.exit(1);
 }
-console.log("workspace check: structure OK — PASS (7 members, matrix-clean, deps within pinned stack, exact versions only)");
+console.log("workspace check: structure OK — PASS (12 members, matrix-clean, deps within pinned stack, exact versions only)");

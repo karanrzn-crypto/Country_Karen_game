@@ -1,0 +1,43 @@
+# .github/labels.yml — the triage label set of the TST bug workflow
+# (WBS-006036; definitions from TST#bug-workflow, requirement P39.09).
+#
+# EXACTLY 4 severity labels + 6 state labels — matching the template
+# dropdowns in .github/ISSUE_TEMPLATE/bug.yml. Severity is set by the
+# triager; state transitions each have exactly one owning role.
+#
+# This file follows the common label-sync convention (name/color/description)
+# so a maintainer or automation can apply it; it is also the reviewed,
+# checkable definition of the label set for WBS-006036's [DOC] acceptance.
+labels:
+  # --- 4 severity classes ---------------------------------------------------
+  - name: "sev/S1-critical"
+    color: "b60205"
+    description: "S1 critical — data/save corruption, crash, determinism violation; closes ALL gates; must be 0 at M13"
+  - name: "sev/S2-major"
+    color: "d93f0b"
+    description: "S2 major — a system fails with no workaround; closes its milestone gate; must be 0 at M13"
+  - name: "sev/S3-minor"
+    color: "fbca04"
+    description: "S3 minor — failure with a workaround; normal cycle"
+  - name: "sev/S4-cosmetic"
+    color: "cccccc"
+    description: "S4 cosmetic — collected for a later release"
+  # --- 6 workflow states ----------------------------------------------------
+  - name: "state/new"
+    color: "e99695"
+    description: "new — filed, not yet triaged"
+  - name: "state/triaged"
+    color: "f9d0c4"
+    description: "triaged — reproduction, severity, priority and implementer set (owner: triage tester)"
+  - name: "state/fixing"
+    color: "fef2c0"
+    description: "fixing — fix in progress (owner: implementer)"
+  - name: "state/awaiting-retest"
+    color: "c2e0c6"
+    description: "awaiting retest — fix merged with fail-before/pass-after regression test (owner: implementer → tester)"
+  - name: "state/closed"
+    color: "0e8a16"
+    description: "closed — retest passed; regression test green in CI"
+  - name: "state/reopened"
+    color: "d4c5f9"
+    description: "reopened — recurred after a failed retest or after closing (owner: tester)"

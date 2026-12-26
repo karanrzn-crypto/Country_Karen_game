@@ -1,20 +1,27 @@
 /**
- * .dependency-cruiser.cjs — package boundary rules (WBS-001045).
+ * .dependency-cruiser.cjs — package boundary rules (WBS-001045;
+ * amended WBS-006021..006039).
  *
- * Rule set = EXACTLY the 27 forbidden edges of the ADR-0002 dependency
- * matrix (7 members -> 42 ordered pairs - 15 allowed = 27 forbidden; see
+ * Rule set = EXACTLY the 117 forbidden edges of the ADR-0002 dependency
+ * matrix (12 members -> 132 ordered pairs - 15 allowed = 117 forbidden; see
  * scripts/test-boundary-rules.mjs for the fixture suite: 3 violations +
- * 2 clean cases). One rule per forbidden edge, named MONO-E01..E27.
+ * 2 clean cases). One rule per forbidden edge, named MONO-E01..E117.
+ * The 5 P03/TST dev-only members (test-utils, tools/flaky, tools/evidence,
+ * tools/regression, tools/catalog) are leaves with zero allowed workspace
+ * edges: product packages can never import them, which is what keeps
+ * test-only helpers (seeded PRNG, mutation injector, golden workflow) out
+ * of the shipped sim build (WBS-006029 isolation requirement).
  *
  * Main product run (scripts/verify.mjs boundary stage):
- *   depcruise <7 package src dirs> --config .dependency-cruiser.cjs
+ *   depcruise <12 package src dirs> --config .dependency-cruiser.cjs
  * Fixture run (scripts/test-boundary-rules.mjs):
  *   depcruise packages/ui/fixtures/boundary packages/render-map/fixtures/boundary
  *             --config .dependency-cruiser.cjs   (expects the 3 seeded edges)
  *
  * Generated from the matrix: contracts -> none | sim-core -> contracts |
  * render-map -> contracts | ui -> contracts, render-map | data-scenario ->
- * contracts | perf -> contracts, sim-core, render-map, ui | desktop -> all.
+ * contracts | perf -> contracts, sim-core, render-map, ui | desktop -> all |
+ * test-utils/flaky/evidence/regression/catalog -> none (dev-only leaves).
  */
 const P = {
   contracts: "^packages/contracts",
@@ -24,6 +31,11 @@ const P = {
   "data-scenario": "^packages/data-scenario",
   perf: "^packages/tools/perf",
   desktop: "^apps/desktop",
+  "test-utils": "^packages/test-utils",
+  flaky: "^packages/tools/flaky",
+  evidence: "^packages/tools/evidence",
+  regression: "^packages/tools/regression",
+  catalog: "^packages/tools/catalog",
 };
 const ALLOWED = {
   contracts: [],
@@ -33,6 +45,11 @@ const ALLOWED = {
   "data-scenario": ["contracts"],
   perf: ["contracts", "sim-core", "render-map", "ui"],
   desktop: ["contracts", "sim-core", "render-map", "ui", "data-scenario", "perf"],
+  "test-utils": [],
+  flaky: [],
+  evidence: [],
+  regression: [],
+  catalog: [],
 };
 
 const forbidden = [];
@@ -50,7 +67,7 @@ for (const [from, tos] of Object.entries(ALLOWED)) {
     });
   }
 }
-if (n !== 27) throw new Error(`matrix generation bug: expected 27 forbidden edges, got ${n}`);
+if (n !== 117) throw new Error(`matrix generation bug: expected 117 forbidden edges, got ${n}`);
 
 module.exports = {
   forbidden,

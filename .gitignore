@@ -2,7 +2,8 @@
 node_modules/
 dist/
 out/
-build/
+build/*
+!build/ci/
 .next/
 coverage/
 *.log

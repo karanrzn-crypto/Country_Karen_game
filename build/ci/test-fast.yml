@@ -1,0 +1,22 @@
+# build/ci/test-fast.yml — fast test stage definition (WBS-006030).
+#
+# The per-commit FAST tier of the CI test categorisation (RISK-040): unit
+# (UT) and property (PT) suites only — the nightly tier adds the full set
+# and the weekly tier the long runs (proposed ASM-TST-08).
+#
+# This file is the STAGE DEFINITION consumed by scripts/run-fast-tests.mjs
+# (which verify.mjs runs as its "fast-test" stage and GitHub Actions calls
+# through `node scripts/verify.mjs --stages fast-test`). It is a flat
+# key: value format parsed without a YAML dependency (one key per line,
+# `#` comments) — the only keys are the ones below.
+stage: fast-test
+name: fast test stage (UT + PT, per-commit tier)
+command: vitest run --config packages/test-utils/vitest.config.ts
+include: packages/**/tests/**/*.test.ts
+# Proposed budget on the reference runner (ubuntu-latest, node 24): the
+# stage must FINISH within 10 minutes — a budget breach fails the stage
+# even when every test is green (a slow suite is a red suite).
+budget_minutes: 10
+# fail_on: any red test fails the stage (vitest exit code is propagated;
+# 0 ignored — no retries and no quarantine inside the fast stage).
+fail_on: any-red-test

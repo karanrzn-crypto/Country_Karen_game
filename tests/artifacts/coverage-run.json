@@ -1,0 +1,96 @@
+{
+  "stage": "coverage",
+  "config": "build/ci/coverage.config.json",
+  "summaryFile": "coverage/coverage-summary.json",
+  "verdict": "PASS",
+  "rows": [
+    {
+      "package": "packages/contracts",
+      "linesPct": 0,
+      "branchesPct": 0,
+      "files": 1,
+      "skipped": true,
+      "failures": []
+    },
+    {
+      "package": "packages/data-scenario",
+      "linesPct": 0,
+      "branchesPct": 0,
+      "files": 1,
+      "skipped": true,
+      "failures": []
+    },
+    {
+      "package": "packages/render-map",
+      "linesPct": 0,
+      "branchesPct": 0,
+      "files": 1,
+      "skipped": true,
+      "failures": []
+    },
+    {
+      "package": "packages/sim-core",
+      "linesPct": 0,
+      "branchesPct": 0,
+      "files": 1,
+      "skipped": true,
+      "failures": []
+    },
+    {
+      "package": "packages/test-utils",
+      "linesPct": 94.38,
+      "branchesPct": 80.15,
+      "files": 10,
+      "skipped": false,
+      "failures": []
+    },
+    {
+      "package": "packages/tools/catalog",
+      "linesPct": 100,
+      "branchesPct": 89.61,
+      "files": 1,
+      "skipped": false,
+      "failures": []
+    },
+    {
+      "package": "packages/tools/evidence",
+      "linesPct": 99.04,
+      "branchesPct": 95.65,
+      "files": 3,
+      "skipped": false,
+      "failures": []
+    },
+    {
+      "package": "packages/tools/flaky",
+      "linesPct": 94.37,
+      "branchesPct": 91.67,
+      "files": 1,
+      "skipped": false,
+      "failures": []
+    },
+    {
+      "package": "packages/tools/perf",
+      "linesPct": 0,
+      "branchesPct": 0,
+      "files": 1,
+      "skipped": true,
+      "failures": []
+    },
+    {
+      "package": "packages/tools/regression",
+      "linesPct": 100,
+      "branchesPct": 100,
+      "files": 1,
+      "skipped": false,
+      "failures": []
+    },
+    {
+      "package": "packages/ui",
+      "linesPct": 0,
+      "branchesPct": 0,
+      "files": 1,
+      "skipped": true,
+      "failures": []
+    }
+  ]
+}

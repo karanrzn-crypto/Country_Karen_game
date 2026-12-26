@@ -4,7 +4,7 @@
   "type": "module",
   "version": "0.0.0",
   "packageManager": "pnpm@12.30.1",
-  "description": "Farmandeh \u2014 2D grand-strategy geopolitical simulation. pnpm monorepo root per ADR-0002 (scaffold WBS-001056). Runtime deps are the P02 spike-harness libraries pinned by decision record WBS-038038 (the perf harness serves them from root node_modules); dev tool pins follow ADR-0001. Every version is exact \u2014 no ^ / ~ ranges (CS-12).",
+  "description": "Farmandeh — 2D grand-strategy geopolitical simulation. pnpm monorepo root per ADR-0002 (scaffold WBS-001056). Runtime deps are the P02 spike-harness libraries pinned by decision record WBS-038038 (the perf harness serves them from root node_modules); dev tool pins follow ADR-0001. Every version is exact — no ^ / ~ ranges (CS-12).",
   "scripts": {
     "gates:charts": "node packages/ui/spikes/charts/run-all.ts",
     "gates:maplibre": "node packages/render-map/spikes/maplibre/world-gates.ts",
@@ -30,10 +30,14 @@
     "@babel/core": "8.1.9",
     "@babel/eslint-parser": "8.1.8",
     "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "@vitest/coverage-v8": "5.1.2",
     "dependency-cruiser": "17.4.2",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
+    "fast-check": "5.0.1",
     "globals": "17.15.1",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
   }
 }

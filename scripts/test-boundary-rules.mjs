@@ -2,13 +2,14 @@
 /**
  * scripts/test-boundary-rules.mjs — unit test for the dependency-cruiser
  * boundary rules (WBS-001045 acceptance: "3 fixture violations detected;
- * 0 false positives on 2 clean fixtures" and rule count == 27 forbidden
- * edges of the ADR-0002 matrix).
+ * 0 false positives on 2 clean fixtures" and rule count == 117 forbidden
+ * edges of the ADR-0002 matrix — 12 members since the P03/TST amendment,
+ * WBS-006021..006039).
  *
  * Runs depcruise over the fixture directories (packages/ui/fixtures/boundary,
  * packages/render-map/fixtures/boundary — 3 seeded violations + 2 clean),
  * parses the JSON report and asserts:
- *   - the .dependency-cruiser.cjs rule set has exactly 27 rules (MONO-E01..27);
+ *   - the .dependency-cruiser.cjs rule set has exactly 117 rules (MONO-E01..E117);
  *   - exactly 3 violations fire, one per seeded fixture, each with a MONO-E* rule;
  *   - neither clean fixture appears in the violations.
  * Writes the run log to tests/artifacts/boundary-rule-check.json.
@@ -43,9 +44,9 @@ try {
   const cfg = (await import(CONFIG)).default ?? (await import(CONFIG));
   const ruleCount = cfg.forbidden.length;
   const ruleNames = cfg.forbidden.map((r) => r.name);
-  const countOk = ruleCount === 27
+  const countOk = ruleCount === 117
     && ruleNames[0] === "MONO-E01"
-    && ruleNames[ruleNames.length - 1] === "MONO-E27";
+    && ruleNames[ruleNames.length - 1] === "MONO-E117";
 
   // ---- fixture run (glob args — depcruise does not expand bare dirs) -----
   let raw = "";
@@ -88,7 +89,7 @@ try {
   mkdirSync(join(ROOT, "tests/artifacts"), { recursive: true });
   writeFileSync(join(ROOT, "tests/artifacts/boundary-rule-check.json"), JSON.stringify(log, null, 2) + "\n");
 
-  console.log(`rule set: ${ruleCount} rules (expected 27) — ${countOk ? "OK" : "FAIL"}`);
+  console.log(`rule set: ${ruleCount} rules (expected 117) — ${countOk ? "OK" : "FAIL"}`);
   console.log(`modules cruised: ${cruised} (5 fixtures + followed targets); all 5 fixtures present: ${allFixturesCruised}`);
   console.log(`violations fired: ${fired.length}/3 — ${fired.join(", ") || "none"}`);
   console.log(`false positives on clean fixtures: ${falsePositives.length}${falsePositives.length ? " (" + falsePositives.join(", ") + ")" : ""}`);

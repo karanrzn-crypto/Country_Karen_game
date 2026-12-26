@@ -1,0 +1,127 @@
+# .github/ISSUE_TEMPLATE/bug.yml — bug report template + triage label set
+# (WBS-006036; workflow from TST#bug-workflow, requirement P39.09).
+#
+# Fields required by the acceptance:
+#   - repro steps            (textarea, required)
+#   - evidence codes         (checkboxes, frozen 14 of TST#evidence-standard)
+#   - fixed-by test id       (input, filled at fix time; naming convention
+#                             regression/<BUG-ID>-<slug>, proposed ASM-TST-12)
+#   - severity               (S1..S4 — the 4 severity classes)
+#   - state                  (new..reopened — the 6 workflow states)
+# The matching label set (4 severity + 6 state labels) is defined in
+# .github/labels.yml.
+name: Bug report / گزارش نقص
+description: Report a defect in the simulation, tooling or data (TST bug workflow)
+title: "[BUG] <one-line summary>"
+labels: ["bug", "state/new"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Workflow (TST#bug-workflow):** new → triaged → fixing → awaiting retest → closed (reopened on regression).
+        Every closed bug MUST gain a regression test tagged with its bug id (`regression/<BUG-ID>-<slug>`) or carry a
+        recorded exception (doc-only / visual / deprecated) — the linkage checker fails the catalogue job otherwise.
+
+  - type: textarea
+    id: repro-steps
+    attributes:
+      label: Reproduction steps / گام‌های بازتولید
+      description: Exact, ordered steps. A bug without reproduction steps cannot be triaged.
+      placeholder: |
+        1. Start scenario S2025 as IRN
+        2. Open the market panel on day 360
+        3. Sign a steel contract for 50 tons
+        4. Observe the delivery ledger on day 371
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs actual behaviour / رفتار مورد انتظار و واقعی
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity / شدت (set by the triager — changes need a recorded reason)
+      description: |
+        S1 critical — data/save corruption, crash, determinism violation (closes ALL gates)
+        S2 major — a system fails with no workaround (closes its milestone gate)
+        S3 minor — failure with a workaround (normal cycle)
+        S4 cosmetic — collected for a later release
+      options:
+        - S1 — critical
+        - S2 — major
+        - S3 — minor
+        - S4 — cosmetic
+    validations:
+      required: true
+
+  - type: dropdown
+    id: state
+    attributes:
+      label: Workflow state / حالت گردش‌کار
+      description: new on filing; transitions have exactly one owning role (tester / implementer).
+      options:
+        - new
+        - triaged
+        - fixing
+        - awaiting retest
+        - closed
+        - reopened
+      default: 0
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: evidence-codes
+    attributes:
+      label: Evidence codes attached / کدهای شواهد پیوست
+      description: The frozen 14 (TST#evidence-standard). A tick without evidence is not progress (AUTO-004).
+      options:
+        - label: UT — unit test report
+        - label: PT — property test report (seeded, with shrink report)
+        - label: GR — golden/replay hash comparison
+        - label: IT — integration test report
+        - label: LR — long-run report
+        - label: PB — performance benchmark JSON
+        - label: SS — screenshot with scenario/state ids
+        - label: E2E — Playwright trace
+        - label: RV — signed independent review checklist
+        - label: DA — data audit report
+        - label: DOC — repo document with checklist
+        - label: LG — structured run log (game-day stamped)
+        - label: BA — before/after comparison
+        - label: MAN — manual steps with visual evidence
+
+  - type: input
+    id: fixed-by-test
+    attributes:
+      label: Fixed-by regression test id (at fix time) / شناسهٔ آزمون رگرسیون
+      description: "Convention: regression/<BUG-ID>-<slug>. The regression test must fail before the fix and pass after it (fail-before/pass-after proof)."
+
+  - type: input
+    id: determinism-class
+    attributes:
+      label: Scenario class, if the bug is an instability / کلاس سناریو (فقط برای ناپایداری)
+      description: "Instability in a deterministic class (C-REPLAY, C-GOLDEN, C-PROPERTY, C-CHAIN, C-RECON, C-SAVE) is NOT flake — it is a determinism violation (AUTO-050) filed as S1/S2 and is never quarantined."
+
+  - type: textarea
+    id: exception
+    attributes:
+      label: Exception record (only if no regression test is possible) / رکورد استثنا
+      description: "One of: doc-only / visual / deprecated — each needs a recorded reason AND an approving independent reviewer (RV). Zero categories without reason."
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Filing checklist / چک‌لیست ثبت
+      options:
+        - label: Reproduction steps are exact and ordered
+        - label: Severity follows the 4-class definitions (not a feeling)
+        - label: Evidence codes listed match the artifacts actually attached
+        - label: This is not a duplicate of an open bug
+    validations:
+      required: true

@@ -1,8 +1,8 @@
 {
-  "ranAt": "2026-12-25T17:24:30.403Z",
+  "ranAt": "2026-12-26T12:51:17.951Z",
   "cases": [
     {
-      "file": "no-date-violation.fixture.ts",
+      "file": "packages/sim-core/fixtures/lint/no-date-violation.fixture.ts",
       "ok": true,
       "errorCount": 1,
       "rules": [
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "file": "no-random-violation.fixture.ts",
+      "file": "packages/sim-core/fixtures/lint/no-random-violation.fixture.ts",
       "ok": true,
       "errorCount": 1,
       "rules": [
@@ -24,11 +24,22 @@
       ]
     },
     {
-      "file": "clean.fixture.ts",
+      "file": "packages/sim-core/fixtures/lint/clean.fixture.ts",
       "ok": true,
       "errorCount": 0,
       "rules": [],
       "messages": []
+    },
+    {
+      "file": "packages/test-utils/fixtures/lint/test-utils-no-random.fixture.ts",
+      "ok": true,
+      "errorCount": 1,
+      "rules": [
+        "no-restricted-properties"
+      ],
+      "messages": [
+        "no-restricted-properties: 'Math.random' is restricted from being used. LINT-DET-RAND (CS-06):..."
+      ]
     }
   ]
 }

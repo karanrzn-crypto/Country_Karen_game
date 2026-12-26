@@ -1,0 +1,21 @@
+{
+  "benchmarkId": "test-utils-perf-hooks-1000-calls",
+  "environment": {
+    "node": "v24.23.0",
+    "cpus": 2
+  },
+  "calls": 1000,
+  "workload": "workloadSum(200_000) — smallest system-scale wrapped op (TST.013)",
+  "memorySampleEvery": 16,
+  "rounds": [
+    -2.102,
+    2.653,
+    1.955,
+    1.945,
+    -1.295
+  ],
+  "medianOverheadPercent": 1.945,
+  "budgetPercent": 5,
+  "accumulatorUsed": true,
+  "verdict": "PASS"
+}

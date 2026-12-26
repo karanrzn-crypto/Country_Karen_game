@@ -1,0 +1,8 @@
+{
+  "name": "@farmandeh/evidence",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence bundle writer with hashed manifest (WBS-006033) and tick-verification checklist generator (WBS-006034). Bundles collect logs/snapshots/results with SHA-256 per file and a manifest listing evidence codes; the checklist generator emits one line per evidence code in a task's verification field (it never sets ticks itself). Storage policy is defined in the evidence standard (TST#evidence-standard). Dev-only leaf per ADR-0002 amendment.",
+  "dependencies": {}
+}

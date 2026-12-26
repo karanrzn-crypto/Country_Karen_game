@@ -6,7 +6,9 @@
  *    (sim-core, contracts, data-scenario): Date, performance, setTimeout,
  *    setInterval are denied globals there.
  *  - LINT-DET-RAND (CS-06): Math.random denied as a property in the same
- *    scope; entropy only flows through the seeded KRN PRNG streams.
+ *    scope plus packages/test-utils (WBS-006021 acceptance: zero Math.random
+ *    in the test-utils package — test randomness flows only through the
+ *    seeded helper); entropy only flows through the seeded KRN PRNG streams.
  *  - LINT-CATCH (CS-09): no-empty catch blocks everywhere.
  *  - LINT-NAMING-CORE (CS-03, JS-visible subset): camelcase for identifiers.
  *    The TypeScript-aware part of naming enforcement (PascalCase types via
@@ -69,13 +71,17 @@ export default defineConfig([
     },
   },
   {
-    // Node execution contexts: repo scripts and the perf harness run under
-    // Node (console/process/Buffers are legitimate there; the simulation
-    // core keeps its own stricter scope two blocks below).
-    files: ["scripts/**/*.mjs", "scripts/**/*.cjs", "tools/**/*.mjs", "packages/tools/perf/**/*.ts", ".dependency-cruiser.cjs", "eslint.config.js"],
+    // Node execution contexts: repo scripts, the perf harness, the P03/TST
+    // dev-only tool packages (flaky/evidence/regression/catalog — they spawn
+    // processes, hash files and stamp ISO dates in manifests, which is legal
+    // outside the simulation core) and test-utils (perf hooks measure wall
+    // time and memory on purpose; LINT-DET-DATE stays scoped to the sim
+    // core) run under Node.
+    files: ["scripts/**/*.mjs", "scripts/**/*.cjs", "tools/**/*.mjs", "packages/tools/perf/**/*.ts", "packages/test-utils/**/*.ts", "packages/tools/flaky/**/*.ts", "packages/tools/evidence/**/*.ts", "packages/tools/regression/**/*.ts", "packages/tools/catalog/**/*.ts", ".dependency-cruiser.cjs", "eslint.config.js"],
     languageOptions: { globals: { ...globals.node } },
   },
   {
+    // LINT-DET-DATE + LINT-DET-RAND: simulation core (WBS-001044).
     files: ["packages/sim-core/**/*.ts", "packages/contracts/**/*.ts", "packages/data-scenario/**/*.ts"],
     rules: {
       "no-restricted-globals": ["error",
@@ -86,6 +92,18 @@ export default defineConfig([
       ],
       "no-restricted-properties": ["error",
         { object: "Math", property: "random", message: "LINT-DET-RAND (CS-06): Math.random is forbidden; entropy flows only through the seeded KRN PRNG streams (ADR-0004)." },
+      ],
+    },
+  },
+  {
+    // LINT-DET-RAND only, additionally over packages/test-utils (WBS-006021):
+    // the test PRNG is seeded, never Math.random. LINT-DET-DATE deliberately
+    // does NOT cover test-utils — its perf hooks legitimately measure wall
+    // time and memory (WBS-006038); test randomness is what must stay seeded.
+    files: ["packages/test-utils/**/*.ts"],
+    rules: {
+      "no-restricted-properties": ["error",
+        { object: "Math", property: "random", message: "LINT-DET-RAND (CS-06): Math.random is forbidden in test-utils; use the seeded test helper (WBS-006021) so every test run is reproducible." },
       ],
     },
   },

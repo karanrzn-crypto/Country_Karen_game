@@ -1,0 +1,31 @@
+{
+  "suite": "unit-coverage-gate",
+  "cases": [
+    {
+      "name": "injected low-coverage sample fails the gate (1 of 1)",
+      "ok": true,
+      "detail": "lines=50% branches=40% failures=2"
+    },
+    {
+      "name": "clean 100/100 sample passes",
+      "ok": true
+    },
+    {
+      "name": "boundary 80.0/70.0 passes (>= threshold)",
+      "ok": true
+    },
+    {
+      "name": "empty shell package is skipped",
+      "ok": true
+    },
+    {
+      "name": "ungated package reports without failing (default thresholds null)",
+      "ok": true
+    },
+    {
+      "name": "every row carries lines% AND branches% (aggregated across files)",
+      "ok": true
+    }
+  ],
+  "failures": 0
+}

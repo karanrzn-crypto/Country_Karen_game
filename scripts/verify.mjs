@@ -1,19 +1,25 @@
 #!/usr/bin/env node
 /**
- * scripts/verify.mjs — developer verify script (WBS-001046).
+ * scripts/verify.mjs — developer verify script (WBS-001046;
+ * stages extended by WBS-006030/WBS-006031).
  *
- * Runs ALL local checks in one fixed order; first failing stage aborts with
- * a non-zero exit. CI reuses this script (WBS-001047+) without adding extra
+ * Runs ALL local checks in one fixed order; first failing stage aborts with a
+ * non-zero exit. CI reuses this script (WBS-001047+) without adding extra
  * checks here.
  *
- *   1. type-check  — tsc --noEmit over all 7 workspace packages (strict base)
+ *   1. type-check  — tsc --noEmit over all 12 workspace packages (strict base)
  *   2. lint        — eslint over the product tree (fixtures/spikes excluded)
- *   3. boundary    — dependency-cruiser MONO-E01..E27 over package src dirs
+ *   3. boundary    — dependency-cruiser MONO-E01..E117 over package src dirs
  *   4. unit        — repo unit suite (lint-rule fixtures, boundary fixtures,
  *                    workspace structure, doc links, scripts/unit-*.mjs)
+ *   5. fast-test   — Vitest UT+PT suites with the time budget from
+ *                    build/ci/test-fast.yml (WBS-006030; any red test fails
+ *                    the stage; budget breach fails the stage)
+ *   6. coverage    — Vitest coverage run + per-package threshold gate from
+ *                    build/ci/coverage.config.json (WBS-006031)
  *
- * Usage: node scripts/verify.mjs [--stages type-check,lint,boundary,unit]
- *   (or: pnpm verify) — no --stages = all 4 in fixed canonical order.
+ * Usage: node scripts/verify.mjs [--stages type-check,lint,boundary,unit,fast-test,coverage]
+ *   (or: pnpm verify) — no --stages = all 6 in fixed canonical order.
  * CI jobs select a stage subset with --stages (WBS-001047/001048); the
  * canonical order always applies regardless of argument order.
  * Exit 0 = all selected stages green; non-zero = first failing stage's exit.
@@ -27,7 +33,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
 const BIN = (name) => join(ROOT, "node_modules", ".bin", name);
 
-const CANONICAL_STAGES = ["type-check", "lint", "boundary", "unit"];
+const CANONICAL_STAGES = ["type-check", "lint", "boundary", "unit", "fast-test", "coverage"];
 const stagesIdx = process.argv.indexOf("--stages");
 const selected = stagesIdx >= 0
   ? process.argv[stagesIdx + 1].split(",").map((s) => s.trim())
@@ -43,6 +49,9 @@ const STAGES = CANONICAL_STAGES.filter((s) => selected.includes(s));
 const PACKAGES = [
   "apps/desktop", "packages/contracts", "packages/sim-core", "packages/render-map",
   "packages/ui", "packages/data-scenario", "packages/tools/perf",
+  // P03/TST dev-only members (ADR-0002 amendment, WBS-006021..006039)
+  "packages/test-utils", "packages/tools/flaky", "packages/tools/evidence",
+  "packages/tools/regression", "packages/tools/catalog",
 ];
 
 const UNIT_SCRIPTS = [
@@ -54,6 +63,11 @@ const UNIT_SCRIPTS = [
     .filter((f) => f.startsWith("unit-") && f.endsWith(".mjs"))
     .map((f) => "scripts/" + f),
 ];
+
+const STAGE_SCRIPTS = {
+  "fast-test": "scripts/run-fast-tests.mjs",
+  "coverage": "scripts/run-coverage.mjs",
+};
 
 function runStage(name, commands) {
   console.log(`\n=== verify: ${name} ===`);
@@ -67,7 +81,7 @@ function runStage(name, commands) {
   console.log(`=== verify: ${name} OK ===`);
 }
 
-// The four stages in fixed canonical order; each runs only if selected.
+// The six stages in fixed canonical order; each runs only if selected.
 if (STAGES.includes("type-check")) {
   // fixed order: leaves first — contracts, then dependents
   runStage("type-check", PACKAGES.map((p) => ({ bin: BIN("tsc"), args: ["-p", p] })));
@@ -95,6 +109,16 @@ if (STAGES.includes("unit")) {
     process.exit(2);
   }
   runStage("unit", UNIT_SCRIPTS.map((s) => ({ bin: process.execPath, args: [s] })));
+}
+
+for (const stage of ["fast-test", "coverage"]) {
+  if (!STAGES.includes(stage)) continue;
+  const script = STAGE_SCRIPTS[stage];
+  if (!existsSync(join(ROOT, script))) {
+    console.error(`verify: ${stage} stage misconfigured — missing runner: ${script}`);
+    process.exit(2);
+  }
+  runStage(stage, [{ bin: process.execPath, args: [script] }]);
 }
 
 console.log(`\nverify: ALL ${STAGES.length} SELECTED STAGE(S) GREEN (${STAGES.join(", ")})`);

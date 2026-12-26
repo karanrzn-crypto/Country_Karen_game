@@ -1,6 +1,8 @@
 # pnpm workspace — scaffold WBS-001056, layout per ADR-0002 (6 packages + 1 app).
-# Exactly these 7 members at scaffold time; later phases add their own
-# (e.g. packages/test-utils in P03/TST WBS-006021) by editing this list.
+# Wave F added the 5 P03/TST dev-only leaf members (WBS-006021..006039,
+# ADR-0002 amendment 2026-12-26): test-utils + tools/{flaky,evidence,regression,catalog}.
+# They carry zero external deps of their own; the test toolchain (vitest,
+# fast-check, @vitest/coverage-v8) is pinned at the root (ADR-0001 table).
 packages:
   - apps/desktop
   - packages/contracts
@@ -9,6 +11,11 @@ packages:
   - packages/ui
   - packages/data-scenario
   - packages/tools/perf
+  - packages/test-utils
+  - packages/tools/flaky
+  - packages/tools/evidence
+  - packages/tools/regression
+  - packages/tools/catalog
 
 # pnpm 12 settings home (https://pnpm.io/settings). Only esbuild is allowed to
 # run install scripts: its postinstall links the pinned platform binary

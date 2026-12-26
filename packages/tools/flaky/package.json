@@ -1,0 +1,8 @@
+{
+  "name": "@farmandeh/flaky",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Flaky-test detection with rerun and quarantine marking (WBS-006032; policy TST#flaky-tests, AUTO-059). Rerun classification (5 reruns, mixed = flaky), nightly policy rate (2% over 50 runs, proposed ASM-TST-04), and a quarantine list that enforces owner + linked bug id + expiry <= 5 working days and never accepts deterministic classes (AUTO-050). Dev-only leaf per ADR-0002 amendment: no workspace dependencies, never shipped.",
+  "dependencies": {}
+}

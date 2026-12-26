@@ -1,0 +1,28 @@
+{
+  "_comment": "Coverage stage configuration (WBS-006031). The report is produced by scripts/run-coverage.mjs (vitest --coverage.enabled, v8 provider) and gated by scripts/coverage-gate.mjs. Thresholds are PROPOSED: 80% lines / 70% branches for sim-core packages; other packages report without a hard gate until their phases land (coverage is a signal, not proof of correctness). A package with no covered source files yet (empty shell) is skipped by the gate and listed as such.",
+  "provider": "v8",
+  "reporter": ["json-summary", "text"],
+  "reportsDirectory": "coverage",
+  "sourceInclude": ["packages/**/src/**/*.ts"],
+  "summaryFile": "coverage/coverage-summary.json",
+  "members": [
+    "apps/desktop",
+    "packages/contracts",
+    "packages/sim-core",
+    "packages/render-map",
+    "packages/ui",
+    "packages/data-scenario",
+    "packages/tools/perf",
+    "packages/test-utils",
+    "packages/tools/flaky",
+    "packages/tools/evidence",
+    "packages/tools/regression",
+    "packages/tools/catalog"
+  ],
+  "thresholds": {
+    "default": { "lines": null, "branches": null },
+    "packages": {
+      "packages/sim-core": { "lines": 80, "branches": 70 }
+    }
+  }
+}

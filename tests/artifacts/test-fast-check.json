@@ -1,0 +1,21 @@
+{
+  "suite": "unit-test-fast",
+  "cases": [
+    {
+      "name": "10 of 10 injected red suites fail the stage (0 ignored)",
+      "ok": true,
+      "detail": "failures=10/10, exit codes=[1,1,1,1,1,1,1,1,1,1]"
+    },
+    {
+      "name": "green suite passes within the budget",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "green suite under a 0.000001-minute budget fails with BUDGET BREACH",
+      "ok": true,
+      "detail": "exit=1"
+    }
+  ],
+  "failures": 0
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@farmandeh/catalog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Test catalogue generator from test metadata headers (WBS-006037; catalogue fields from TST#test-catalogue). Lists every test file with id, layer, scenario class, evidence code, requirement id, owner and status parsed from the @tst-* header block; files with missing fields are reported, never silently skipped — the catalogue cannot drift from the tests. Dev-only leaf per ADR-0002 amendment.",
+  "dependencies": {}
+}

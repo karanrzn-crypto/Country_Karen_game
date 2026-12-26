@@ -95254,6 +95254,94 @@
    "Baseline: all systems authored.",
    "Claude",
    "Released"
+  ],
+  [
+   "CHG-007",
+   "2026-12-25",
+   "v1.1",
+   "Phase execution record",
+   "P01 executed in repo game-v2: all 741 P01 tasks completed & verified (40 frozen specs + docs/release set + gate WBS-001023). Review findings recorded: decision register has 66 AUTO entries (tasks expected 65); prompt register holds 41 rows (0-40); ART.0NN reference offsets in some P05 task texts; WBS-035005 counter-intelligence wording vs AUTO-040. Art-direction final decision remains open (OQ-007, end of P05).",
+   "",
+   "User directive 2026-12-25: rebuild the game step-by-step per this roadmap",
+   "Builder agent (session)",
+   "Applied"
+  ],
+  [
+   "CHG-008",
+   "2026-12-25",
+   "v1.1",
+   "Phase execution record",
+   "P02 wave 1 executed in repo game-v2: 25 tasks completed & verified — tech criteria (10 weighted, sum 100), 10 ADRs (0001-0006, 0008-0011; 0007/0012 pending render spikes), architecture map + data-pipeline note + open-stack register, benchmark harness skeleton (self-test 10/10), 8 headless spikes with real measurements (SoA 1.745ms, worker messaging 0.254ms/0.060ms/0.025ms, determinism 100/100 + libm divergence 2.17e-16 quantified, scheduler 1343 days/s, save 2.36s/load 1.00s deflate-6 GO, messaging cost p95 0.275ms/0.028ms, trace 0.35µs/event + exactly 10000 tick records). All benchmarks record sandbox-headless environment honestly; GPU render gates (60 FPS map) remain queued for the reference machine. SharedArrayBuffer: NOT required (evidence recorded).",
+   "",
+   "User directive 2026-12-25: start P02 after publishing P01 to GitHub (branch v2)",
+   "Builder agent (session)",
+   "Applied"
+  ],
+  [
+   "CHG-009",
+   "2026-12-25",
+   "v1.2",
+   "Phase execution record",
+   "P02 wave 2 executed in repo game-v2: 6 tasks completed & verified — ADR-0007 map engine (5 numeric gates all (proposed) + PixiJS fallback with 3 numeric switch criteria), ADR-0012 performance strategy (9 budgets, each tied to exactly 1 benchmark id, all with target hardware class), harness public API index.ts (3 documented entry points: spikeCatalog/harnessSelfTest/runSpike; ci-run GREEN: 2 spikes + self-test, 0 failures; save median 1.021s re-measured), GEO RenderMap interface (6 typed methods, 0 untyped, 5 events, 6 rules), GEO CRS decision verified with in-repo reproduction (spikes/crs/crs_calc.py — Tehran-Moscow +45.93%, Cairo-Istanbul +23.65%, NY-LA +27.07%, area +49.4%; planar rejected), GEO picking rules (3 numeric tolerances 12/8/0px, stable-ID tie-break, 8 overlap cases = 100% coverage). GPU render gates (WBS-005011/008009/008045/008046, UIX spikes 038030-038035) remain queued for the reference machine per PRF#gates baseline rule. verify_specs.py: 1009 checks, 0 failures.",
+   "",
+   "User directive 2026-12-25: continue after fixing the git push problem and re-publishing (main rebased & pushed, gh-pages redeployed)",
+   "Builder agent (session)",
+   "Applied"
+  ],
+  [
+   "CHG-010",
+   "2026-12-25",
+   "v1.3",
+   "Phase execution record",
+   "P02 wave 3 executed in repo game-v2: 13 tasks completed & verified — full browser-gate suite on SwiftShader (maplibre world gates 0.82fps/recolour 0.6ms/45.2MB; pixijs world gates 60.0fps/recolour 0.3ms/19.6MB; city-zoom maplibre 3.2 vs pixi 60.0fps; symbols stub 22.3fps with isolation annex; uPlot 5.3ms/0.4ms PASS; lightweight-charts 1066ms FAIL-recorded + attribution 50/50; shell delta-apply 1.2ms + 0 errors 10-min soak), decision records WBS-008011/005014/038038 (SAB not required; 7 pinned versions all >=2wk old), architecture review gate WBS-001040 (ARCH-RV-3: 14 rows, 8 pass/5 conditional/1 fail -> all blocking fixes applied in-session -> 0 fails open) and baseline approval WBS-001041 (ADR index, 0 proposed at anchor). WBS-038031/038032 remain open: VERIFY requires the reference machine; run `npm run gates:all` on the target-class laptop (Iris Xe) to finish them. verify_specs.py: 1009 checks, 0 failures.",
+   "",
+   "User directive 2026-12-25: «چرا اینقدر سریع استاپ میکنی بشین با دقت تمام گام هارا انجام بده با دقت تمام» — execute all roadmap steps carefully without stopping",
+   "Builder agent (session)",
+   "Applied"
+  ],
+  [
+   "CHG-011",
+   "2026-12-25",
+   "v1.3",
+   "Phase execution record",
+   "P02 wave 4: dedicated harness for the 2 remaining tasks (WBS-038031/038032) built and run with the EXACT acceptance parameters (uix-gates.ts: 4000 polygons + 2000 dynamic symbols 3x60s -> bench.json median 0.94 fps FAIL pre-reference, runs 0.94/0.90/0.98; 100 recolour batches of 4500 provinces + 0.5ms histogram -> recolour.json p95 1.0 ms <= 16 PASS pre-reference, median 0.6 ms, 92/7/1 bins). Statuses -> BLOCKED with reason: final verdicts per PRF#hardware need real-GPU + Electron window on the Iris Xe class machine; user stated they cannot run the laptop. gates:all chain bug fixed (&& stopped at first FAIL verdict; now scripts/run-p02-gates.sh runs every gate incl. new gates:maplibre-uix and archives gate-suite.log). p02-feasibility-record.md updated. P02 remains 46/48 counted; 2 blocked-on-reference.",
+   "",
+   "User message 2026-12-25: «من بلد نیستم چیزی اگر این دو تا رو انجام ندی چیزی میشه؟» — user cannot operate the reference laptop; everything achievable in-sandbox was executed and recorded; unblock path is one command.",
+   "Builder agent (session)",
+   "Applied"
+  ],
+  [
+   "CHG-012",
+   "2026-12-25",
+   "v1.3",
+   "Phase execution record",
+   "P03 waves A-E (in repo game-v2, branch v2): 11 tasks completed & verified + 4 blocked on PAT workflow scope. Waves A+B policy/docs: CODING_STANDARDS (14 rules x check ids), LICENCE_AUDIT (5 steps, 6-field record), DIAGNOSTICS (7 bundle items, zero upload), ISSUES conventions, DESIGN_REVIEW AX.C01-C15 process, ADR template + doc link checker (104 files, 0 broken). Wave C: pnpm monorepo scaffold (7 ADR-0002 members, npm->pnpm migration, clean-clone install exit 0, structure test). Wave D: strict TS base + ESLint determinism rules (2 seeded violations fire, clean 0 errors; babel TS parser, typescript-eslint deferral tracked), dependency-cruiser 27 forbidden edges (3 violations detected, 2 clean pass), verify script 4 fixed stages (4/4 seeded failures non-zero, clean 0). Wave E: perf-smoke (4 timings + env, 3-run spread 1.2-3.4%), audit gate test (seeded critical fixture fails), NOTICE generator (205 live entries, LIC-002 reproducible) + CI workflows ci/perf/security COMPLETE but parked in tools/ci-workflows/ — PAT lacks workflow scope so GitHub rejects .github/workflows/* pushes; one-step unblock documented. Independent review P03-RV-1 (separate agent): 9 PASS / 2 CONDITIONAL / 0 FAIL; all conditionals + integrity flags fixed in-session (LICENCE_AUDIT field count, ISSUES regex, CODING_STANDARDS table wiring, boundary seed now fails in the boundary stage itself, spike records indexed) and re-verified green.",
+   "",
+   "User directive 2026-12-25 «بشین با دقت تمام گام هارا انجام بده با دقت تمام» + «من بلد نیستم…» — continuous precise execution; blockers recorded with one-step unblock paths instead of stopping.",
+   "Builder agent (session)",
+   "Applied"
+  ],
+  [
+   "CHG-013",
+   "2026-12-26",
+   "v1.4",
+   "Phase execution record",
+   "P03 wave F (game-v2, branch v2, commits 71c64bd+1f9ce2a): CI activated — PAT workflow scope granted, tools/ci-workflows/{ci,perf,security}.yml moved to .github/workflows/, README status badges. Live GitHub Actions on v2@1f9ce2a all green: ci 51820896091, perf-smoke 51820896062, security 51820896069. Red-path proven on the live runner (throwaway branch ci-red-demo, seeded lint LINT-DET-RAND + type TS2322 errors -> run 51821130385 failure, branch deleted). First perf run failed the variance gate on fnv1a64_8m_ms (30.8% single-sample jitter) -> estimator upgraded to median-of-5 + warm-up (PERF-SMOKE-v2) with workload/fields/15% gate unchanged -> green. WBS-001047/001049/001052 completed & verified; WBS-001058 engineering baseline clean-clone test PASS (docs/release/baseline-test.md: install exit 0 with 0 manual steps, verify 4 stages exit 0, 0 broken links, 3 policy documents FND.050-052 present). 001048/001057 now blocked on the TST test-utils suite (not on the token). P03 counted 15/36.",
+   "",
+   "User directive (non-technical owner, continuous precise execution): fix push/deploy + continue the infrastructure-first rebuild; gameplay explicitly deferred by the owner.",
+   "Builder agent (session)",
+   "Applied"
+  ],
+  [
+   "CHG-014",
+   "2026-12-26",
+   "v1.5",
+   "Wave completion",
+   "P03/TST wave complete (WBS-006021..006039, 19 tasks COMPLETED & VERIFIED): test-utils frozen API (seeded PRNG, fixture loader + registry, canonical state hash, golden workflow, property wrapper on fast-check 5, invariant registry 8 families, mutation injector 10 variants, perf hooks) + 4 dev-only tool packages (flaky detection + quarantine, evidence bundle + checklist, regression linkage, test catalogue) + fast-test CI stage with 10-min budget + coverage stage with sim-core 80/70 gate (proposed) + bug template with 4 severity/6 state labels. Workspace 12 members, depcruise 117 edges, verify 6 stages green (76 tests + 6 gate cases + 10/10 red-proof). Independent review P03-RV-3 (4 PASS on risk-H items). ADR-0002 amendment recorded in pnpm-workspace + check-workspace + depcruise comments.",
+   "WBS-006021..WBS-006039",
+   "Test harness foundations, CI test pipeline, evidence and triage tooling (P03 remaining TST scope); unblocks WBS-001048/001057 dependents and the P04 domain test wave.",
+   "Claude (autonomous, changeable)",
+   "Applied"
   ]
  ],
  "13_PROMPT_TRACKING": [

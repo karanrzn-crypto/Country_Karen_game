@@ -1,0 +1,8 @@
+{
+  "name": "@farmandeh/regression",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Regression linkage checker for fixed bug ids (WBS-006035; policy TST#regression-policy, AUTO-006). Fails when a closed bug has no test tagged with its id, reports the tag mismatch, and honours the three recorded exception categories (doc-only, visual-asset, deprecated-tool). It does not judge whether the test exercises the fix — that is review. Dev-only leaf per ADR-0002 amendment.",
+  "dependencies": {}
+}
