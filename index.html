@@ -22,7 +22,7 @@
   .card .v{font-size:1.35rem; font-weight:700; margin-top:2px}
   .card .v.ok{color:var(--green)} .card .v.warn{color:var(--gold)} .card .v.info{color:var(--blue)}
   .bar{background:var(--panel2); border:1px solid var(--line); border-radius:99px; height:18px; overflow:hidden; margin:8px 0 4px}
-  .bar>i{display:block; height:100%; width:29.6%; background:linear-gradient(90deg,#1d4ed8,#34d399); border-radius:99px}
+  .bar>i{display:block; height:100%; width:30.4%; background:linear-gradient(90deg,#1d4ed8,#34d399); border-radius:99px}
   .note{color:var(--dim); font-size:.85rem}
   table{width:100%; border-collapse:collapse; font-size:.92rem}
   th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:right}
@@ -56,8 +56,8 @@
 
   <h2>وضعیت کلی</h2>
   <div class="cards">
-    <div class="card"><div class="k">پیشرفت کل نقشهٔ راه</div><div class="v info">۲۹٫۶٪</div><div class="k">۸۰۲ از ۲٬۷۰۵ وظیفه</div></div>
-    <div class="card"><div class="k">فاز جاری</div><div class="v warn">P03 — زیرساخت مهندسی</div><div class="k">۱۵ از ۳۶ وظیفهٔ این فاز</div></div>
+    <div class="card"><div class="k">پیشرفت کل نقشهٔ راه</div><div class="v info">۳۰٫۴٪</div><div class="k">۸۲۱ از ۲٬۷۰۵ وظیفه</div></div>
+    <div class="card"><div class="k">فاز جاری</div><div class="v warn">P03 — زیرساخت مهندسی</div><div class="k">۳۴ از ۳۶ وظیفهٔ این فاز</div></div>
     <div class="card"><div class="k">تست‌های خودکار (CI)</div><div class="v ok">سبز ✅</div><div class="k">۳ خط لولهٔ زنده روی گیت‌هاب</div></div>
     <div class="card"><div class="k">مشخصات فنی</div><div class="v ok">منجمد ✅</div><div class="k">۴۰ سند سیستم، ۷۴۱/۷۴۱ وظیفهٔ طراحی</div></div>
   </div>
@@ -69,7 +69,7 @@
     <tr><th>فاز</th><th>چه چیزی می‌سازد</th><th class="st">وضعیت</th></tr>
     <tr><td>P01</td><td>طراحی کامل و انجماد مشخصات (۴۰ سیستم)</td><td class="st done">✅ کامل ۷۴۱/۷۴۱</td></tr>
     <tr><td>P02</td><td>معماری فنی، انتخاب فناوری، آزمون‌های امکان‌سنجی عددی</td><td class="st part">🔶 ۴۶/۴۸</td></tr>
-    <tr><td>P03</td><td>زیرساخت توسعه: مونوریپو، قواعد سخت، تست خودکار CI</td><td class="st part">🔶 ۱۵/۳۶ — CI زنده و سبز</td></tr>
+    <tr><td>P03</td><td>زیرساخت توسعه: مونوریپو، قواعد سخت، تست خودکار CI</td><td class="st part">🔶 ۳۴/۳۶ — موج ابزار آزمون کامل شد</td></tr>
     <tr><td>P04</td><td>هستهٔ شبیه‌سازی و مدل داده (شروع کار بازی واقعی)</td><td class="st todo">⬜ بعدی</td></tr>
     <tr><td>P05–P33</td><td>نقشه، زمان، کشورها، اقتصاد، سیاست، جنگ، … تا انتشار نهایی</td><td class="st todo">⬜ در صف</td></tr>
   </table>
@@ -79,11 +79,15 @@
     <li><b>مشخصات کامل:</b> ۴۰ سند سیستم + ۱۶ سند تصمیم معماری (ADR) — همه بازبینی و منجمد.</li>
     <li><b>اثبات فنی با عدد:</b> ۸ آزمون امکان‌سنجی — قطعیت ۱۰۰/۱۰۰، زمان‌بند ۱٬۳۴۳ روز/ثانیه، ذخیره ۲٫۴ ثانیه، نقشه ۶۰ فریم بر ثانیه.
     </li>
-    <li><b>اسکلت پروژه (مونوریپو):</b> ۷ بستهٔ مجزا با مرزهای وابستگی سخت‌گیرانه (۲۷ قانون مرز، همه آزموده).
+    <li><b>اسکلت پروژه (مونوریپو):</b> ۱۲ بستهٔ مجزا با مرزهای وابستگی سخت‌گیرانه (۱۱۷ قانون مرز، همه آزموده).
     </li>
     <li><b>قواعد کیفیت:</b> TypeScript سخت‌گیر + قوانین ضدتصادفی/ضدتاریخ در هسته + بازبینی خودکار مستندات (۱۰۴ فایل، صفر لینک شکسته).
     </li>
-    <li><b>تست خودکار زنده (جدید این هفته):</b> ۳ خط لولهٔ CI روی گیت‌هاب — سبز، و اثبات شده که با خطای عمدی واقعاً قرمز می‌شوند.
+    <li><b>چارچوب کامل آزمون (جدید امروز):</b> بستهٔ ابزار آزمون با API منجمد (بذر قطعی، فیکسچر، هش حالت، گردش‌کار طلایی، آزمون ویژگی‌محور، تزریق نقص، قلاب کارایی) + ابزار شواهد/قرنطینه/رگرسیون/کاتالوگ — ۷۶ آزمون خودکار، همه سبز.
+    </li>
+    <li><b>گیت پوشش و بودجهٔ زمان:</b> مرحلهٔ fast با بودجهٔ ۱۰ دقیقه و مرحلهٔ coverage با آستانهٔ ۸۰/۷۰ برای هستهٔ شبیه‌سازی — هر دو با اثبات مسیر قرمز.
+    </li>
+<li><b>تست خودکار زنده (جدید این هفته):</b> ۳ خط لولهٔ CI روی گیت‌هاب — سبز، و اثبات شده که با خطای عمدی واقعاً قرمز می‌شوند.
     </li>
   </ul></div>
 
