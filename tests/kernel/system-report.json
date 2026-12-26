@@ -1,7 +1,7 @@
 {
   "task": "WBS-002045",
   "title": "Kernel system-test suite anchor — close of the P04 KRN main phase",
-  "commit": "c4d80d5330c76c29d863b0dc8b27f95c0c687a77",
+  "commit": "708b1a2fd9a8cb462d11add3347be75d488e472a",
   "verdict": "PASS",
   "acceptance": {
     "failures": 0,
