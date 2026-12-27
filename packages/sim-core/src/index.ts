@@ -33,7 +33,11 @@
  * chain; the file on disk is never rewritten), plus the save museum
  * (golden fixtures per historical format version) and the three-class
  * corruption suite.
- * Later waves add the remaining SAV integration and the domain systems.
+ * Later waves add the remaining SAV integration and the domain systems
+ * (knowledge src/knowledge/index.ts, AI src/ai/api/index.ts and the
+ * event engine src/events/index.ts are consumed through their own
+ * anchor subpaths — the same convention as this file's kernel/SAV
+ * groups).
  */
 export * from "./kernel/schema.ts";
 export * from "./kernel/detmath.ts";
