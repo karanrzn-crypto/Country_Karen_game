@@ -66,3 +66,7 @@ export * from "./save/soa.ts";
 export * from "./save/registry.ts";
 export * from "./save/container.ts";
 export * from "./save/migrate.ts";
+// ── SAV commands + atomic write + public API anchor (P04 wave 8) ──────────
+export * from "./save/commands.ts";
+export * from "./save/atomic-write.ts";
+export * from "./save/index.ts";
