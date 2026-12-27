@@ -5,6 +5,7 @@
  *
  *   no-unordered-collection-iteration  Map/Set iteration ban (LINT-DET-ORDER)
  *   no-unordered-float-reduction       .reduce +/* ban (LINT-DET-ORDER)
+ *   no-world-read-in-ai                world-state import ban in ai/ (LINT-AIC-WORLD-READ, WBS-034040)
  *
  * Fixtures live in packages/sim-core/fixtures/lint (violations) and
  * packages/sim-core/fixtures/lint/approved (20 approved patterns) and
@@ -12,11 +13,13 @@
  */
 import noUnorderedCollectionIteration from "./no-unordered-collection-iteration.mjs";
 import noUnorderedFloatReduction from "./no-unordered-float-reduction.mjs";
+import noWorldReadInAi from "./no-world-read-in-ai.mjs";
 
 export const farmandehRules = {
   rules: {
     "no-unordered-collection-iteration": noUnorderedCollectionIteration,
     "no-unordered-float-reduction": noUnorderedFloatReduction,
+    "no-world-read-in-ai": noWorldReadInAi,
   },
 };
 

@@ -108,6 +108,23 @@ export default defineConfig([
     },
   },
   {
+    // LINT-AIC-WORLD-READ (WBS-034040, AIC#fairness): the ai package never
+    // imports world-state modules. AI reads external facts ONLY through the
+    // KNW view API (knowledge/index.ts), own-country truth through the KRN
+    // owner-truth views, and changes the world ONLY through the Command Bus
+    // (kernel/commands/bus.ts) — the banned shortcuts of the fairness
+    // contract, statically tripped on the module specifier by the local
+    // rule (named/default/namespace/side-effect imports and re-exports; the
+    // registry module's pure id/index utilities stay importable by name).
+    // Scoped to src/ai plus the seeded mutation fixtures (asserted by
+    // packages/sim-core/tests/ai/no-world-read.test.ts with ignore:false;
+    // fixtures are globally ignored for the product lint run — test inputs).
+    files: ["packages/sim-core/src/ai/**/*.ts", "packages/sim-core/fixtures/lint/ai-world-read-*.fixture.ts"],
+    rules: {
+      "farmandeh/no-world-read-in-ai": "error",
+    },
+  },
+  {
     // LINT-DET-RAND only, additionally over packages/test-utils (WBS-006021):
     // the test PRNG is seeded, never Math.random. LINT-DET-DATE deliberately
     // does NOT cover test-utils — its perf hooks legitimately measure wall
