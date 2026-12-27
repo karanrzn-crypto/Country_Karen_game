@@ -30,9 +30,9 @@
     },
     {
       "package": "packages/sim-core",
-      "linesPct": 90.64,
-      "branchesPct": 81.42,
-      "files": 34,
+      "linesPct": 90.81,
+      "branchesPct": 81.97,
+      "files": 46,
       "skipped": false,
       "failures": []
     },
