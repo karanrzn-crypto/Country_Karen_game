@@ -54,6 +54,8 @@ import {
   writeSaveHeader,
 } from "./header.ts";
 import type { SaveHeader, SaveHeaderFields } from "./header.ts";
+import { MigrationChain, runMigrationChain } from "./migrate.ts";
+import type { MigrationRun } from "./migrate.ts";
 import type { SaveChecksumScope } from "./registry.ts";
 
 /** One chunk the packer accepts. */
@@ -100,6 +102,14 @@ export interface LoadedSaveChunk {
 export interface LoadedSave {
   readonly header: SaveHeader;
   readonly chunks: readonly LoadedSaveChunk[];
+  /**
+   * Present when a migration chain ran (WBS-004020): the file was older
+   * than the supported version, its chunks were verified AT THE FILE'S
+   * version, and this run upgraded the image IN MEMORY to the supported
+   * version (the file on disk is never rewritten). Consumers rebuild the
+   * game state from migration.image when present, else from chunks.
+   */
+  readonly migration?: MigrationRun;
 }
 
 function reject(code: string, detail: string): never {
@@ -246,14 +256,21 @@ export interface ReadSaveOptions {
    * (uncompressed-payload) applies.
    */
   readonly resolveChunk?: SaveChunkResolver;
+  /**
+   * The migration chain (WBS-004020): required to load files OLDER than
+   * the supported format version — the reader verifies the file at its
+   * own version, then runs the chain in memory to the supported version
+   * and re-checks the migrated chunk contract. Without a chain, every
+   * older file refuses with ERR_SAVE_TOO_OLD (never a partial open).
+   */
+  readonly migrations?: MigrationChain;
 }
 
 /**
  * Read and fully validate a container file:
  *   1. header — magic, header checksum, reserved bytes, version gate
- *      (newer refuses with ERR_FUTURE_VERSION; older, with no migration
- *      chain yet, refuses with ERR_SAVE_TOO_OLD — the chain runner of
- *      WBS-004020 replaces this policy);
+ *      (newer refuses with ERR_FUTURE_VERSION; an older file is accepted
+ *      here and handled by the migration policy below);
  *   2. compression — the header code must be RAW (no codec needed) or
  *      equal the provided codec's method (ERR_UNSUPPORTED_COMPRESSION);
  *   3. chunk table — order, framing, overlap and bounds (WBS-004014);
@@ -262,18 +279,27 @@ export interface ReadSaveOptions {
  *      (ERR_CHUNK_SIZE / ERR_UNSUPPORTED_COMPRESSION), the schema stamp
  *      cross-check (ERR_CHUNK_STAMP) and the payload checksum over the
  *      declared scope (ERR_CHUNK_CHECKSUM) — the FIRST failing chunk is
- *      the one the named error reports.
+ *      the one the named error reports;
+ *   5. OLDER files (formatVersion < supported): with a chain wired
+ *      (WBS-004020) the verified chunks are migrated IN MEMORY to the
+ *      supported version (missing slots refuse ERR_MISSING_MIGRATOR;
+ *      every migrated payload must still stamp its migrated
+ *      schemaVersion — ERR_CHUNK_STAMP) and the run is reported in
+ *      `migration`; with no chain wired the file refuses with
+ *      ERR_SAVE_TOO_OLD (the build's chain starts and ends at its own
+ *      version — never a partial open, never a silent rewrite).
  */
 export function readSaveContainer(file: Uint8Array, options: ReadSaveOptions = {}): LoadedSave {
   const supported = options.supportedFormatVersion ?? SAVE_FORMAT_VERSION;
   const codec = options.codec ?? null;
   const header = readSaveHeader(file, { supportedFormatVersion: supported });
-  if (header.formatVersion !== supported) {
-    // older file — the migration chain is not implemented yet; the chain
-    // start is v1, so anything older predates the chain entirely
+  const needsMigration = header.formatVersion < supported;
+  if (needsMigration && options.migrations === undefined) {
+    // older file and this reader wires no chain — the build's chain
+    // starts and ends at its own version; the file stays untouched
     reject(
       "ERR_SAVE_TOO_OLD",
-      `file formatVersion ${header.formatVersion} predates the migration chain start (v${SAVE_FORMAT_VERSION}) — rejected with a clear message; the file stays untouched`,
+      `file formatVersion ${header.formatVersion} is older than this build's v${supported} and no migration chain is wired into this reader — rejected with a clear message; the file stays untouched`,
     );
   }
   if (header.compression !== COMPRESSION_RAW) {
@@ -354,5 +380,46 @@ export function readSaveContainer(file: Uint8Array, options: ReadSaveOptions = {
       payload: new Uint8Array(raw),
     });
   }
-  return { header, chunks };
+  if (!needsMigration) {
+    return { header, chunks };
+  }
+  // the in-memory migration path (WBS-004020): the file's chunks were
+  // verified at the file's own version above; the chain now upgrades the
+  // image in memory — the file on disk is never silently rewritten
+  const chain = options.migrations as MigrationChain;
+  const run = runMigrationChain(
+    {
+      header: {
+        scenarioId: header.scenarioId,
+        scenarioVersion: header.scenarioVersion,
+        seed: header.seed,
+        saveDay: header.saveDay,
+        calendar: header.calendar,
+        flags: header.flags,
+        stateHash: header.stateHash,
+      },
+      chunks: chunks.map((c) => ({
+        chunkId: c.row.chunkId,
+        domainCode: c.domainCode,
+        schemaVersion: c.row.schemaVersion,
+        derived: (c.row.flags & CHUNK_FLAG_DERIVED) !== 0,
+        payload: c.payload,
+      })),
+    },
+    chain,
+    { fromVersion: header.formatVersion, toVersion: supported },
+  );
+  // post-migration chunk contract: every migrated payload must still
+  // stamp its migrated schemaVersion — a migrator that bumps the version
+  // without re-stamping the payload is caught here, never guessed past
+  for (const chunk of run.image.chunks) {
+    const stamp = payloadStamp(chunk.payload);
+    if (stamp !== chunk.schemaVersion) {
+      reject(
+        "ERR_CHUNK_STAMP",
+        `chunk ${chunk.chunkId}: after migrating to v${supported} the payload stamps schemaVersion ${String(stamp)} but the image declares ${chunk.schemaVersion} — a broken migrator, never a guess`,
+      );
+    }
+  }
+  return { header, chunks, migration: run };
 }

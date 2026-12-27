@@ -26,6 +26,13 @@
  * stored-uncompressed flag (deflate-6, the spike-recorded method), the
  * three-layer integrity checksums with first-failing-chunk reporting and
  * the fail-fast domain-chunk registry.
+ * P04 wave 7 (WBS-004019..004021): the migration chain runner with the
+ * version gate — ordered pure one-step migrators, the missing-slot
+ * refusal and the canonical migration-image hash — wired into the
+ * container's in-memory upgrade path (older files load through the
+ * chain; the file on disk is never rewritten), plus the save museum
+ * (golden fixtures per historical format version) and the three-class
+ * corruption suite.
  * Later waves add the remaining SAV integration and the domain systems.
  */
 export * from "./kernel/schema.ts";
@@ -58,3 +65,4 @@ export * from "./save/chunkTable.ts";
 export * from "./save/soa.ts";
 export * from "./save/registry.ts";
 export * from "./save/container.ts";
+export * from "./save/migrate.ts";

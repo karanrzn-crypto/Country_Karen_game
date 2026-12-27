@@ -1,0 +1,68 @@
+{
+  "world": {
+    "seed": 4210884214,
+    "valuesLength": 64,
+    "note": "64 float64 values + a derived rank table — the SAME logical world serialized at each format version"
+  },
+  "chain": {
+    "versions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "slots": [
+      1,
+      2,
+      3
+    ],
+    "note": "simulated 4-version history: v2 adds the u32 count; v3 adds the derived POP rank chunk; v4 grows checksum trailers"
+  },
+  "referenceStateHash": "d4f079d1e4a5beed",
+  "fixtures": [
+    {
+      "file": "v1.sav",
+      "formatVersion": 1,
+      "stateHashHex": "1a708beef597db30",
+      "stepsToCurrent": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "v2.sav",
+      "formatVersion": 2,
+      "stateHashHex": "ef7813d76220b0ec",
+      "stepsToCurrent": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "v3.sav",
+      "formatVersion": 3,
+      "stateHashHex": "b475dd675b11de99",
+      "stepsToCurrent": [
+        3
+      ]
+    }
+  ],
+  "damaged": [
+    {
+      "file": "corrupted-truncated.sav",
+      "expectedError": "ERR_TRUNCATED",
+      "note": "cut at byte 392 — inside the payload area (framing requires the last payload to end exactly at end-of-file)"
+    },
+    {
+      "file": "corrupted-bitflip.sav",
+      "expectedError": "ERR_DECOMPRESS",
+      "note": "byte 371 XOR 0x40 — inside chunk KRN/1's compressed payload; the integrity net (checksum/decompress/stamp) refuses it"
+    },
+    {
+      "file": "corrupted-reordered.sav",
+      "expectedError": "ERR_CHUNK_ORDER",
+      "note": "the key fields (chunkId + domainCode) of table rows 0 and 3 swapped — offsets stay contiguous, only the ascending (domainCode, chunkId) invariant catches the reorder"
+    }
+  ]
+}
