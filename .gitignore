@@ -25,3 +25,7 @@ data/geo/settlements.geojson
 # LOD tier materialisations stay untracked like the other plain datasets;
 # the versioned .br artifacts ARE committed (P05 wave 3)
 data/geo/tiers/*.geojson
+
+# WBS-008027: plain borders materialisation stays untracked like the other
+# plain datasets; the versioned .br artifact IS committed (P05 wave 5)
+data/geo/borders.geojson

@@ -130,7 +130,8 @@ export function loadReport(
     | "hydrography-validation"
     | "projection-accuracy"
     | "lod-tiers"
-    | "settlements-validation",
+    | "settlements-validation"
+    | "borders-validation",
 ): unknown {
   return JSON.parse(readFileSync(join(GEO_DIR, "reports", `${name}.json`), "utf8"));
 }
@@ -144,4 +145,67 @@ export interface LodTierDocument {
 /** A committed LOD tier artifact (P05 wave 3), manifest sha256-verified. */
 export function loadLodTier(tier: "world" | "regional" | "province" | "city"): LodTierDocument {
   return loadBrotliJson(`tiers/${tier}.geojson`) as LodTierDocument;
+}
+
+/** One country border feature of the committed dataset (WBS-008027). */
+export interface BorderFeature {
+  type: "Feature";
+  properties: {
+    countryKey: string;
+    name: string;
+    provinceCount: number;
+    source: { dataset: string; version: string; auditId: string; derivation: string };
+    confidence: string;
+  };
+  geometry:
+    | { type: "Polygon"; coordinates: number[][][] }
+    | { type: "MultiPolygon"; coordinates: number[][][][] }
+    | null;
+}
+
+let bordersCache: BorderFeature[] | null = null;
+/** All country border features (252, WBS-008027) — manifest sha256-verified. */
+export function loadBorders(): BorderFeature[] {
+  if (bordersCache) return bordersCache;
+  const doc = loadBrotliJson("borders.geojson") as { features: BorderFeature[] };
+  bordersCache = doc.features;
+  return bordersCache;
+}
+
+/** One claims-table row of the committed dataset (WBS-008027). */
+export interface ClaimsRow {
+  neId: number | null;
+  name: string | null;
+  admin: string | null;
+  isoCode: string | null;
+  markers: string[];
+  note: string | null;
+  sovA3: string | null;
+  adm0A3: string | null;
+  inProvinceDataset: boolean;
+  source: { dataset: string; version: string; neId: number | null; fields: string[] };
+  confidence: string;
+}
+
+let claimsCache: ClaimsRow[] | null = null;
+/**
+ * The committed claims rows (196, WBS-008027) — the plain JSON file carries
+ * its own manifest sha256 (verified like the brotli blobs).
+ */
+export function loadClaims(): ClaimsRow[] {
+  if (claimsCache) return claimsCache;
+  const text = readFileSync(join(GEO_DIR, "claims.json"), "utf8");
+  const manifest = JSON.parse(
+    readFileSync(join(GEO_DIR, "manifest.json"), "utf8"),
+  ) as GeoDatasetManifest;
+  const entry = manifest.outputs["claims.json"];
+  if (!entry?.sha256) throw new Error("manifest has no sha256 for claims.json");
+  const digest = sha256(text);
+  if (digest !== entry.sha256) {
+    throw new Error(
+      `claims.json: sha256 ${digest} does not match the manifest ${entry.sha256} — rebuild with scripts/build-geo-data.mjs`,
+    );
+  }
+  claimsCache = (JSON.parse(text) as { rows: ClaimsRow[] }).rows;
+  return claimsCache;
 }

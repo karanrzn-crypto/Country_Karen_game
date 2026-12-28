@@ -24,9 +24,12 @@
  *   hydrography.geojson + hydrography.geojson.br (WBS-008022; only .br in git)
  *   chokepoints.json                             (WBS-008023; in git)
  *   settlements.geojson + settlements.geojson.br (WBS-008048; only .br in git)
+ *   borders.geojson + borders.geojson.br       (WBS-008027; only .br in git)
+ *   claims.json                                 (WBS-008027; in git)
  *   reports/provinces-validation.json            (WBS-008016 audit)
  *   reports/hydrography-validation.json          (WBS-008022 audit)
  *   reports/settlements-validation.json          (WBS-008048 audit)
+ *   reports/borders-validation.json              (WBS-008027 audit + gap ledger)
  *   reports/projection-accuracy.json             (WBS-008036 data-audit sweep)
  *   manifest.json                                (all sha256 + counts)
  *
@@ -59,6 +62,19 @@
  *       a parentless row would violate the 0-without-parent acceptance.
  *       The whole kept batch must pass the WBS-008049 record validator
  *       (exactly-one parent, known province ids) before it is written.
+ *   R7  Country border polygons (WBS-008027) are DERIVED by dissolve-by-admin
+ *       shared-edge cancellation over the same snapped edge identity: an
+ *       edge shared by two provinces of the same country is interior and
+ *       cancelled; two countries keep one half-edge each; coastlines stay.
+ *       Vertices are byte-untouched source coordinates (first-seen raw pair
+ *       per junction); ring assembly, winding (RFC 7946) and hole placement
+ *       are derived. The 71-edge gap work-list of the topology validator is
+ *       discharged with a per-row evidence ledger — every flagged edge is
+ *       classified by its empty side and NO land is fabricated over water.
+ *       Antarctica is excluded per spec GEO#edge-cases row 6 (display-only
+ *       land, ASM-GEO-01). The claims table is a source-marker registry
+ *       (iso-tilde + dispute-note) with per-row evidence; claimant
+ *       identification stays with TER/SCN scenario data.
  *
  * Usage: node scripts/build-geo-data.mjs   (from the repo root)
  * Exit 0 = build + all audits pass; 1 = audit failure; 2 = usage/io error.
@@ -361,7 +377,16 @@ if (sSrc.sha256 !== inputs[RAW_FILES.settlements].sha256) {
   fail("settlements-source.json sha256 disagrees with the verified raw blob");
 }
 // the geo package (workspace source; the same loader pattern as build-geo-tiers.mjs)
-const { buildSpatialIndex, validateSettlementBatch } = await import(
+const {
+  buildSpatialIndex,
+  validateSettlementBatch,
+  dissolveProvincesByCountry,
+  collectIntercountryBorderEdges,
+  validateSharedBorders,
+  validateBorderDataset,
+  deriveClaimMarkers,
+  validateClaimsTable,
+} = await import(
   "../packages/sim-data/geo/src/index.ts"
 );
 // R6: the index over the committed provinces; provinceId = neId
@@ -448,6 +473,136 @@ console.log(
   `0 without parent; 0 without source/confidence)`,
 );
 
+// ---- 4c. borders + claims dataset (WBS-008027) ---------------------------
+console.log("== 4c. borders + claims dataset ==");
+// R7: country polygons are DERIVED by dissolve-by-admin on the committed
+// provinces (same snapped edge identity); vertices byte-untouched, ring
+// assembly + RFC 7946 winding normalised, gap work-list discharged with a
+// per-row evidence ledger (water is never fabricated over).
+const borderInput = provinceFeatures.map((f) => ({
+  provinceId: f.properties.neId,
+  name: f.properties.name,
+  country: f.properties.admin,
+  geometry: f.geometry,
+}));
+const dissolved = dissolveProvincesByCountry(borderInput, {
+  excludedCountries: {
+    Antarctica:
+      "spec GEO#edge-cases row 6 (DEC-007, ASM-GEO-01): Antarctica is display-only land without province/country — not a country border feature",
+  },
+  hydrography: hydroFeatures.map((f) => ({ srcId: f.properties.srcId, class: f.properties.class, geometry: f.geometry })),
+});
+if (!dissolved.ok) fail(`borders dissolve refused: ${dissolved.error.code} — ${dissolved.error.detail}`);
+if (dissolved.stats.requiresRuleCount !== 0) {
+  fail(`borders dissolve: ${dissolved.stats.requiresRuleCount} gap-ledger rows require a documented rule (see the ledger in this build)`);
+}
+const admin1AuditRow = register.audits.find((a) => a.source.sourceClass === "admin-1");
+if (!admin1AuditRow) fail("source register carries no admin-1 audit row");
+const borderSourceRecord = {
+  dataset: "ne_10m_admin_1_states_provinces",
+  version: "5.1.2",
+  auditId: admin1AuditRow.auditId,
+  derivation: "dissolve-by-admin shared-edge cancellation (rule R7): vertices byte-untouched source coordinates, ring assembly + RFC 7946 winding derived",
+};
+const borderFeaturesOut = dissolved.countries.map((c) => ({
+  type: "Feature",
+  properties: {
+    countryKey: c.countryKey,
+    name: c.name,
+    provinceCount: c.provinceCount,
+    source: borderSourceRecord,
+    confidence: "documented",
+  },
+  geometry: c.geometry,
+}));
+// acceptance 1: 100% of border features carry a source record (0 without)
+const borderAudit = validateBorderDataset(borderFeaturesOut.map((f) => ({ ...f.properties, geometry: f.geometry })));
+if (!borderAudit.pass) fail(`borders dataset audit failed: ${JSON.stringify(borderAudit)}`);
+// acceptance 3 (GEO.017): shared borders show 0 mismatches against the
+// province-level inter-country border edge set
+const expectedBorderEdges = collectIntercountryBorderEdges(borderInput);
+const geo017 = validateSharedBorders(borderFeaturesOut.map((f) => ({ countryKey: f.properties.countryKey, geometry: f.geometry })), expectedBorderEdges);
+if (!geo017.pass) fail(`GEO.017 shared-border check failed: ${geo017.mismatchCount} mismatches (${geo017.samples.slice(0, 3).join("; ")})`);
+// topology re-run on the country dataset: 0 overlaps; residual gap edges
+// must each trace back to a province-level gap ledger row
+const { validateTopology } = await import("../packages/sim-data/geo/src/index.ts");
+const countryTopology = validateTopology(borderFeaturesOut.map((f) => ({ name: f.properties.countryKey, geometry: f.geometry })));
+if (countryTopology.counts["GEO-TOPO-RING-OPEN"] !== 0 || countryTopology.counts["GEO-TOPO-RING-DEGENERATE"] !== 0 || countryTopology.counts["GEO-TOPO-RING-SELF-INTERSECT"] !== 0 || countryTopology.counts["GEO-TOPO-FEATURES-OVERLAP"] !== 0) {
+  fail(`country dataset topology re-run found issues: ${JSON.stringify(countryTopology.counts)}`);
+}
+// country-level gap edges (the same single-use + junction rule over the
+// country features) must be a subset of the province gap ledger keys
+const ledgerKeys = new Set(dissolved.gapLedger.map((r) => r.edgeKey));
+const bScale = 1 / 1e-9;
+const bKey = (p) => `${Math.round(p[0] * bScale)},${Math.round(p[1] * bScale)}`;
+const cEdgeSides = new Map();
+const cVertexFeats = new Map();
+const cEdgeKeys = [];
+const bPartsOf = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates);
+for (let cfi = 0; cfi < borderFeaturesOut.length; cfi++) {
+  const cf = borderFeaturesOut[cfi];
+  const seen = new Set();
+  for (const part of bPartsOf(cf.geometry)) for (const ring of part) {
+    const m = ring.length - 1;
+    for (let i = 0; i < m; i++) {
+      const p = ring[i];
+      const q = ring[(i + 1) % m];
+      const ka = bKey(p);
+      const kb = bKey(q);
+      if (!seen.has(ka)) { seen.add(ka); if (!cVertexFeats.has(ka)) cVertexFeats.set(ka, new Set()); cVertexFeats.get(ka).add(cfi); }
+      if (!seen.has(kb)) { seen.add(kb); if (!cVertexFeats.has(kb)) cVertexFeats.set(kb, new Set()); cVertexFeats.get(kb).add(cfi); }
+      if (ka === kb) continue;
+      const ek = ka < kb ? `${ka}~${kb}` : `${kb}~${ka}`;
+      const prev = cEdgeSides.get(ek);
+      if (prev === undefined) cEdgeKeys.push(ek);
+      cEdgeSides.set(ek, (prev ?? 0) + 1);
+    }
+  }
+}
+const countryGapKeys = [];
+for (const ek of cEdgeKeys) {
+  if (cEdgeSides.get(ek) !== 1) continue;
+  const [va, vb] = ek.split("~");
+  if ((cVertexFeats.get(va)?.size ?? 0) >= 2 && (cVertexFeats.get(vb)?.size ?? 0) >= 2) countryGapKeys.push(ek);
+}
+countryGapKeys.sort();
+const untraceable = countryGapKeys.filter((k) => !ledgerKeys.has(k));
+if (untraceable.length !== 0) {
+  fail(`country dataset has ${untraceable.length} gap-rule edges with no province gap-ledger row (${untraceable.slice(0, 3).join("; ")})`);
+}
+// claims table (source-marker registry)
+const claimInput = adminSrc.features.map((f) => ({
+  neId: f.properties.ne_id ?? null,
+  name: f.properties.name ?? null,
+  admin: f.properties.admin ?? null,
+  isoCode: f.properties.iso_3166_2 ?? null,
+  note: f.properties.note ?? null,
+  sovA3: f.properties.sov_a3 ?? null,
+  adm0A3: f.properties.adm0_a3 ?? null,
+}));
+const claimsDerived = deriveClaimMarkers(claimInput, {
+  dataset: "ne_10m_admin_1_states_provinces",
+  version: "5.1.2",
+  knownProvinceNeIds: provinceFeatures.map((f) => f.properties.neId),
+});
+if (!claimsDerived.ok) fail(`claims derivation refused: ${claimsDerived.error.code} — ${claimsDerived.error.detail}`);
+// floor guard: an empty table would make the per-row acceptance vacuously
+// true — the pinned blob carries 188 tilde + 9 dispute-note markers, so a
+// collapse below 100 rows means the derivation lost the source fields
+if (claimsDerived.stats.rowCount < 100 || claimsDerived.stats.tildeCount < 150) {
+  fail(`claims derivation collapsed: ${claimsDerived.stats.rowCount} rows / ${claimsDerived.stats.tildeCount} tilde (the pinned blob carries 188 tilde + 9 dispute-note markers) — check the source field mapping`);
+}
+// acceptance 2: a source or the value none in every row
+const claimsAudit = validateClaimsTable(claimsDerived.rows);
+if (!claimsAudit.pass) fail(`claims table audit failed: ${JSON.stringify(claimsAudit)}`);
+console.log(
+  `  ${dissolved.countries.length} country features (${dissolved.stats.interiorEdgeCount.toLocaleString("en-US")} interior edges cancelled, ` +
+    `${geo017.sharedBorderEdgeCount.toLocaleString("en-US")} shared-border edges, 0 mismatches); ` +
+    `gap ledger ${dissolved.gapLedger.length} rows — ${dissolved.stats.keptAsCoastlineCount} kept-as-coastline, ${dissolved.stats.requiresRuleCount} REQUIRES-RULE; ` +
+    `country topology re-run: 0 overlaps, ${countryGapKeys.length} residual gap edges (all traced); ` +
+    `claims ${claimsDerived.stats.rowCount} rows (${claimsDerived.stats.tildeCount} tilde, ${claimsDerived.stats.disputeNoteCount} dispute-note)`,
+);
+
 // ---- 5. write outputs ----------------------------------------------------
 console.log("== 5. outputs ==");
 mkdirSync(REPORTS, { recursive: true });
@@ -487,6 +642,35 @@ if (brotliDecompressSync(setBr).toString("utf8") !== settlementsDoc) fail("settl
 outputs["settlements.geojson"] = { ...setStats, features: settlementFeatures.length };
 outputs["settlements.geojson.br"] = { sha256: sha256(setBr), bytes: setBr.length, decompressesTo: "settlements.geojson" };
 console.log(`  settlements.geojson ${(setStats.bytes / 1e6).toFixed(1)} MB -> .br ${(setBr.length / 1e6).toFixed(1)} MB`);
+
+// borders.geojson (+ brotli) — WBS-008027
+const bordersDoc = JSON.stringify({ type: "FeatureCollection", features: borderFeaturesOut });
+const borStats = writeText(join(GEO, "borders.geojson"), bordersDoc);
+const borBr = brotli(bordersDoc);
+writeFileSync(join(GEO, "borders.geojson.br"), borBr);
+if (brotliDecompressSync(borBr).toString("utf8") !== bordersDoc) fail("borders brotli round-trip mismatch");
+outputs["borders.geojson"] = { ...borStats, features: borderFeaturesOut.length, stats: dissolved.stats };
+outputs["borders.geojson.br"] = { sha256: sha256(borBr), bytes: borBr.length, decompressesTo: "borders.geojson" };
+console.log(`  borders.geojson ${(borStats.bytes / 1e6).toFixed(1)} MB -> .br ${(borBr.length / 1e6).toFixed(1)} MB`);
+
+// claims.json — WBS-008027
+const claimsDoc = JSON.stringify(
+  {
+    type: "farmandeh/geo-claims@1",
+    semantics:
+      "source-marker registry of the pinned Natural Earth admin-1 blob: every row is a feature carrying the iso-tilde and/or dispute-note marker, with the evidence fields cited per row; claimant identification (who claims what) is TER/SCN scenario data and deliberately NOT interpreted here",
+    markerRules: {
+      "iso-tilde": "iso_3166_2 ends with '~' — Natural Earth's unassigned/claimed-area marker (the reading the wave-1 province build documents)",
+      "dispute-note": `note value referencing administration by/for another geopolitical unit — the complete set of the pinned blob: ${claimsDerived.noteCensus.filter((c) => c.note.includes("Nagorno") || c.note.includes("Golan")).map((c) => JSON.stringify(c.note)).join(", ")}`,
+      "sov-adm0-not-a-marker": "the sov_a3 != adm0_a3 comparison is deliberately NOT a marker: 675 features of the pinned blob disagree and the pattern is Natural Earth's internal 'X1' subordinate-sovereignty coding (GB1/FR1/US1/CH1...), not a dispute statement",
+    },
+    rows: claimsDerived.rows,
+  },
+  null,
+  1,
+);
+outputs["claims.json"] = { ...writeText(join(GEO, "claims.json"), claimsDoc + "\n"), rows: claimsDerived.rows.length };
+console.log(`  claims.json ${outputs["claims.json"].bytes} B (${claimsDerived.rows.length} rows)`);
 
 // reports
 const provincesReport = {
@@ -557,6 +741,63 @@ const settlementsReport = {
   },
 };
 outputs["reports/settlements-validation.json"] = writeText(join(REPORTS, "settlements-validation.json"), JSON.stringify(settlementsReport, null, 1) + "\n");
+
+const bordersReport = {
+  type: "farmandeh/geo-borders-validation@1",
+  acceptance: {
+    borderFeatureCount: borderFeaturesOut.length,
+    withoutSourceRecord: borderAudit.withoutSource,
+    claimsRowCount: claimsDerived.stats.rowCount,
+    claimsWithoutSourceOrNone: claimsAudit.withoutSourceOrNone,
+    sharedBorderEdgeCount: geo017.sharedBorderEdgeCount,
+    sharedBorderMismatches: geo017.mismatchCount,
+    geo017Pass: geo017.pass,
+    pass:
+      borderAudit.pass && claimsAudit.pass && geo017.pass && dissolved.stats.requiresRuleCount === 0,
+  },
+  derivation: {
+    rule: "R7 — dissolve-by-admin shared-edge cancellation over the topology edge identity (1e-9 deg snap)",
+    sourceRecord: borderSourceRecord,
+    winding: "RFC 7946 normalised (outer CCW, holes CW); vertices are byte-untouched source coordinates",
+    excludedCountries: dissolved.excludedCountries,
+  },
+  stats: dissolved.stats,
+  geo017: {
+    sharedBorderEdgeCount: geo017.sharedBorderEdgeCount,
+    missingCount: geo017.missingCount,
+    extraCount: geo017.extraCount,
+    selfPairCount: geo017.selfPairCount,
+    multiUseCount: geo017.multiUseCount,
+    mismatchCount: geo017.mismatchCount,
+  },
+  countryTopologyRerun: {
+    counts: countryTopology.counts,
+    note: "0 overlaps required; the residual gap-rule edges are the coastal/estuarine notches of the ledger below that stay single-use between two countries — each traced to a province-level ledger row",
+    residualGapEdgeCount: countryGapKeys.length,
+    allResidualTraced: untraceable.length === 0,
+  },
+  gapLedger: dissolved.gapLedger,
+  gapLedgerRule: {
+    "ocean-connected-water": "empty side lies outside its coast cycle — ocean/estuary-connected; kept as coastline (nothing fabricated over water)",
+    "enclosed-lake": "empty side covered by a committed lake polygon — kept as coastline",
+    "enclosed-hydro-water": "pocket traced by committed hydrography vertices (coastline/river/lake) — kept as coastline",
+    "enclosed-channel-sliver": `pocket of <= ${dissolved.gapLedger.length ? "100" : "100"} km² with no hydrography evidence — kept as an unowned channel sliver (water; assigning it would fabricate ownership)`,
+    "enclosed-pocket": "larger evidence-less pocket — REQUIRES-RULE, the build refuses",
+  },
+  claims: {
+    stats: claimsDerived.stats,
+    audit: claimsAudit,
+    noteCensus: claimsDerived.noteCensus,
+    disputeNoteValues: [
+      "part of Nagorno-Karabakh",
+      "partly in Nagorno-Karabakh",
+      "partially in Nagorno-Karabakh",
+      "Also administers Golan",
+    ],
+  },
+};
+outputs["reports/borders-validation.json"] = writeText(join(REPORTS, "borders-validation.json"), JSON.stringify(bordersReport, null, 1) + "\n");
+console.log("  reports/borders-validation.json");
 
 const accuracyReport = {
   type: "farmandeh/geo-projection-accuracy@1",

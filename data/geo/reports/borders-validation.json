@@ -1,0 +1,1994 @@
+{
+ "type": "farmandeh/geo-borders-validation@1",
+ "acceptance": {
+  "borderFeatureCount": 252,
+  "withoutSourceRecord": 0,
+  "claimsRowCount": 196,
+  "claimsWithoutSourceOrNone": 0,
+  "sharedBorderEdgeCount": 68555,
+  "sharedBorderMismatches": 0,
+  "geo017Pass": true,
+  "pass": true
+ },
+ "derivation": {
+  "rule": "R7 — dissolve-by-admin shared-edge cancellation over the topology edge identity (1e-9 deg snap)",
+  "sourceRecord": {
+   "dataset": "ne_10m_admin_1_states_provinces",
+   "version": "5.1.2",
+   "auditId": "LA-2026-001",
+   "derivation": "dissolve-by-admin shared-edge cancellation (rule R7): vertices byte-untouched source coordinates, ring assembly + RFC 7946 winding derived"
+  },
+  "winding": "RFC 7946 normalised (outer CCW, holes CW); vertices are byte-untouched source coordinates",
+  "excludedCountries": [
+   {
+    "countryKey": "Antarctica",
+    "reason": "spec GEO#edge-cases row 6 (DEC-007, ASM-GEO-01): Antarctica is display-only land without province/country — not a country border feature"
+   }
+  ]
+ },
+ "stats": {
+  "provinceCount": 4589,
+  "countryCount": 252,
+  "edgeCount": 844112,
+  "interiorEdgeCount": 370791,
+  "borderEdgeCount": 68555,
+  "coastEdgeCount": 404766,
+  "landRingCount": 4106,
+  "holeRingCount": 17,
+  "waterFaceCount": 3946,
+  "gapEdgeCount": 71,
+  "keptAsCoastlineCount": 71,
+  "requiresRuleCount": 0
+ },
+ "geo017": {
+  "sharedBorderEdgeCount": 68555,
+  "missingCount": 0,
+  "extraCount": 0,
+  "selfPairCount": 0,
+  "multiUseCount": 0,
+  "mismatchCount": 0
+ },
+ "countryTopologyRerun": {
+  "counts": {
+   "GEO-TOPO-RING-OPEN": 0,
+   "GEO-TOPO-RING-DEGENERATE": 0,
+   "GEO-TOPO-RING-SELF-INTERSECT": 0,
+   "GEO-TOPO-FEATURES-OVERLAP": 0,
+   "GEO-TOPO-COVERAGE-GAP": 3
+  },
+  "note": "0 overlaps required; the residual gap-rule edges are the coastal/estuarine notches of the ledger below that stay single-use between two countries — each traced to a province-level ledger row",
+  "residualGapEdgeCount": 3,
+  "allResidualTraced": true
+ },
+ "gapLedger": [
+  {
+   "edgeKey": "-15299957000,13496161000~-15301910000,13496161000",
+   "midpoint": [
+    -15.3009335,
+    13.496161
+   ],
+   "ownerProvinceId": 1159311541,
+   "ownerProvinceName": "Central River",
+   "ownerCountry": "Gambia",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.0019530000000003156,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-15.300933, 13.496161] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-16540925000,15805651000~-16542348000,15808824000",
+   "midpoint": [
+    -16.541636500000003,
+    15.8072375
+   ],
+   "ownerProvinceId": 1159317179,
+   "ownerProvinceName": "Saint-Louis",
+   "ownerCountry": "Senegal",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.003477478684334288,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-16.541637, 15.807237] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-171567576000,-13896742000~-171585154000,-13883884000",
+   "midpoint": [
+    -171.576365,
+    -13.890312999999999
+   ],
+   "ownerProvinceId": 1159316193,
+   "ownerProvinceName": "Va'a-o-Fonoti",
+   "ownerCountry": "Samoa",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.021778756805646667,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-171.576365, -13.890313] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-171650217000,-13871270000~-171792307000,-13816502000",
+   "midpoint": [
+    -171.721262,
+    -13.843886000000001
+   ],
+   "ownerProvinceId": 1159315495,
+   "ownerProvinceName": "Tuamasaga",
+   "ownerCountry": "Samoa",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.15227968322793095,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-171.721262, -13.843886] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-171792307000,-13816502000~-171814910000,-13811624000",
+   "midpoint": [
+    -171.8036085,
+    -13.814063
+   ],
+   "ownerProvinceId": 1159316197,
+   "ownerProvinceName": "Gaga'emauga",
+   "ownerCountry": "Samoa",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.02312337546726612,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-171.803608, -13.814063] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-171854075000,-14001886000~-171875650000,-14004691000",
+   "midpoint": [
+    -171.86486250000002,
+    -14.0032885
+   ],
+   "ownerProvinceId": 1159316197,
+   "ownerProvinceName": "Gaga'emauga",
+   "ownerCountry": "Samoa",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.02175657716646954,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-171.864862, -14.003289] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-171992610000,-13828210000~-172028046000,-13840717000",
+   "midpoint": [
+    -172.01032800000002,
+    -13.8344635
+   ],
+   "ownerProvinceId": 1159316189,
+   "ownerProvinceName": "Aiga-i-le-Tai",
+   "ownerCountry": "Samoa",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.03757838667370209,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-172.010328, -13.834463] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-172318430000,-13771254000~-172354487000,-13783994000",
+   "midpoint": [
+    -172.3364585,
+    -13.777624
+   ],
+   "ownerProvinceId": 1159316205,
+   "ownerProvinceName": "Satupa'itea",
+   "ownerCountry": "Samoa",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.03824153303673827,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-172.336458, -13.777624] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-2819339000,56471298000~-3055653000,56452135000",
+   "midpoint": [
+    -2.937496,
+    56.461716499999994
+   ],
+   "ownerProvinceId": 1159313053,
+   "ownerProvinceName": "Dundee",
+   "ownerCountry": "United Kingdom",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.23708970278145786,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-2.937496, 56.461716] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-3061193000,55947843000~-3078236000,55946845000",
+   "midpoint": [
+    -3.0697145,
+    55.947344
+   ],
+   "ownerProvinceId": 1159313061,
+   "ownerProvinceName": "Midlothian",
+   "ownerCountry": "United Kingdom",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.017072195318704506,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-3.069715, 55.947344] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-3449758000,55996771000~-3505333000,56005595000",
+   "midpoint": [
+    -3.4775454999999997,
+    56.001183
+   ],
+   "ownerProvinceId": 1159313063,
+   "ownerProvinceName": "West Lothian",
+   "ownerCountry": "United Kingdom",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.056271161361748305,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-3.477545, 56.001183] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-57602793000,-30190517000~-57611698000,-30182963000",
+   "midpoint": [
+    -57.6072455,
+    -30.18674
+   ],
+   "ownerProvinceId": 1159307911,
+   "ownerProvinceName": "Rio Grande do Sul",
+   "ownerCountry": "Brazil",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.011677411571061428,
+   "emptyFace": "enclosed-channel-sliver",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-57.607246, -30.186740] lies inside a 2.82 km² enclosed pocket no committed hydrography feature traces (<= 100 km² rule) — kept as an unowned channel sliver; assigning it to a country would fabricate ownership the source does not support"
+  },
+  {
+   "edgeKey": "-57602793000,-30190517000~-57642466000,-30193092000",
+   "midpoint": [
+    -57.6226295,
+    -30.1918045
+   ],
+   "ownerProvinceId": 1159307729,
+   "ownerProvinceName": "Artigas",
+   "ownerCountry": "Uruguay",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.03975647813878943,
+   "emptyFace": "enclosed-channel-sliver",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-57.622630, -30.191804] lies inside a 2.82 km² enclosed pocket no committed hydrography feature traces (<= 100 km² rule) — kept as an unowned channel sliver; assigning it to a country would fabricate ownership the source does not support"
+  },
+  {
+   "edgeKey": "-59568965000,13289672000~-59575919000,13304393000",
+   "midpoint": [
+    -59.572441999999995,
+    13.2970325
+   ],
+   "ownerProvinceId": 1159311529,
+   "ownerProvinceName": "Saint Peter",
+   "ownerCountry": "Barbados",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.01628084632321053,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-59.572442, 13.297033] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-59650806000,13238839000~-59652921000,13273861000",
+   "midpoint": [
+    -59.651863500000005,
+    13.256350000000001
+   ],
+   "ownerProvinceId": 1159311529,
+   "ownerProvinceName": "Saint Peter",
+   "ownerCountry": "Barbados",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.03508580495014987,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-59.651864, 13.256350] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-61237904000,13163366000~-61271352000,13186510000",
+   "midpoint": [
+    -61.254628,
+    13.174938000000001
+   ],
+   "ownerProvinceId": 1159316353,
+   "ownerProvinceName": "Saint Andrew",
+   "ownerCountry": "Saint Vincent and the Grenadines",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.040674481434924366,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-61.254628, 13.174938] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-61372792000,15237209000~-61373179000,15260347000",
+   "midpoint": [
+    -61.3729855,
+    15.248778
+   ],
+   "ownerProvinceId": 1159311617,
+   "ownerProvinceName": "Saint Luke",
+   "ownerCountry": "Dominica",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.023141236202933856,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-61.372986, 15.248778] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-61462231000,10538117000~-61462295000,10522614000",
+   "midpoint": [
+    -61.462263,
+    10.5303655
+   ],
+   "ownerProvinceId": 1159308067,
+   "ownerProvinceName": "Chaguanas",
+   "ownerCountry": "Trinidad and Tobago",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.015503132102899926,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-61.462263, 10.530366] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-61682134000,12223333000~-61715148000,12183947000",
+   "midpoint": [
+    -61.698640999999995,
+    12.20364
+   ],
+   "ownerProvinceId": 1159316363,
+   "ownerProvinceName": "Saint Mark",
+   "ownerCountry": "Grenada",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.05139242348829371,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-61.698641, 12.203640] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-62621567000,17128328000~-62626373000,17140692000",
+   "midpoint": [
+    -62.62397,
+    17.13451
+   ],
+   "ownerProvinceId": 1159316425,
+   "ownerProvinceName": "Saint Paul Charlestown",
+   "ownerCountry": "Saint Kitts and Nevis",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.013265222651733348,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-62.623970, 17.134510] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-62730509000,17364614000~-62769423000,17386997000",
+   "midpoint": [
+    -62.749966,
+    17.3758055
+   ],
+   "ownerProvinceId": 1159316443,
+   "ownerProvinceName": "Christ Church Nichola Town",
+   "ownerCountry": "Saint Kitts and Nevis",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.04489207151603148,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-62.749966, 17.375806] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-62994523000,18274897000~-63007395000,18273017000",
+   "midpoint": [
+    -63.000959,
+    18.273957
+   ],
+   "ownerProvinceId": 1159316453,
+   "ownerProvinceName": "Island Harbour",
+   "ownerCountry": "Anguilla",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.013008565793354755,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-63.000959, 18.273957] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-63007395000,18273017000~-63013497000,18271969000",
+   "midpoint": [
+    -63.010446,
+    18.272492999999997
+   ],
+   "ownerProvinceId": 1159316449,
+   "ownerProvinceName": "East End",
+   "ownerCountry": "Anguilla",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.006191341373239194,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-63.010446, 18.272493] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-63013497000,18271969000~-63022925000,18270350000",
+   "midpoint": [
+    -63.018211,
+    18.2711595
+   ],
+   "ownerProvinceId": 1159316471,
+   "ownerProvinceName": "Stoney Ground",
+   "ownerCountry": "Anguilla",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.009565999425046465,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-63.018211, 18.271160] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-63072718000,18231349000~-63077902000,18225967000",
+   "midpoint": [
+    -63.07531,
+    18.228658000000003
+   ],
+   "ownerProvinceId": 1159316463,
+   "ownerProvinceName": "North Hill",
+   "ownerCountry": "Anguilla",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.0074726019564812915,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-63.075310, 18.228658] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-63097239000,18212470000~-63122792000,18208075000",
+   "midpoint": [
+    -63.1100155,
+    18.210272500000002
+   ],
+   "ownerProvinceId": 1159316457,
+   "ownerProvinceName": "South Hill",
+   "ownerCountry": "Anguilla",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.02592820537560856,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-63.110016, 18.210273] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-63113840000,18189846000~-63122599000,18183583000",
+   "midpoint": [
+    -63.1182195,
+    18.1867145
+   ],
+   "ownerProvinceId": 1159316457,
+   "ownerProvinceName": "South Hill",
+   "ownerCountry": "Anguilla",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.010767787609345181,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-63.118219, 18.186714] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-64698404000,32326369000~-64707289000,32321186000",
+   "midpoint": [
+    -64.70284649999999,
+    32.3237775
+   ],
+   "ownerProvinceId": 1159316503,
+   "ownerProvinceName": "Hamilton",
+   "ownerCountry": "Bermuda",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.010286239060032568,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-64.702846, 32.323777] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-64705381000,32336059000~-64713907000,32329470000",
+   "midpoint": [
+    -64.709644,
+    32.332764499999996
+   ],
+   "ownerProvinceId": 1159316503,
+   "ownerProvinceName": "Hamilton",
+   "ownerCountry": "Bermuda",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.010775323521826776,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-64.709644, 32.332765] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-64742671000,32321752000~-64748161000,32316527000",
+   "midpoint": [
+    -64.745416,
+    32.3191395
+   ],
+   "ownerProvinceId": 1159316501,
+   "ownerProvinceName": "Smith's",
+   "ownerCountry": "Bermuda",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.007578965958486534,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-64.745416, 32.319140] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-64779021000,32291099000~-64784425000,32290559000",
+   "midpoint": [
+    -64.781723,
+    32.290829
+   ],
+   "ownerProvinceId": 1159316491,
+   "ownerProvinceName": "Pembroke",
+   "ownerCountry": "Bermuda",
+   "junctionFeatureCounts": [
+    3,
+    2
+   ],
+   "edgeLengthDeg": 0.005430912998749488,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-64.781723, 32.290829] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-64784425000,32290559000~-64794525000,32289549000",
+   "midpoint": [
+    -64.789475,
+    32.290054
+   ],
+   "ownerProvinceId": 1159316493,
+   "ownerProvinceName": "City of Hamilton",
+   "ownerCountry": "Bermuda",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.010150374377326438,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-64.789475, 32.290054] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-68251739000,10595120000~-68273752000,10634223000",
+   "midpoint": [
+    -68.2627455,
+    10.6146715
+   ],
+   "ownerProvinceId": 1159308105,
+   "ownerProvinceName": "Yaracuy",
+   "ownerCountry": "Venezuela",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.04487334150695836,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-68.262745, 10.614672] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-6991851000,52266791000~-6994496000,52277533000",
+   "midpoint": [
+    -6.993173499999999,
+    52.272161999999994
+   ],
+   "ownerProvinceId": 1159311007,
+   "ownerProvinceName": "Kilkenny",
+   "ownerCountry": "Ireland",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.011062847237488701,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-6.993173, 52.272162] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-8300120000,54477973000~-8381663000,54468573000",
+   "midpoint": [
+    -8.3408915,
+    54.473273
+   ],
+   "ownerProvinceId": 1159311021,
+   "ownerProvinceName": "Leitrim",
+   "ownerCountry": "Ireland",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.08208301193913377,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-8.340892, 54.473273] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-88816640000,13259304000~-88831558000,13266080000",
+   "midpoint": [
+    -88.824099,
+    13.262692000000001
+   ],
+   "ownerProvinceId": 1159309059,
+   "ownerProvinceName": "San Vicente",
+   "ownerCountry": "El Salvador",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.016384776470853624,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-88.824099, 13.262692] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "-92162395000,14487326000~-92246257000,14546279000",
+   "midpoint": [
+    -92.20432600000001,
+    14.5168025
+   ],
+   "ownerProvinceId": 1159311647,
+   "ownerProvinceName": "San Marcos",
+   "ownerCountry": "Guatemala",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.10250995684810069,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [-92.204326, 14.516802] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "103881470000,1426579000~103909439000,1412610000",
+   "midpoint": [
+    103.8954545,
+    1.4195945
+   ],
+   "ownerProvinceId": 1159315513,
+   "ownerProvinceName": "Central Singapore",
+   "ownerCountry": "Singapore",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.031263363894512876,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [103.895455, 1.419595] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "114082367000,22529364000~114085297000,22522935000",
+   "midpoint": [
+    114.083832,
+    22.526149500000002
+   ],
+   "ownerProvinceId": 1159316547,
+   "ownerProvinceName": "North",
+   "ownerCountry": "Hong Kong S.A.R.",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.007065192212527735,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [114.083832, 22.526149] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "114165701000,22279364000~114178884000,22279364000",
+   "midpoint": [
+    114.1722925,
+    22.279364
+   ],
+   "ownerProvinceId": 1159316515,
+   "ownerProvinceName": "Wan Chai",
+   "ownerCountry": "Hong Kong S.A.R.",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.013182999999997946,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [114.172292, 22.279364] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "120980154000,14557440000~120984386000,14534003000",
+   "midpoint": [
+    120.98227,
+    14.545721499999999
+   ],
+   "ownerProvinceId": 1159317253,
+   "ownerProvinceName": "Pasay",
+   "ownerCountry": "Philippines",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.023816019671640997,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [120.982270, 14.545721] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "13610929000,45538025000~13675141000,45544745000",
+   "midpoint": [
+    13.643035000000001,
+    45.541385
+   ],
+   "ownerProvinceId": 1159310863,
+   "ownerProvinceName": "Izola",
+   "ownerCountry": "Slovenia",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.06456267763963909,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [13.643035, 45.541385] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "13646966000,43475281000~13744997000,43292246000",
+   "midpoint": [
+    13.6959815,
+    43.3837635
+   ],
+   "ownerProvinceId": 1159317023,
+   "ownerProvinceName": "Macerata",
+   "ownerCountry": "Italy",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.20763402463469513,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [13.695982, 43.383764] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "14212925000,36070238000~14233525000,36072761000",
+   "midpoint": [
+    14.223225,
+    36.0714995
+   ],
+   "ownerProvinceId": 1159317953,
+   "ownerProvinceName": "Għasri",
+   "ownerCountry": "Malta",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.020753928037843348,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [14.223225, 36.071500] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "14428818000,35822576000~14453583000,35816280000",
+   "midpoint": [
+    14.4412005,
+    35.819428
+   ],
+   "ownerProvinceId": 1159318095,
+   "ownerProvinceName": "Qrendi",
+   "ownerCountry": "Malta",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.025552785386333238,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [14.441200, 35.819428] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "14524896000,35898035000~14548025000,35890041000",
+   "midpoint": [
+    14.5364605,
+    35.894037999999995
+   ],
+   "ownerProvinceId": 1159318045,
+   "ownerProvinceName": "Kalkara",
+   "ownerCountry": "Malta",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.02447150745254768,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [14.536461, 35.894038] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "14548025000,35890041000~14556176000,35879261000",
+   "midpoint": [
+    14.552100500000002,
+    35.884651
+   ],
+   "ownerProvinceId": 1159318049,
+   "ownerProvinceName": "Xgħajra",
+   "ownerCountry": "Malta",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.013514703141391228,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [14.552101, 35.884651] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "14556176000,35879261000~14560886000,35873031000",
+   "midpoint": [
+    14.558531,
+    35.876146
+   ],
+   "ownerProvinceId": 1159318059,
+   "ownerProvinceName": "Żabbar",
+   "ownerCountry": "Malta",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.0078100576182266925,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [14.558531, 35.876146] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166906993000,-524835000~166910312000,-512107000",
+   "midpoint": [
+    166.90865250000002,
+    -0.518471
+   ],
+   "ownerProvinceId": 1159316161,
+   "ownerProvinceName": "Denigomodu",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.013153620984353824,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.908652, -0.518471] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166906993000,-524835000~166911993000,-536965000",
+   "midpoint": [
+    166.909493,
+    -0.5309
+   ],
+   "ownerProvinceId": 1159316159,
+   "ownerProvinceName": "Aiwo",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.01312009527404256,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.909493, -0.530900] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166910312000,-512107000~166913422000,-500177000",
+   "midpoint": [
+    166.911867,
+    -0.506142
+   ],
+   "ownerProvinceId": 1159316165,
+   "ownerProvinceName": "Nibok",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.012328706339269852,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.911867, -0.506142] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166911993000,-536965000~166916352000,-547540000",
+   "midpoint": [
+    166.9141725,
+    -0.5422525
+   ],
+   "ownerProvinceId": 1159316157,
+   "ownerProvinceName": "Boe",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.011438160079311088,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.914172, -0.542253] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166913422000,-500177000~166918067000,-498390000",
+   "midpoint": [
+    166.91574450000002,
+    -0.4992835
+   ],
+   "ownerProvinceId": 1159316167,
+   "ownerProvinceName": "Uaboe",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.004976885974190996,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.915744, -0.499283] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166916352000,-547540000~166932640000,-550668000",
+   "midpoint": [
+    166.92449599999998,
+    -0.549104
+   ],
+   "ownerProvinceId": 1159316185,
+   "ownerProvinceName": "Yaren",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.016585636195217135,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.924496, -0.549104] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166918067000,-498390000~166925126000,-495675000",
+   "midpoint": [
+    166.92159650000002,
+    -0.4970325
+   ],
+   "ownerProvinceId": 1159316169,
+   "ownerProvinceName": "Baiti",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.007563114834509259,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.921596, -0.497032] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166925126000,-495675000~166931197000,-493340000",
+   "midpoint": [
+    166.9281615,
+    -0.4945075
+   ],
+   "ownerProvinceId": 1159316171,
+   "ownerProvinceName": "Ewa",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.006504557325437041,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.928161, -0.494507] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166931197000,-493340000~166938813000,-490411000",
+   "midpoint": [
+    166.935005,
+    -0.4918755
+   ],
+   "ownerProvinceId": 1159316173,
+   "ownerProvinceName": "Anetan",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.008159809862992966,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.935005, -0.491875] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166938813000,-490411000~166955577000,-497979000",
+   "midpoint": [
+    166.94719500000002,
+    -0.494195
+   ],
+   "ownerProvinceId": 1159316175,
+   "ownerProvinceName": "Anabar",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.018393105229944973,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.947195, -0.494195] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "166955577000,-497979000~166957397000,-511329000",
+   "midpoint": [
+    166.95648699999998,
+    -0.504654
+   ],
+   "ownerProvinceId": 1159316177,
+   "ownerProvinceName": "Ijuw",
+   "ownerCountry": "Nauru",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.013473488783530828,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [166.956487, -0.504654] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "21020642000,56615046000~21046153000,56656195000",
+   "midpoint": [
+    21.0333975,
+    56.6356205
+   ],
+   "ownerProvinceId": 1159317581,
+   "ownerProvinceName": "Grobinas",
+   "ownerCountry": "Latvia",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.04841540376780775,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [21.033397, 56.635621] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "22994594000,57411893000~23031423000,57394477000",
+   "midpoint": [
+    23.013008499999998,
+    57.403185
+   ],
+   "ownerProvinceId": 1159311099,
+   "ownerProvinceName": "Talsi",
+   "ownerCountry": "Latvia",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.04073932126336874,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [23.013009, 57.403185] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "2359853000,6336401000~2483952000,6347932000",
+   "midpoint": [
+    2.4219025,
+    6.3421665
+   ],
+   "ownerProvinceId": 1159311487,
+   "ownerProvinceName": "Littoral",
+   "ownerCountry": "Benin",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.12463356595235461,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [2.421903, 6.342166] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "24394893000,57400013000~24404837000,57348079000",
+   "midpoint": [
+    24.399865,
+    57.374046
+   ],
+   "ownerProvinceId": 1159311089,
+   "ownerProvinceName": "Limbaži",
+   "ownerCountry": "Latvia",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.05287743840240665,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [24.399865, 57.374046] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "33780935000,34976345000~33781830000,34976223000",
+   "midpoint": [
+    33.7813825,
+    34.976284
+   ],
+   "ownerProvinceId": 1159308419,
+   "ownerProvinceName": "Larnaca",
+   "ownerCountry": "Cyprus",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.0009032768125004045,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [33.781382, 34.976284] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "33891841000,34958139000~33896268000,34961988000",
+   "midpoint": [
+    33.894054499999996,
+    34.960063500000004
+   ],
+   "ownerProvinceId": 1159308419,
+   "ownerProvinceName": "Larnaca",
+   "ownerCountry": "Cyprus",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.005866270535865329,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [33.894055, 34.960063] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "34885509000,29489496000~34886729000,29490058000",
+   "midpoint": [
+    34.886119,
+    29.489777
+   ],
+   "ownerProvinceId": 1159308413,
+   "ownerProvinceName": "Shamal Sina'",
+   "ownerCountry": "Egypt",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.0013432215007254415,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [34.886119, 29.489777] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "45266205000,1987291000~45605625000,2183041000",
+   "midpoint": [
+    45.435915,
+    2.085166
+   ],
+   "ownerProvinceId": 1159311369,
+   "ownerProvinceName": "Banaadir",
+   "ownerCountry": "Somalia",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.39182138647603537,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [45.435915, 2.085166] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "48863433000,38747945000~48868500000,38602498000",
+   "midpoint": [
+    48.8659665,
+    38.6752215
+   ],
+   "ownerProvinceId": 1159312277,
+   "ownerProvinceName": "Lankaran",
+   "ownerCountry": "Azerbaijan",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.14553523387139358,
+   "emptyFace": "enclosed-hydro-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [
+    "ne50m-coastline-0117",
+    "ne50m-coastline-0118",
+    "ne50m-coastline-0119",
+    "ne50m-coastline-0186",
+    "ne50m-coastline-0187",
+    "ne50m-coastline-1388",
+    "ne50m-rivers-0423"
+   ],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [48.865967, 38.675222] lies inside its coast cycle; the committed hydrography traces this pocket (ne50m-coastline-0117/coastline, ne50m-coastline-0118/coastline, ne50m-coastline-0119/coastline, ne50m-coastline-0186/coastline, ne50m-coastline-0187/coastline, ne50m-coastline-1388/coastline, ne50m-rivers-0423/river) — enclosed sea/river/lake water"
+  },
+  {
+   "edgeKey": "55471777000,-4634917000~55475661000,-4639938000",
+   "midpoint": [
+    55.473719,
+    -4.637427499999999
+   ],
+   "ownerProvinceId": 1159316643,
+   "ownerProvinceName": "Plaisance",
+   "ownerCountry": "Seychelles",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.00634790492997465,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [55.473719, -4.637427] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "55475661000,-4639938000~55492025000,-4651428000",
+   "midpoint": [
+    55.483843,
+    -4.645683
+   ],
+   "ownerProvinceId": 1159316657,
+   "ownerProvinceName": "Roche Caïman",
+   "ownerCountry": "Seychelles",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.019995014278561256,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [55.483843, -4.645683] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  },
+  {
+   "edgeKey": "55526283000,-4689128000~55528555000,-4680193000",
+   "midpoint": [
+    55.527418999999995,
+    -4.6846605
+   ],
+   "ownerProvinceId": 1159316603,
+   "ownerProvinceName": "Anse aux Pins",
+   "ownerCountry": "Seychelles",
+   "junctionFeatureCounts": [
+    2,
+    2
+   ],
+   "edgeLengthDeg": 0.009219338859158644,
+   "emptyFace": "ocean-connected-water",
+   "lakeSrcId": null,
+   "pocketHydroSrcIds": [],
+   "disposition": "kept-as-coastline",
+   "evidence": "empty side [55.527419, -4.684661] lies in no province and outside its coast cycle — ocean/estuary-connected water"
+  }
+ ],
+ "gapLedgerRule": {
+  "ocean-connected-water": "empty side lies outside its coast cycle — ocean/estuary-connected; kept as coastline (nothing fabricated over water)",
+  "enclosed-lake": "empty side covered by a committed lake polygon — kept as coastline",
+  "enclosed-hydro-water": "pocket traced by committed hydrography vertices (coastline/river/lake) — kept as coastline",
+  "enclosed-channel-sliver": "pocket of <= 100 km² with no hydrography evidence — kept as an unowned channel sliver (water; assigning it would fabricate ownership)",
+  "enclosed-pocket": "larger evidence-less pocket — REQUIRES-RULE, the build refuses"
+ },
+ "claims": {
+  "stats": {
+   "sourceFeatureCount": 4596,
+   "tildeCount": 188,
+   "disputeNoteCount": 9,
+   "bothCount": 1,
+   "rowCount": 196,
+   "rowsOutsideProvinceDataset": 6
+  },
+  "audit": {
+   "rowCount": 196,
+   "withoutSourceOrNone": 0,
+   "withoutConfidence": 0,
+   "withoutMarkers": 0,
+   "unknownMarkers": 0,
+   "pass": true
+  },
+  "noteCensus": [
+   {
+    "note": "11 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "21 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "22 (NSO Code)",
+    "count": 2
+   },
+   {
+    "note": "23 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "24 (NSO Code)",
+    "count": 2
+   },
+   {
+    "note": "25 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "26 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "31 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "32 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "33 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "34 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "35 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "38 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "39 (NSO Code)",
+    "count": 1
+   },
+   {
+    "note": "AIA-99 (Anguilla minor island)",
+    "count": 1
+   },
+   {
+    "note": "ATA-99 (Antarctica minor island)",
+    "count": 1
+   },
+   {
+    "note": "Also administers Golan",
+    "count": 1
+   },
+   {
+    "note": "Area under join control between Fujairah and Sharjah",
+    "count": 1
+   },
+   {
+    "note": "Area under joint control between Ajman and neighboring Oman",
+    "count": 1
+   },
+   {
+    "note": "COL-99 (Colombia minor island)",
+    "count": 1
+   },
+   {
+    "note": "CSS 1, Formerly part of Cape of Good Hope",
+    "count": 1
+   },
+   {
+    "note": "CSS 2, Formerly part of Cape of Good Hope",
+    "count": 1
+   },
+   {
+    "note": "CSS 3, Formerly part of Cape of Good Hope",
+    "count": 1
+   },
+   {
+    "note": "CSS 5, Formerly part of Natal, Cape of Good Hope",
+    "count": 1
+   },
+   {
+    "note": "CSS 6, Formerly part of Transvaal, Cape of Good Hope",
+    "count": 1
+   },
+   {
+    "note": "CSS 7, Formerly part of Transvaal",
+    "count": 1
+   },
+   {
+    "note": "CSS 8, Formerly part of Transvaal",
+    "count": 1
+   },
+   {
+    "note": "CSS 9, Formerly part of Transvaal",
+    "count": 1
+   },
+   {
+    "note": "Chuy is the capital of this regi",
+    "count": 1
+   },
+   {
+    "note": "City with provincial status",
+    "count": 2
+   },
+   {
+    "note": "Contains the Island Liuch'iu Y?, which should belong to Kaohsiung Shi Special Municipality",
+    "count": 1
+   },
+   {
+    "note": "Established on 2010-12-25 by merging Kaohsiung City (old) with Kaohsiung County",
+    "count": 1
+   },
+   {
+    "note": "Established on 2010-12-25 by merging Taichung City (old) with Taichung County",
+    "count": 1
+   },
+   {
+    "note": "Established on 2010-12-25 by merging Tainan City (old) with Tainan County",
+    "count": 1
+   },
+   {
+    "note": "Estimated subdivision of former Khorasan province",
+    "count": 4
+   },
+   {
+    "note": "Expired 2015.11.27, requires updating.",
+    "count": 19
+   },
+   {
+    "note": "Expired as of 2013-03-27",
+    "count": 8
+   },
+   {
+    "note": "Formed from Mosquitia and part of Colon",
+    "count": 1
+   },
+   {
+    "note": "Formed from parts of Colon and Yoro department",
+    "count": 1
+   },
+   {
+    "note": "Formerly Centre-Su",
+    "count": 2
+   },
+   {
+    "note": "Formerly Nord",
+    "count": 2
+   },
+   {
+    "note": "Formerly part of Brabant (since 1962)",
+    "count": 1
+   },
+   {
+    "note": "HASC and ISO combine with surrounding county",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-01 until 2015.11.27. Canton name updated (http://en.wikipedia.org/wiki/Una-Sana_Canton)",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-02 until 2015.11.27",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-03 until 2015.11.27",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-04 until 2015.11.27",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-05 until 2015.11.27",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-06 until 2015.11.27",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-07 until 2015.11.27",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-08 until 2015.11.27",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-09 until 2015.11.27",
+    "count": 1
+   },
+   {
+    "note": "ISO 3166-2 was BA-10 until 2015.11.27",
+    "count": 1
+   },
+   {
+    "note": "ITC",
+    "count": 21
+   },
+   {
+    "note": "ITD",
+    "count": 22
+   },
+   {
+    "note": "ITE",
+    "count": 22
+   },
+   {
+    "note": "ITF",
+    "count": 24
+   },
+   {
+    "note": "ITG",
+    "count": 17
+   },
+   {
+    "note": "Ilfov county split from this division in 2001.",
+    "count": 1
+   },
+   {
+    "note": "Includes independent city of Dushanbe (should be a separate file)",
+    "count": 1
+   },
+   {
+    "note": "Incorrectly labeled as Taipei City in previous versions; established on 2010-12-25 by upgrading from Taipei County",
+    "count": 1
+   },
+   {
+    "note": "Incorrectly labeled as Taipei County in previous versions",
+    "count": 1
+   },
+   {
+    "note": "KIR-99 (Kiribati minor island)",
+    "count": 1
+   },
+   {
+    "note": "Kepulauan Riau province split from Riau",
+    "count": 1
+   },
+   {
+    "note": "Kuwait-SA neutral zone divided, part went to Eastern Province.",
+    "count": 1
+   },
+   {
+    "note": "MEX-99 (Mexico minor island)",
+    "count": 1
+   },
+   {
+    "note": "Metro Dublin",
+    "count": 3
+   },
+   {
+    "note": "NUTS code LT001",
+    "count": 1
+   },
+   {
+    "note": "NUTS code LT002",
+    "count": 1
+   },
+   {
+    "note": "NUTS code LT003",
+    "count": 1
+   },
+   {
+    "note": "NUTS code LT004",
+    "count": 1
+   },
+   {
+    "note": "NUTS code LT005",
+    "count": 1
+   },
+   {
+    "note": "NUTS code LT006",
+    "count": 1
+   },
+   {
+    "note": "NUTS code LT007",
+    "count": 1
+   },
+   {
+    "note": "NUTS code LT008",
+    "count": 1
+   },
+   {
+    "note": "NUTS code LT009",
+    "count": 1
+   },
+   {
+    "note": "NUTS code LT00A",
+    "count": 1
+   },
+   {
+    "note": "Natural Earth has 22 regions (post-2009) while ISO and HASC are 6 regions (pre-2009)",
+    "count": 16
+   },
+   {
+    "note": "Old Province : Denkalia",
+    "count": 1
+   },
+   {
+    "note": "Old Provinces: Akele Guzai, Denkalia, Sahel, Semhar",
+    "count": 1
+   },
+   {
+    "note": "Old Provinces: Akele Guzai, Seraye",
+    "count": 1
+   },
+   {
+    "note": "Old Provinces: Asmara, Hamasien",
+    "count": 1
+   },
+   {
+    "note": "Old Provinces: Barka, Gash-Setit, Seraye",
+    "count": 1
+   },
+   {
+    "note": "Old Provinces: Barka, Senhit",
+    "count": 1
+   },
+   {
+    "note": "Part of New South Wales; offset +10:30 from UTC, and advances only 30 minutes in the summer",
+    "count": 1
+   },
+   {
+    "note": "RUS-99 (Russia minor island)",
+    "count": 1
+   },
+   {
+    "note": "Recognized as a Trucial State",
+    "count": 1
+   },
+   {
+    "note": "Renamed from Gyor -Sopron",
+    "count": 1
+   },
+   {
+    "note": "Renamed from Komarom",
+    "count": 1
+   },
+   {
+    "note": "Renamed from Szabolcs-Szatmar",
+    "count": 1
+   },
+   {
+    "note": "Renamed from Szolnok",
+    "count": 1
+   },
+   {
+    "note": "Should be divided into 8 districts. Check with Wikipedia",
+    "count": 1
+   },
+   {
+    "note": "Should be split in 2: Mahé and Praslin",
+    "count": 1
+   },
+   {
+    "note": "Should be split into East and West",
+    "count": 1
+   },
+   {
+    "note": "Split from Choluteca and previously designated as La Victoria dept.",
+    "count": 1
+   },
+   {
+    "note": "Split from Copan",
+    "count": 1
+   },
+   {
+    "note": "Split from Gracias a Dios",
+    "count": 1
+   },
+   {
+    "note": "Split from Yoro",
+    "count": 2
+   },
+   {
+    "note": "Split into Jaffna and Kilinochchi",
+    "count": 1
+   },
+   {
+    "note": "The city for this district has no shapefile which is also counted as primary division",
+    "count": 4
+   },
+   {
+    "note": "VEN-99 (Venezuela minor island)",
+    "count": 1
+   },
+   {
+    "note": "Was reorganized from 26 districts into 13 regions.",
+    "count": 13
+   },
+   {
+    "note": "borders an exclave of Armenia",
+    "count": 2
+   },
+   {
+    "note": "expected merging of Taymyr, Evenk with Krasnoyarsk - 20070101",
+    "count": 1
+   },
+   {
+    "note": "formerly Houakhong",
+    "count": 1
+   },
+   {
+    "note": "includes all nearby islands",
+    "count": 3
+   },
+   {
+    "note": "includes an exclave in Baku",
+    "count": 1
+   },
+   {
+    "note": "includes one exclave in Armenia",
+    "count": 1
+   },
+   {
+    "note": "includes two exclaves in Armenia",
+    "count": 1
+   },
+   {
+    "note": "non-metropolitan county with no county council",
+    "count": 6
+   },
+   {
+    "note": "part of Nagorno-Karabakh",
+    "count": 6
+   },
+   {
+    "note": "partially in Nagorno-Karabakh",
+    "count": 1
+   },
+   {
+    "note": "partly in Nagorno-Karabakh",
+    "count": 1
+   },
+   {
+    "note": "split from Louang Namtha",
+    "count": 1
+   },
+   {
+    "note": "split from Luangphrabang",
+    "count": 1
+   },
+   {
+    "note": "split from Santa Barbara",
+    "count": 1
+   },
+   {
+    "note": "split from Saravan",
+    "count": 1
+   }
+  ],
+  "disputeNoteValues": [
+   "part of Nagorno-Karabakh",
+   "partly in Nagorno-Karabakh",
+   "partially in Nagorno-Karabakh",
+   "Also administers Golan"
+  ]
+ }
+}

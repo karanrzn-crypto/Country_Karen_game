@@ -192,6 +192,39 @@
   "reports/settlements-validation.json": {
    "sha256": "85bc322b98071308644c6daf63a6e7e01ba9437435c4cbf0e915f418a1d30113",
    "bytes": 8732
+  },
+  "borders.geojson": {
+   "sha256": "908fa3172548e801db00de832a83402ef660b636b7dc804f32ef23561281136b",
+   "bytes": 11948655,
+   "features": 252,
+   "stats": {
+    "provinceCount": 4589,
+    "countryCount": 252,
+    "edgeCount": 844112,
+    "interiorEdgeCount": 370791,
+    "borderEdgeCount": 68555,
+    "coastEdgeCount": 404766,
+    "landRingCount": 4106,
+    "holeRingCount": 17,
+    "waterFaceCount": 3946,
+    "gapEdgeCount": 71,
+    "keptAsCoastlineCount": 71,
+    "requiresRuleCount": 0
+   }
+  },
+  "borders.geojson.br": {
+   "sha256": "ebf988ad6259ea8db754e60cb5ab254ce068287cfb3631ae0b0afc87efa81ca4",
+   "bytes": 2773584,
+   "decompressesTo": "borders.geojson"
+  },
+  "claims.json": {
+   "sha256": "393088d2a444858e3128a11662d28c148de5bf2c2d17ce2eb1fc5819afcb8d2f",
+   "bytes": 84971,
+   "rows": 196
+  },
+  "reports/borders-validation.json": {
+   "sha256": "2828e8d6ad650e2f222c48c9c5adcb99738d4a65bf7f204d8449294b38af64a8",
+   "bytes": 54613
   }
  }
 }

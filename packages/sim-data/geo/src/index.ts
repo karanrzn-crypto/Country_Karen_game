@@ -42,6 +42,17 @@
  *    exactly-one-parent rule with typed refusals for 0/2+ candidates,
  *    mandatory footprint bounding boxes, the POP/URB field-ownership
  *    guard and the monotonic-id batch invariant.
+ *  - BORDERS — the country border polygons by dissolve (WBS-008027):
+ *    shared-edge cancellation over the topology edge identity, angular
+ *    face stitching with RFC 7946 winding normalisation, the gap-repair
+ *    work-list ledger (every flagged sliver classified by its empty side
+ *    with evidence — water is never fabricated over) and the GEO.017
+ *    shared-border consistency check against the province-level border
+ *    edge set.
+ *  - CLAIMS — the claim/status marker table of the audited source
+ *    (WBS-008027): the iso-tilde and dispute-note markers with verbatim
+ *    notes, the note-value census for review and the per-row source
+ *    acceptance audit.
  *
  * Version stamp: GEO_API_VERSION=1. Adding exports is backward compatible;
  * changing a published shape bumps this version and is recorded in the
@@ -172,6 +183,40 @@ import {
   type SettlementValidationResult,
   type SettlementBatchResult,
 } from "./settlement.ts";
+import {
+  collectIntercountryBorderEdges,
+  dissolveProvincesByCountry,
+  POCKET_SLIVER_MAX_KM2,
+  validateBorderDataset,
+  validateSharedBorders,
+  type BorderDatasetReport,
+  type BorderProvinceFeature,
+  type BorderSourceRecord,
+  type CountryBorderDatasetFeature,
+  type CountryBorderFeature,
+  type CountryGeometry,
+  type DissolveError,
+  type DissolveErrorCode,
+  type DissolveOptions,
+  type DissolveResult,
+  type DissolveStats,
+  type ExcludedCountryRow,
+  type GapDispositionRow,
+  type SharedBorderFeature,
+  type SharedBorderReport,
+} from "./borders.ts";
+import {
+  deriveClaimMarkers,
+  DISPUTE_NOTE_VALUES,
+  validateClaimsTable,
+  type ClaimDerivationError,
+  type ClaimDerivationOptions,
+  type ClaimDerivationResult,
+  type ClaimMarker,
+  type ClaimRow,
+  type ClaimSourceFeature,
+  type ClaimsTableReport,
+} from "./claims.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -300,4 +345,36 @@ export type {
   SettlementValidationOptions,
   SettlementValidationResult,
   SettlementBatchResult,
+};
+
+// ---- borders group (WBS-008027) ---------------------------------------------
+export { collectIntercountryBorderEdges, dissolveProvincesByCountry, POCKET_SLIVER_MAX_KM2, validateBorderDataset, validateSharedBorders };
+export type {
+  BorderDatasetReport,
+  BorderProvinceFeature,
+  BorderSourceRecord,
+  CountryBorderDatasetFeature,
+  CountryBorderFeature,
+  CountryGeometry,
+  DissolveError,
+  DissolveErrorCode,
+  DissolveOptions,
+  DissolveResult,
+  DissolveStats,
+  ExcludedCountryRow,
+  GapDispositionRow,
+  SharedBorderFeature,
+  SharedBorderReport,
+};
+
+// ---- claims group (WBS-008027) ----------------------------------------------
+export { deriveClaimMarkers, DISPUTE_NOTE_VALUES, validateClaimsTable };
+export type {
+  ClaimDerivationError,
+  ClaimDerivationOptions,
+  ClaimDerivationResult,
+  ClaimMarker,
+  ClaimRow,
+  ClaimSourceFeature,
+  ClaimsTableReport,
 };

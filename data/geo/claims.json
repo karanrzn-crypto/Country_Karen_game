@@ -1,0 +1,4325 @@
+{
+ "type": "farmandeh/geo-claims@1",
+ "semantics": "source-marker registry of the pinned Natural Earth admin-1 blob: every row is a feature carrying the iso-tilde and/or dispute-note marker, with the evidence fields cited per row; claimant identification (who claims what) is TER/SCN scenario data and deliberately NOT interpreted here",
+ "markerRules": {
+  "iso-tilde": "iso_3166_2 ends with '~' — Natural Earth's unassigned/claimed-area marker (the reading the wave-1 province build documents)",
+  "dispute-note": "note value referencing administration by/for another geopolitical unit — the complete set of the pinned blob: \"Also administers Golan\", \"part of Nagorno-Karabakh\", \"partially in Nagorno-Karabakh\", \"partly in Nagorno-Karabakh\"",
+  "sov-adm0-not-a-marker": "the sov_a3 != adm0_a3 comparison is deliberately NOT a marker: 675 features of the pinned blob disagree and the pattern is Natural Earth's internal 'X1' subordinate-sovereignty coding (GB1/FR1/US1/CH1...), not a dispute statement"
+ },
+ "rows": [
+  {
+   "neId": 1159307839,
+   "name": "Windward Islands",
+   "admin": "French Polynesia",
+   "isoCode": "PF-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "PYF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159307839,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159307943,
+   "name": "Kiribati",
+   "admin": "Kiribati",
+   "isoCode": "KI-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KIR",
+   "adm0A3": "KIR",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159307943,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159308283,
+   "name": "New Providence",
+   "admin": "The Bahamas",
+   "isoCode": "BS-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "BHS",
+   "adm0A3": "BHS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159308283,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159308473,
+   "name": "Tadzhikistan Territories",
+   "admin": "Tajikistan",
+   "isoCode": "TJ-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "Includes independent city of Dushanbe (should be a separate file)",
+   "sovA3": "TJK",
+   "adm0A3": "TJK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159308473,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159308479,
+   "name": "Vatican",
+   "admin": "Vatican",
+   "isoCode": "VA-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "VAT",
+   "adm0A3": "VAT",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159308479,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159308537,
+   "name": "Baykonur lease in Qyzylorda",
+   "admin": "Baykonur Cosmodrome",
+   "isoCode": "-99-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KA1",
+   "adm0A3": "KAB",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159308537,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159308851,
+   "name": "Îles Loyauté",
+   "admin": "New Caledonia",
+   "isoCode": "NC-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "includes all nearby islands",
+   "sovA3": "FR1",
+   "adm0A3": "NCL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159308851,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309257,
+   "name": "Neutral Zone",
+   "admin": "United Arab Emirates",
+   "isoCode": "AE-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "Area under join control between Fujairah and Sharjah",
+   "sovA3": "ARE",
+   "adm0A3": "ARE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309257,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309261,
+   "name": "Neutral Zone",
+   "admin": "United Arab Emirates",
+   "isoCode": "AE-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "Area under joint control between Ajman and neighboring Oman",
+   "sovA3": "ARE",
+   "adm0A3": "ARE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309261,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309397,
+   "name": "Xocavənd",
+   "admin": "Azerbaijan",
+   "isoCode": "AZ-XVD",
+   "markers": [
+    "dispute-note"
+   ],
+   "note": "part of Nagorno-Karabakh",
+   "sovA3": "AZE",
+   "adm0A3": "AZE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309397,
+    "fields": [
+     "note"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309399,
+   "name": "Lankaran",
+   "admin": "Azerbaijan",
+   "isoCode": "AZ-LAN",
+   "markers": [
+    "dispute-note"
+   ],
+   "note": "part of Nagorno-Karabakh",
+   "sovA3": "AZE",
+   "adm0A3": "AZE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309399,
+    "fields": [
+     "note"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309477,
+   "name": "Peć",
+   "admin": "Kosovo",
+   "isoCode": "XK-X18~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309477,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309479,
+   "name": "Gnjilane",
+   "admin": "Kosovo",
+   "isoCode": "XK-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309479,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309481,
+   "name": "Prizren",
+   "admin": "Kosovo",
+   "isoCode": "XK-X21~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309481,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309483,
+   "name": "Zvečan",
+   "admin": "Kosovo",
+   "isoCode": "XK-X30~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309483,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309487,
+   "name": "Kosovo Polje",
+   "admin": "Kosovo",
+   "isoCode": "XK-X09~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309487,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309729,
+   "name": "Sud",
+   "admin": "New Caledonia",
+   "isoCode": "NC-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "includes all nearby islands",
+   "sovA3": "FR1",
+   "adm0A3": "NCL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309729,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159309799,
+   "name": "Nord",
+   "admin": "New Caledonia",
+   "isoCode": "NC-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "includes all nearby islands",
+   "sovA3": "FR1",
+   "adm0A3": "NCL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159309799,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159310087,
+   "name": "River Gee",
+   "admin": "Liberia",
+   "isoCode": "LR-X2~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "LBR",
+   "adm0A3": "LBR",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159310087,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159310089,
+   "name": "Gbapolu",
+   "admin": "Liberia",
+   "isoCode": "LR-X1~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "LBR",
+   "adm0A3": "LBR",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159310089,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159311167,
+   "name": "Cocos (Keeling) Islands",
+   "admin": "Indian Ocean Territories",
+   "isoCode": "-99-X15~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "AU1",
+   "adm0A3": "IOA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159311167,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159311169,
+   "name": "Jervis Bay Territory",
+   "admin": "Australia",
+   "isoCode": "AU-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "AU1",
+   "adm0A3": "AUS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159311169,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159312137,
+   "name": "Kəlbəcər",
+   "admin": "Azerbaijan",
+   "isoCode": "AZ-KAL",
+   "markers": [
+    "dispute-note"
+   ],
+   "note": "partly in Nagorno-Karabakh",
+   "sovA3": "AZE",
+   "adm0A3": "AZE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159312137,
+    "fields": [
+     "note"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159312143,
+   "name": "Şuşa",
+   "admin": "Azerbaijan",
+   "isoCode": "AZ-SUS",
+   "markers": [
+    "dispute-note"
+   ],
+   "note": "part of Nagorno-Karabakh",
+   "sovA3": "AZE",
+   "adm0A3": "AZE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159312143,
+    "fields": [
+     "note"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159312145,
+   "name": "Tərtər",
+   "admin": "Azerbaijan",
+   "isoCode": "AZ-TAR",
+   "markers": [
+    "dispute-note"
+   ],
+   "note": "partially in Nagorno-Karabakh",
+   "sovA3": "AZE",
+   "adm0A3": "AZE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159312145,
+    "fields": [
+     "note"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159312147,
+   "name": "Xocalı",
+   "admin": "Azerbaijan",
+   "isoCode": "AZ-XCI",
+   "markers": [
+    "dispute-note"
+   ],
+   "note": "part of Nagorno-Karabakh",
+   "sovA3": "AZE",
+   "adm0A3": "AZE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159312147,
+    "fields": [
+     "note"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159313105,
+   "name": "Eysturoyar",
+   "admin": "Faroe Islands",
+   "isoCode": "FO-X00~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "DN1",
+   "adm0A3": "FRO",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159313105,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159313303,
+   "name": "Christmas Island",
+   "admin": "Indian Ocean Territories",
+   "isoCode": "-99-X14~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "AU1",
+   "adm0A3": "IOA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159313303,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159314191,
+   "name": "HaZafon",
+   "admin": "Israel",
+   "isoCode": "IL-Z",
+   "markers": [
+    "dispute-note"
+   ],
+   "note": "Also administers Golan",
+   "sovA3": "ISR",
+   "adm0A3": "ISR",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159314191,
+    "fields": [
+     "note"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159314619,
+   "name": "Doboj",
+   "admin": "Bosnia and Herzegovina",
+   "isoCode": "BA-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "BIH",
+   "adm0A3": "BIH",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159314619,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315467,
+   "name": "South Georgia and the South Sandwich Islands",
+   "admin": "South Georgia and the Islands",
+   "isoCode": "GS-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "SGS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315467,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315469,
+   "name": "Bouvet Island",
+   "admin": "Norway",
+   "isoCode": "NO-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NOR",
+   "adm0A3": "NOR",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315469,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315471,
+   "name": "Falkland Islands",
+   "admin": "Falkland Islands",
+   "isoCode": "FK-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "FLK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315471,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315473,
+   "name": "British Indian Ocean Territory",
+   "admin": "British Indian Ocean Territory",
+   "isoCode": "IO-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "IOT",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315473,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315475,
+   "name": "Isle of Man",
+   "admin": "Isle of Man",
+   "isoCode": "IM-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "IMN",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315475,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315483,
+   "name": "Kermadec Islands",
+   "admin": "New Zealand",
+   "isoCode": "NZ-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "NZL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315483,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315485,
+   "name": "Pitcairn Islands",
+   "admin": "Pitcairn Islands",
+   "isoCode": "PN-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "PCN",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315485,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315489,
+   "name": "Mangaia",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315489,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315491,
+   "name": "Niue",
+   "admin": "Niue",
+   "isoCode": "NU-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "NIU",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315491,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315493,
+   "name": "Rose Atoll",
+   "admin": "American Samoa",
+   "isoCode": "AS-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "ASM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315493,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315499,
+   "name": "Outer Islands",
+   "admin": "Seychelles",
+   "isoCode": "SC-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "SYC",
+   "adm0A3": "SYC",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315499,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315501,
+   "name": "Tuvalu",
+   "admin": "Tuvalu",
+   "isoCode": "TV-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "TUV",
+   "adm0A3": "TUV",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315501,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315503,
+   "name": "Tokelau",
+   "admin": "New Zealand",
+   "isoCode": "TK-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "NZL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315503,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315525,
+   "name": "Somaliland",
+   "admin": "Somaliland",
+   "isoCode": "-99-X11~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "SOL",
+   "adm0A3": "SOL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315525,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315529,
+   "name": "Curaçao",
+   "admin": "Curaçao",
+   "isoCode": "CW-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NL1",
+   "adm0A3": "CUW",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315529,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315531,
+   "name": "Aruba",
+   "admin": "Aruba",
+   "isoCode": "AW-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NL1",
+   "adm0A3": "ABW",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315531,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315535,
+   "name": "Guam",
+   "admin": "Guam",
+   "isoCode": "GU-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "GUM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315535,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315541,
+   "name": "Rota",
+   "admin": "Northern Mariana Islands",
+   "isoCode": "MP-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "MNP",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315541,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315543,
+   "name": null,
+   "admin": "Venezuela",
+   "isoCode": "VE-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "VEN-99 (Venezuela minor island)",
+   "sovA3": "VEN",
+   "adm0A3": "VEN",
+   "inProvinceDataset": false,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315543,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315555,
+   "name": "West End",
+   "admin": "Anguilla",
+   "isoCode": "AI-X14~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315555,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315557,
+   "name": "British Virgin Islands",
+   "admin": "British Virgin Islands",
+   "isoCode": "VG-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "VGB",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315557,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315559,
+   "name": "Saint Thomas",
+   "admin": "United States Virgin Islands",
+   "isoCode": "VI-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "VIR",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315559,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315563,
+   "name": "Cayman Islands",
+   "admin": "Cayman Islands",
+   "isoCode": "KY-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "CYM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315563,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315565,
+   "name": "Guantanamo Bay USNB",
+   "admin": "US Naval Base Guantanamo Bay",
+   "isoCode": "-99-X13~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CU1",
+   "adm0A3": "USG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315565,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315567,
+   "name": "Middle Caicos",
+   "admin": "Turks and Caicos Islands",
+   "isoCode": "TC-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "TCA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315567,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315571,
+   "name": null,
+   "admin": "Mexico",
+   "isoCode": "MX-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "MEX-99 (Mexico minor island)",
+   "sovA3": "MEX",
+   "adm0A3": "MEX",
+   "inProvinceDataset": false,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315571,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315575,
+   "name": "Western Sahara",
+   "admin": "Western Sahara",
+   "isoCode": "EH-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "SAH",
+   "adm0A3": "SAH",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315575,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315581,
+   "name": "Akrotiri",
+   "admin": "Akrotiri Sovereign Base Area",
+   "isoCode": "-99-X17~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "WSB",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315581,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315583,
+   "name": "Dhekelia",
+   "admin": "Dhekelia Sovereign Base Area",
+   "isoCode": "-99-X16~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "ESB",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315583,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315589,
+   "name": "Monaco",
+   "admin": "Monaco",
+   "isoCode": "MC-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "MCO",
+   "adm0A3": "MCO",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315589,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315593,
+   "name": "Jersey",
+   "admin": "Jersey",
+   "isoCode": "JE-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "JEY",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315593,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315595,
+   "name": "Sark",
+   "admin": "Guernsey",
+   "isoCode": "GG-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "GGY",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315595,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315597,
+   "name": null,
+   "admin": "Russia",
+   "isoCode": "RU-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "RUS-99 (Russia minor island)",
+   "sovA3": "RUS",
+   "adm0A3": "RUS",
+   "inProvinceDataset": false,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315597,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315599,
+   "name": "Antarctica",
+   "admin": "Antarctica",
+   "isoCode": "AQ-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "ATA",
+   "adm0A3": "ATA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315599,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315601,
+   "name": null,
+   "admin": "Antarctica",
+   "isoCode": "AQ-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "ATA-99 (Antarctica minor island)",
+   "sovA3": "ATA",
+   "adm0A3": "ATA",
+   "inProvinceDataset": false,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315601,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315603,
+   "name": "Macquarie Island",
+   "admin": "Australia",
+   "isoCode": "AU-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "AU1",
+   "adm0A3": "AUS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315603,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315607,
+   "name": "Heard Island and McDonald Islands",
+   "admin": "Heard Island and McDonald Islands",
+   "isoCode": "HM-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "AU1",
+   "adm0A3": "HMD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315607,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315609,
+   "name": "Archipel des Kerguelen",
+   "admin": "French Southern and Antarctic Lands",
+   "isoCode": "TF-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "ATF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315609,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315611,
+   "name": null,
+   "admin": "Kiribati",
+   "isoCode": "KI-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "KIR-99 (Kiribati minor island)",
+   "sovA3": "KIR",
+   "adm0A3": "KIR",
+   "inProvinceDataset": false,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315611,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315615,
+   "name": "Norfolk Island",
+   "admin": "Norfolk Island",
+   "isoCode": "NF-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "AU1",
+   "adm0A3": "NFK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315615,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315625,
+   "name": "Ashmore and Cartier Islands",
+   "admin": "Ashmore and Cartier Islands",
+   "isoCode": "AU-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "AU1",
+   "adm0A3": "ATC",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315625,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315631,
+   "name": null,
+   "admin": "Colombia",
+   "isoCode": "CO-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "COL-99 (Colombia minor island)",
+   "sovA3": "COL",
+   "adm0A3": "COL",
+   "inProvinceDataset": false,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315631,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315635,
+   "name": "Clipperton Island",
+   "admin": "Clipperton Island",
+   "isoCode": "-99-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "CLP",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315635,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315645,
+   "name": "Paracel Islands",
+   "admin": "China",
+   "isoCode": "CN-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "CHN",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315645,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315649,
+   "name": "Saint Barthélemy",
+   "admin": "Saint Barthelemy",
+   "isoCode": "BL-X00~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "BLM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315649,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315651,
+   "name": "St. Martin",
+   "admin": "Saint Martin",
+   "isoCode": "MF-X00~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "MAF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315651,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315655,
+   "name": "Central and Western",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315655,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315665,
+   "name": "UNDOF",
+   "admin": "Syria",
+   "isoCode": "SY-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "SYR",
+   "adm0A3": "SYR",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315665,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315669,
+   "name": "Kashmir",
+   "admin": "Siachen Glacier",
+   "isoCode": "-99-X06~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KAS",
+   "adm0A3": "KAS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315669,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315673,
+   "name": "Saint-Pierre",
+   "admin": "Saint Pierre and Miquelon",
+   "isoCode": "PM-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "SPM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315673,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315683,
+   "name": "Gibraltar",
+   "admin": "Gibraltar",
+   "isoCode": "GI-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "GIB",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315683,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315737,
+   "name": "Jomala",
+   "admin": "Aland",
+   "isoCode": "AX-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315737,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315761,
+   "name": "Spratly Islands",
+   "admin": "Spratly Is.",
+   "isoCode": "-99-X08~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "PGA",
+   "adm0A3": "PGA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315761,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315789,
+   "name": "Northern Cyprus",
+   "admin": "Northern Cyprus",
+   "isoCode": "-99-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CYN",
+   "adm0A3": "CYN",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315789,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315797,
+   "name": "Coral Sea Islands",
+   "admin": "Coral Sea Islands",
+   "isoCode": "-99-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "AU1",
+   "adm0A3": "CSI",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315797,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315819,
+   "name": "Banja Luka",
+   "admin": "Bosnia and Herzegovina",
+   "isoCode": "BA-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "BIH",
+   "adm0A3": "BIH",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315819,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315825,
+   "name": "Bijeljina",
+   "admin": "Bosnia and Herzegovina",
+   "isoCode": "BA-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "BIH",
+   "adm0A3": "BIH",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315825,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315827,
+   "name": "Vlasenica",
+   "admin": "Bosnia and Herzegovina",
+   "isoCode": "BA-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "BIH",
+   "adm0A3": "BIH",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315827,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315829,
+   "name": "Sarajevo-romanija",
+   "admin": "Bosnia and Herzegovina",
+   "isoCode": "BA-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "BIH",
+   "adm0A3": "BIH",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315829,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315831,
+   "name": "Foča",
+   "admin": "Bosnia and Herzegovina",
+   "isoCode": "BA-X06~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "BIH",
+   "adm0A3": "BIH",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315831,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315833,
+   "name": "Trebinje",
+   "admin": "Bosnia and Herzegovina",
+   "isoCode": "BA-X07~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "BIH",
+   "adm0A3": "BIH",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315833,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315841,
+   "name": "Eckerö",
+   "admin": "Aland",
+   "isoCode": "AX-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315841,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315845,
+   "name": "Föglö",
+   "admin": "Aland",
+   "isoCode": "AX-X06~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315845,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315851,
+   "name": "Mariehamn",
+   "admin": "Aland",
+   "isoCode": "AX-X09~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315851,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315853,
+   "name": "Lemland",
+   "admin": "Aland",
+   "isoCode": "AX-X10~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315853,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315855,
+   "name": "Lumparland",
+   "admin": "Aland",
+   "isoCode": "AX-X11~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315855,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315859,
+   "name": "Vårdö",
+   "admin": "Aland",
+   "isoCode": "AX-X12~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315859,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315861,
+   "name": "Sottunga",
+   "admin": "Aland",
+   "isoCode": "AX-X13~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315861,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315863,
+   "name": "Kumlinge",
+   "admin": "Aland",
+   "isoCode": "AX-X14~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315863,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315865,
+   "name": "Brändö",
+   "admin": "Aland",
+   "isoCode": "AX-X15~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315865,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315867,
+   "name": "Kökar",
+   "admin": "Aland",
+   "isoCode": "AX-X16~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FI1",
+   "adm0A3": "ALD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315867,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315903,
+   "name": "Stepanakert",
+   "admin": "Azerbaijan",
+   "isoCode": "AZ-XA",
+   "markers": [
+    "dispute-note"
+   ],
+   "note": "part of Nagorno-Karabakh",
+   "sovA3": "AZE",
+   "adm0A3": "AZE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315903,
+    "fields": [
+     "note"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315961,
+   "name": "Miquelon-Langlade",
+   "admin": "Saint Pierre and Miquelon",
+   "isoCode": "PM-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "SPM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315961,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315963,
+   "name": "Saint John",
+   "admin": "United States Virgin Islands",
+   "isoCode": "VI-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "VIR",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315963,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159315967,
+   "name": "Saint Croix",
+   "admin": "United States Virgin Islands",
+   "isoCode": "VI-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "VIR",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159315967,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316103,
+   "name": "Tinian",
+   "admin": "Northern Mariana Islands",
+   "isoCode": "MP-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "MNP",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316103,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316105,
+   "name": "Saipan",
+   "admin": "Northern Mariana Islands",
+   "isoCode": "MP-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "MNP",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316105,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316107,
+   "name": "Northern Islands",
+   "admin": "Northern Mariana Islands",
+   "isoCode": "MP-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "MNP",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316107,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316125,
+   "name": "Rarotonga",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316125,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316129,
+   "name": "Atiu",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316129,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316131,
+   "name": "Mitiaro",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316131,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316133,
+   "name": "Mauke",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X06~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316133,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316135,
+   "name": "Aitutaki",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316135,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316137,
+   "name": "Palmerston",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X07~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316137,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316139,
+   "name": "Pukapuka",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X08~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316139,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316141,
+   "name": "Rakahanga",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X09~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316141,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316143,
+   "name": "Manihiki",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X10~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316143,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316147,
+   "name": "Penrhyn",
+   "admin": "Cook Islands",
+   "isoCode": "CK-X11~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "COK",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316147,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316149,
+   "name": "Leeward Islands",
+   "admin": "French Polynesia",
+   "isoCode": "PF-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "PYF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316149,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316151,
+   "name": "Tuamotu-Gambier",
+   "admin": "French Polynesia",
+   "isoCode": "PF-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "PYF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316151,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316153,
+   "name": "Austral Islands",
+   "admin": "French Polynesia",
+   "isoCode": "PF-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "PYF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316153,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316155,
+   "name": "Marquesas Islands",
+   "admin": "French Polynesia",
+   "isoCode": "PF-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "PYF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316155,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316213,
+   "name": "Swain's Island",
+   "admin": "American Samoa",
+   "isoCode": "AS-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "ASM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316213,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316215,
+   "name": "Western",
+   "admin": "American Samoa",
+   "isoCode": "AS-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "ASM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316215,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316219,
+   "name": "Eastern",
+   "admin": "American Samoa",
+   "isoCode": "AS-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "ASM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316219,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316221,
+   "name": "Manu's",
+   "admin": "American Samoa",
+   "isoCode": "AS-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "US1",
+   "adm0A3": "ASM",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316221,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316223,
+   "name": "North Caicos",
+   "admin": "Turks and Caicos Islands",
+   "isoCode": "TC-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "TCA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316223,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316225,
+   "name": "Providenciales and West Caicos",
+   "admin": "Turks and Caicos Islands",
+   "isoCode": "TC-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "TCA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316225,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316227,
+   "name": "South Caicos and East Caicos",
+   "admin": "Turks and Caicos Islands",
+   "isoCode": "TC-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "TCA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316227,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316229,
+   "name": "Grand Turk",
+   "admin": "Turks and Caicos Islands",
+   "isoCode": "TC-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "TCA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316229,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316231,
+   "name": "Salt Cay",
+   "admin": "Turks and Caicos Islands",
+   "isoCode": "TC-X06~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "TCA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316231,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316449,
+   "name": "East End",
+   "admin": "Anguilla",
+   "isoCode": "AI-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316449,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316453,
+   "name": "Island Harbour",
+   "admin": "Anguilla",
+   "isoCode": "AI-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316453,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316455,
+   "name": "North Side",
+   "admin": "Anguilla",
+   "isoCode": "AI-X06~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316455,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316457,
+   "name": "South Hill",
+   "admin": "Anguilla",
+   "isoCode": "AI-X09~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316457,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316459,
+   "name": "Blowing Point",
+   "admin": "Anguilla",
+   "isoCode": "AI-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316459,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316461,
+   "name": "George Hill",
+   "admin": "Anguilla",
+   "isoCode": "AI-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316461,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316463,
+   "name": "North Hill",
+   "admin": "Anguilla",
+   "isoCode": "AI-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316463,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316465,
+   "name": "Sandy Hill",
+   "admin": "Anguilla",
+   "isoCode": "AI-X08~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316465,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316467,
+   "name": "The Quarter",
+   "admin": "Anguilla",
+   "isoCode": "AI-X12~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316467,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316471,
+   "name": "Stoney Ground",
+   "admin": "Anguilla",
+   "isoCode": "AI-X10~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316471,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316473,
+   "name": "The Valley",
+   "admin": "Anguilla",
+   "isoCode": "AI-X13~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316473,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316475,
+   "name": "The Farrington",
+   "admin": "Anguilla",
+   "isoCode": "AI-X11~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316475,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316477,
+   "name": "Sandy Ground",
+   "admin": "Anguilla",
+   "isoCode": "AI-X07~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "GB1",
+   "adm0A3": "AIA",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316477,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316515,
+   "name": "Wan Chai",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316515,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316517,
+   "name": "Eastern",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316517,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316519,
+   "name": "Southern",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316519,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316521,
+   "name": "Yau Tsim Mong",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316521,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316525,
+   "name": "Kowloon City",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X06~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316525,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316527,
+   "name": "Sham Shui Po",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X07~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316527,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316529,
+   "name": "Wong Tai Sin",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X08~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316529,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316531,
+   "name": "Kwun Tong",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X09~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316531,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316533,
+   "name": "Sai Kung",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X10~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316533,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316535,
+   "name": "Sha Tin",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X11~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316535,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316537,
+   "name": "Kwai Tsing",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X12~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316537,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316539,
+   "name": "Tsuen Wan",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X13~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316539,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316543,
+   "name": "Tuen Mun",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X14~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316543,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316545,
+   "name": "Yuen Long",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X15~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316545,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316547,
+   "name": "North",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X16~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316547,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316549,
+   "name": "Tai Po",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X17~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316549,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159316551,
+   "name": "Islands",
+   "admin": "Hong Kong S.A.R.",
+   "isoCode": "HK-X18~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "CH1",
+   "adm0A3": "HKG",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159316551,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317107,
+   "name": "Three Kings Islands",
+   "admin": "New Zealand",
+   "isoCode": "NZ-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "NZL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317107,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317109,
+   "name": "Antipodes Islands",
+   "admin": "New Zealand",
+   "isoCode": "NZ-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "NZL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317109,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317111,
+   "name": "Campbell Islands",
+   "admin": "New Zealand",
+   "isoCode": "NZ-X05~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "NZL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317111,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317113,
+   "name": "Auckland Islands",
+   "admin": "New Zealand",
+   "isoCode": "NZ-X06~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "NZL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317113,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317115,
+   "name": "The Snares",
+   "admin": "New Zealand",
+   "isoCode": "NZ-X07~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "NZ1",
+   "adm0A3": "NZL",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317115,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317285,
+   "name": "Şuşa",
+   "admin": "Azerbaijan",
+   "isoCode": "AZ-X01~",
+   "markers": [
+    "iso-tilde",
+    "dispute-note"
+   ],
+   "note": "part of Nagorno-Karabakh",
+   "sovA3": "AZE",
+   "adm0A3": "AZE",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317285,
+    "fields": [
+     "iso_3166_2",
+     "note"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317313,
+   "name": "Ennedi",
+   "admin": "Chad",
+   "isoCode": "TD-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": "Should be split into East and West",
+   "sovA3": "TCD",
+   "adm0A3": "TCD",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317313,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317885,
+   "name": "Leposavić",
+   "admin": "Kosovo",
+   "isoCode": "XK-X12~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317885,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317887,
+   "name": "Kosovska Mitrovica",
+   "admin": "Kosovo",
+   "isoCode": "XK-X11~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317887,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317889,
+   "name": "Vučitrn",
+   "admin": "Kosovo",
+   "isoCode": "XK-X28~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317889,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317893,
+   "name": "Srbica",
+   "admin": "Kosovo",
+   "isoCode": "XK-X22~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317893,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317895,
+   "name": "Zubin Potok",
+   "admin": "Kosovo",
+   "isoCode": "XK-X29~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317895,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317897,
+   "name": "Glogovac",
+   "admin": "Kosovo",
+   "isoCode": "XK-X04~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317897,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317899,
+   "name": "Obilić",
+   "admin": "Kosovo",
+   "isoCode": "XK-X16~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317899,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317901,
+   "name": "Podujevo",
+   "admin": "Kosovo",
+   "isoCode": "XK-X19~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317901,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317903,
+   "name": "Priština",
+   "admin": "Kosovo",
+   "isoCode": "XK-X20~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317903,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317905,
+   "name": "Lipljan",
+   "admin": "Kosovo",
+   "isoCode": "XK-X13~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317905,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317907,
+   "name": "Vitina",
+   "admin": "Kosovo",
+   "isoCode": "XK-X27~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317907,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317911,
+   "name": "Novo Brdo",
+   "admin": "Kosovo",
+   "isoCode": "XK-X15~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317911,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317913,
+   "name": "Kosovska Kamenica",
+   "admin": "Kosovo",
+   "isoCode": "XK-X10~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317913,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317915,
+   "name": "Dragaš",
+   "admin": "Kosovo",
+   "isoCode": "XK-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317915,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317917,
+   "name": "Suva Reka",
+   "admin": "Kosovo",
+   "isoCode": "XK-X25~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317917,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317919,
+   "name": "Mališevo",
+   "admin": "Kosovo",
+   "isoCode": "XK-X14~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317919,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317921,
+   "name": "Istok",
+   "admin": "Kosovo",
+   "isoCode": "XK-X06~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317921,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317923,
+   "name": "Klina",
+   "admin": "Kosovo",
+   "isoCode": "XK-X08~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317923,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317925,
+   "name": "Dečani",
+   "admin": "Kosovo",
+   "isoCode": "XK-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317925,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317929,
+   "name": "Đakovica",
+   "admin": "Kosovo",
+   "isoCode": "XK-X01~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317929,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317931,
+   "name": "Orahovac",
+   "admin": "Kosovo",
+   "isoCode": "XK-X17~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317931,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317933,
+   "name": "Štimlje",
+   "admin": "Kosovo",
+   "isoCode": "XK-X23~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317933,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317935,
+   "name": "Uroševac",
+   "admin": "Kosovo",
+   "isoCode": "XK-X26~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317935,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317937,
+   "name": "Štrpce",
+   "admin": "Kosovo",
+   "isoCode": "XK-X24~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317937,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317939,
+   "name": "Kačanik",
+   "admin": "Kosovo",
+   "isoCode": "XK-X07~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "KOS",
+   "adm0A3": "KOS",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317939,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317941,
+   "name": "Archipel des Crozet",
+   "admin": "French Southern and Antarctic Lands",
+   "isoCode": "TF-X02~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "ATF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317941,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317943,
+   "name": "Iles Saint-Paul et Nouvelle-Amsterdam",
+   "admin": "French Southern and Antarctic Lands",
+   "isoCode": "TF-X1~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "ATF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317943,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  },
+  {
+   "neId": 1159317947,
+   "name": "Iles Eparses de l'ocean Indien",
+   "admin": "French Southern and Antarctic Lands",
+   "isoCode": "TF-X03~",
+   "markers": [
+    "iso-tilde"
+   ],
+   "note": null,
+   "sovA3": "FR1",
+   "adm0A3": "ATF",
+   "inProvinceDataset": true,
+   "source": {
+    "dataset": "ne_10m_admin_1_states_provinces",
+    "version": "5.1.2",
+    "neId": 1159317947,
+    "fields": [
+     "iso_3166_2"
+    ]
+   },
+   "confidence": "documented"
+  }
+ ]
+}
