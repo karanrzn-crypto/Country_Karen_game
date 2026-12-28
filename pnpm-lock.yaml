@@ -291,6 +291,8 @@ importers:
         specifier: workspace:*
         version: link:../contracts
 
+  packages/sim-data/geo: {}
+
   packages/test-utils: {}
 
   packages/tools/catalog: {}

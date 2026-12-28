@@ -37,6 +37,14 @@
       "failures": []
     },
     {
+      "package": "packages/sim-data/geo",
+      "linesPct": 97.19,
+      "branchesPct": 80,
+      "files": 3,
+      "skipped": false,
+      "failures": []
+    },
+    {
       "package": "packages/test-utils",
       "linesPct": 94.38,
       "branchesPct": 80.15,

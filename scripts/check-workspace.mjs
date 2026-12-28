@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
  * scripts/check-workspace.mjs — structural test for the pnpm monorepo
- * scaffold (WBS-001056 acceptance; amended WBS-006021..006039):
- *   1. pnpm-workspace.yaml lists EXACTLY the 12 members of ADR-0002
- *      (7 product/scaffold members + 5 P03/TST dev-only leaf members);
+ * scaffold (WBS-001056 acceptance; amended WBS-006021..006039 and by the
+ * P05 wave 1 ADR-0002 amendment 2026-12-28):
+ *   1. pnpm-workspace.yaml lists EXACTLY the 13 members of ADR-0002
+ *      (7 product/scaffold members + 5 P03/TST dev-only leaf members +
+ *      the sim-data/geo data package);
  *   2. every member has package.json and a tsconfig.json extending the base;
  *   3. member-to-member dependencies are workspace:* links and match the
  *      ADR-0002 allowed-direction matrix (zero forbidden edges, zero cycles);
@@ -27,9 +29,11 @@ const EXPECTED = [
   // P03/TST dev-only leaf members (ADR-0002 amendment, WBS-006021..006039)
   "packages/test-utils", "packages/tools/flaky", "packages/tools/evidence",
   "packages/tools/regression", "packages/tools/catalog",
+  // P05 wave 1 (ADR-0002 amendment 2026-12-28): the geo data package
+  "packages/sim-data/geo",
 ];
 const errors = [];
-if (members.length !== 12) errors.push(`workspace lists ${members.length} packages, expected exactly 12`);
+if (members.length !== 13) errors.push(`workspace lists ${members.length} packages, expected exactly 13`);
 for (const m of EXPECTED) if (!members.includes(m)) errors.push(`workspace missing member ${m}`);
 for (const m of members) if (!EXPECTED.includes(m)) errors.push(`workspace has unexpected member ${m}`);
 
@@ -46,12 +50,12 @@ for (const m of members) {
 // ---- 3. dependency directions (ADR-0002 matrix) -----------------------
 const ALLOWED = {
   "@farmandeh/contracts": [],
-  "@farmandeh/sim-core": ["@farmandeh/contracts"],
+  "@farmandeh/sim-core": ["@farmandeh/contracts", "@farmandeh/geo"],
   "@farmandeh/render-map": ["@farmandeh/contracts"],
   "@farmandeh/ui": ["@farmandeh/contracts", "@farmandeh/render-map"],
   "@farmandeh/data-scenario": ["@farmandeh/contracts"],
-  "@farmandeh/perf": ["@farmandeh/contracts", "@farmandeh/sim-core", "@farmandeh/render-map", "@farmandeh/ui"],
-  "@farmandeh/desktop": ["@farmandeh/contracts", "@farmandeh/sim-core", "@farmandeh/render-map", "@farmandeh/ui", "@farmandeh/data-scenario", "@farmandeh/perf"],
+  "@farmandeh/perf": ["@farmandeh/contracts", "@farmandeh/sim-core", "@farmandeh/render-map", "@farmandeh/ui", "@farmandeh/geo"],
+  "@farmandeh/desktop": ["@farmandeh/contracts", "@farmandeh/sim-core", "@farmandeh/render-map", "@farmandeh/ui", "@farmandeh/data-scenario", "@farmandeh/perf", "@farmandeh/geo"],
   // P03/TST dev-only leaves: allowed to import nothing (test code only —
   // product packages must never depend on them, ADR-0002 amendment).
   "@farmandeh/test-utils": [],
@@ -59,6 +63,10 @@ const ALLOWED = {
   "@farmandeh/evidence": [],
   "@farmandeh/regression": [],
   "@farmandeh/catalog": [],
+  // P05 wave 1 (ADR-0002 amendment 2026-12-28): the geo data package is a
+  // LEAF (zero workspace deps); readable by sim-core (INF spatial service),
+  // the perf harness and the desktop app.
+  "@farmandeh/geo": [],
 };
 const RANGE = /[\^~><]| \*$/;
 

@@ -7,9 +7,9 @@
  * non-zero exit. CI reuses this script (WBS-001047+) without adding extra
  * checks here.
  *
- *   1. type-check  — tsc --noEmit over all 12 workspace packages (strict base)
+ *   1. type-check  — tsc --noEmit over all 13 workspace packages (strict base)
  *   2. lint        — eslint over the product tree (fixtures/spikes excluded)
- *   3. boundary    — dependency-cruiser MONO-E01..E117 over package src dirs
+ *   3. boundary    — dependency-cruiser MONO-E01..E138 over package src dirs
  *   4. unit        — repo unit suite (lint-rule fixtures, boundary fixtures,
  *                    workspace structure, doc links, scripts/unit-*.mjs)
  *   5. fast-test   — Vitest UT+PT suites with the time budget from
@@ -52,6 +52,8 @@ const PACKAGES = [
   // P03/TST dev-only members (ADR-0002 amendment, WBS-006021..006039)
   "packages/test-utils", "packages/tools/flaky", "packages/tools/evidence",
   "packages/tools/regression", "packages/tools/catalog",
+  // P05 wave 1 (ADR-0002 amendment 2026-12-28): the geo data package
+  "packages/sim-data/geo",
 ];
 
 const UNIT_SCRIPTS = [

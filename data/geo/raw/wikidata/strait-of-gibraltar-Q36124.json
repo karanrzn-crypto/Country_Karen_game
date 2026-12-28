@@ -1,0 +1,2844 @@
+{
+ "entities": {
+  "Q36124": {
+   "claims": {
+    "P10077": [
+     {
+      "id": "Q36124$8c61c51a-4174-fa51-bfe9-c70637786ff8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "geografico/1200647"
+       },
+       "hash": "8a1f28c2c095f595b4e5dcdf9a8dcf9c0e121df0",
+       "property": "P10077",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P10343": [
+     {
+      "id": "Q36124$a4c9774e-42bd-ccf1-9e38-3f39d6a0a0ff",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "18"
+       },
+       "hash": "75a1b6eb2bc44f832273081503f48f6010345c32",
+       "property": "P10343",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11493": [
+     {
+      "id": "Q36124$ECC47C9C-C65D-4C3D-AEB8-98034778A108",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Q28491"
+       },
+       "hash": "0e58f5e21fb5e938c5988338870c7d4befec8d07",
+       "property": "P11493",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12086": [
+     {
+      "id": "Q36124$3AC271AE-E13D-474B-9C0F-03EC17A34512",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Straat_van_Gibraltar"
+       },
+       "hash": "2360ddb773b72341e899166ea05f5f8f9e136ca7",
+       "property": "P12086",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P9675": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "109421"
+         },
+         "hash": "220c3edf803ed66ac99e91b6395bfbf4af57b800",
+         "property": "P9675",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P9675"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1225": [
+     {
+      "id": "Q36124$8C3996A3-D388-4ED3-BFB8-D4CB2AD59ED4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10038207"
+       },
+       "hash": "a01b90b8b59e957cbc5f7c70c12da089dd746076",
+       "property": "P1225",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12385": [
+     {
+      "id": "Q36124$f8e64e5f-4eb9-4705-853c-13bc9b465bc1",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "estret-de-gibraltar"
+       },
+       "hash": "f268034f9b5f9ef3cc887c19441d764b3b007f10",
+       "property": "P12385",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1245": [
+     {
+      "id": "Q36124$995EBF39-AAED-4653-8813-A5D6D8B5B779",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "750506"
+       },
+       "hash": "c1e8a34474b067218da25323da49cbfecf069b2b",
+       "property": "P1245",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12749": [
+     {
+      "id": "Q36124$1D6536F5-943F-44B0-BEA6-6CE6BF8F8E70",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Q104190"
+       },
+       "hash": "5eeffe755a37b27ea623bb41d8e447dfd60d76f9",
+       "property": "P12749",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12800": [
+     {
+      "id": "Q36124$93EC3152-2DD5-4E83-8D7C-90AD01017F92",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "fr:Détroit_de_Gibraltar"
+       },
+       "hash": "b1a5a18fdb4b3688989dbaf86703c599f32d1d21",
+       "property": "P12800",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1296": [
+     {
+      "id": "Q36124$54CFB6FC-C36C-412E-9A45-28BB36196794",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0029883"
+       },
+       "hash": "561f19da562cf53e2157f9d2b157f3cd238ed50d",
+       "property": "P1296",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13346": [
+     {
+      "id": "Q36124$3463f753-43bd-ae78-9c02-aa6a77f69a20",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "LEMAC201215118"
+       },
+       "hash": "944340f90352517a5438c7259a04781438e530f0",
+       "property": "P13346",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1343": [
+     {
+      "id": "Q36124$84d65425-41ce-5fe7-a903-332d1931c45d",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4114391",
+         "numeric-id": 4114391
+        }
+       },
+       "hash": "838bca4d129e7db69c9b411c07d03542437bccbb",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q25375267",
+           "numeric-id": 25375267
+          }
+         },
+         "hash": "0e530f0df50bcc189cfe16adb53d112b752a9622",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$d3ba12ec-4532-d30f-4fa1-328963a24401",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q35541239",
+         "numeric-id": 35541239
+        }
+       },
+       "hash": "a4f9dcff660b307dafcb184d7551196ae0b6b9b8",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P958": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "28(a)"
+         },
+         "hash": "349736584f86dd3310056a51d4ca733015bb7bf2",
+         "property": "P958",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P958"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$41c8a37b-e499-48c9-bff3-8aac4d070bda",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4173137",
+         "numeric-id": 4173137
+        }
+       },
+       "hash": "7d6f86cef085693a10b0e0663a0960f58d0e15e2",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24979702",
+           "numeric-id": 24979702
+          }
+         },
+         "hash": "4d441d0ebc8a2d0e88aa8df26bebcb526e9f65a3",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$daf40862-21fb-4186-bc04-643952ae135d",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q19180675",
+         "numeric-id": 19180675
+        }
+       },
+       "hash": "42346dfe9209b7359c1f5db829a368b38d407797",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24756481",
+           "numeric-id": 24756481
+          }
+         },
+         "hash": "93c05b4bb6317e2d211aa12ba6917f7b8bb4bf55",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$cf39ec94-8529-428c-883f-ebae9637c6dc",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q602358",
+         "numeric-id": 602358
+        }
+       },
+       "hash": "88389772f86dcd7d415ddd029f601412e5cc894a",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24403049",
+           "numeric-id": 24403049
+          }
+         },
+         "hash": "b3478b58065e2284bbb83b28f8550886aec9e28f",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$9384bc68-4c07-6a6c-0751-bdc68abe6904",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q30059240",
+         "numeric-id": 30059240
+        }
+       },
+       "hash": "30ae3c19e2efa0dd9fecc0501065766eae4e3d12",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q45273937",
+           "numeric-id": 45273937
+          }
+         },
+         "hash": "40daa9703d883f465f579ae651cc39163d5c26b7",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$ea72caf2-4dbf-130f-ac9c-443e7b285d21",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q132672318",
+         "numeric-id": 132672318
+        }
+       },
+       "hash": "509e0f8dda8a909a6c1da5f9cf66a629a592c959",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P577": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 9,
+           "time": "+1843-00-00T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "46fbf00d61903831f945fb2c2bec12a5421f8d3d",
+         "property": "P577",
+         "snaktype": "value"
+        }
+       ],
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q132716694",
+           "numeric-id": 132716694
+          }
+         },
+         "hash": "158ef8c39a07551bc0d3a520420eb5a865f5330a",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805",
+       "P577"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$BDE46E60-A710-4B92-844A-57A8DBC8EC7A",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q13028710",
+         "numeric-id": 13028710
+        }
+       },
+       "hash": "29abe4cefbcf757859967a40b2ef2f0b27fec0b2",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1476": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "be",
+           "text": "ГІБРАЛТАРСКІ ПРАЛІЎ"
+          }
+         },
+         "hash": "1895bf88b84c0278e49e2523a4bde1ce5c3ca8cc",
+         "property": "P1476",
+         "snaktype": "value"
+        }
+       ],
+       "P304": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "215"
+         },
+         "hash": "c2146a14bde9da22fcc5cf1a7d2fd0c89dc17579",
+         "property": "P304",
+         "snaktype": "value"
+        }
+       ],
+       "P478": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "5"
+         },
+         "hash": "ab49dc08d24a45b6e4ca6b5613d63a1756aa3d7f",
+         "property": "P478",
+         "snaktype": "value"
+        }
+       ],
+       "P953": [
+        {
+         "datatype": "url",
+         "datavalue": {
+          "type": "string",
+          "value": "https://verbum.by/belen/%D0%93%D0%86%D0%91%D0%A0%D0%90%D0%9B%D0%A2%D0%90%D0%A0%D0%A1%D0%9A%D0%86%20%D0%9F%D0%A0%D0%90%D0%9B%D0%86%D0%8E"
+         },
+         "hash": "7ce7ca936ae5d9cda363622b3ec46433cf610e89",
+         "property": "P953",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P478",
+       "P304",
+       "P1476",
+       "P953"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13591": [
+     {
+      "id": "Q36124$6F2A8D9A-4134-43C6-A35F-D8B0798FAE4C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/39dea82b-6a57-4704-9186-b795f0ef6c2e"
+       },
+       "hash": "8982965a7be47acfc492bb8fbe0797f875b7973a",
+       "property": "P13591",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13613": [
+     {
+      "id": "Q36124$9ed331ab-447a-f94b-caa2-cd68b15cefd4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "205853"
+       },
+       "hash": "0b613c88a43643719cb64f5ed8b9236b85cb7e7c",
+       "property": "P13613",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P138": [
+     {
+      "id": "Q36124$de9781c7-4b29-bfbf-d00d-573cd7357ea3",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1410",
+         "numeric-id": 1410
+        }
+       },
+       "hash": "c43cd4b35964dbbcc9bf9e8521bb9bc7bfb583e1",
+       "property": "P138",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1417": [
+     {
+      "id": "Q36124$ECCAD0EC-76F5-4FFA-8832-7C08B8FDD47A",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/Strait-of-Gibraltar"
+       },
+       "hash": "a2804fa8d4b49c23762c12952e5aa98efb010f00",
+       "property": "P1417",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Strait of Gibraltar"
+         },
+         "hash": "3ecb318932d022330b8d0c13a6af4b66aff574d7",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P15014": [
+     {
+      "id": "Q36124$D2375025-201A-4C00-B1BE-F6187E43D490",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "直布罗陀海峡/317363"
+       },
+       "hash": "fd8a66cd09911e5e552129841d2e0a3042b73d5a",
+       "property": "P15014",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P15156": [
+     {
+      "id": "Q36124$4699068B-BA65-48CD-AA09-BF2E1918E809",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ジブラルタル海峡"
+       },
+       "hash": "7060d0eef2155fbed2b934f7a4c8b813665fc241",
+       "property": "P15156",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1566": [
+     {
+      "id": "Q36124$5EE4ED50-7963-40DD-8157-76CD70E94704",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2363256"
+       },
+       "hash": "700b85ec7c359b2e885416cb759962a6a90bae79",
+       "property": "P1566",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "88694a0f4d1486770c269f7db16a1982f74da69d",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q830106",
+             "numeric-id": 830106
+            }
+           },
+           "hash": "1b3ef912a2bd61e18dd43abd184337eb010b2e96",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1584": [
+     {
+      "id": "Q36124$f9720810-4a6d-1583-315b-221611525729",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "256198"
+       },
+       "hash": "f65816e41f2fd3c6bd7509fd799f5360cf73fc65",
+       "property": "P1584",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1667": [
+     {
+      "id": "Q36124$012d1327-4e51-324a-16d2-4812ea03731d",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1115137"
+       },
+       "hash": "3fa083eb39b4feb79dd000c9bad0f78659658c02",
+       "property": "P1667",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P17": [
+     {
+      "id": "Q36124$8aaa2e9d-463c-3d08-8f4d-04c35471a691",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q29",
+         "numeric-id": 29
+        }
+       },
+       "hash": "69df494d7fa0613c7bd8f047afc1e87bdc03a0f2",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$83264670-47e6-5a3c-e885-9ce38b9aeeb9",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q145",
+         "numeric-id": 145
+        }
+       },
+       "hash": "a44880420787fb348836dc51d3babc5227c4ef7e",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$0c23dd4f-4afc-aa7a-2e1a-05d615ff1fe6",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1028",
+         "numeric-id": 1028
+        }
+       },
+       "hash": "882c688f4851777a2a3ec6d7ab769323b175f3c7",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1705": [
+     {
+      "id": "Q36124$4c7019da-4be9-407a-0146-38055e24bb13",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "es",
+         "text": "Estrecho de Gibraltar"
+        }
+       },
+       "hash": "412d176b8466d821d4dc7d0846a02a91796de2a4",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "61063114f9140de0d1cc555427761691e14d2545",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q58251",
+             "numeric-id": 58251
+            }
+           },
+           "hash": "4a713f1b9c73c024784e593b0da93f2244c86d3f",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://az.wikipedia.org/?oldid=4773870"
+           },
+           "hash": "a38c2ddb316a245d9161b7c00652723f6354d587",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$99a5a655-4d80-5a99-f56f-0529036aef52",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "en",
+         "text": "the Strait of Gibraltar"
+        }
+       },
+       "hash": "ff017bc1ebaba66093c6f178ae3742a031165c12",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "61063114f9140de0d1cc555427761691e14d2545",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q58251",
+             "numeric-id": 58251
+            }
+           },
+           "hash": "4a713f1b9c73c024784e593b0da93f2244c86d3f",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://az.wikipedia.org/?oldid=4773870"
+           },
+           "hash": "a38c2ddb316a245d9161b7c00652723f6354d587",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P18": [
+     {
+      "id": "Q36124$3D551510-638E-4942-AF01-CEC1683FB7B5",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "STS059-238-074 Strait of Gibraltar.jpg"
+       },
+       "hash": "7a2b2653031eb5b386e62f92e14033dbe67454db",
+       "property": "P18",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P2096": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "no",
+           "text": "Romferjefoto fra NASA med Den iberiske halvøy til venstre (nord) og Maghreb til høyre (sør). Vi ser Middelhavet i bakgrunnen og Atlanterhavet nederst til venstre i forgrunnen. I medeix 14,5km minimnnsnevringen mellom Atlanterhavet og Middelhavet er Gibraltarsundet."
+          }
+         },
+         "hash": "efe3d0ebf8a4bbb2fc9e39a01890da296e5c306c",
+         "property": "P2096",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "vec",
+           "text": "El streto de Gibiltera visto da łe stèłe"
+          }
+         },
+         "hash": "d09e7e21fb6abfeb35c466fddfa7d42b851fcbb6",
+         "property": "P2096",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "es",
+           "text": "Fotografía del estrecho de Gibraltar  tomada desde el espacio. La península Ibérica se encuentra abajo a la izquierda, el Magreb a la derecha y el mar Mediterráneo en la parte superior."
+          }
+         },
+         "hash": "4571b151cc0363ebf0a69823eea4d814a2af5d65",
+         "property": "P2096",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "lb",
+           "text": "Satellittebild vun der Strooss vu Gibraltar"
+          }
+         },
+         "hash": "4fdd541e806cf607fc6daa4d6708813ed4f7a213",
+         "property": "P2096",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P2096"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1889": [
+     {
+      "id": "Q36124$50449CD3-938E-4FAF-BB9B-E2A430121F26",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1410",
+         "numeric-id": 1410
+        }
+       },
+       "hash": "6d64667e3e90f0245616c62441975fc4e5063c79",
+       "property": "P1889",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "681a0f6ec1e4f08c7353f27de4e3eb3b40642ada",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://en.wikipedia.org/w/index.php?title=Strait_of_Gibraltar&oldid=950585369"
+           },
+           "hash": "9fdd46bb8607158fc491a998ab306c0b6be5714c",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2043": [
+     {
+      "id": "Q36124$02e36fcc-49f3-229b-da47-47aa07ce3987",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+59",
+         "unit": "http://www.wikidata.org/entity/Q828224"
+        }
+       },
+       "hash": "e4556e0a5f1271845cb56efc2c2c7581486af959",
+       "property": "P2043",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2049": [
+     {
+      "id": "Q36124$85dc5934-4a62-79cb-ca20-c1e60183d62f",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+14.3",
+         "unit": "http://www.wikidata.org/entity/Q828224"
+        }
+       },
+       "hash": "bc16eb248a14cb0990069f01904d257404968cb5",
+       "property": "P2049",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P205": [
+     {
+      "id": "Q36124$9966bafa-4f05-55aa-553f-6cc2727f3edd",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q29",
+         "numeric-id": 29
+        }
+       },
+       "hash": "566c3d7f49eec8eec9b7657d418da688e41e66c2",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$3a0e5e3b-490a-3e85-61a3-2e7c20619750",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1410",
+         "numeric-id": 1410
+        }
+       },
+       "hash": "6084f84ba059d4b1f454baaa0f7e0cbf7d0b335d",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$1ba6a2b5-4801-194d-55d7-d3bd2f932c1f",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1028",
+         "numeric-id": 1028
+        }
+       },
+       "hash": "1512a146437659598184ece720edb99192e62d37",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P214": [
+     {
+      "id": "Q36124$9C6DC9BD-E440-4273-9386-96EE568E69D5",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1145243764274441519"
+       },
+       "hash": "22eff7f60bd099b1c98ef1d887f3e614be5dd22b",
+       "property": "P214",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "94cd09bdd3373d7b8eb4e3cc26e524afe7466ff7",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2015-08-02T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "bf4494cf3e2345d75aa355a5847a72d38ca6c55d",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2163": [
+     {
+      "id": "q36124$c79611b1-42c0-ba8e-6e0f-e74dae6d5a29",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1240195"
+       },
+       "hash": "88ddf39b59cfda1716b1232ffacf2f37c86c15c7",
+       "property": "P2163",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5bac313e4c85217b572d6d14f817f752709f9e67",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "1145243764274441519"
+           },
+           "hash": "22eff7f60bd099b1c98ef1d887f3e614be5dd22b",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-11-02T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "b6549fb621d0ec759ca8800496c965608fcc2065",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P227": [
+     {
+      "id": "Q36124$FD3F8119-05E7-4017-BD79-2959E4770FCB",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4093478-0"
+       },
+       "hash": "2c9181d646233bf4c9bcabb9690a83a63c436bfe",
+       "property": "P227",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q48183",
+             "numeric-id": 48183
+            }
+           },
+           "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P244": [
+     {
+      "id": "Q36124$ADF7AD4E-0FD2-4B0E-A4E6-2D18169BC85E",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "sh85054865"
+       },
+       "hash": "a985f04a691718bcbcea9189e0ab29838025e409",
+       "property": "P244",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P268": [
+     {
+      "id": "Q36124$073eb225-4719-b908-bf01-d2eac1b10324",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "152385693"
+       },
+       "hash": "7735a44397dbdeb565070945d8ed15b73e965a17",
+       "property": "P268",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P269": [
+     {
+      "id": "Q36124$CF01B52F-1064-4C72-B7D1-048C07A191A9",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "027862844"
+       },
+       "hash": "ba2a1ea1ed0dc973ec1e3187b6625ca7110f4fdd",
+       "property": "P269",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Gibraltar, Détroit de"
+         },
+         "hash": "761329f4b1f35a712e94a25232c14a0b5fc21fcf",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P3831": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q136204045",
+           "numeric-id": 136204045
+          }
+         },
+         "hash": "174b9c1ffb90fb55e6eaf2b653d414fa571dbaa9",
+         "property": "P3831",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P3831"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "4e5064311da563a4d04a29cf3ad91d8775e99a9b",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "238377771"
+           },
+           "hash": "ea2186f6c2587b2023eae177e64bd5799ba58418",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2022-07-06T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "9c07da73b84889803ebd6601ba04b4579c39577d",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813",
+         "P214"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2789": [
+     {
+      "id": "Q36124$1139a9b4-4848-c8ec-69c1-55d3b331ee5a",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4918",
+         "numeric-id": 4918
+        }
+       },
+       "hash": "ca1a1bc1c630cb102eff11aea760c508c6e3a95b",
+       "property": "P2789",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$1f8fe595-40be-3a17-a1d6-3b0f2879a4a8",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q97",
+         "numeric-id": 97
+        }
+       },
+       "hash": "14ffbfdab7160a5939ece7d0c75939f93acdceca",
+       "property": "P2789",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2924": [
+     {
+      "id": "Q36124$848F63FD-3905-41BA-B7D6-EAE6C81668F6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2357378"
+       },
+       "hash": "6075a9ad76725083510c3d971cdd50d18a187a58",
+       "property": "P2924",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "ГИБРАЛТАРСКИЙ ПРОЛИВ"
+         },
+         "hash": "43b205f6a2e328d2f105d33b6545e3a1fc775a3f",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3006": [
+     {
+      "id": "Q36124$360C0F54-DB29-4E52-8EA4-E84B7DB2ABF4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3346"
+       },
+       "hash": "30b4e9cdb177663d232badbc1498d01f785588b4",
+       "property": "P3006",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P31": [
+     {
+      "id": "q36124$F7CEAD89-EAE0-4AA0-A257-1DC062F18F76",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q37901",
+         "numeric-id": 37901
+        }
+       },
+       "hash": "b233d1c74f4d1ea884c34a8420d4c98fd8c29ef9",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "288ab581e7d2d02995a26dfa8b091d96e78457fc",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q206855",
+             "numeric-id": 206855
+            }
+           },
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P3417": [
+     {
+      "id": "Q36124$A4436EE9-EC97-4E65-9DB4-0D840FBDD05F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait-of-Gibraltar"
+       },
+       "hash": "719c759c040c456949e6ac7c240abb594e7874ee",
+       "property": "P3417",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "3b0a5bb3c1f955edce73740124f7d935698092ad",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q51711",
+             "numeric-id": 51711
+            }
+           },
+           "hash": "3ac9682e789a3a3791d4fd088b265ea03abef101",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P3553": [
+     {
+      "id": "Q36124$A9D5DEC4-D7C9-49C3-A81A-57770E501230",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "19999802"
+       },
+       "hash": "0340887ce11cefe04a50ebc25f760cf10957ac09",
+       "property": "P3553",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "直布罗陀海峡"
+         },
+         "hash": "52ec2492a5f157a9fa717f048b306366a2c06937",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P361": [
+     {
+      "id": "Q36124$88E8E08F-1BE9-48F4-8E89-DE4F8945C4A7",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4918",
+         "numeric-id": 4918
+        }
+       },
+       "hash": "f6597972bee4a0ddbc91931c7095292c759a8d55",
+       "property": "P361",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0d902117addd9611367cfabd7143af4277f311a9",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q35541239",
+             "numeric-id": 35541239
+            }
+           },
+           "hash": "9e691c928150b2f9da85b3bf2ece45cd19a275f0",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P958": [
+          {
+           "datatype": "string",
+           "datavalue": {
+            "type": "string",
+            "value": "28(a)"
+           },
+           "hash": "349736584f86dd3310056a51d4ca733015bb7bf2",
+           "property": "P958",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P958"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P373": [
+     {
+      "id": "q36124$7ED0DB2D-DCDB-4094-82C7-7AFA57A65D8F",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Gibraltar"
+       },
+       "hash": "0de5bff88b8c4402bfbc75dabf54c87ca9a8d9f0",
+       "property": "P373",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P4342": [
+     {
+      "id": "Q36124$34E3997D-CE3B-4870-873E-90F94450A53F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Gibraltarstredet"
+       },
+       "hash": "d6926e869131995478d414ac4e249f20ef4833de",
+       "property": "P4342",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P4390": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q39893449",
+           "numeric-id": 39893449
+          }
+         },
+         "hash": "1a4df62914ea9afca349bd5fb5d8efd5832d83fa",
+         "property": "P4390",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P4390"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4511": [
+     {
+      "id": "Q36124$46643160-D12A-4E16-BC3A-D499F8FC7DB3",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+1000",
+         "unit": "http://www.wikidata.org/entity/Q11573"
+        }
+       },
+       "hash": "50db728f99d9bc04ef2903020765ae22933cffd4",
+       "property": "P4511",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "d4bd87b862b12d99d26e86472d44f26858dee639",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q8447",
+             "numeric-id": 8447
+            }
+           },
+           "hash": "f30cbd35620c4ea6d0633aaf0210a8916130469b",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P4589": [
+     {
+      "id": "Q36124$37EAAEC6-8D55-4D5C-81BC-FE24386FAEA1",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Gibraltar"
+       },
+       "hash": "5f3fd1382197270e9e79736aadf125d0c3b1d699",
+       "property": "P4589",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P9675": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "5186"
+         },
+         "hash": "8c47cd836fc981afb3d7ba3edc10b29047f291ab",
+         "property": "P9675",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P9675"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4619": [
+     {
+      "id": "q36124$c86fa943-4f3d-220a-a4fb-a48c9d45f81e",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "000062317"
+       },
+       "hash": "3def5a68b265cc37bb01dd8582085b6595c1305b",
+       "property": "P4619",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "f8ec98d1e9a26748afed68512ebc1e3ccd4cf6d9",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "1145243764274441519"
+           },
+           "hash": "22eff7f60bd099b1c98ef1d887f3e614be5dd22b",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P5008": [
+     {
+      "id": "Q36124$094A9BB7-CD30-4C2D-A10E-C515E3B3D694",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6173448",
+         "numeric-id": 6173448
+        }
+       },
+       "hash": "136e3fbe19158e73e4bfebf3f2d98a9df8638b7e",
+       "property": "P5008",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P585": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-10-31T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "7661f66dd5b82a1ea92515ddb16c09ce3088edea",
+         "property": "P585",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P585"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5019": [
+     {
+      "id": "Q36124$884BB9FB-A4BC-4D2F-8819-683193FBEDE4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "gibraltar"
+       },
+       "hash": "2490aa5238f22b93e330eceeeeaf985a79091a88",
+       "property": "P5019",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5063": [
+     {
+      "id": "Q36124$E9350CE3-F292-44F0-9522-DE9C6D339034",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "i86252"
+       },
+       "hash": "eb03876fce6188db0790a721c2b50f02f87574a1",
+       "property": "P5063",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5587": [
+     {
+      "id": "Q36124$019d76bb-477e-376a-8102-4d1fb970282b",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "64jlk5sq46k9zgz"
+       },
+       "hash": "f52929e7d7e0f017d27898ea54287376b4f53b52",
+       "property": "P5587",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P625": [
+     {
+      "id": "q36124$CA67FE9D-5CBD-441B-9E14-3C4B40E679E1",
+      "mainsnak": {
+       "datatype": "globe-coordinate",
+       "datavalue": {
+        "type": "globecoordinate",
+        "value": {
+         "altitude": null,
+         "globe": "http://www.wikidata.org/entity/Q2",
+         "latitude": 35.97388888888889,
+         "longitude": -5.516111111111111,
+         "precision": 0.0002777777777777778
+        }
+       },
+       "hash": "dfddb5a0b3191afb8479845e9ea0c0cf8d7aa927",
+       "property": "P625",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P646": [
+     {
+      "id": "Q36124$64375B53-46D0-41B2-9232-B9A56A36FC92",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "/m/06_9v"
+       },
+       "hash": "6aa04e9a2e84ac0ac5d2fe2f304f58a6cf1fecae",
+       "property": "P646",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "2b00cb481cddcac7623114367489b5c194901c4a",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q15241312",
+             "numeric-id": 15241312
+            }
+           },
+           "hash": "a94b740202b097dd33355e0e6c00e54b9395e5e0",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2013-10-28T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "fde79ecb015112d2f29229ccc1ec514ed3e71fa2",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P6713": [
+     {
+      "id": "Q36124$268D2E16-D8BE-4A7D-93D4-8AA5AFC96F30",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "PL538359"
+       },
+       "hash": "df9d59d0ee60750d27164323297b10ac2dd7bcd2",
+       "property": "P6713",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6766": [
+     {
+      "id": "Q36124$F9728F8A-F405-4ABD-96D3-2FBCDF577F1C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "404528939"
+       },
+       "hash": "b6c820ce14e3a342943db9b4350c4a4b46a69c91",
+       "property": "P6766",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6771": [
+     {
+      "id": "Q36124$fdb3dd56-4f06-e021-09c3-e88e900d88f3",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "293733"
+       },
+       "hash": "09d9163705a52f72c89d3f2a34073e44d8d9e791",
+       "property": "P6771",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P691": [
+     {
+      "id": "Q36124$c53ba2bd-489b-c603-3aa6-d01e9fed3c40",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ge131443"
+       },
+       "hash": "27ae0874896652782f92f362f6383eca792c0ce7",
+       "property": "P691",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Gibraltarský průliv"
+         },
+         "hash": "5b13b1c2aff3c716b0a6e7e93efd868b48908ff4",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P706": [
+     {
+      "id": "Q36124$e41ef12c-42f5-3079-0a51-866ff8bf07ea",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q97",
+         "numeric-id": 97
+        }
+       },
+       "hash": "b433e6e009e523a9e101fef16ac67a39390122ed",
+       "property": "P706",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "f3ed49d1ab6045617937fea9b502de9b6aac93cd",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q48952",
+             "numeric-id": 48952
+            }
+           },
+           "hash": "b949f92475f866250da42294babf8ea294fd253f",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://fa.wikipedia.org/?oldid=42272217"
+           },
+           "hash": "9fb754e7eafbb959a6f7ef5b0bbe4140bb74df8b",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q36124$3e3fb3af-4231-55c4-e56f-86ebcbe76cda",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4918",
+         "numeric-id": 4918
+        }
+       },
+       "hash": "aa17b27e1a05ff45d8b8e1f76e68267a9f3cb94b",
+       "property": "P706",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "f3ed49d1ab6045617937fea9b502de9b6aac93cd",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q48952",
+             "numeric-id": 48952
+            }
+           },
+           "hash": "b949f92475f866250da42294babf8ea294fd253f",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://fa.wikipedia.org/?oldid=42272217"
+           },
+           "hash": "9fb754e7eafbb959a6f7ef5b0bbe4140bb74df8b",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P7305": [
+     {
+      "id": "Q36124$a656acbd-4a3e-1ef8-0c58-1c9bf8608e6a",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3905319"
+       },
+       "hash": "e459bc485655aedd3545a5a68ce6351225a3b94f",
+       "property": "P7305",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7666": [
+     {
+      "id": "Q36124$956c4e59-48b2-43c0-8861-0a7466242836",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "gibraltaro-sasiauris"
+       },
+       "hash": "ec980141fc8428d8abfca0aaf051f8217e91e92f",
+       "property": "P7666",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7867": [
+     {
+      "id": "Q36124$b22df1fe-9460-4508-ba7f-9c1e24ed88d6",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q83985051",
+         "numeric-id": 83985051
+        }
+       },
+       "hash": "a13dad451688a000e9abb4afd54004b6b5944709",
+       "property": "P7867",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8168": [
+     {
+      "id": "Q36124$D7DE05C1-44B1-4A65-AED2-B5F77F69A62D",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Q918875"
+       },
+       "hash": "69ee5d8ae8a01ea51f059253dae40f9632df5603",
+       "property": "P8168",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8189": [
+     {
+      "id": "Q36124$9BE99213-1673-4B28-95A1-A37CEF1E7CF7",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "987007529284405171"
+       },
+       "hash": "3eab875dd65ee3206ec7b846b3983029fef96d43",
+       "property": "P8189",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "ecb7a39cf436eb1fba419853af168ef9f2ba1dab",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q106509962",
+             "numeric-id": 106509962
+            }
+           },
+           "hash": "a03bb6ffe37be9554492f4eea5bd18afcb57df19",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8313": [
+     {
+      "id": "Q36124$2502B60C-DD86-40D9-A0C0-CE57CBEED689",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Gibraltarstrædet"
+       },
+       "hash": "8d2c2083cff99a4b229d88adf27aa02083309808",
+       "property": "P8313",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8408": [
+     {
+      "id": "Q36124$EDA932C4-9693-49C6-B2CB-D188EF9016ED",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "StraitOfGibraltar"
+       },
+       "hash": "ca93c599860b68179024ff0fc29eaa56b4f3840d",
+       "property": "P8408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a681f9dd95c90224547c404e11295f4f7dcf54e",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q64139102",
+             "numeric-id": 64139102
+            }
+           },
+           "hash": "9d5780dddffa8746637a9929a936ab6b0f601e24",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2020-07-09T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "622a5a27fa5b25e7e7984974e9db494cf8460990",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8519": [
+     {
+      "id": "Q36124$200930fd-3df1-4328-a9f7-f01e38590c9e",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "52221"
+       },
+       "hash": "cbe292dded5e9682801b0c90ca034a5318455db6",
+       "property": "P8519",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8814": [
+     {
+      "id": "Q36124$4B1B0885-863A-46A1-984F-B6FB12B8A401",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "09469670-n"
+       },
+       "hash": "59a93e841ea9d2242aeee094e0f051a78de21ca9",
+       "property": "P8814",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8826": [
+     {
+      "id": "Q36124$E7BA1867-FEAB-43EB-B875-F51753D961D4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "H0016353"
+       },
+       "hash": "f146e23b53fbf5c8d5354622332fd7b8ff5a2f68",
+       "property": "P8826",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8885": [
+     {
+      "id": "Q36124$660e1ff9-41de-e2fb-670c-cbf043a9443a",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "지브롤터 해협"
+       },
+       "hash": "9260d613e7e7ccdddf4da0eb97db7f98eda18975",
+       "property": "P8885",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P910": [
+     {
+      "id": "Q36124$978B579B-D90A-431B-B0A8-6A7652E1294C",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q8818650",
+         "numeric-id": 8818650
+        }
+       },
+       "hash": "83013fd926e4d02f14c9dde255e6855391f79959",
+       "property": "P910",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P935": [
+     {
+      "id": "Q36124$7D265D9E-1052-4DA4-BD40-7417382B8D3D",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Gibraltar"
+       },
+       "hash": "9b963b3b1763d68a735196c9345d606550ea62fa",
+       "property": "P935",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P950": [
+     {
+      "id": "q36124$fc058f65-477a-47dc-20d3-b24e6f3bbb80",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "XX451341"
+       },
+       "hash": "fb0bc884c9781f9e65d3c01ad005a01b906feebf",
+       "property": "P950",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "f8ec98d1e9a26748afed68512ebc1e3ccd4cf6d9",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "1145243764274441519"
+           },
+           "hash": "22eff7f60bd099b1c98ef1d887f3e614be5dd22b",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ]
+   },
+   "descriptions": {
+    "en": {
+     "language": "en",
+     "value": "strait that connects the Atlantic Ocean to the Mediterranean Sea"
+    }
+   },
+   "id": "Q36124",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Strait of Gibraltar"
+    }
+   },
+   "lastrevid": 2588707701,
+   "modified": "2026-12-26T19:02:35Z",
+   "ns": 0,
+   "pageid": 38779,
+   "title": "Q36124",
+   "type": "item"
+  }
+ },
+ "success": 1
+}

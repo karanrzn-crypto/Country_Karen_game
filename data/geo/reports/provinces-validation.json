@@ -1,0 +1,69 @@
+{
+ "type": "farmandeh/geo-provinces-validation@1",
+ "acceptance": {
+  "featureCountRange": [
+   4300,
+   4700
+  ],
+  "featureCount": 4589,
+  "nullGeometry": 0,
+  "emptyNames": 0,
+  "missingSourceIds": 0,
+  "pass": true
+ },
+ "source": {
+  "publisher": "Natural Earth",
+  "dataset": "ne_10m_admin_1_states_provinces",
+  "version": "5.1.2",
+  "tag": "v5.1.2"
+ },
+ "excludedUnnamedFeatures": [
+  {
+   "neId": 1159315601,
+   "admin": "Antarctica",
+   "reason": "no name in any Natural Earth name field (unassigned/claimed-area marker, '~' iso suffix)",
+   "iso3166_2": "AQ-X02~"
+  },
+  {
+   "neId": 1159315611,
+   "admin": "Kiribati",
+   "reason": "no name in any Natural Earth name field (unassigned/claimed-area marker, '~' iso suffix)",
+   "iso3166_2": "KI-X02~"
+  },
+  {
+   "neId": 1159315631,
+   "admin": "Colombia",
+   "reason": "no name in any Natural Earth name field (unassigned/claimed-area marker, '~' iso suffix)",
+   "iso3166_2": "CO-X01~"
+  },
+  {
+   "neId": 1159315543,
+   "admin": "Venezuela",
+   "reason": "no name in any Natural Earth name field (unassigned/claimed-area marker, '~' iso suffix)",
+   "iso3166_2": "VE-X01~"
+  },
+  {
+   "neId": 1159315561,
+   "admin": "Anguilla",
+   "reason": "no name in any Natural Earth name field (unassigned/claimed-area marker, '~' iso suffix)",
+   "iso3166_2": "AI-X00"
+  },
+  {
+   "neId": 1159315571,
+   "admin": "Mexico",
+   "reason": "no name in any Natural Earth name field (unassigned/claimed-area marker, '~' iso suffix)",
+   "iso3166_2": "MX-X01~"
+  },
+  {
+   "neId": 1159315597,
+   "admin": "Russia",
+   "reason": "no name in any Natural Earth name field (unassigned/claimed-area marker, '~' iso suffix)",
+   "iso3166_2": "RU-X01~"
+  }
+ ],
+ "classCounts": {
+  "standard": 3917,
+  "multipart": 630,
+  "single-province-country": 42
+ }
+}

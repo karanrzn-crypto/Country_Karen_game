@@ -1,0 +1,42 @@
+{
+ "type": "farmandeh/geo-projection-accuracy@1",
+ "acceptance": {
+  "maxInDomainErrorM": {
+   "threshold": 0.001,
+   "observed": 6.36312195697455e-9,
+   "pass": true
+  },
+  "clampedLatitudeRule": "latitudes clamped to the Web Mercator domain +/-85.0511287798066; clamped vertices are counted per class, not treated as errors"
+ },
+ "perClass": {
+  "standard": {
+   "features": 3917,
+   "vertices": 797072,
+   "clampedVertices": 0,
+   "maxErrorM": 6.356882472808758e-9
+  },
+  "multipart": {
+   "features": 630,
+   "vertices": 468292,
+   "clampedVertices": 0,
+   "maxErrorM": 6.354905676032919e-9
+  },
+  "single-province-country": {
+   "features": 42,
+   "vertices": 26641,
+   "clampedVertices": 770,
+   "maxErrorM": 6.36312195697455e-9
+  }
+ },
+ "totals": {
+  "vertices": 1292005,
+  "clampedVertices": 770,
+  "worstVertex": {
+   "name": "Kiribati",
+   "lon": 176.459321,
+   "lat": -1.405857,
+   "errorM": 6.36312195697455e-9
+  }
+ },
+ "method": "EPSG:3857 forward (x=R*lon, y=R*ln(tan(pi/4+lat/2))) then inverse (atan-based), float64"
+}

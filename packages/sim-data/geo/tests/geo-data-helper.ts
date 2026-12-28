@@ -1,0 +1,103 @@
+/**
+ * tests/geo-data-helper.ts — shared loader for the committed GEO base-data
+ * artifacts (P05 wave 1). Not a test suite (no *.test.ts name).
+ *
+ * The two big datasets are committed as brotli blobs (FND P5: the repo keeps
+ * the compressed versioned artifact; the plain .geojson materialisations and
+ * the raw pinned downloads stay out of git). Loading decompresses with
+ * node:zlib (built-in — zero dependencies) and verifies the manifest sha256
+ * of the DECOMPRESSED text, so a corrupted or stale blob can never silently
+ * feed a test.
+ */
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { brotliDecompressSync } from "node:zlib";
+import type { GeoJsonPolygonGeometry } from "../src/measure.ts";
+
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
+const GEO_DIR = join(REPO_ROOT, "data", "geo");
+
+export interface GeoDatasetManifest {
+  type: string;
+  naturalEarthTag: string;
+  inputs: Record<string, { sha256: string; bytes: number }>;
+  outputs: Record<string, { sha256?: string; bytes: number; decompressesTo?: string }>;
+}
+
+export interface ProvinceFeature {
+  type: "Feature";
+  properties: { neId: number; name: string; admin: string | null };
+  geometry: GeoJsonPolygonGeometry | null;
+}
+
+export interface HydroFeature {
+  type: "Feature";
+  properties:
+    | { class: "coastline"; srcId: string; closed: boolean }
+    | { class: "river" | "lake"; srcId: string; name?: string };
+  geometry: { type: string; coordinates: unknown } | null;
+}
+
+export interface ChokepointRow {
+  id: string;
+  name: string;
+  class: "strait" | "canal";
+  lat: number;
+  lon: number;
+  source: { kind: string; entity: string; revision: number };
+  confidence: string;
+}
+
+function sha256(text: string): string {
+  return createHash("sha256").update(Buffer.from(text, "utf8")).digest("hex");
+}
+
+function loadBrotliJson(name: string): unknown {
+  const compressed = readFileSync(join(GEO_DIR, `${name}.br`));
+  const text = brotliDecompressSync(compressed).toString("utf8");
+  const manifest = JSON.parse(
+    readFileSync(join(GEO_DIR, "manifest.json"), "utf8"),
+  ) as GeoDatasetManifest;
+  const entry = manifest.outputs[name];
+  if (!entry?.sha256) throw new Error(`manifest has no sha256 for ${name}`);
+  const digest = sha256(text);
+  if (digest !== entry.sha256) {
+    throw new Error(
+      `${name}: decompressed sha256 ${digest} does not match the manifest ${entry.sha256} — rebuild with scripts/build-geo-data.mjs`,
+    );
+  }
+  return JSON.parse(text);
+}
+
+let provincesCache: ProvinceFeature[] | null = null;
+/** All province features (4589) — decompressed once, shared across suites. */
+export function loadProvinces(): ProvinceFeature[] {
+  if (provincesCache) return provincesCache;
+  const doc = loadBrotliJson("provinces.geojson") as { features: ProvinceFeature[] };
+  provincesCache = doc.features;
+  return provincesCache;
+}
+
+let hydroCache: HydroFeature[] | null = null;
+/** All hydrography features (coastline / river / lake). */
+export function loadHydrography(): HydroFeature[] {
+  if (hydroCache) return hydroCache;
+  const doc = loadBrotliJson("hydrography.geojson") as { features: HydroFeature[] };
+  hydroCache = doc.features;
+  return hydroCache;
+}
+
+/** The chokepoint rows (plain committed JSON). */
+export function loadChokepoints(): ChokepointRow[] {
+  const doc = JSON.parse(readFileSync(join(GEO_DIR, "chokepoints.json"), "utf8")) as {
+    chokepoints: ChokepointRow[];
+  };
+  return doc.chokepoints;
+}
+
+/** The committed validation/accuracy reports. */
+export function loadReport(name: "provinces-validation" | "hydrography-validation" | "projection-accuracy"): unknown {
+  return JSON.parse(readFileSync(join(GEO_DIR, "reports", `${name}.json`), "utf8"));
+}

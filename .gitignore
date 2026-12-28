@@ -13,3 +13,11 @@ coverage/
 
 # vitest cache
 .vitest/
+
+# GEO base-data (FND P5: large data out of git; the versioned artifacts are
+# the committed brotli blobs + manifest checksums — P05 wave 1, WBS-008016/22).
+# Raw pinned downloads (re-fetchable from data/geo/source-register.json origins)
+# and the materialised plain datasets stay untracked.
+data/geo/raw/*.geojson
+data/geo/provinces.geojson
+data/geo/hydrography.geojson

@@ -3,6 +3,8 @@
 # ADR-0002 amendment 2026-12-26): test-utils + tools/{flaky,evidence,regression,catalog}.
 # They carry zero external deps of their own; the test toolchain (vitest,
 # fast-check, @vitest/coverage-v8) is pinned at the root (ADR-0001 table).
+# P05 wave 1 added the 13th member: packages/sim-data/geo (@farmandeh/geo,
+# ADR-0002 amendment 2026-12-28) — the real-geography data package (leaf).
 packages:
   - apps/desktop
   - packages/contracts
@@ -16,6 +18,7 @@ packages:
   - packages/tools/evidence
   - packages/tools/regression
   - packages/tools/catalog
+  - packages/sim-data/geo
 
 # pnpm 12 settings home (https://pnpm.io/settings). Only esbuild is allowed to
 # run install scripts: its postinstall links the pinned platform binary

@@ -1,0 +1,1994 @@
+{
+ "entities": {
+  "Q159898": {
+   "claims": {
+    "P10077": [
+     {
+      "id": "Q159898$bbf9242c-4185-6e3e-40df-99c1b4507edf",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "geografico/1201930"
+       },
+       "hash": "9448174de0670abe83a52cee4cfbfb8978c20596",
+       "property": "P10077",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P10689": [
+     {
+      "id": "Q159898$496767BB-556E-4EE1-8ABA-995634C48D3B",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1180740208"
+       },
+       "hash": "39f833d970f1dd317511c8d055deb19075a19e90",
+       "property": "P10689",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11408": [
+     {
+      "id": "Q159898$13b7c227-4a2c-ac4f-1a2b-5de6e3d449f4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ドーバー海峡"
+       },
+       "hash": "88aa1bc33cb869aa78c033231b6c062e0185ce7f",
+       "property": "P11408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12385": [
+     {
+      "id": "Q159898$3ccb7898-8fd0-45de-9f11-343b1e1dcca0",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "estret-de-dover"
+       },
+       "hash": "556c008c67536407f345cf5751f9ce2d36cf09c5",
+       "property": "P12385",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1296": [
+     {
+      "id": "Q159898$0C3351C4-F896-4123-AFDC-B2DD6D07770C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0022908"
+       },
+       "hash": "f842d6351aaab2c59089125bda7576b9c1d6f250",
+       "property": "P1296",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$3B39E952-EB31-47D9-91B2-C53242B9DFD2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0013429"
+       },
+       "hash": "37542c56d022312d30622f51a55c14952dd009c5",
+       "property": "P1296",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1343": [
+     {
+      "id": "Q159898$1e6311fb-7574-4573-b21e-869397262232",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q20078554",
+         "numeric-id": 20078554
+        }
+       },
+       "hash": "18e6d3e5a4b2e8891df3becff7db1570f149a24e",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q43420782",
+           "numeric-id": 43420782
+          }
+         },
+         "hash": "74dbdcf3944e6e2527110bb98ce242b945c38e1c",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$7cb0af70-41d2-9e13-e670-0d3bba577644",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4091878",
+         "numeric-id": 4091878
+        }
+       },
+       "hash": "08feb71a6b1a15b40a7fa5f34cce5e1c55eb1d4c",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q77933180",
+           "numeric-id": 77933180
+          }
+         },
+         "hash": "4a82cd81580126ad75e442923825605b46237988",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$1f242af5-44b5-d998-08fa-8ad54bcb1eca",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q602358",
+         "numeric-id": 602358
+        }
+       },
+       "hash": "88389772f86dcd7d415ddd029f601412e5cc894a",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24471512",
+           "numeric-id": 24471512
+          }
+         },
+         "hash": "e7f210881b3c788cb29deeab2b582b02c2f1c75a",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$be56bf21-44d6-827b-074a-7e608aea8225",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q19180675",
+         "numeric-id": 19180675
+        }
+       },
+       "hash": "42346dfe9209b7359c1f5db829a368b38d407797",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24820128",
+           "numeric-id": 24820128
+          }
+         },
+         "hash": "9d493ffbf79151febf75ebe68a844008692c1ff0",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$7203b794-4b0d-7835-a396-d888bf865b6a",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q3181656",
+         "numeric-id": 3181656
+        }
+       },
+       "hash": "4cfd4eb1fe49d401455df557a7d9b1154f22a725",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Dover, Strait of"
+         },
+         "hash": "6462e9b2fca660f6dfd2f389b4a45fec758cc7e9",
+         "property": "P1810",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Pas-de-Calais"
+         },
+         "hash": "a0520639c43255fec4b28c16de165c3e83494a21",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$4E713A93-96F1-4FC5-9158-E82B165178A4",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q19047539",
+         "numeric-id": 19047539
+        }
+       },
+       "hash": "108cf6c8b367e807f49b5394330121eb212625a5",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q123946547",
+           "numeric-id": 123946547
+          }
+         },
+         "hash": "cc866eb46933936a75ee2c45d7c653a1a957829d",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$1fc2f78f-26d4-4922-bbfa-06b54f7d1b80",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q124737636",
+         "numeric-id": 124737636
+        }
+       },
+       "hash": "9e2a1c91c6943635d1ea8823f31ba542e45a1a2f",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P304": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "75"
+         },
+         "hash": "a7a56a2f5ac7f20cfebc16d8419630263fb7acfc",
+         "property": "P304",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P304"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$657B2914-EE68-4E43-B0C1-03D7304C6B2B",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1029706",
+         "numeric-id": 1029706
+        }
+       },
+       "hash": "5520fee671a09fd4c923a052356895f10c8b608a",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q124009735",
+           "numeric-id": 124009735
+          }
+         },
+         "hash": "78237b28d68aee6d649c698e015522ab61b6ef0f",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$24785EAE-9727-45EA-B79C-8AE2BCCAA600",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q16082057",
+         "numeric-id": 16082057
+        }
+       },
+       "hash": "b9298ad2260162aaa6d63bd3882e152ca2bb5f3f",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q124011344",
+           "numeric-id": 124011344
+          }
+         },
+         "hash": "bb2d8e7a6dc1b7b20b36c9478369f10563d47f54",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$419465FA-E111-48CA-9C67-B89CD587991D",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q13028710",
+         "numeric-id": 13028710
+        }
+       },
+       "hash": "29abe4cefbcf757859967a40b2ef2f0b27fec0b2",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1476": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "be",
+           "text": "ДУЎРСКІ ПРАЛІЎ"
+          }
+         },
+         "hash": "24f38500ba096272e132aa126403fe7247315936",
+         "property": "P1476",
+         "snaktype": "value"
+        }
+       ],
+       "P304": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "264"
+         },
+         "hash": "8a2e9ceb45e3dead97f38a19f415a05ca290dc8b",
+         "property": "P304",
+         "snaktype": "value"
+        }
+       ],
+       "P478": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "6"
+         },
+         "hash": "7ec55205f2db1067ff9cc258d63c9c187f3bc517",
+         "property": "P478",
+         "snaktype": "value"
+        }
+       ],
+       "P953": [
+        {
+         "datatype": "url",
+         "datavalue": {
+          "type": "string",
+          "value": "https://verbum.by/belen/%D0%94%D0%A3%D0%8E%D0%A0%D0%A1%D0%9A%D0%86%20%D0%9F%D0%A0%D0%90%D0%9B%D0%86%D0%8E"
+         },
+         "hash": "3a7efb7b0b1e412b8ddb8803fd4c4827df0d7e49",
+         "property": "P953",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P478",
+       "P304",
+       "P1476",
+       "P953"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13591": [
+     {
+      "id": "Q159898$5FEEB821-E105-4938-8F01-0F52BE9F6F2C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/f3e10cd3-ebbd-44d5-9f1c-d80aa03657cb"
+       },
+       "hash": "6095f251bad4263355fc4df7f32e2722d1873edc",
+       "property": "P13591",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13772": [
+     {
+      "id": "Q159898$E6F00D45-DDDF-471E-8C12-F382B5AB6F49",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "dover-strait-of"
+       },
+       "hash": "ff360febfe553ab0d28b58bad2f68687606d0dc9",
+       "property": "P13772",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P138": [
+     {
+      "id": "Q159898$4227dc2a-4e2f-edd2-83ce-f0a1bf073ab9",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6454",
+         "numeric-id": 6454
+        }
+       },
+       "hash": "b5197a3e1d744c7a4ba869b1ef2a9d0e5065b5b4",
+       "property": "P138",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P8338": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "fr",
+           "text": "Pas de Calais"
+          }
+         },
+         "hash": "2cfc0e46bc96916cdc7ae65ca6763a119b5d9ab1",
+         "property": "P8338",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "nl",
+           "text": "Nauw van Calais"
+          }
+         },
+         "hash": "2be7a7f52af9e7d3970b7d1c2daae65a648b6bb6",
+         "property": "P8338",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P8338"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$e0cabb7c-43a2-7fe5-7387-e4b15219e1d5",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q179224",
+         "numeric-id": 179224
+        }
+       },
+       "hash": "8218a0c887d637f1de63869a8cfd28419ac9fcd8",
+       "property": "P138",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P8338": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "en",
+           "text": "Street of Dover"
+          }
+         },
+         "hash": "929f27337f34dc96ca53cec13c2cfa1659afc8e7",
+         "property": "P8338",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "en",
+           "text": "Dover Strait"
+          }
+         },
+         "hash": "cd0d10bb8aff7193d06e2d7906a6fda8136bab80",
+         "property": "P8338",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "nl",
+           "text": "Straat van Dover"
+          }
+         },
+         "hash": "cb64153d31979c8ae9405abb52b1c10786345b53",
+         "property": "P8338",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P8338"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1417": [
+     {
+      "id": "Q159898$e21e1ada-4531-9be7-58fe-d875de05b814",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/Strait-of-Dover"
+       },
+       "hash": "2f2ac1b499844e8e02ab93060a042a1a058f72db",
+       "property": "P1417",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Strait of Dover"
+         },
+         "hash": "d1d25323ae7b293cc6733c0277e847719af04f78",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P14983": [
+     {
+      "id": "Q159898$6D1227FE-A7AA-410D-9351-66CE0D0EF1CE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "5521222"
+       },
+       "hash": "1f4e111547ea7535ec53dedc3fe327b1415e6634",
+       "property": "P14983",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "d1b99edcc8372801b791985653a96bbb6de0e5a9",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q10856286",
+             "numeric-id": 10856286
+            }
+           },
+           "hash": "65fbf6f41413d0307df7f7c510274078ae50061a",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P15156": [
+     {
+      "id": "Q159898$2FEB6C97-8D42-4A23-812E-5097B62EA3B8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ドーバー海峡"
+       },
+       "hash": "828ce0fa586312bb9659dfaa32efaa77c9ea4f87",
+       "property": "P15156",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1566": [
+     {
+      "id": "Q159898$2B9E5375-F456-467C-8753-24ED4254DE8C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3020870"
+       },
+       "hash": "77cd1695b76cdc5b35344cdd953af2021f55c674",
+       "property": "P1566",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "88694a0f4d1486770c269f7db16a1982f74da69d",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q830106",
+             "numeric-id": 830106
+            }
+           },
+           "hash": "1b3ef912a2bd61e18dd43abd184337eb010b2e96",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1584": [
+     {
+      "id": "Q159898$921cb11b-4484-00c9-75ec-7f8e0cc3b7fb",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "79469"
+       },
+       "hash": "466bba1af3de4ac0c2f7d071883a2af12ef87694",
+       "property": "P1584",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1617": [
+     {
+      "id": "Q159898$C97DD16A-B57B-4921-9C54-38F6FFD5BE1F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "f661eca4-51e5-43a6-bcb5-c69a755d0dc0"
+       },
+       "hash": "7cf695fadb7fd06f9863683780cd14307b6186fa",
+       "property": "P1617",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "8582d8416671f1f2567247201bac753552435ca5",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q18336371",
+             "numeric-id": 18336371
+            }
+           },
+           "hash": "ea55dc6ac5c3ab77c77d4ae7979e3276d0d4cd20",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1667": [
+     {
+      "id": "Q159898$FD0EB93E-2176-408B-8E62-F0590C9043F8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "7017930"
+       },
+       "hash": "a0f786dea489cff0e412a99501a06b5da975fe99",
+       "property": "P1667",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P17": [
+     {
+      "id": "Q159898$d2da61cd-4827-46fe-09a6-285ad46c73f3",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q142",
+         "numeric-id": 142
+        }
+       },
+       "hash": "c05db5d169c2560b9799d567a803d20a392f53e4",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$2990d508-4af3-8eac-eed5-7460ab0205c9",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q145",
+         "numeric-id": 145
+        }
+       },
+       "hash": "a44880420787fb348836dc51d3babc5227c4ef7e",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1705": [
+     {
+      "id": "Q159898$f105431d-4d67-0874-8849-d21711394af6",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "en",
+         "text": "Strait of Dover"
+        }
+       },
+       "hash": "c86e3b17df4eb8f1ac4a6b9acdde11854f11f6d9",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$2f36c935-40d0-77d6-6b64-3fb6a9f0517d",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "fr",
+         "text": "Pas de Calais"
+        }
+       },
+       "hash": "b0f40aec122a5d13745e2452c8721d20df1c2354",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P18": [
+     {
+      "id": "Q159898$D489303E-6814-4E87-B499-6200DE7B28E9",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of dover STS106-718-28.jpg"
+       },
+       "hash": "1605cec7d5d067a51d2f90cfdf90ffd81aa9dac9",
+       "property": "P18",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "c456dc5cd2117249948c288206ff3f8b1bf574f0",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q8449",
+             "numeric-id": 8449
+            }
+           },
+           "hash": "e17507043402fe54ae6c4d65cc51f46cec987de9",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2049": [
+     {
+      "id": "Q159898$7c606032-4502-6a81-28e5-01770497d1f2",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+40",
+         "unit": "http://www.wikidata.org/entity/Q828224"
+        }
+       },
+       "hash": "756b7154ac55b0931292c67e63bc4ed5dfbf9eba",
+       "property": "P2049",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "8ab7eda59ca969e6faf7b1eed69b529f878c2226",
+        "snaks": {
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://www.britannica.com/place/Strait-of-Dover"
+           },
+           "hash": "3d80db40ac5dc45a0f4fb66928684e3bcb4bdcfd",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P205": [
+     {
+      "id": "Q159898$030090DA-7D4F-411D-B3A1-2B58A5F7CDD2",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q142",
+         "numeric-id": 142
+        }
+       },
+       "hash": "41699c19c13b21e0f23c1b32627cac060812e147",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q159898$b35ec5a7-4bec-9656-1175-6de06ca842ce",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q145",
+         "numeric-id": 145
+        }
+       },
+       "hash": "2975aeaa495164ef040068c7011ddbcc98869f0b",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P214": [
+     {
+      "id": "Q159898$3753B9F7-BD82-49E3-BD22-C0CBD11E3983",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "264567553"
+       },
+       "hash": "0139733fa5aa941a87df4e2f827435fae7e440ae",
+       "property": "P214",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q48183",
+             "numeric-id": 48183
+            }
+           },
+           "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2163": [
+     {
+      "id": "q159898$c13f2046-4aa6-db66-28dd-a32fd002073b",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1243396"
+       },
+       "hash": "3864a1a084d564d56b179684cd635cd30f58a608",
+       "property": "P2163",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "8d499c004575e1eff097232e7217e8e488768d76",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "264567553"
+           },
+           "hash": "0139733fa5aa941a87df4e2f827435fae7e440ae",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-12-22T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "b48c991c83996d75d95a2e5928522da69354f1f0",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P227": [
+     {
+      "id": "Q159898$925a4a98-425d-c1be-bc7e-19eae509e2b5",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4091204-8"
+       },
+       "hash": "b0ec5635543f09ecdf0b5116a6a552cda66cd034",
+       "property": "P227",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P244": [
+     {
+      "id": "Q159898$3372F0D4-86F8-4213-B0E6-9A6D665AA084",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "sh85039214"
+       },
+       "hash": "442b30eb27c97a8accff5fbc7019d06b1cfc6c3e",
+       "property": "P244",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P268": [
+     {
+      "id": "q159898$6601615c-4d46-5279-14b4-c28d3b09261a",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "124232584"
+       },
+       "hash": "aa1dd3dd5422da03719c0ad88b808e1ae986c0a0",
+       "property": "P268",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P269": [
+     {
+      "id": "Q159898$79b1fe11-4c4a-344c-ff05-6659f000b67b",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "03335894X"
+       },
+       "hash": "2e273e2a020de92f86b9951ef01fb19d2094629a",
+       "property": "P269",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Pas de Calais (détroit)"
+         },
+         "hash": "c0cd5b4a1694fee0249bd1258f03e927d75e943e",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P3831": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q136204045",
+           "numeric-id": 136204045
+          }
+         },
+         "hash": "174b9c1ffb90fb55e6eaf2b653d414fa571dbaa9",
+         "property": "P3831",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P3831"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2924": [
+     {
+      "id": "Q159898$E1C0D6C6-2D2D-49FE-8CBB-86A7C203451F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2312530"
+       },
+       "hash": "26fecc649381c31321a003ac097bd6316aa7762d",
+       "property": "P2924",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "ПА-ДЕ-КАЛЕ"
+         },
+         "hash": "ec5d43107768d634ae72e8ebe24e1b99602011a6",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P31": [
+     {
+      "id": "q159898$E6A4DA50-A327-45B0-890D-F9E9D547DED3",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q37901",
+         "numeric-id": 37901
+        }
+       },
+       "hash": "b233d1c74f4d1ea884c34a8420d4c98fd8c29ef9",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "288ab581e7d2d02995a26dfa8b091d96e78457fc",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q206855",
+             "numeric-id": 206855
+            }
+           },
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P3120": [
+     {
+      "id": "Q159898$16e9a872-4051-f3d9-8585-82d75086e862",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4000000074799491"
+       },
+       "hash": "d79dd2170d882bd20cd94fe32dbce5ff30607e24",
+       "property": "P3120",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3365": [
+     {
+      "id": "Q159898$1e220ee3-f0d2-40cd-93d2-0b4e3cbbf4ba",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "passo-di-calais"
+       },
+       "hash": "8f95a9bde9cad75c6fb0b6d28b952b28b18e6ba3",
+       "property": "P3365",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Calais, Passo di"
+         },
+         "hash": "07b9a380dd27c76dd97e9ba71a775b7f3ef5a840",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "d8504f356aef403382a67a813714f33f1db455bb",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q11920",
+             "numeric-id": 11920
+            }
+           },
+           "hash": "5a343e7e758a4282a01316d3e959b6e653b767fc",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://it.wikipedia.org/w/index.php?title=Stretto_di_Dover&oldid=119750519"
+           },
+           "hash": "3691d65a157ab34439a0cd69301c628d16006149",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P373": [
+     {
+      "id": "q159898$DD176820-0512-4769-9039-54E74C8B52F1",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Dover"
+       },
+       "hash": "f543906dd53fb4da1c3a5d090ab8236a480420be",
+       "property": "P373",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4342": [
+     {
+      "id": "Q159898$0A77A9BA-263A-4DE7-B9DE-B3B3D7301CE8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Doverstredet"
+       },
+       "hash": "86ba4623ee55787c38353bf0fc27b09fadadca01",
+       "property": "P4342",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4511": [
+     {
+      "id": "Q159898$ba91a4e9-4f1a-3282-9eb0-8d21798aa3d0",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+55",
+         "unit": "http://www.wikidata.org/entity/Q11573"
+        }
+       },
+       "hash": "9641ac31cb39b71717c72c3d9c7be9ae5e398d4f",
+       "property": "P4511",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1013": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q30278109",
+           "numeric-id": 30278109
+          }
+         },
+         "hash": "7da669c63db917832e1ad48e3196b8062c3d6209",
+         "property": "P1013",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1013"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "8ab7eda59ca969e6faf7b1eed69b529f878c2226",
+        "snaks": {
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://www.britannica.com/place/Strait-of-Dover"
+           },
+           "hash": "3d80db40ac5dc45a0f4fb66928684e3bcb4bdcfd",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P47": [
+     {
+      "id": "Q159898$43585805-AA1D-4895-9B54-C9B3CE5CC8FB",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q457820",
+         "numeric-id": 457820
+        }
+       },
+       "hash": "16b5ab3ee943a2d22cd8731c3804742f6aa509fe",
+       "property": "P47",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5008": [
+     {
+      "id": "Q159898$3599FEFA-64EA-47F3-9D19-15DC94A62025",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6173448",
+         "numeric-id": 6173448
+        }
+       },
+       "hash": "136e3fbe19158e73e4bfebf3f2d98a9df8638b7e",
+       "property": "P5008",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P585": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-10-31T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "7661f66dd5b82a1ea92515ddb16c09ce3088edea",
+         "property": "P585",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P585"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5063": [
+     {
+      "id": "Q159898$CE43D7D5-3B35-4A05-A696-E73F27140EC7",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "i86256"
+       },
+       "hash": "bfe45a0f109ac8ff329ff18b6731fe82862ae934",
+       "property": "P5063",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6058": [
+     {
+      "id": "Q159898$22789fc9-48cc-a4ea-8184-7a0929fa8592",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "divers/pas_de_Calais/110847"
+       },
+       "hash": "da3e78aa9f71736d88d790ec8b112c2061f926b2",
+       "property": "P6058",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P625": [
+     {
+      "id": "q159898$4D4BA422-7C1C-4329-8D40-564DEB9AF46D",
+      "mainsnak": {
+       "datatype": "globe-coordinate",
+       "datavalue": {
+        "type": "globecoordinate",
+        "value": {
+         "altitude": null,
+         "globe": "http://www.wikidata.org/entity/Q2",
+         "latitude": 51,
+         "longitude": 1.45,
+         "precision": 0.0166667
+        }
+       },
+       "hash": "63f67ecdbaa264932a754823e200b46d97d9367b",
+       "property": "P625",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P646": [
+     {
+      "id": "Q159898$C3562250-A7ED-438A-B55A-E1C567BC8FD4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "/m/013wwt"
+       },
+       "hash": "ddcb0bb65dbe95686c37625dff87d4c36c71518d",
+       "property": "P646",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "2b00cb481cddcac7623114367489b5c194901c4a",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q15241312",
+             "numeric-id": 15241312
+            }
+           },
+           "hash": "a94b740202b097dd33355e0e6c00e54b9395e5e0",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2013-10-28T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "fde79ecb015112d2f29229ccc1ec514ed3e71fa2",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P6900": [
+     {
+      "id": "Q159898$a77c7d5e-48c0-56a8-871c-25e0ccf571e3",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ドーバー海峡"
+       },
+       "hash": "461edf58efeb3ab5d30587897c22cb23fa584c37",
+       "property": "P6900",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P706": [
+     {
+      "id": "q159898$244ed12b-4d7c-96e8-1e65-346f9db20c79",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q34640",
+         "numeric-id": 34640
+        }
+       },
+       "hash": "b4467c62c1264668bf81824696b7e611cd7b41c3",
+       "property": "P706",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7305": [
+     {
+      "id": "Q159898$d5afc94d-4de5-d6c9-f855-e341bdd8e8a0",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3919211"
+       },
+       "hash": "61c0f9049a2eb678439d539553699907dd4f9c39",
+       "property": "P7305",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8189": [
+     {
+      "id": "Q159898$3DC16059-B539-436D-A88F-0CDEFBC8E822",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "987007560195705171"
+       },
+       "hash": "60c2ca91171468f35af521e6c0d53a51becffc9e",
+       "property": "P8189",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "ecb7a39cf436eb1fba419853af168ef9f2ba1dab",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q106509962",
+             "numeric-id": 106509962
+            }
+           },
+           "hash": "a03bb6ffe37be9554492f4eea5bd18afcb57df19",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8313": [
+     {
+      "id": "Q159898$F016398C-6A1F-4ECC-A355-4C970C7845BE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Doverstrædet"
+       },
+       "hash": "adcc3453012980f684036070fcbf8cea4d402005",
+       "property": "P8313",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8814": [
+     {
+      "id": "Q159898$1011C905-B7FF-402F-8282-BF6D684A5F44",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "09470373-n"
+       },
+       "hash": "ef63911bfb56853115aa9fecde2e2002ebefaa36",
+       "property": "P8814",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P910": [
+     {
+      "id": "Q159898$0B3E0666-BD46-44A2-9A8D-CF10D382C0D1",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q29934725",
+         "numeric-id": 29934725
+        }
+       },
+       "hash": "5e562d8d2dbef35713dbeeabc4d70f393897d540",
+       "property": "P910",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ]
+   },
+   "descriptions": {
+    "en": {
+     "language": "en",
+     "value": "strait at the narrowest part of the English Channel"
+    }
+   },
+   "id": "Q159898",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Strait of Dover"
+    }
+   },
+   "lastrevid": 2588358349,
+   "modified": "2026-12-26T10:14:48Z",
+   "ns": 0,
+   "pageid": 160804,
+   "title": "Q159898",
+   "type": "item"
+  }
+ },
+ "success": 1
+}

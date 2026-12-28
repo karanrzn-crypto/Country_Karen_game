@@ -1,0 +1,7 @@
+{
+  "name": "@farmandeh/geo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Real-geography data package: geodesic/equal-area measurement, derived province attributes and base-dataset validation on WGS84 (specs GEO#coordinate-systems, ADR-0002 amendment 2026-12-28; owner GEO; scaffolded by P05 wave 1, WBS-008035/008036/008051). Leaf package: zero workspace dependencies, zero external dependencies."
+}

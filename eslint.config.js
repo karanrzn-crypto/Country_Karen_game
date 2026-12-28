@@ -85,8 +85,12 @@ export default defineConfig([
   },
   {
     // LINT-DET-DATE + LINT-DET-RAND + LINT-DET-ORDER: simulation core
-    // (WBS-001044; order rules added by WBS-002034).
-    files: ["packages/sim-core/**/*.ts", "packages/contracts/**/*.ts", "packages/data-scenario/**/*.ts"],
+    // (WBS-001044; order rules added by WBS-002034). P05 wave 1 extended the
+    // scope to packages/sim-data/** — the geo data package (measurement,
+    // derived attributes, dataset validation) must be exactly as
+    // deterministic as the core: no wall clock, no entropy, ordered
+    // iteration (ADR-0004 spirit; the datasets are reproducible artifacts).
+    files: ["packages/sim-core/**/*.ts", "packages/contracts/**/*.ts", "packages/data-scenario/**/*.ts", "packages/sim-data/**/*.ts"],
     plugins: { farmandeh: farmandehRules },
     rules: {
       "no-restricted-globals": ["error",

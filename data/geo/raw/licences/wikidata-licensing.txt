@@ -1,0 +1,10 @@
+WIKIDATA — LICENSING (archived 2026-12-28 for the WBS-008015 licence audit)
+Source page: https://www.wikidata.org/wiki/Wikidata:Licensing
+Summary: All structured data in Wikidata is licensed under the Creative
+Commons CC0 1.0 public domain dedication (creativecommons.org/publicdomain/zero/1.0/).
+CC0-1.0 is row L7 of the ADR-0010 allowed-licence table (data/asset scope,
+no conditions). Only the P625 globe coordinates and the English labels/
+descriptions of the 14 chokepoint entities (Q79883, Q48359, Q899, Q7350,
+Q83318, Q35958, Q11769, Q36124, Q48365, Q127031, Q165100, Q204715, Q159898,
+Q205655) are consumed; the exact revision ids are recorded per row in
+data/geo/chokepoints.json.

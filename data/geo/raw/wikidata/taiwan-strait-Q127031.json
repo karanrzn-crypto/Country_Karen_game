@@ -1,0 +1,2196 @@
+{
+ "entities": {
+  "Q127031": {
+   "claims": {
+    "P1001": [
+     {
+      "id": "Q127031$DAC1C05D-8BC8-41C0-A2EE-C29959441B25",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q865",
+         "numeric-id": 865
+        }
+       },
+       "hash": "c33fd943e0f2016726005f0d7add35adf597f442",
+       "property": "P1001",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$4CBCD73A-3DD5-471C-9B91-BCC70B092EFB",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q148",
+         "numeric-id": 148
+        }
+       },
+       "hash": "ea7d2f2496e1003ba91aa2c0c908a412e4e0c8b8",
+       "property": "P1001",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P10689": [
+     {
+      "id": "Q127031$26ad1eb9-d40f-42fd-92f8-7df9469e6e85",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1087698081"
+       },
+       "hash": "fe76d8a455fcd992b1c89d35c4a6af740988d9e2",
+       "property": "P10689",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12086": [
+     {
+      "id": "Q127031$343E5D6E-748C-4334-9BE4-937073C15A95",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Straat_van_Taiwan"
+       },
+       "hash": "2d9c61b490b6884d64a8d850a7cb3fbcda994dec",
+       "property": "P12086",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P9675": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "157330"
+         },
+         "hash": "7645caae32ce93c755c8fb911db60da440341101",
+         "property": "P9675",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P9675"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1225": [
+     {
+      "id": "Q127031$9EA71A80-E32F-4D20-9AB7-00B4F633FF55",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10038042"
+       },
+       "hash": "1e6bda147098c2bcef3321a13551acffb9a74f77",
+       "property": "P1225",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12385": [
+     {
+      "id": "Q127031$2298f80d-c28f-43b1-9cfa-4f6493866dac",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "estret-de-taiwan"
+       },
+       "hash": "4678c8d6c9d694bc13a967f4ab046fe7b4b0a7ff",
+       "property": "P12385",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12749": [
+     {
+      "id": "Q127031$55A12942-3C17-485C-9BA9-1CCED1D2501C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Q159241"
+       },
+       "hash": "2af63a7f04b129c2d335930069e1d5e407cdf210",
+       "property": "P12749",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1296": [
+     {
+      "id": "Q127031$EA36316A-E548-49A9-B579-EECACEB0C65D",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0515731"
+       },
+       "hash": "16593191149efcb516256325a17d2f9b3541a66b",
+       "property": "P1296",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1343": [
+     {
+      "id": "Q127031$3f1a5837-2a3c-4131-9065-89075173913c",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q602358",
+         "numeric-id": 602358
+        }
+       },
+       "hash": "88389772f86dcd7d415ddd029f601412e5cc894a",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24510938",
+           "numeric-id": 24510938
+          }
+         },
+         "hash": "be3196779432271c4daa35332b9422549dffec79",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$c144238c-4195-4a78-b67e-9f4a9dd6f6dc",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4532138",
+         "numeric-id": 4532138
+        }
+       },
+       "hash": "9d0d1c63dc98d865b8382e988f529b9243bdab73",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q102407952",
+           "numeric-id": 102407952
+          }
+         },
+         "hash": "eeb1eed1f143a077433eaa29f83175dd2e6c9835",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$c1d4f19b-74ca-40b8-9725-33d8b0d42201",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q124355862",
+         "numeric-id": 124355862
+        }
+       },
+       "hash": "0ad2349257a5ae2becb5ffd47b06aca47ae9d706",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P304": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "559"
+         },
+         "hash": "e0a3bbc4ccd5052cb9a6aa13dec7e8904815cbd3",
+         "property": "P304",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P304"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$6bd02341-464a-f0b0-1a27-fd2934ce7b7b",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q17378135",
+         "numeric-id": 17378135
+        }
+       },
+       "hash": "3e1145ed6a6ae37009850bfb9558a1e68d3ebcf4",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Тайва́ньский проли́в, Тайваньхайся, Формозский пролив"
+         },
+         "hash": "005c8cc53561e4501478246bce7ef42d56238f4f",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P304": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "209"
+         },
+         "hash": "a87a4a423be809c456e3724f0f2c77b50c30f6d9",
+         "property": "P304",
+         "snaktype": "value"
+        }
+       ],
+       "P478": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "25"
+         },
+         "hash": "a26cc4e1d787d74b4f56d2419fcf010b2f6a38ac",
+         "property": "P478",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P478",
+       "P304",
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$1daebf7a-408c-f585-5c7c-349e291a2ec8",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q24038862",
+         "numeric-id": 24038862
+        }
+       },
+       "hash": "17b4c9da1c3756ad26c9bcf20abe1bac6ad59bd7",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Тайва́ньскі пралі́ў, Тайваньхайся, Фармозскі праліў"
+         },
+         "hash": "289e6772beae58871dcf41f67919b8d211df8443",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P304": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "384"
+         },
+         "hash": "38900161dbcdd19f06801e913b42758527d04e07",
+         "property": "P304",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P304",
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1417": [
+     {
+      "id": "Q127031$B55A86B2-4E08-4659-ADC5-966AF0BCE13A",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/Taiwan-Strait"
+       },
+       "hash": "e02372dd95174e54280eee70191ad6b6556f710c",
+       "property": "P1417",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Taiwan Strait"
+         },
+         "hash": "43dda21d0f5d9251cf151e63eb74bd8bb6f342ad",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P15014": [
+     {
+      "id": "Q127031$8430E79D-F060-462A-9A2F-5EF8627936FA",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "台湾海峡/25347"
+       },
+       "hash": "b0807e8906b76a015753dd9865457625936b0c44",
+       "property": "P15014",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P15156": [
+     {
+      "id": "Q127031$4AEAE830-3839-4900-A665-0E5521BAD3D1",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "台湾海峡"
+       },
+       "hash": "9e34b4fba3c584c370eb2d14954fcd42ecae6a7a",
+       "property": "P15156",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1566": [
+     {
+      "id": "Q127031$543E485A-EE29-4391-9B3D-08E38FEC09A6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1668281"
+       },
+       "hash": "7da0d1c033a90978082204ec6f06092a35420553",
+       "property": "P1566",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "88694a0f4d1486770c269f7db16a1982f74da69d",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q830106",
+             "numeric-id": 830106
+            }
+           },
+           "hash": "1b3ef912a2bd61e18dd43abd184337eb010b2e96",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1621": [
+     {
+      "id": "Q127031$3fd9961f-46fa-e582-86db-03f627e45a7b",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Taiwan Strait Sediment Distribution.png"
+       },
+       "hash": "8669f8c0f151c955d047b83270ce089bb6a4414f",
+       "property": "P1621",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q1860",
+           "numeric-id": 1860
+          }
+         },
+         "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1667": [
+     {
+      "id": "Q127031$16F98361-35EC-4DD0-8F29-213992E56345",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1115273"
+       },
+       "hash": "cfa87ac021d239d561e70019771810f2988ea60b",
+       "property": "P1667",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P17": [
+     {
+      "id": "Q127031$BDBBC5F9-57BE-4910-874C-CC135C402CF5",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q148",
+         "numeric-id": 148
+        }
+       },
+       "hash": "30e172796b0726589e92b001c327f5d55fa0782e",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$c86624f8-4717-25ae-5f6b-386a507cd1d1",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q865",
+         "numeric-id": 865
+        }
+       },
+       "hash": "7553f3ae5a55dd330b2cd67429b85d6aa148c45d",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1705": [
+     {
+      "id": "Q127031$bcf61923-4cda-f3ea-466d-1eb1d89dd10f",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "zh-hant",
+         "text": "臺灣海峽"
+        }
+       },
+       "hash": "a8d3372e1e98c04c4f2629538122af6df5fedcdc",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$388b198b-497e-e832-815c-f7a591b59343",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "zh-hans",
+         "text": "台湾海峡"
+        }
+       },
+       "hash": "d713ad079f2ad56ddbba02ec93c1d0971ad8c76b",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$ac3b8eb6-467d-1fc4-34f5-53444bada2cb",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "nan-hani",
+         "text": "烏水溝"
+        }
+       },
+       "hash": "5290f3b46ee7280fbbc365269b9e24e9c3357579",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P2440": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "O͘ Chúi-kau"
+         },
+         "hash": "1001b1659c42b1d36beb39e1a38b8ea311341479",
+         "property": "P2440",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P2440"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P18": [
+     {
+      "id": "Q127031$90FBF438-6891-481B-81C6-BD96949AF4A8",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Xiamen Island, Lieyu Island and Kinmen Island.jpg"
+       },
+       "hash": "5d57daa54b2addcc378a57522d1ac12fd1708172",
+       "property": "P18",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P200": [
+     {
+      "id": "Q127031$46DA1FA3-BB43-48B8-8CBF-E871483DD43B",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q278671",
+         "numeric-id": 278671
+        }
+       },
+       "hash": "265b985a9cec9f705d258aad5a24fae57ab4e5d9",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$4B526817-BCBE-47D7-A30B-FD1A1946C135",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q697324",
+         "numeric-id": 697324
+        }
+       },
+       "hash": "e206cb04ca72ea3c405160aa46aa58c0376ecfc4",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$3462B5BE-A2D4-4777-90AA-F4B93D45A69A",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q697957",
+         "numeric-id": 697957
+        }
+       },
+       "hash": "5a30439666020edfcd79ef426c0621ef8e27e819",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$28C184B3-B547-418C-BCD0-334CF43CED35",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q699075",
+         "numeric-id": 699075
+        }
+       },
+       "hash": "9342a5b42562e95f6b5f35d5304f54441b7f7f3a",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$EE87F7A3-A20C-4EBB-B950-2A6561E37A27",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q700777",
+         "numeric-id": 700777
+        }
+       },
+       "hash": "db90b661cfbce7d5b12f9a2e838257ad89bff25b",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$448E5E54-BFFD-47B8-8FFA-5E9AA7069543",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q714246",
+         "numeric-id": 714246
+        }
+       },
+       "hash": "e741bbb9b6031fd1960530809f78bf8165111644",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$180DE290-5EC7-4D8F-AD9E-A6AEAF7FE061",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q932253",
+         "numeric-id": 932253
+        }
+       },
+       "hash": "5dc827766e9bc790247595d738c3dee4f31e255c",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$D3C0F6F5-AF18-4AA6-B971-ADF51C2E23FF",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q2420747",
+         "numeric-id": 2420747
+        }
+       },
+       "hash": "1983b1131bd36756605066f1e5dc806405c07f00",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$6F79E1C8-20AB-41FC-AD87-B3AB5DE46FBB",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q5208125",
+         "numeric-id": 5208125
+        }
+       },
+       "hash": "31f00132d330de3bc669cb95c6d1524277b602fc",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$DA438836-AC6A-46A9-B1E4-C68859E6B632",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q5271371",
+         "numeric-id": 5271371
+        }
+       },
+       "hash": "fc8e537043b6fd2f098d4031ed416481830cc0aa",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$4D47A553-C965-4AE9-BC0F-BDA3585011C4",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q5434432",
+         "numeric-id": 5434432
+        }
+       },
+       "hash": "86e038f433bfce7998c3f6e481791a8b673ea4a4",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$4D348596-9781-4A4B-BA29-A215EE028D62",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q5465035",
+         "numeric-id": 5465035
+        }
+       },
+       "hash": "78db44b53a83787b84ea307a1036bb09094f0708",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$AE44EADE-CE94-4496-B3E4-610DA663C144",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6963739",
+         "numeric-id": 6963739
+        }
+       },
+       "hash": "c410b93861b81ba5ef2a8b986a4fff16649dffe2",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$FFC6028A-5152-459C-8787-C035ADA6CD59",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q8007827",
+         "numeric-id": 8007827
+        }
+       },
+       "hash": "c797a51085b19dc13040cb965ca725fa4b594c07",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$51B7F981-C9E8-46A1-BBA4-43D28C18A595",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q8007897",
+         "numeric-id": 8007897
+        }
+       },
+       "hash": "868d781b7fe8342f304263352cb8c94c8995c782",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$6A5E35E3-8455-4FB9-B7E9-F0530FA9E96F",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q8007924",
+         "numeric-id": 8007924
+        }
+       },
+       "hash": "51ec0b0ed689842216882a6697c8e7f8333f7364",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$5395CD3B-9493-4C28-AEA8-21AEF1A60A7E",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q10875824",
+         "numeric-id": 10875824
+        }
+       },
+       "hash": "1e0fcf6b17a760d6e4aeb389012186a6397b883e",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$DDF18ACA-95B9-41FD-A7BD-7E99354813B4",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q11070260",
+         "numeric-id": 11070260
+        }
+       },
+       "hash": "a70a32c8d68b24ae173e7f3e8aab3db64d168add",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$5C4875F0-022F-4BCB-8532-0DB2DEEF8342",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q11173760",
+         "numeric-id": 11173760
+        }
+       },
+       "hash": "2974e90e2a8d41d758520e38d19275f694e73a2d",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$C14CDE27-35C3-4BF8-B873-93A91DDFD8D4",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q708374",
+         "numeric-id": 708374
+        }
+       },
+       "hash": "5e7fd19131aaab4c95559d6b29aebdc8336f17b4",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$56E0AD91-AF2B-4091-88EE-1C2636CBE5ED",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q57256",
+         "numeric-id": 57256
+        }
+       },
+       "hash": "a988b05553cee73f56ec4b8ca0b9c38d5e7d0852",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$F7F17F48-05C0-4EED-AF82-12C389CA3D2F",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q11094995",
+         "numeric-id": 11094995
+        }
+       },
+       "hash": "6dcf736248f9aa4f70a6606250114c3bc54ad6ee",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$8D0BEA7A-0B64-43CF-963A-1B80017B86A3",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q87246226",
+         "numeric-id": 87246226
+        }
+       },
+       "hash": "8a8e28c7fa47623eee1825bde9e7e8d755012335",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P214": [
+     {
+      "id": "Q127031$10174D7B-2632-4192-AB0A-54879744CCCE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "315131286"
+       },
+       "hash": "42a1e73cab1488117d44e7d6b7d69532d00be66d",
+       "property": "P214",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "94cd09bdd3373d7b8eb4e3cc26e524afe7466ff7",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2015-08-02T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "bf4494cf3e2345d75aa355a5847a72d38ca6c55d",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2163": [
+     {
+      "id": "Q127031$a79fc8cd-4d66-ef15-7349-1e80cc92be39",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1257517"
+       },
+       "hash": "50e3a00505df049f81a5f9fbd31be73cf216ae95",
+       "property": "P2163",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P227": [
+     {
+      "id": "Q127031$E7D2477F-EF32-4388-B52E-CE187DC150A7",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4507873-7"
+       },
+       "hash": "1b8517d6c61f2d9671925320b6260f74c999f6da",
+       "property": "P227",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "dff07e3ba5f1c42c9c205801803e8eb4a6942c8e",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q48183",
+             "numeric-id": 48183
+            }
+           },
+           "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2026-09-27T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "36d558700354b596f79376aa110f264256571b6d",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P242": [
+     {
+      "id": "Q127031$357dcbe6-47ea-9813-17a3-0b49354472bb",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Taiwan Strait.png"
+       },
+       "hash": "6cd76c8c153a3e88b39055e230db307a35785714",
+       "property": "P242",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q1860",
+           "numeric-id": 1860
+          }
+         },
+         "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P244": [
+     {
+      "id": "Q127031$672f9b97-43af-d07c-e558-aca3489a667a",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "sh90006250"
+       },
+       "hash": "f9842b7c74254cc60bbed2b4c8f98d696136d4ac",
+       "property": "P244",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P268": [
+     {
+      "id": "Q127031$307c34b2-4391-046d-5a29-e8722c42137f",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "16965558p"
+       },
+       "hash": "941b7a08bdcbf30a2771a887c6d6d6c23ed1b89e",
+       "property": "P268",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P269": [
+     {
+      "id": "Q127031$540EF94E-3B96-443C-9DA9-1AFF1C5C5F2A",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "135606381"
+       },
+       "hash": "3b55b75dbf6cf844846310e1820c923aa567e482",
+       "property": "P269",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Taïwan, Détroit de"
+         },
+         "hash": "7e43ee996983fb452a23a0327d30908d1a2da220",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P3831": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q136204045",
+           "numeric-id": 136204045
+          }
+         },
+         "hash": "174b9c1ffb90fb55e6eaf2b653d414fa571dbaa9",
+         "property": "P3831",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P3831"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "4112c2deb2924b9f815f9118da37ee4858d5c1f1",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315131286"
+           },
+           "hash": "42a1e73cab1488117d44e7d6b7d69532d00be66d",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2022-07-06T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "9c07da73b84889803ebd6601ba04b4579c39577d",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813",
+         "P214"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2924": [
+     {
+      "id": "Q127031$F313D1A2-BA75-4F8F-9CFF-94D046FD9020",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4179423"
+       },
+       "hash": "5abf9d789d2e36c5daca6242af30d3a3b2d1f3cb",
+       "property": "P2924",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "ТАЙВАНЬСКИЙ ПРОЛИВ"
+         },
+         "hash": "0a3f3413c7ea467f2a06ece6b3b19a47b363fd63",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P31": [
+     {
+      "id": "Q127031$404B95E9-1EE0-40EE-81BD-DE12CCF30074",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q37901",
+         "numeric-id": 37901
+        }
+       },
+       "hash": "b233d1c74f4d1ea884c34a8420d4c98fd8c29ef9",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$6D8C4BB2-1E02-4F06-B03A-49BD7243F73E",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q133346",
+         "numeric-id": 133346
+        }
+       },
+       "hash": "e65bd453ce3931bdf7541e2e90f5f7bb3f8cd96a",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$9ACBDD77-1782-41C8-80F1-A941C9164367",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q3089219",
+         "numeric-id": 3089219
+        }
+       },
+       "hash": "0b7d27c779cf18caf4890d417993cfe81cb79b70",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$33C228A1-8551-41FC-A48F-89F0162A92E1",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q12413618",
+         "numeric-id": 12413618
+        }
+       },
+       "hash": "208a828d1df84281975bb218c56639b0e4b87eba",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3451": [
+     {
+      "id": "Q127031$e276e447-4ad3-3874-7f4c-d236752d83db",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "ISS-40 Taiwan and part of mainland China at night.jpg"
+       },
+       "hash": "f8598b8bb92a118ba5d08b3fbf5770508a73391f",
+       "property": "P3451",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P361": [
+     {
+      "id": "Q127031$D05F2BE8-CE26-4228-A073-B0DF24F9D5F6",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q65199166",
+         "numeric-id": 65199166
+        }
+       },
+       "hash": "9ad77ec444bf4cc1ab8ac3a34b99c2b6b80bff93",
+       "property": "P361",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q127031$0CD8932E-90B0-4B41-BEA7-B2611EEB2E07",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4944710",
+         "numeric-id": 4944710
+        }
+       },
+       "hash": "144cb1bdb4ceeae030b42dbf803fd3f0e46abaaf",
+       "property": "P361",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P373": [
+     {
+      "id": "q127031$1DECEB73-6555-4D24-B112-35A4885C25A6",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Taiwan Strait"
+       },
+       "hash": "34c8f6a0cf71c65f7260a9b946117265561de1e4",
+       "property": "P373",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P4342": [
+     {
+      "id": "Q127031$32114549-123A-4465-9185-04DE8A236CE0",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Taiwanstredet"
+       },
+       "hash": "fdfbbfef9e25c39394408f439507e5adf84a7317",
+       "property": "P4342",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4511": [
+     {
+      "id": "Q127031$3CC14559-8851-4C4A-AA1E-7DDAA2797605",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+60",
+         "unit": "http://www.wikidata.org/entity/Q11573"
+        }
+       },
+       "hash": "96c0a2848ecac7b196b73fc8b4728c243a2d62e5",
+       "property": "P4511",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "3bf39867b037e8e494a8389ae8a03bad6825a7fc",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q191168",
+             "numeric-id": 191168
+            }
+           },
+           "hash": "5946b91c53409c48f5f1fb0319ed41fc67a764da",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P4527": [
+     {
+      "id": "Q127031$17767013-47c7-70d5-3712-e7e1fcd015c8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "487979"
+       },
+       "hash": "1fba142f9dc56fa7a89d7e5b1e1ca93ca425e134",
+       "property": "P4527",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Taiwan Strait"
+         },
+         "hash": "43dda21d0f5d9251cf151e63eb74bd8bb6f342ad",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5008": [
+     {
+      "id": "Q127031$34245C51-EA42-40BD-8663-CD3C5EAD854A",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6173448",
+         "numeric-id": 6173448
+        }
+       },
+       "hash": "136e3fbe19158e73e4bfebf3f2d98a9df8638b7e",
+       "property": "P5008",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P585": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-10-31T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "7661f66dd5b82a1ea92515ddb16c09ce3088edea",
+         "property": "P585",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P585"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P527": [
+     {
+      "id": "Q127031$2e4f6514-42ed-2de3-0b3a-dc0d4044fd12",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q11150686",
+         "numeric-id": 11150686
+        }
+       },
+       "hash": "35c1e9eccc814b03e08cbdab5708209934763f9c",
+       "property": "P527",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P625": [
+     {
+      "id": "q127031$003CC74D-A673-47FD-947B-03C9CCA7B7A4",
+      "mainsnak": {
+       "datatype": "globe-coordinate",
+       "datavalue": {
+        "type": "globecoordinate",
+        "value": {
+         "altitude": null,
+         "globe": "http://www.wikidata.org/entity/Q2",
+         "latitude": 24.811111111111,
+         "longitude": 119.92833333333,
+         "precision": null
+        }
+       },
+       "hash": "126baf119cfc4f2eb8f24851ee8bfedb59fe3994",
+       "property": "P625",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P646": [
+     {
+      "id": "Q127031$51AB9090-4416-4B5E-9EC1-0F787EBF9262",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "/m/0mlsw"
+       },
+       "hash": "31779704e2cf4e6deb9a41e089a5260bc0e8f268",
+       "property": "P646",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "2b00cb481cddcac7623114367489b5c194901c4a",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q15241312",
+             "numeric-id": 15241312
+            }
+           },
+           "hash": "a94b740202b097dd33355e0e6c00e54b9395e5e0",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2013-10-28T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "fde79ecb015112d2f29229ccc1ec514ed3e71fa2",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P6766": [
+     {
+      "id": "Q127031$26E0C664-6743-451A-8B95-7F54A7CD217F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "404528925"
+       },
+       "hash": "c3e2e16179497a34c2dd2900026c6d3964bd35b6",
+       "property": "P6766",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7305": [
+     {
+      "id": "Q127031$07dda916-4f99-6310-3a06-9c176b3f56a1",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3984977"
+       },
+       "hash": "41f1416e97cfba47cca489ce27e29610f27ff255",
+       "property": "P7305",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8189": [
+     {
+      "id": "Q127031$F90F6E52-3F01-417F-9C47-EDADC1BB0077",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "987007544258805171"
+       },
+       "hash": "349be269438ac73f8491d7e3c2cad51153ee77d8",
+       "property": "P8189",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8313": [
+     {
+      "id": "Q127031$8EECF3CA-4114-4558-A5EB-2EF444A443E2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Taiwanstrædet"
+       },
+       "hash": "b3996ed10702e51d142d74ef5b3bb6a6561061ec",
+       "property": "P8313",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8408": [
+     {
+      "id": "Q127031$86689186-B274-40C1-BFD3-806065B8E784",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "FormosaStrait"
+       },
+       "hash": "ef755d06fbbb7c3115e5b480fbf74ff10849358a",
+       "property": "P8408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a681f9dd95c90224547c404e11295f4f7dcf54e",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q64139102",
+             "numeric-id": 64139102
+            }
+           },
+           "hash": "9d5780dddffa8746637a9929a936ab6b0f601e24",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2020-07-09T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "622a5a27fa5b25e7e7984974e9db494cf8460990",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8592": [
+     {
+      "id": "Q127031$b8d6ee99-4f80-baf6-6d5c-f838eb1123cf",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Xiamen Island, Lieyu Island and Kinmen Island.jpg"
+       },
+       "hash": "367280fc50ef160eb24605aa6c53fb45c2ff02b3",
+       "property": "P8592",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8885": [
+     {
+      "id": "Q127031$b22cf35a-45cf-e64e-5246-1542c2ac1cd3",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "대만해협"
+       },
+       "hash": "0e6178028b45ee059e336dad346dad445fbf07ce",
+       "property": "P8885",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8989": [
+     {
+      "id": "Q127031$ffb57a6a-6eb7-4a33-a28c-6f42ac9640d6",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q104598203",
+         "numeric-id": 104598203
+        }
+       },
+       "hash": "c71afaba01179e7c3f651f410e4025ab2c1883b7",
+       "property": "P8989",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P910": [
+     {
+      "id": "Q127031$F2A36412-C497-4CB2-9736-EFE692272F7C",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q9587307",
+         "numeric-id": 9587307
+        }
+       },
+       "hash": "a0f5f1ec7696284a8c9e29e2525f50476d3cd3e7",
+       "property": "P910",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ]
+   },
+   "descriptions": {
+    "en": {
+     "language": "en",
+     "value": "strait between mainland China and Taiwan"
+    }
+   },
+   "id": "Q127031",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Taiwan Strait"
+    }
+   },
+   "lastrevid": 2588749627,
+   "modified": "2026-12-26T20:07:11Z",
+   "ns": 0,
+   "pageid": 129095,
+   "title": "Q127031",
+   "type": "item"
+  }
+ },
+ "success": 1
+}

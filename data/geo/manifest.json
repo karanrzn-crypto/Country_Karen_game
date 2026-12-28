@@ -1,0 +1,123 @@
+{
+ "type": "farmandeh/geo-manifest@1",
+ "naturalEarthTag": "v5.1.2",
+ "inputs": {
+  "ne_10m_admin_1_states_provinces.geojson": {
+   "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+   "bytes": 40726851
+  },
+  "ne_50m_coastline.geojson": {
+   "sha256": "271f1c4c1908312bac6b29d158ea1356544beafc129f260005300913aa5ea283",
+   "bytes": 1640858
+  },
+  "ne_50m_rivers_lake_centerlines.geojson": {
+   "sha256": "f286e0ce978fde999ca2d7a78c764be08542e19b63cded52b05c12d5173ccc51",
+   "bytes": 827318
+  },
+  "ne_50m_lakes.geojson": {
+   "sha256": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52",
+   "bytes": 876018
+  },
+  "wikidata/bab-el-mandeb-Q83318.json": {
+   "sha256": "b635321b5e948bff4e0f6a6d06a30734d89f7d25b4f8630dd3b9914402126fbd",
+   "bytes": 46820
+  },
+  "wikidata/bering-strait-Q11769.json": {
+   "sha256": "f31ff618448a725bef597ba5a77ba5f6965939ca9a4f995e6ccdcc359fcb64f6",
+   "bytes": 61324
+  },
+  "wikidata/bosporus-Q35958.json": {
+   "sha256": "20049d1d5ac5870c0a85514416ec7914b90dd9db6ca9963ff390640578a565d4",
+   "bytes": 87169
+  },
+  "wikidata/great-belt-Q204715.json": {
+   "sha256": "15824d021d8625a3e2bc7a56c791ce147588ce546beb6c5d2090d9331e146ab1",
+   "bytes": 37970
+  },
+  "wikidata/mozambique-channel-Q165100.json": {
+   "sha256": "f517cb1021953656fc7c613d046e2e966add56b71b72378ae27b634f4ccebfc4",
+   "bytes": 41902
+  },
+  "wikidata/panama-canal-Q7350.json": {
+   "sha256": "5dccf913d176e6fc421cd7bfc881f8e1f1a34c54a59d92b18b7bf2395d2f6556",
+   "bytes": 88904
+  },
+  "wikidata/singapore-strait-Q205655.json": {
+   "sha256": "23e60207653bb4364de268edf27a7f7d8275605b8b8b365eda07d36d6da8c9d8",
+   "bytes": 25115
+  },
+  "wikidata/strait-of-dover-Q159898.json": {
+   "sha256": "c32772d1354e9680279e8d2b82b988e120eb37bc30b62dfa9ef9ad682f4a85e5",
+   "bytes": 48753
+  },
+  "wikidata/strait-of-gibraltar-Q36124.json": {
+   "sha256": "d29beb453547a82b0ba15511ba235e9ef312c4c84670a2504f9c9ea0ad9bad9f",
+   "bytes": 70433
+  },
+  "wikidata/strait-of-hormuz-Q79883.json": {
+   "sha256": "860fa4d2a8be55c652246530104a27916d99f004e50b202edbeefa25bd041f2d",
+   "bytes": 64474
+  },
+  "wikidata/strait-of-magellan-Q48365.json": {
+   "sha256": "43338663404cf167a4bdc42bbc6a71dafb2340166bb9392a67969a4dc076b093",
+   "bytes": 59318
+  },
+  "wikidata/strait-of-malacca-Q48359.json": {
+   "sha256": "f9d79fffab942213e7429271190ef46baadf6c160d036bbc902baca48f593e9e",
+   "bytes": 70872
+  },
+  "wikidata/suez-canal-Q899.json": {
+   "sha256": "5c0a3fda0ee844934ed84ac0d8c51859ae4d6668190395650b00a2c60cf2a7e7",
+   "bytes": 118946
+  },
+  "wikidata/taiwan-strait-Q127031.json": {
+   "sha256": "5c249e9aa0c3c84832d74f96188c407c081c8a06f0e12911028d1eb273295724",
+   "bytes": 54357
+  }
+ },
+ "outputs": {
+  "provinces.geojson": {
+   "sha256": "3332a1c65a9f6f7f4f5ebb1ad46c0681de12c55f634484db2d039ee0c1d3d723",
+   "bytes": 29448186,
+   "features": 4589,
+   "vertices": 1292005
+  },
+  "provinces.geojson.br": {
+   "sha256": "35288657b0f4d1e7a4b5808c474ad457acda6e6e8cfc12507ca5ec18be68078e",
+   "bytes": 6175896,
+   "decompressesTo": "provinces.geojson"
+  },
+  "hydrography.geojson": {
+   "sha256": "bcfb115d6cf64d1d126ae652e72cdea6c2415c5792575df59567d5a945ee5c3a",
+   "bytes": 2739120,
+   "features": 2302,
+   "counts": {
+    "coastline": 1428,
+    "river": 462,
+    "lake": 412
+   }
+  },
+  "hydrography.geojson.br": {
+   "sha256": "a85d5e299af71690753a03e35f9302ba87b1f54a82dd64c8c485234b29e6b7e5",
+   "bytes": 666180,
+   "decompressesTo": "hydrography.geojson"
+  },
+  "chokepoints.json": {
+   "sha256": "a81ebc0e0d21718c0ca081b2ecb42087c08695f1279df5f2e34736475fd40281",
+   "bytes": 3608,
+   "rows": 14
+  },
+  "reports/provinces-validation.json": {
+   "sha256": "1fb3e9e3d00a57a5fb5f6ef672070cb30491a7ed9ed4e8becc3ba3062c1f17c6",
+   "bytes": 1795
+  },
+  "reports/hydrography-validation.json": {
+   "sha256": "7cd469087d8986f943253e4fb3c392371362b6a31fc7e314a71a7e57195dcaf9",
+   "bytes": 648
+  },
+  "reports/projection-accuracy.json": {
+   "sha256": "3217ecfaf0d32bc6009d6268e9bb111918f296c7d6996237777db13014504dec",
+   "bytes": 1034
+  }
+ }
+}

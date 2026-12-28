@@ -1,7 +1,7 @@
 {
   "benchmarkId": "test-utils-perf-hooks-1000-calls",
   "environment": {
-    "node": "v24.23.0",
+    "node": "v24.24.0",
     "cpus": 2
   },
   "calls": 1000,
@@ -9,15 +9,15 @@
   "memorySampleEvery": 16,
   "estimator": "min of 7 interleaved rounds (PERF-SMOKE-v3 — scheduler noise is additive; the least-contended round estimates the true overhead)",
   "rounds": [
-    4.01,
-    6.349,
-    2.389,
-    3.574,
-    3.311,
-    -0.553,
-    -1.053
+    -3.495,
+    4.424,
+    3.336,
+    3.343,
+    3.896,
+    3.774,
+    3.304
   ],
-  "minOverheadPercent": -1.053,
+  "minOverheadPercent": -3.495,
   "budgetPercent": 5,
   "accumulatorUsed": true,
   "verdict": "PASS"

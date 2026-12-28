@@ -1,0 +1,25 @@
+{
+ "type": "farmandeh/geo-hydrography-validation@1",
+ "acceptance": {
+  "classes": {
+   "coastline": 1428,
+   "river": 462,
+   "lake": 412
+  },
+  "unsourcedFeatures": 0,
+  "coastlineWithoutClosedMark": 0,
+  "pass": true
+ },
+ "source": {
+  "publisher": "Natural Earth",
+  "datasets": [
+   "ne_50m_coastline",
+   "ne_50m_rivers_lake_centerlines",
+   "ne_50m_lakes"
+  ],
+  "version": "5.1.2",
+  "tag": "v5.1.2"
+ },
+ "sourceIdRule": "dataset-slug + zero-padded source index (the 50m line layers carry no per-feature ids in the GeoJSON export)",
+ "closedRule": "a coastline feature is closed iff every line ring's first vertex equals its last vertex"
+}

@@ -17,7 +17,8 @@
     "packages/tools/flaky",
     "packages/tools/evidence",
     "packages/tools/regression",
-    "packages/tools/catalog"
+    "packages/tools/catalog",
+    "packages/sim-data/geo"
   ],
   "thresholds": {
     "default": { "lines": null, "branches": null },

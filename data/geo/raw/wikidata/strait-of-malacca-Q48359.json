@@ -1,0 +1,2852 @@
+{
+ "entities": {
+  "Q48359": {
+   "claims": {
+    "P1036": [
+     {
+      "id": "Q48359$8300e4fc-4c26-39e2-7f9c-3956457be70c",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2--16565"
+       },
+       "hash": "0557299b8398268abb7cd90291ecd59ec82b56b8",
+       "property": "P1036",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "c15b92f518e41767d097b911697bf14c2e330761",
+        "snaks": {
+         "P227": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "4074493-0"
+           },
+           "hash": "cc763ebe820ce5aa2dc05b7324067a5642d06475",
+           "property": "P227",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q36578",
+             "numeric-id": 36578
+            }
+           },
+           "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P407": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q188",
+             "numeric-id": 188
+            }
+           },
+           "hash": "46bfd327b830f66f7061ea92d1be430c135fa91f",
+           "property": "P407",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-06-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "74d0d3939f71115a4cb7c287e1d4e150891b9c4f",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P227",
+         "P407",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P10565": [
+     {
+      "id": "Q48359$CEA9202C-66C8-4207-9C5D-7EE2607477DE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "501890"
+       },
+       "hash": "8b5b82a05d9db57fe8f1f3b3fa271029231f7fa0",
+       "property": "P10565",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11408": [
+     {
+      "id": "Q48359$cc3fa66b-4789-539c-a0e5-3c706256d5d0",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "マラッカ海峡"
+       },
+       "hash": "630e3e9825d19bb3dfdbb985f5b5f822b0c3fdf1",
+       "property": "P11408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11693": [
+     {
+      "id": "Q48359$1FCC05FF-E150-4556-BC83-35D7E47BECD5",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4514921691"
+       },
+       "hash": "db3f95f60e53bb5e3bb17d81d1053b656c7ec416",
+       "property": "P11693",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12385": [
+     {
+      "id": "Q48359$1e5188f2-43e5-4d79-9a41-d63a2cb7152e",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "estret-de-malaca"
+       },
+       "hash": "cd0b601aedb97c35a80788dafaca9a730bdd0e4b",
+       "property": "P12385",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12749": [
+     {
+      "id": "Q48359$FA3E97F4-F1E3-4E40-9F29-018D21C5A5C7",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Q159987"
+       },
+       "hash": "d025e3d1ae287e2fc295142212be726ff7945647",
+       "property": "P12749",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12800": [
+     {
+      "id": "Q48359$82832F79-EB41-4543-8BCD-6E3D0E4EDBB5",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "fr:Détroit_de_Malacca"
+       },
+       "hash": "3fbded1215cd2aee0a197341894200c3b0b89e1e",
+       "property": "P12800",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1296": [
+     {
+      "id": "Q48359$A6C4B0A2-992B-4C35-A73D-A0F9AD96069E",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0039378"
+       },
+       "hash": "aabf1a672a3f1f7c82f68c1707df5bab1f4932ef",
+       "property": "P1296",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1343": [
+     {
+      "id": "Q48359$0cbbd458-44df-163e-47a6-ca48eb3de502",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q35541239",
+         "numeric-id": 35541239
+        }
+       },
+       "hash": "a4f9dcff660b307dafcb184d7551196ae0b6b9b8",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P958": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "46 (a)"
+         },
+         "hash": "4120485e57f1452f992d6f37060b1421960c55fc",
+         "property": "P958",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P958"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$E789F7A7-8E31-44D9-ABE4-E6735D407C8C",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q19219752",
+         "numeric-id": 19219752
+        }
+       },
+       "hash": "cc623969772776f2a8b109402b0ac5fa5c123233",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q123497579",
+           "numeric-id": 123497579
+          }
+         },
+         "hash": "80a05b69afe9c5204093ecf662eae105e6f26e79",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$d564922f-ec8b-4d89-aaf2-7fbdc29c92b2",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q123625363",
+         "numeric-id": 123625363
+        }
+       },
+       "hash": "3c8cfaf03b0ddf576e76bee1872881cdf26f97e4",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P304": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "146"
+         },
+         "hash": "4349f3dfceed375e9695853c0957522680b9d0b5",
+         "property": "P304",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P304"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P138": [
+     {
+      "id": "Q48359$891283c2-4061-4f34-a452-5fc4c4c20c0d",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q61089",
+         "numeric-id": 61089
+        }
+       },
+       "hash": "0ebd7fe0342fa6409d9a7406b26b49e4318ed43d",
+       "property": "P138",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1417": [
+     {
+      "id": "Q48359$9A855077-5AA8-4C1E-AF61-D7BAAE14CEF2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/Strait-of-Malacca"
+       },
+       "hash": "34d2182f41dc4d5bf0c0aa4ed0f25690347b97cc",
+       "property": "P1417",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Strait of Malacca"
+         },
+         "hash": "9b53fd0b4abffb2e4a64480f9552fdfea5b7c7c2",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P14541": [
+     {
+      "id": "Q48359$38B82F09-F949-4527-BA43-61CC2964BD62",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "34UtQi"
+       },
+       "hash": "790e3e63705c68b99d0c1c07b44de9a5deecbc5b",
+       "property": "P14541",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "马六甲海峡"
+         },
+         "hash": "4329ef8c59e9d3e6a22c7dd6a450e0edf0ac3069",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P5017": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-12-23T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "20860ef249920f1d71fd99d87433a0948c50aae5",
+         "property": "P5017",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P5017"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P15156": [
+     {
+      "id": "Q48359$1CCA7AAB-7BB9-466F-B810-37A10F49B336",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "マラッカ海峡"
+       },
+       "hash": "732a8108ea5cda30ee3bbbf508fe832323c63af3",
+       "property": "P15156",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1566": [
+     {
+      "id": "Q48359$49335AD1-1080-4E59-A285-2E6A46BBD102",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1818192"
+       },
+       "hash": "8d73df5e6557e2aa4a9aa083804317e9bb4c9e99",
+       "property": "P1566",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Strait of Malacca"
+         },
+         "hash": "9b53fd0b4abffb2e4a64480f9552fdfea5b7c7c2",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P4970": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Malacca Strait"
+         },
+         "hash": "808e1b5a37e1126da70eaaabbdfb2c0bd89f9c72",
+         "property": "P4970",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Malakka Strait"
+         },
+         "hash": "d9c27fda94da21958c104abb3ef3036379fb6815",
+         "property": "P4970",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Straat Malaka"
+         },
+         "hash": "d5e811908d6617380c43c8f71067108552964e05",
+         "property": "P4970",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Straat of Malaka"
+         },
+         "hash": "234d5e4864bd6f007da2ddcd2c59dc0c937d132f",
+         "property": "P4970",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P4970"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "88694a0f4d1486770c269f7db16a1982f74da69d",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q830106",
+             "numeric-id": 830106
+            }
+           },
+           "hash": "1b3ef912a2bd61e18dd43abd184337eb010b2e96",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$3EA7C2D8-F144-447B-87C7-3BB212553BCE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "6719230"
+       },
+       "hash": "b3de0687f58b09a8ee84aa4ec74d0d0a20bf8f02",
+       "property": "P1566",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Selat Malaka"
+         },
+         "hash": "d2e2768e122c459d6e7d1f30a9964b8af6251479",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P2868": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q37901",
+           "numeric-id": 37901
+          }
+         },
+         "hash": "54168551cad205daef0d9b2f4ad7b912d624cbc6",
+         "property": "P2868",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P2868"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "bd49d3e4f67bc460ce7a06b6ac3027347cf5ee55",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q169514",
+             "numeric-id": 169514
+            }
+           },
+           "hash": "e84b0343e79e2a9aa8abadd7301051e15fba52d6",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$d441012f-4537-f554-f63d-ad925bbf6678",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1214593"
+       },
+       "hash": "76b6f68e8e6516d444697effad840a03f99c5221",
+       "property": "P1566",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Selat Malaka"
+         },
+         "hash": "d2e2768e122c459d6e7d1f30a9964b8af6251479",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P2868": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q41982239",
+           "numeric-id": 41982239
+          }
+         },
+         "hash": "b6c46d934c7d40712803611cde88ae683150227e",
+         "property": "P2868",
+         "snaktype": "value"
+        }
+       ],
+       "P4970": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Sempitan Malaka"
+         },
+         "hash": "018b36fba05caea654270013ad4c6a412f098c4c",
+         "property": "P4970",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P4970",
+       "P2868"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1667": [
+     {
+      "id": "Q48359$4fa6a994-46b8-a615-3899-556f1f441eb9",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1115193"
+       },
+       "hash": "21b3434c97eb16b2e3d4736ea2e2f4269c3065b5",
+       "property": "P1667",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P17": [
+     {
+      "id": "Q48359$3B978841-1061-4E8B-B214-5CEBEE7BCE29",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q252",
+         "numeric-id": 252
+        }
+       },
+       "hash": "5f062030d01c9793ff079b414e7a6dc647ce03ca",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "43d0ab958f7f9991f3bdf439d249264543fb4dec",
+        "snaks": {
+         "P2326": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "10114941"
+           },
+           "hash": "6cd1552ec78be41a4b78af9996d1480482b8347d",
+           "property": "P2326",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1194038",
+             "numeric-id": 1194038
+            }
+           },
+           "hash": "7648f66055f57f6227dd1f872bc4ed26c70da7c6",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2018-06-11T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "a372c95b03a3464736c5fd1d7ed86176f0c04973",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577",
+         "P2326"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$27066eee-4c90-7c84-d004-9bf95438aaf9",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q833",
+         "numeric-id": 833
+        }
+       },
+       "hash": "975d028a40c8e1efe41fe87c14ed0f872688608e",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$846168e9-4828-2b2a-ab49-956970d79335",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q334",
+         "numeric-id": 334
+        }
+       },
+       "hash": "59571a290b13aa49bfed67e811ebfd5966758ac1",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$5ad7e3e0-4a83-480f-43fe-a3d55198055e",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q869",
+         "numeric-id": 869
+        }
+       },
+       "hash": "87c028980b49a57a32c8d71feefbeaa8852d8239",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "162c2c9a287d5d12c36037d6a1778a3fb27c841b",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q58251",
+             "numeric-id": 58251
+            }
+           },
+           "hash": "4a713f1b9c73c024784e593b0da93f2244c86d3f",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://az.wikipedia.org/?oldid=7802654"
+           },
+           "hash": "f3d8dc70444d83e4f9b946dd34c5a782837132e8",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1705": [
+     {
+      "id": "Q48359$451cd201-4a1f-d0e1-8ce2-6108c9b83a34",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "id",
+         "text": "Selat Melaka"
+        }
+       },
+       "hash": "23d01fd55feb0a20bf34c3281f46d199a2e732e9",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "162c2c9a287d5d12c36037d6a1778a3fb27c841b",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q58251",
+             "numeric-id": 58251
+            }
+           },
+           "hash": "4a713f1b9c73c024784e593b0da93f2244c86d3f",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://az.wikipedia.org/?oldid=7802654"
+           },
+           "hash": "f3d8dc70444d83e4f9b946dd34c5a782837132e8",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$b6d3aa5b-4603-8f44-2d52-4122d215f523",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "ms",
+         "text": "Selat Melaka"
+        }
+       },
+       "hash": "b92ac9a9f3df8ebbc26953a511c9512911f28bf2",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "162c2c9a287d5d12c36037d6a1778a3fb27c841b",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q58251",
+             "numeric-id": 58251
+            }
+           },
+           "hash": "4a713f1b9c73c024784e593b0da93f2244c86d3f",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://az.wikipedia.org/?oldid=7802654"
+           },
+           "hash": "f3d8dc70444d83e4f9b946dd34c5a782837132e8",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P18": [
+     {
+      "id": "Q48359$b2effacb-a145-43e6-8e7f-2c8095816314",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Malacca (36759635615).jpg"
+       },
+       "hash": "ffeeec08b63077b8e7a1cb3dff89a81bee59a3c4",
+       "property": "P18",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P2096": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "lb",
+           "text": "Schëffer an der Strooss vu Malakka"
+          }
+         },
+         "hash": "85abff15c75ebd30554b539474f5b3188c6eed10",
+         "property": "P2096",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P2096"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P200": [
+     {
+      "id": "Q48359$DBA9B0E0-9AB3-45E6-B61A-B9E40450BEF3",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q619086",
+         "numeric-id": 619086
+        }
+       },
+       "hash": "5e2de30171abfe9d4f9f0218beb4210aeba679d9",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$3B1F4084-4DE7-48D3-B6EB-9C2C87663186",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1573651",
+         "numeric-id": 1573651
+        }
+       },
+       "hash": "124b7283fcb73c9432724eea783405c43b82116c",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$249CBD62-C32A-47CE-8045-2165EAD01ADA",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q2736616",
+         "numeric-id": 2736616
+        }
+       },
+       "hash": "0c967b54e329debbc2e1de669a94f861df8db0f2",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$914D4B69-F3A6-416B-A6D2-29C74BC39B4E",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q3192497",
+         "numeric-id": 3192497
+        }
+       },
+       "hash": "61b4da0833c95c41e0a073fe05e1df880152893f",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$9A866B05-DA90-405B-A81C-AAAF1F5E3876",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4209385",
+         "numeric-id": 4209385
+        }
+       },
+       "hash": "4e79ce25d71f5e4f09c65d47ab3a279faeb77fb8",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$A237771E-EDF7-4BEC-976E-5778BC94C6CA",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4260098",
+         "numeric-id": 4260098
+        }
+       },
+       "hash": "6957e3647ded8d8cc60bfe244463e737e86228a8",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$4AB21C28-2F99-4A3C-B434-73CAB0F02617",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q25004992",
+         "numeric-id": 25004992
+        }
+       },
+       "hash": "8bfeb2f78c8718380111ff6ed92c4ce260d268fc",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$866DCE6E-9109-413A-A680-333DF0E9AA48",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6382510",
+         "numeric-id": 6382510
+        }
+       },
+       "hash": "34a23bcf93bcea772096ec8ddeecaaad6891e4e2",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$3B017FA6-C8B6-4F8B-948F-92D5B9FFE415",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6817979",
+         "numeric-id": 6817979
+        }
+       },
+       "hash": "ef5965288a4a24e74e2b1b9323ca64c63902a12c",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2043": [
+     {
+      "id": "Q48359$7a455b57-45e0-d22c-bb67-af5e166b2e02",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+930",
+         "unit": "http://www.wikidata.org/entity/Q828224"
+        }
+       },
+       "hash": "aeafc94946d7c4f675fe585a0093834c04d9acd6",
+       "property": "P2043",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P205": [
+     {
+      "id": "Q48359$6A47927A-7BC6-4CE8-A086-ED42BCD7DECB",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q833",
+         "numeric-id": 833
+        }
+       },
+       "hash": "06a34cefbb802926a4fb7a2fb068bc253f79822f",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$e0ef950a-4fc3-23e3-4773-514819cf617b",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q252",
+         "numeric-id": 252
+        }
+       },
+       "hash": "dce304c35f456faf1e63d34813ed8a3b167e1412",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$8bc8b7fe-4944-3ddb-d1b5-075e419bc294",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q334",
+         "numeric-id": 334
+        }
+       },
+       "hash": "79aacb9d16eab48c1f65596799993d9ed9ea3cf6",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P214": [
+     {
+      "id": "Q48359$bfffdb7b-4000-2a01-7489-ecb360250821",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "315939204"
+       },
+       "hash": "bed157e711fcad7bf948c2f6f9e534bc4a264c1b",
+       "property": "P214",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "6cb591a079c03333ce649226915339ed3c7304a0",
+        "snaks": {
+         "P407": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1860",
+             "numeric-id": 1860
+            }
+           },
+           "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+           "property": "P407",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-06-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "74d0d3939f71115a4cb7c287e1d4e150891b9c4f",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ],
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://d-nb.info/gnd/4074493-0/about/lds"
+           },
+           "hash": "ce025a4caeced7e46d8ffa4eb197fdee43935839",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ],
+         "P98": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q27302",
+             "numeric-id": 27302
+            }
+           },
+           "hash": "812e80170e3f35002fae647f1ce1c45fea55606c",
+           "property": "P98",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854",
+         "P98",
+         "P407",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$15FB6218-25EC-444A-B8C9-1AF610574D2C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "316432304"
+       },
+       "hash": "5aae4c807145d7c44658db371f316dbf3fb68ef9",
+       "property": "P214",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5b93065531f7d43ef61459da6507f3ba838deb6c",
+        "snaks": {
+         "P244": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "sh85080012"
+           },
+           "hash": "a72a5aa7c6ad81d73b9ced17b276a369bc357be9",
+           "property": "P244",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q13219454",
+             "numeric-id": 13219454
+            }
+           },
+           "hash": "85f38548b219245e3f613c704218efd0595de8da",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P407": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1860",
+             "numeric-id": 1860
+            }
+           },
+           "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+           "property": "P407",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-06-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "74d0d3939f71115a4cb7c287e1d4e150891b9c4f",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P244",
+         "P407",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2163": [
+     {
+      "id": "Q48359$a441cb37-411d-4e77-e0b6-0ee10ac7ac0c",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1242662"
+       },
+       "hash": "fc97a9ca2015d9696a46f12e70fc13fc5a3c2241",
+       "property": "P2163",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5b93065531f7d43ef61459da6507f3ba838deb6c",
+        "snaks": {
+         "P244": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "sh85080012"
+           },
+           "hash": "a72a5aa7c6ad81d73b9ced17b276a369bc357be9",
+           "property": "P244",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q13219454",
+             "numeric-id": 13219454
+            }
+           },
+           "hash": "85f38548b219245e3f613c704218efd0595de8da",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P407": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1860",
+             "numeric-id": 1860
+            }
+           },
+           "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+           "property": "P407",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-06-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "74d0d3939f71115a4cb7c287e1d4e150891b9c4f",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P244",
+         "P407",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P227": [
+     {
+      "id": "Q48359$A974C1BA-704A-4C09-8E27-7CE939541534",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4074493-0"
+       },
+       "hash": "cc763ebe820ce5aa2dc05b7324067a5642d06475",
+       "property": "P227",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "799125f668a122016579e2fda8fb68991c828d23",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315939204"
+           },
+           "hash": "bed157e711fcad7bf948c2f6f9e534bc4a264c1b",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-06-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "74d0d3939f71115a4cb7c287e1d4e150891b9c4f",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2326": [
+     {
+      "id": "Q48359$9A59B790-0423-4DCD-822E-B96A9F7051C9",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10114941"
+       },
+       "hash": "6cd1552ec78be41a4b78af9996d1480482b8347d",
+       "property": "P2326",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P242": [
+     {
+      "id": "Q48359$f49841a5-47f4-06fb-43cc-bcd8641e614d",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of malacca.jpg"
+       },
+       "hash": "686534dc56ffc3b1e584b3d5c9ce7882de2b55cd",
+       "property": "P242",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$4F9B0067-2FE5-43AC-BB8B-0E4D62E314BE",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Detroit Malacca OHI.png"
+       },
+       "hash": "57e889e6871e1b284f836285b728da97d40882c6",
+       "property": "P242",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$ba0500a7-4eb7-2404-8f6b-9ac282122d9b",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Map of the Strait of Malacca-de.jpg"
+       },
+       "hash": "0e09c4325e41f501b9dba43ba55acde8ab09b1e8",
+       "property": "P242",
+       "snaktype": "value"
+      },
+      "rank": "preferred",
+      "type": "statement"
+     }
+    ],
+    "P244": [
+     {
+      "id": "Q48359$82A72050-2DD7-4BE9-B31A-98C674570E85",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "sh85080012"
+       },
+       "hash": "a72a5aa7c6ad81d73b9ced17b276a369bc357be9",
+       "property": "P244",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "ef722267d314c0393e1107ca3e70c8a3d81c1294",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "316432304"
+           },
+           "hash": "5aae4c807145d7c44658db371f316dbf3fb68ef9",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-06-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "74d0d3939f71115a4cb7c287e1d4e150891b9c4f",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P268": [
+     {
+      "id": "Q48359$64e74a78-4cc3-17d3-2452-5836a1377c74",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "15523609m"
+       },
+       "hash": "d8a9e7c76926a0a6a6bc7e5ad4e24a4c8ad7a5b8",
+       "property": "P268",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P269": [
+     {
+      "id": "Q48359$ACC972BD-B470-4F2D-B20D-E4E8045A775F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "069751307"
+       },
+       "hash": "40461540abb0112db36ce9a3521c969ef73e36b7",
+       "property": "P269",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Malacca, détroit de"
+         },
+         "hash": "30071feace7eaf3537e8bec9d7f926826aa5ea17",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P3831": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q136204045",
+           "numeric-id": 136204045
+          }
+         },
+         "hash": "174b9c1ffb90fb55e6eaf2b653d414fa571dbaa9",
+         "property": "P3831",
+         "snaktype": "value"
+        }
+       ],
+       "P4970": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Malakka Strait"
+         },
+         "hash": "d9c27fda94da21958c104abb3ef3036379fb6815",
+         "property": "P4970",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Selat Malaka"
+         },
+         "hash": "e2a0ee1efd71afdb39b91a3fcf68d66db9e9777a",
+         "property": "P4970",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Straat Malaka"
+         },
+         "hash": "d5e811908d6617380c43c8f71067108552964e05",
+         "property": "P4970",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Strait of Malacca"
+         },
+         "hash": "6270c0562ae1aed94991d14ad52782ca946663d7",
+         "property": "P4970",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P4970",
+       "P3831"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "422b64d6fdc7f52a86e067fcc8df3fc5a8c46e9e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "316432304"
+           },
+           "hash": "5aae4c807145d7c44658db371f316dbf3fb68ef9",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2022-07-06T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "9c07da73b84889803ebd6601ba04b4579c39577d",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2924": [
+     {
+      "id": "Q48359$81501E1B-B3DA-4995-9334-A0EE11377323",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2168656"
+       },
+       "hash": "eaeeff9d16df5d841bef16a5207546493360e3a8",
+       "property": "P2924",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "МАЛАККСКИЙ ПРОЛИВ"
+         },
+         "hash": "2b41453af9453e5d0f322b174b0b7b96a31e5a2f",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3006": [
+     {
+      "id": "Q48359$B43BDC84-EC4A-4BC5-9B68-9ADB2C840883",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4275"
+       },
+       "hash": "b5fbac3ee31356f5ebe9bff89aea09aeeadfbea2",
+       "property": "P3006",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P31": [
+     {
+      "id": "q48359$1D6C9D79-F8F4-4C90-B342-6EB4B39BAA4B",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q37901",
+         "numeric-id": 37901
+        }
+       },
+       "hash": "b233d1c74f4d1ea884c34a8420d4c98fd8c29ef9",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "preferred",
+      "references": [
+       {
+        "hash": "c15b92f518e41767d097b911697bf14c2e330761",
+        "snaks": {
+         "P227": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "4074493-0"
+           },
+           "hash": "cc763ebe820ce5aa2dc05b7324067a5642d06475",
+           "property": "P227",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q36578",
+             "numeric-id": 36578
+            }
+           },
+           "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P407": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q188",
+             "numeric-id": 188
+            }
+           },
+           "hash": "46bfd327b830f66f7061ea92d1be430c135fa91f",
+           "property": "P407",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-06-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "74d0d3939f71115a4cb7c287e1d4e150891b9c4f",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P227",
+         "P407",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q48359$3AA9ED9F-C879-4E7D-81B2-38D731ABB019",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q491713",
+         "numeric-id": 491713
+        }
+       },
+       "hash": "a0535821e60b7349993d248be4b15735d542ef68",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3222": [
+     {
+      "id": "Q48359$275220AB-0812-4AAD-915D-D1597E759076",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "mindorosundet"
+       },
+       "hash": "c2f3e252a657b3a9a14d7787a13916fe9badfefa",
+       "property": "P3222",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3417": [
+     {
+      "id": "Q48359$C8A9DF52-859D-432C-912D-845E80614408",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait-of-Malacca"
+       },
+       "hash": "bd66d960c04a44a98230b91bf5283ce977a98591",
+       "property": "P3417",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "3b0a5bb3c1f955edce73740124f7d935698092ad",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q51711",
+             "numeric-id": 51711
+            }
+           },
+           "hash": "3ac9682e789a3a3791d4fd088b265ea03abef101",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P349": [
+     {
+      "id": "Q48359$81F5127F-92A7-4162-9922-9F9C6565AA5F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "00629289"
+       },
+       "hash": "8beaef9233524afe0f4ed16da5ba344f84559cba",
+       "property": "P349",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3553": [
+     {
+      "id": "Q48359$885668A1-4144-4E91-B878-CBD1B3DFB948",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "19958866"
+       },
+       "hash": "c66f181d300604ef96e7179724709efbe2b48ec2",
+       "property": "P3553",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "马六甲海峡"
+         },
+         "hash": "4329ef8c59e9d3e6a22c7dd6a450e0edf0ac3069",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P373": [
+     {
+      "id": "q48359$29000D00-A03C-4D16-B65D-A8051129BF14",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Malacca"
+       },
+       "hash": "1344ba63d238e334db9e2f1c295ccd6eb87bab77",
+       "property": "P373",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P402": [
+     {
+      "id": "Q48359$862e568f-4878-9422-11c9-db908d8f7014",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "20664688"
+       },
+       "hash": "4024178fcd2db9970133577714a9f48d02f281cb",
+       "property": "P402",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4342": [
+     {
+      "id": "Q48359$9F92BE05-4D4F-4B5B-AB91-ECB9BEB74F58",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Malakkastredet"
+       },
+       "hash": "70764bda6945781a6cd8584a9eec900379261e29",
+       "property": "P4342",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4511": [
+     {
+      "id": "Q48359$E05CF4DD-CCA1-4F10-8157-EC837CAE1FD1",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+8765",
+         "unit": "http://www.wikidata.org/entity/Q11573"
+        }
+       },
+       "hash": "db566b29f49beb4cdc563782d34ebad0d461235a",
+       "property": "P4511",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "d4bd87b862b12d99d26e86472d44f26858dee639",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q8447",
+             "numeric-id": 8447
+            }
+           },
+           "hash": "f30cbd35620c4ea6d0633aaf0210a8916130469b",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P4619": [
+     {
+      "id": "Q48359$e8301a79-4682-6a63-c8b1-ae4d8bcf6042",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "000071358"
+       },
+       "hash": "d9219a426a63e851e630242f2b2cb1782dac6af5",
+       "property": "P4619",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5008": [
+     {
+      "id": "Q48359$0B35927D-3D3C-4B50-9AF5-34E8C0B98291",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6173448",
+         "numeric-id": 6173448
+        }
+       },
+       "hash": "136e3fbe19158e73e4bfebf3f2d98a9df8638b7e",
+       "property": "P5008",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P585": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-10-31T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "7661f66dd5b82a1ea92515ddb16c09ce3088edea",
+         "property": "P585",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P585"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P625": [
+     {
+      "id": "Q48359$acbe5676-4273-a0eb-08c0-edd343985206",
+      "mainsnak": {
+       "datatype": "globe-coordinate",
+       "datavalue": {
+        "type": "globecoordinate",
+        "value": {
+         "altitude": null,
+         "globe": "http://www.wikidata.org/entity/Q2",
+         "latitude": 2.833,
+         "longitude": 101.037,
+         "precision": 0.001
+        }
+       },
+       "hash": "ab80395e5ea35acce6243df04f7e7ba45fa1d527",
+       "property": "P625",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P646": [
+     {
+      "id": "Q48359$2905FF2F-FB10-4508-882B-59CB5E42EDD6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "/m/0g6wd"
+       },
+       "hash": "4c9fb0a62bffe37f2f8370e00376daad97a4fe9b",
+       "property": "P646",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "2b00cb481cddcac7623114367489b5c194901c4a",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q15241312",
+             "numeric-id": 15241312
+            }
+           },
+           "hash": "a94b740202b097dd33355e0e6c00e54b9395e5e0",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2013-10-28T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "fde79ecb015112d2f29229ccc1ec514ed3e71fa2",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P6713": [
+     {
+      "id": "Q48359$F2DB0F48-ED06-475B-B958-37714A53F7F6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "PL538360"
+       },
+       "hash": "f4366d70e4bbbb07c3878ed5c50f6113c70434ee",
+       "property": "P6713",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P691": [
+     {
+      "id": "Q48359$E579F68B-B930-47B5-B4BF-6B9EFA60ADF0",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ge787315"
+       },
+       "hash": "2edbbb723cd024433c65de9db42e509a364fcdb5",
+       "property": "P691",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Malacký průliv"
+         },
+         "hash": "9889c5a742f6e0845c11fd654ab1eda212ccfedd",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7305": [
+     {
+      "id": "Q48359$859e040b-4cd0-01eb-e2c5-6f857cfcc441",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3936649"
+       },
+       "hash": "91ae546fe095a00fffdf6825b9a176671f42aff5",
+       "property": "P7305",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8189": [
+     {
+      "id": "Q48359$99DF35EE-D711-474F-A72F-59C88F4092BA",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "987007545959105171"
+       },
+       "hash": "8c3aaaf24d8589a753923bac52a89f68ada12d8d",
+       "property": "P8189",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "ef722267d314c0393e1107ca3e70c8a3d81c1294",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "316432304"
+           },
+           "hash": "5aae4c807145d7c44658db371f316dbf3fb68ef9",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-06-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "74d0d3939f71115a4cb7c287e1d4e150891b9c4f",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8313": [
+     {
+      "id": "Q48359$ECD84D8D-8392-40AC-89A5-027B98AD2BE3",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Malaccastrædet"
+       },
+       "hash": "ce5640a5ba8973bd98a983ca7f2f0818ca0df955",
+       "property": "P8313",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8408": [
+     {
+      "id": "Q48359$74716104-3184-4194-82BD-B999061A8A06",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "StraitOfMalacca"
+       },
+       "hash": "55d942e6d5b59c62ef15b7bc5f797e4e6d272f9d",
+       "property": "P8408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a681f9dd95c90224547c404e11295f4f7dcf54e",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q64139102",
+             "numeric-id": 64139102
+            }
+           },
+           "hash": "9d5780dddffa8746637a9929a936ab6b0f601e24",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2020-07-09T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "622a5a27fa5b25e7e7984974e9db494cf8460990",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8885": [
+     {
+      "id": "Q48359$5a096aca-477f-7c71-4f9c-ee5513cd412c",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "말라카 해협"
+       },
+       "hash": "6e3c334376d28879d638cc01381e7eb516f0205a",
+       "property": "P8885",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P910": [
+     {
+      "id": "Q48359$63231A83-08B4-49C8-A912-12F10D7F7927",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q7470103",
+         "numeric-id": 7470103
+        }
+       },
+       "hash": "d67fd01ee700873450fa371bc61e578cc86f173d",
+       "property": "P910",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P950": [
+     {
+      "id": "Q48359$4161cbbd-4316-df8f-9eb0-8b4c4d239f46",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "XX5151599"
+       },
+       "hash": "0859192f7cc619669e09f8045c75d88f0130dea3",
+       "property": "P950",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P9957": [
+     {
+      "id": "Q48359$A9F93B36-F680-4727-9676-4045255B93B8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3411"
+       },
+       "hash": "8e857aa6bc2a21f95276342ad39506c37f97b76b",
+       "property": "P9957",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "190527dca615f4510213808b0e1cb81522b247f6",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1360745",
+             "numeric-id": 1360745
+            }
+           },
+           "hash": "9d638c2b86f0a48538336421421d81e676e6a966",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ]
+   },
+   "descriptions": {
+    "en": {
+     "language": "en",
+     "value": "strait between the Malay Peninsula and the Indonesian island of Sumatra"
+    }
+   },
+   "id": "Q48359",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Strait of Malacca"
+    }
+   },
+   "lastrevid": 2588348562,
+   "modified": "2026-12-26T10:03:01Z",
+   "ns": 0,
+   "pageid": 50348,
+   "title": "Q48359",
+   "type": "item"
+  }
+ },
+ "success": 1
+}

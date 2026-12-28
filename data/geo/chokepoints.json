@@ -1,0 +1,187 @@
+{
+ "type": "farmandeh/geo-chokepoints@1",
+ "chokepoints": [
+  {
+   "id": "strait-of-hormuz",
+   "name": "Strait of Hormuz",
+   "class": "strait",
+   "lat": 26.6,
+   "lon": 56.5,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q79883",
+    "revision": 2588736534
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "strait-of-malacca",
+   "name": "Strait of Malacca",
+   "class": "strait",
+   "lat": 2.833,
+   "lon": 101.037,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q48359",
+    "revision": 2588348562
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "suez-canal",
+   "name": "Suez Canal",
+   "class": "canal",
+   "lat": 30.705,
+   "lon": 32.344166666667,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q899",
+    "revision": 2589042575
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "panama-canal",
+   "name": "Panama Canal",
+   "class": "canal",
+   "lat": 9.12,
+   "lon": -79.75,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q7350",
+    "revision": 2585132579
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "bab-el-mandeb",
+   "name": "Bab-el-Mandeb",
+   "class": "strait",
+   "lat": 12.583333333333,
+   "lon": 43.333333333333,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q83318",
+    "revision": 2589341477
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "bosporus",
+   "name": "Bosporus Strait",
+   "class": "strait",
+   "lat": 41.12,
+   "lon": 29.08,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q35958",
+    "revision": 2588707484
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "bering-strait",
+   "name": "Bering Strait",
+   "class": "strait",
+   "lat": 65.75,
+   "lon": -168.97694444444446,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q11769",
+    "revision": 2588688164
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "strait-of-gibraltar",
+   "name": "Strait of Gibraltar",
+   "class": "strait",
+   "lat": 35.97388888888889,
+   "lon": -5.516111111111111,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q36124",
+    "revision": 2588707701
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "strait-of-magellan",
+   "name": "Strait of Magellan",
+   "class": "strait",
+   "lat": -54,
+   "lon": -71,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q48365",
+    "revision": 2588722662
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "taiwan-strait",
+   "name": "Taiwan Strait",
+   "class": "strait",
+   "lat": 24.811111111111,
+   "lon": 119.92833333333,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q127031",
+    "revision": 2588749627
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "mozambique-channel",
+   "name": "Mozambique Channel",
+   "class": "strait",
+   "lat": -18,
+   "lon": 41,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q165100",
+    "revision": 2584810483
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "great-belt",
+   "name": "Great Belt",
+   "class": "strait",
+   "lat": 55.333,
+   "lon": 11,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q204715",
+    "revision": 2576349693
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "strait-of-dover",
+   "name": "Strait of Dover",
+   "class": "strait",
+   "lat": 51,
+   "lon": 1.45,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q159898",
+    "revision": 2588358349
+   },
+   "confidence": "documented"
+  },
+  {
+   "id": "singapore-strait",
+   "name": "Singapore Strait",
+   "class": "strait",
+   "lat": 1.22,
+   "lon": 103.92,
+   "source": {
+    "kind": "wikidata",
+    "entity": "Q205655",
+    "revision": 2581829443
+   },
+   "confidence": "documented"
+  }
+ ]
+}

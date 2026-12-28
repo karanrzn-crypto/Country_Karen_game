@@ -1,0 +1,3601 @@
+{
+ "entities": {
+  "Q7350": {
+   "claims": {
+    "P10": [
+     {
+      "id": "Q7350$21a05e96-4250-21f7-a0ab-132de0505671",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Canal de Panama, Panama.webm"
+       },
+       "hash": "e05c8426a4a0a1fb5fe1cc3ddb1aea8644517506",
+       "property": "P10",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$acf43a91-482a-b3a9-b6ca-075ab2be68ba",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Google Timelapse- Panama Canal.webm"
+       },
+       "hash": "51de83a29339cdd15a2ee763edd25721e4b88d9a",
+       "property": "P10",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P10077": [
+     {
+      "id": "Q7350$3f5306b4-43cb-d92e-eb9c-387679b9505a",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "geografico/1201773"
+       },
+       "hash": "05c59dfb64e61da054fbc498f58be2f316050bfb",
+       "property": "P10077",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P10227": [
+     {
+      "id": "q7350$e6b516a8-480d-245e-7865-b07dbf73b38c",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "vtls000188273"
+       },
+       "hash": "5c4f3d0612bd6ab30dff835379c0a8845be0eaba",
+       "property": "P10227",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5177d4bf3d5ee350ad788c003b7b9cdc9d6e982e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315127596"
+           },
+           "hash": "4f281155b1856ad21b3a55602a73761c217eee16",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P10283": [
+     {
+      "id": "Q7350$3B1A0A3B-AC63-45C9-8E1A-39FABEC63499",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "C2993408106"
+       },
+       "hash": "b953c46a275cf8c10372269845d77f79d4d0a779",
+       "property": "P10283",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "c13ba4d7902ead2693f79396bc25bd35d4d14030",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q107507571",
+             "numeric-id": 107507571
+            }
+           },
+           "hash": "4a4f26a5361b5707266e48e425bf2be2f99fd2ab",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2022-01-26T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "435834d08182bb9f3dbe974ba9840af0f12899cc",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ],
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://docs.openalex.org/download-snapshot/snapshot-data-format"
+           },
+           "hash": "a4a4bf53f22268815c51ec10fed608da703c9c7f",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813",
+         "P854"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P10376": [
+     {
+      "id": "Q7350$e50f3da8-438c-69ea-b04e-8c60bc457dbb",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "engineering/panama-canal"
+       },
+       "hash": "7b68ed57bc86c55b911f581339c73be21f3256dc",
+       "property": "P10376",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P10565": [
+     {
+      "id": "Q7350$23431AD4-4074-43B3-844D-927736A9502D",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "416172"
+       },
+       "hash": "71d6aa738569b94ddf0ded4ea2781100f24b0b31",
+       "property": "P10565",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$9BFEA03E-13FB-47B3-A504-39B38D757AC6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "230221"
+       },
+       "hash": "a1809d5bebf1a361c1ca1e6da4f3c45e2b79c482",
+       "property": "P10565",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11408": [
+     {
+      "id": "Q7350$e489f6d8-4a8f-cf22-437f-c44f8b72a07e",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "パナマ運河"
+       },
+       "hash": "003df032467f1bddea0068a9f2e48f51cdb9a3d7",
+       "property": "P11408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12086": [
+     {
+      "id": "Q7350$3ED34DC8-B795-438B-8260-5868F05099DC",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Panamakanaal"
+       },
+       "hash": "1f7d324a36399a66988fea708260ce2092ab44d5",
+       "property": "P12086",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P9675": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "26214"
+         },
+         "hash": "d84940dae6553fd6cb57bf31e9c823f98910a488",
+         "property": "P9675",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P9675"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1225": [
+     {
+      "id": "Q7350$6EC0B465-F025-47F5-B3A9-043D0D0CCDBD",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10046555"
+       },
+       "hash": "da77dcea6fdade1063750a9beaa0411165218266",
+       "property": "P1225",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12385": [
+     {
+      "id": "Q7350$0dbd30d3-8bbb-4d42-9b96-b4308afed866",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "canal-de-panama"
+       },
+       "hash": "d5bfd47a8b88d54aa7d07beeeb9eea54ac5e6d7b",
+       "property": "P12385",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12749": [
+     {
+      "id": "Q7350$90265DBC-B2D5-4C4B-AC18-8774CF654E25",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Q159250"
+       },
+       "hash": "b127616ea1e4715bde936f472cf0ee09fbcfe423",
+       "property": "P12749",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1296": [
+     {
+      "id": "Q7350$B40C69E6-F3A7-456A-AD1D-97044B42D14C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0048800"
+       },
+       "hash": "24869f501e8ab8df089d6102019921fac2a91cde",
+       "property": "P1296",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13061": [
+     {
+      "id": "Q7350$4554ab8d-4d9f-c8e8-bfbf-f4d8021f0e3c",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "12746392"
+       },
+       "hash": "f3c0e9b379ced9876c61ed0166211ae885fd4d29",
+       "property": "P13061",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P131": [
+     {
+      "id": "Q7350$7f42e260-44c1-601d-aabe-407e06cec40a",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q557506",
+         "numeric-id": 557506
+        }
+       },
+       "hash": "bc8efb78ae41dd09c429d888e5c888ccff18807c",
+       "property": "P131",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$d6665665-4e70-9340-d5cb-a15af7f01592",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q16250688",
+         "numeric-id": 16250688
+        }
+       },
+       "hash": "8cc0f0572f275df1d8f7cb95553b7e583c6cf2b1",
+       "property": "P131",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$e595aca8-4e8d-31a3-e0db-069d7789df02",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q820514",
+         "numeric-id": 820514
+        }
+       },
+       "hash": "1efdba1421c41ac330079d78a5239c28851c8d78",
+       "property": "P131",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13401": [
+     {
+      "id": "Q7350$3304429f-40fe-f544-f41e-c7c92e7de7dc",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "location/panama-canal"
+       },
+       "hash": "e318a405dccd37cb6f58d3c42b99a6a931be414d",
+       "property": "P13401",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1343": [
+     {
+      "id": "Q7350$8BBF1CB4-8FCC-49F7-B3A2-0290F4AC18E0",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q2041543",
+         "numeric-id": 2041543
+        }
+       },
+       "hash": "eda63bed5c3d7a3460033092338ab321a2374c7f",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q23861822",
+           "numeric-id": 23861822
+          }
+         },
+         "hash": "13aec5ce29b4a57e6102f50cab9ebc8994c967c3",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$5e3ed722-462f-8e45-e641-7fffc8ef4467",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4114391",
+         "numeric-id": 4114391
+        }
+       },
+       "hash": "838bca4d129e7db69c9b411c07d03542437bccbb",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q25415866",
+           "numeric-id": 25415866
+          }
+         },
+         "hash": "57e063e56c5826fc41286c9525e33d84ffea9a99",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$fc27d1c3-4f3b-870c-271d-3c9b10778a76",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q602358",
+         "numeric-id": 602358
+        }
+       },
+       "hash": "88389772f86dcd7d415ddd029f601412e5cc894a",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24473111",
+           "numeric-id": 24473111
+          }
+         },
+         "hash": "a613fffd1a175894af887af1a783cdade3825f6c",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$891cb784-4867-047a-1d4e-c72b62ce40a0",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q19180675",
+         "numeric-id": 19180675
+        }
+       },
+       "hash": "42346dfe9209b7359c1f5db829a368b38d407797",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24820507",
+           "numeric-id": 24820507
+          }
+         },
+         "hash": "29e298c68b3a54a0582359613ff74955c856cd6e",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$3625a439-4db9-b7e0-6462-a400180f7ac3",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4091878",
+         "numeric-id": 4091878
+        }
+       },
+       "hash": "08feb71a6b1a15b40a7fa5f34cce5e1c55eb1d4c",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q56762055",
+           "numeric-id": 56762055
+          }
+         },
+         "hash": "c15c30c4bc8aae8f5ee5fd1e97e7d1eea9e10c2a",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$2858c2c2-458c-22e2-e64b-3ecbf2b3ff61",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q3181656",
+         "numeric-id": 3181656
+        }
+       },
+       "hash": "4cfd4eb1fe49d401455df557a7d9b1154f22a725",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Panama Canal"
+         },
+         "hash": "e0f667310d21082f688bd7273fe81312ff64c06b",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$56AF07BC-4DF7-410B-A896-F16DE80E274C",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q867541",
+         "numeric-id": 867541
+        }
+       },
+       "hash": "1e87e0f7d2db06ab0ef5ccabd7c6275641f36553",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q120359891",
+           "numeric-id": 120359891
+          }
+         },
+         "hash": "f87f41f5aee3f4f1d1383c97747f16f82802a240",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$3ECD8DD8-F8B7-4448-9F61-51BE7EBC8570",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q16082057",
+         "numeric-id": 16082057
+        }
+       },
+       "hash": "b9298ad2260162aaa6d63bd3882e152ca2bb5f3f",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q124013412",
+           "numeric-id": 124013412
+          }
+         },
+         "hash": "2a487732154e2e45f5fe770ff84c90bf8ec594dd",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$63495dd1-419c-17b5-0d63-f75013a88f28",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q136385610",
+         "numeric-id": 136385610
+        }
+       },
+       "hash": "af236121c8e8742b3560f0f102527c6e0e2d08ca",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P577": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 9,
+           "time": "+1852-00-00T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "53fa37ee9f61b1351c864dfdfe27d2a3abccaa52",
+         "property": "P577",
+         "snaktype": "value"
+        }
+       ],
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q136387366",
+           "numeric-id": 136387366
+          }
+         },
+         "hash": "48d8d20ecd769b27949a1f86be69c4c416fa0f36",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805",
+       "P577"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13591": [
+     {
+      "id": "Q7350$92E419E9-004B-46DF-A769-A3A3D2D1D3E8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/b340fceb-d1a0-4aa8-a04b-3ba0768b931a"
+       },
+       "hash": "7b9c801c13b14502144a5d4ad85ee64d2598ae17",
+       "property": "P13591",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13613": [
+     {
+      "id": "Q7350$5b61f75d-481c-62b9-020a-95bc504a9dee",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "162671"
+       },
+       "hash": "80fa422dd59a2271465227b68333c228be7ed079",
+       "property": "P13613",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13772": [
+     {
+      "id": "Q7350$BB1F4081-E35B-417E-A432-DE6A203E30CE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "panama-canal"
+       },
+       "hash": "aa0b0e2d955cba3842ef62f0319ea3c5b8a2906f",
+       "property": "P13772",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1417": [
+     {
+      "id": "Q7350$F71DCE5C-9592-424E-BAA9-A02C60C71702",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "topic/Panama-Canal"
+       },
+       "hash": "419826459bb6bdeec41d6dd387828f2200f304c1",
+       "property": "P1417",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Panama Canal"
+         },
+         "hash": "e0f667310d21082f688bd7273fe81312ff64c06b",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P2093": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Burton L. Gordon"
+         },
+         "hash": "dd9d60f9d5115b9d91ced6ca36ee2d62177c58d9",
+         "property": "P2093",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "William E. Worthington"
+         },
+         "hash": "674670e78bcaad9f30c7113ca6cc31e93fd9d15d",
+         "property": "P2093",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Aileen Cho"
+         },
+         "hash": "f8f76d5adf0b9e4094526c7ed2cd8eda5c9d87bc",
+         "property": "P2093",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Wayne D. Bray"
+         },
+         "hash": "b01e947e926979c6aea3a7082fa59171f0a47e96",
+         "property": "P2093",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Norman J. Padelford"
+         },
+         "hash": "4e209910ccfe3b72b07ea0e94ed5526ae6285468",
+         "property": "P2093",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P2093"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1427": [
+     {
+      "id": "Q7350$da1b4111-460e-af2f-2448-8536bd6707a4",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q97",
+         "numeric-id": 97
+        }
+       },
+       "hash": "c590b3ae986a09825c7b3c3d28f601a8ac26f252",
+       "property": "P1427",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P625": [
+        {
+         "datatype": "globe-coordinate",
+         "datavalue": {
+          "type": "globecoordinate",
+          "value": {
+           "altitude": null,
+           "globe": "http://www.wikidata.org/entity/Q2",
+           "latitude": 9.388333333333334,
+           "longitude": -79.91944444444445,
+           "precision": 0.0002777777777777778
+          }
+         },
+         "hash": "1dbda08d90f1786debad427f574122f0141c0751",
+         "property": "P625",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P625"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1435": [
+     {
+      "id": "Q7350$D3B68440-0E6D-41DB-94F2-74AD9053035A",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q56637937",
+         "numeric-id": 56637937
+        }
+       },
+       "hash": "761329deb353eac7c0131b233aa84509d27fbe9e",
+       "property": "P1435",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0d5af99c1f0c764517a0f84f92e45f840f48b807",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://en.wikipedia.org/wiki/Category:Historic_Civil_Engineering_Landmarks"
+           },
+           "hash": "feac6f81bdb3119146052ca2e6f012cb098ce64c",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1444": [
+     {
+      "id": "Q7350$cef4ab9b-42ef-85ea-f499-9e47e594a6bd",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q98",
+         "numeric-id": 98
+        }
+       },
+       "hash": "ce800a33463ea55da0dca9a213e85ec6d059cd9f",
+       "property": "P1444",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P625": [
+        {
+         "datatype": "globe-coordinate",
+         "datavalue": {
+          "type": "globecoordinate",
+          "value": {
+           "altitude": null,
+           "globe": "http://www.wikidata.org/entity/Q2",
+           "latitude": 8.9,
+           "longitude": -79.53333333333333,
+           "precision": 0.016666666666666666
+          }
+         },
+         "hash": "e42abdf831d8b94afc32acc361d3de063e82da5b",
+         "property": "P625",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P625"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P14541": [
+     {
+      "id": "Q7350$2DBFF377-0F78-4254-9D76-97175E8AA27E",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4VwDWG"
+       },
+       "hash": "c19c1d3f6540adabfb4264212250b13df0afb8b5",
+       "property": "P14541",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "巴拿马运河"
+         },
+         "hash": "5c2e33ef1000951aeb3e0a6629b78052744d554b",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P5017": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2023-01-05T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "1ed43e0f0790d549a63dbeacda710ac21db7cbc3",
+         "property": "P5017",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P5017"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$89317749-39EF-44CB-9952-A5CD09D64C99",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3P8XTv"
+       },
+       "hash": "014a9d45ced977fe0396fac636713570a935fd1e",
+       "property": "P14541",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "巴拿马运河"
+         },
+         "hash": "5c2e33ef1000951aeb3e0a6629b78052744d554b",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P5017": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2024-12-13T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "418a9c00b7faf1300d2ec6817b13bac88456f139",
+         "property": "P5017",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P5017"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P14544": [
+     {
+      "id": "Q7350$89E3E063-D31F-46D4-B392-94F4F428B3B7",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4699"
+       },
+       "hash": "7b2aadc0e12f778c1a04933be5fef090f1d17dcd",
+       "property": "P14544",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P14983": [
+     {
+      "id": "Q7350$8F4F7920-E790-45AB-9492-00726853D38F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "5685821"
+       },
+       "hash": "2c6c7c4e8a652c696e1e4a85a7973e181be82c7c",
+       "property": "P14983",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "d1b99edcc8372801b791985653a96bbb6de0e5a9",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q10856286",
+             "numeric-id": 10856286
+            }
+           },
+           "hash": "65fbf6f41413d0307df7f7c510274078ae50061a",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1542": [
+     {
+      "id": "Q7350$05b25398-4c0b-77ba-4b66-256a2f23bd0a",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q852387",
+         "numeric-id": 852387
+        }
+       },
+       "hash": "a96bd1083c1923fcf08a452727e3e6f50974aeea",
+       "property": "P1542",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1566": [
+     {
+      "id": "Q7350$0289400D-FB2B-4506-AE5B-8A5BA7F629B2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3703441"
+       },
+       "hash": "458d676e37dd3307411638b5fb6df2324dded235",
+       "property": "P1566",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "43a0088c51fd85e5a85d1b46412c3a635e6d4edc",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q837615",
+             "numeric-id": 837615
+            }
+           },
+           "hash": "d8fbf8671e3c630db61bfac691068cfb6857f243",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1617": [
+     {
+      "id": "Q7350$59CC6179-B2A8-495F-8E1F-39508FBCF075",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "5e8822f3-5e0d-4a90-88c5-34abfe0d0e01"
+       },
+       "hash": "4eef0cac9fab8095f5777cef2bdae30f8f530fbf",
+       "property": "P1617",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "8582d8416671f1f2567247201bac753552435ca5",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q18336371",
+             "numeric-id": 18336371
+            }
+           },
+           "hash": "ea55dc6ac5c3ab77c77d4ae7979e3276d0d4cd20",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1619": [
+     {
+      "id": "Q7350$b2f845f0-42a6-7a20-c2e4-ef6a58f44a82",
+      "mainsnak": {
+       "datatype": "time",
+       "datavalue": {
+        "type": "time",
+        "value": {
+         "after": 0,
+         "before": 0,
+         "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+         "precision": 11,
+         "time": "+1914-08-15T00:00:00Z",
+         "timezone": 0
+        }
+       },
+       "hash": "605228a18a50f046491047f2cf60142c8e94f950",
+       "property": "P1619",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1621": [
+     {
+      "id": "Q7350$18abcbb2-4d4e-5e1c-336c-dd299c71bf2d",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Panama Canal Map FR.png"
+       },
+       "hash": "c78d09d9f55576a18b14b3ef900c72512af87252",
+       "property": "P1621",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1667": [
+     {
+      "id": "Q7350$FCCDC4DC-DCFD-45EF-AFDD-6CA1143A1296",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "7005563"
+       },
+       "hash": "38bf3df5b69738d62d2af7109d49df43da8ec1d6",
+       "property": "P1667",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P17": [
+     {
+      "id": "q7350$4c962c5e-4d19-4257-402d-98a5bf8cf8b5",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q804",
+         "numeric-id": 804
+        }
+       },
+       "hash": "e9cbb3d4017ed7548ad842affe8864473e05434b",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P18": [
+     {
+      "id": "Q7350$91744205-705E-4672-A6B8-334A43E0AEC1",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Panama Canal Gatun Locks.jpg"
+       },
+       "hash": "337387fb4d7f94cd69d1ccbb9e9d46eb258320c3",
+       "property": "P18",
+       "snaktype": "value"
+      },
+      "rank": "preferred",
+      "references": [
+       {
+        "hash": "c456dc5cd2117249948c288206ff3f8b1bf574f0",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q8449",
+             "numeric-id": 8449
+            }
+           },
+           "hash": "e17507043402fe54ae6c4d65cc51f46cec987de9",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$73399093-47e5-1c51-0528-468f454ec8db",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Panama Canal, Agua Clara locks, Control tower (Torre de control).jpg"
+       },
+       "hash": "9a561de3f06abca54da14d50c6a0a42e01bac738",
+       "property": "P18",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1937": [
+     {
+      "id": "Q7350$69e4e743-4a0c-1d9a-3539-3cfbcc92f5ac",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "PAPCN"
+       },
+       "hash": "22337173b2cc8fe17ed5cc4f6f02bd9b0e91009e",
+       "property": "P1937",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2043": [
+     {
+      "id": "Q7350$493aee2f-43af-1e2f-2427-c0b975f1c933",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+82",
+         "unit": "http://www.wikidata.org/entity/Q828224"
+        }
+       },
+       "hash": "ed743af0b5d07cb0c594bd173c030b68e20c2a63",
+       "property": "P2043",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2044": [
+     {
+      "id": "Q7350$017c1afa-4b0d-9d77-509a-2cf0637eeed0",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+26",
+         "unit": "http://www.wikidata.org/entity/Q11573"
+        }
+       },
+       "hash": "3b8c842992f6c722973161dab7bc268b97f03a1d",
+       "property": "P2044",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "b61292609ea722c0d1a24d8a0e24cfcd98a72df1",
+        "snaks": {
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "http://www.todayifoundout.com/index.php/2014/11/panama-canal-amazing-locks/"
+           },
+           "hash": "3d9e8aa87da5f67e0d4cb1fe8c61ca3fe3523375",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P214": [
+     {
+      "id": "Q7350$571578DD-B23C-438F-B74B-127A51EB2545",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "315127596"
+       },
+       "hash": "4f281155b1856ad21b3a55602a73761c217eee16",
+       "property": "P214",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q48183",
+             "numeric-id": 48183
+            }
+           },
+           "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P227": [
+     {
+      "id": "Q7350$5CCAC182-3725-4705-A3E7-79C07AD4716A",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4044446-6"
+       },
+       "hash": "f81a1b7e1e77e2fcb63cd82e0760b93661b615c0",
+       "property": "P227",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q48183",
+             "numeric-id": 48183
+            }
+           },
+           "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P244": [
+     {
+      "id": "Q7350$FE30B3C8-4EC2-4001-8B10-B499DB281635",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "sh85097339"
+       },
+       "hash": "800d9c346b0de81d5a7b16c820a74c40b8125776",
+       "property": "P244",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "ac5d47e9fbcc281bc0d27a205ae02e22ad24ce31",
+        "snaks": {
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2019-04-03T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "0dcf4f64e93fdcc654e2c7534285881fe48b9f3d",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ],
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://github.com/JohnMarkOckerbloom/ftl/blob/master/data/wikimap"
+           },
+           "hash": "b560dc6b281a39d061e189d2eb299a426a06f1a2",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2581": [
+     {
+      "id": "Q7350$1960546A-DD8F-443C-801F-A39174D03864",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "00060341n"
+       },
+       "hash": "591fbfd9912339464d2929b296948a4f9f95987d",
+       "property": "P2581",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "248ac337a217a5f5eed7139a82a4e60931611af0",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q4837690",
+             "numeric-id": 4837690
+            }
+           },
+           "hash": "25b816aab41db18565946259c950aed6de05dd1e",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P268": [
+     {
+      "id": "q7350$7d30fd5a-40ae-7f54-449c-0d96c2c038e8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "11935250s"
+       },
+       "hash": "453f90fa578cddc02be6fb90f332c0af291629f9",
+       "property": "P268",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5177d4bf3d5ee350ad788c003b7b9cdc9d6e982e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315127596"
+           },
+           "hash": "4f281155b1856ad21b3a55602a73761c217eee16",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P269": [
+     {
+      "id": "q7350$d68e16d5-4be3-8e93-1785-6a8ea206a2f2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "02727490X"
+       },
+       "hash": "863729b41b010150897d7fcddc1319fc7fdbc461",
+       "property": "P269",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Panama, Canal de"
+         },
+         "hash": "8254e0db17fac94c9f83b1cb7eebb23c1d33e1ae",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P3831": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q136204045",
+           "numeric-id": 136204045
+          }
+         },
+         "hash": "174b9c1ffb90fb55e6eaf2b653d414fa571dbaa9",
+         "property": "P3831",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P3831"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5177d4bf3d5ee350ad788c003b7b9cdc9d6e982e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315127596"
+           },
+           "hash": "4f281155b1856ad21b3a55602a73761c217eee16",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2789": [
+     {
+      "id": "Q7350$a506e834-4485-ea6a-7bca-a77249464254",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q97",
+         "numeric-id": 97
+        }
+       },
+       "hash": "14ffbfdab7160a5939ece7d0c75939f93acdceca",
+       "property": "P2789",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$9c59ec2c-47d1-bb16-bd5a-a832131e03ee",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q98",
+         "numeric-id": 98
+        }
+       },
+       "hash": "cf0e01b1064de19837d9466ab059640b48121995",
+       "property": "P2789",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2924": [
+     {
+      "id": "Q7350$2868F49F-9E40-4C76-AD33-15C2E5814FAD",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2701926"
+       },
+       "hash": "9df896499af8a16896dacb48453bca7ace6b4acc",
+       "property": "P2924",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "ПАНАМСКИЙ КАНАЛ"
+         },
+         "hash": "63b5607eb81fe8481db875315c580a651274c041",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P31": [
+     {
+      "id": "q7350$DD7A166C-5202-4993-837F-536992BC9731",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q949819",
+         "numeric-id": 949819
+        }
+       },
+       "hash": "a2e71ef8e7fadb9ab7d51ba486a9908447c3db70",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "732ec1c90a6f0694c7db9a71bf09fe7f2b674172",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q10000",
+             "numeric-id": 10000
+            }
+           },
+           "hash": "9123b0de1cc9c3954366ba797d598e4e1ea4146f",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P3219": [
+     {
+      "id": "Q7350$60BF5904-75C7-445F-A652-84908C5C70CF",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "canal-de-panama"
+       },
+       "hash": "f6a11905901fb707efe08ae77137535442bb1a1e",
+       "property": "P3219",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$50A0339D-B81D-4B94-AC3F-A585A19C0138",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "inauguration-du-canal-de-panama"
+       },
+       "hash": "1ba424d2e557be7b7b358bc675fa49c7dbc87e65",
+       "property": "P3219",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3348": [
+     {
+      "id": "q7350$bd89b60a-4ca8-3fb4-9f95-d8de76d526e0",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "219666"
+       },
+       "hash": "9527ad3b4518b9cd88b65db50a3c0a95990abb9a",
+       "property": "P3348",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5177d4bf3d5ee350ad788c003b7b9cdc9d6e982e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315127596"
+           },
+           "hash": "4f281155b1856ad21b3a55602a73761c217eee16",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P3417": [
+     {
+      "id": "Q7350$544BEBB9-F9BE-41BC-94F1-45E2ADE57A22",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Panama-Canal"
+       },
+       "hash": "e31f13ac79f7bcd97c9440ab700baf2319959b8e",
+       "property": "P3417",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "3b0a5bb3c1f955edce73740124f7d935698092ad",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q51711",
+             "numeric-id": 51711
+            }
+           },
+           "hash": "3ac9682e789a3a3791d4fd088b265ea03abef101",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P3553": [
+     {
+      "id": "Q7350$F74D63B2-7330-46AA-8660-89AC7493D721",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "19875207"
+       },
+       "hash": "c89e0d7c4f9d6acff99768d3773393f62739d5a3",
+       "property": "P3553",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "巴拿马运河"
+         },
+         "hash": "5c2e33ef1000951aeb3e0a6629b78052744d554b",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P361": [
+     {
+      "id": "Q7350$53ebd9c8-4e83-2a8f-f75e-937df663a25f",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q12800832",
+         "numeric-id": 12800832
+        }
+       },
+       "hash": "fdc3e76a537255c3dc7c4e522c7e2944a6b83758",
+       "property": "P361",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3633": [
+     {
+      "id": "Q7350$97B98B0E-04E5-4DFC-ACC7-FDD62A34E707",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "x113000"
+       },
+       "hash": "06559c3416fb91feba94bc5321db85b6c2e42e9e",
+       "property": "P3633",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P373": [
+     {
+      "id": "q7350$829C4181-808B-43D8-A126-49A2FCB385F8",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Panama Canal"
+       },
+       "hash": "085a4be4ada964b45e157d9ee6e02c6f8209e2bd",
+       "property": "P373",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "01e0cbf9526e2194702c6afde90171ade1879b6a",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q8449",
+             "numeric-id": 8449
+            }
+           },
+           "hash": "e17507043402fe54ae6c4d65cc51f46cec987de9",
+           "property": "P143",
+           "snaktype": "value"
+          },
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P402": [
+     {
+      "id": "Q7350$187486af-4774-24cd-9d6c-5c8d7832fbb1",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2389520"
+       },
+       "hash": "5a2db013343d7ea03b2b4b1a49613c64dffc90d6",
+       "property": "P402",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4342": [
+     {
+      "id": "Q7350$F207AA67-6899-4EB9-A671-7B3C0CEE6D1B",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Panamakanalen"
+       },
+       "hash": "b8e071877ade11e618cd2154b22b8ad040353bbd",
+       "property": "P4342",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P454": [
+     {
+      "id": "Q7350$39CD02DB-89DB-4CA9-8541-3726C543B6C2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10000033"
+       },
+       "hash": "11490072a5bfcb4726af94ac2e84a30e63c56fc3",
+       "property": "P454",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4619": [
+     {
+      "id": "q7350$0cff1cc9-4760-9217-d0c0-c5daf286cd79",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "000083411"
+       },
+       "hash": "96504f7896ced6e4cfa457a71ba3ac6459307677",
+       "property": "P4619",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5177d4bf3d5ee350ad788c003b7b9cdc9d6e982e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315127596"
+           },
+           "hash": "4f281155b1856ad21b3a55602a73761c217eee16",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P5008": [
+     {
+      "id": "Q7350$425E7266-D90C-4412-AE84-88C1A26FEAA1",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q5460604",
+         "numeric-id": 5460604
+        }
+       },
+       "hash": "d8037e40c3d12c404489a97a78937213939ff1cd",
+       "property": "P5008",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q7350$EAAE7196-DAF8-4B88-AE77-581C16F1AD42",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6173448",
+         "numeric-id": 6173448
+        }
+       },
+       "hash": "136e3fbe19158e73e4bfebf3f2d98a9df8638b7e",
+       "property": "P5008",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P585": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-10-31T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "7661f66dd5b82a1ea92515ddb16c09ce3088edea",
+         "property": "P585",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P585"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5063": [
+     {
+      "id": "Q7350$8AE4CFF4-51E2-49E1-8B5D-42BF5FAE527A",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "i56937"
+       },
+       "hash": "c5bc2fed970862b27febb18ba0045a94b824b3ec",
+       "property": "P5063",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P527": [
+     {
+      "id": "Q7350$21c186ae-47d0-5957-7274-a8f2ed4fb73e",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q2388548",
+         "numeric-id": 2388548
+        }
+       },
+       "hash": "0875f6b8bcf17da691a6b4dd075e3de0eacf9946",
+       "property": "P527",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5437": [
+     {
+      "id": "Q7350$DE9B8757-8B44-4B9C-808A-1B5708042B3A",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "5101"
+       },
+       "hash": "e6ca51fa62d564aae43fa57a6f0b764eee75ac66",
+       "property": "P5437",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P459": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q1266546",
+           "numeric-id": 1266546
+          }
+         },
+         "hash": "3084e3b8a8327068d29db87271ae41c0e0c567fc",
+         "property": "P459",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P459"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "29d9261d3b24be2fb72a4e345a3e45cdf28eeed5",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1370467",
+             "numeric-id": 1370467
+            }
+           },
+           "hash": "4b222ea31b6fcd95c95734ce289e8c0b903041e9",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eurovoc"
+           },
+           "hash": "906490cb26d50131e0290371d0ce82d503c6c5e9",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P854"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P5587": [
+     {
+      "id": "Q7350$50a2b202-492e-e6a0-4181-0fa7daf23872",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "86lnmkbs3zls8r9"
+       },
+       "hash": "ac250981c821507e6bf6b024d341949c7d3acd1b",
+       "property": "P5587",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5817": [
+     {
+      "id": "Q7350$683c897a-4e21-679b-70c4-da474caf1754",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q55654238",
+         "numeric-id": 55654238
+        }
+       },
+       "hash": "3a5c47216c1ed20dc4a40d9bcde91e515d6a6966",
+       "property": "P5817",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5904": [
+     {
+      "id": "Q7350$c7d1294e-4bb4-1d56-48a3-3bf83de5116e",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "panama-canal"
+       },
+       "hash": "a0be8ba6f1794062ba4f473d6796426913ba7993",
+       "property": "P5904",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5905": [
+     {
+      "id": "Q7350$F8904656-81F7-4225-92EA-79B48B19EFA8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4020-61722"
+       },
+       "hash": "14050f6c7632d2cc6d9e5206f9d4d4654f817736",
+       "property": "P5905",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6058": [
+     {
+      "id": "Q7350$05fe13d1-4c33-19c7-279a-ddd4496aa430",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "divers/canal_de_Panamá/136918"
+       },
+       "hash": "a4ff576f5746debc560bd7f19dcc4d559143d4bb",
+       "property": "P6058",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6200": [
+     {
+      "id": "Q7350$5690a412-97c2-46ec-a9c4-b07783747acd",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "cm24k6w2qm3t"
+       },
+       "hash": "37e2302cf40e864adceef13b81167afdb4475551",
+       "property": "P6200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P625": [
+     {
+      "id": "q7350$8D63FA4D-EE63-424C-85A5-33EC1B4FAC46",
+      "mainsnak": {
+       "datatype": "globe-coordinate",
+       "datavalue": {
+        "type": "globecoordinate",
+        "value": {
+         "altitude": null,
+         "globe": "http://www.wikidata.org/entity/Q2",
+         "latitude": 9.12,
+         "longitude": -79.75,
+         "precision": 0.0002777777777777778
+        }
+       },
+       "hash": "805e342622390a2c531a8470c38ac0b929738409",
+       "property": "P625",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P6385": [
+     {
+      "id": "Q7350$69219ffe-4153-5bcf-c8b7-5d1c2cdabe7d",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Earth_sciences/geografiya/PANAMSKI_KANAL.html"
+       },
+       "hash": "701bc3f6f4f53908f53b49c8ae93336847cba490",
+       "property": "P6385",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6404": [
+     {
+      "id": "Q7350$54076201-6EBE-40DD-A745-11F6C9EBA0CD",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "canale-di-panama"
+       },
+       "hash": "6731db9511daa84fb656b2160fac3d3b8b5aeae9",
+       "property": "P6404",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Panamá, Canale di"
+         },
+         "hash": "0ea83d0fce75819a9dbb8732fa7f12303a0e0bff",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P577": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 9,
+           "time": "+2011-01-01T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "d2a40d22655021267a9386d3086e000722b5a2d3",
+         "property": "P577",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P577"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P646": [
+     {
+      "id": "Q7350$9906C810-8774-496C-A8FB-B7CD8E833D4F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "/m/066rl"
+       },
+       "hash": "336db6ad7d299fcd34252efbc503f3b4b6893fdd",
+       "property": "P646",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "2b00cb481cddcac7623114367489b5c194901c4a",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q15241312",
+             "numeric-id": 15241312
+            }
+           },
+           "hash": "a94b740202b097dd33355e0e6c00e54b9395e5e0",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2013-10-28T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "fde79ecb015112d2f29229ccc1ec514ed3e71fa2",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P6573": [
+     {
+      "id": "Q7350$C4520AB3-8791-41B8-B2F8-11D2B42EE4B8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Panamakanal"
+       },
+       "hash": "428488954967f7467b13f797f1b6f9ef91cfdc9c",
+       "property": "P6573",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6771": [
+     {
+      "id": "Q7350$a968d90b-4a91-ba9e-ec85-550957fdd6c0",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "293732"
+       },
+       "hash": "d2a0a8d4c5fe16f2c035688a6e3f9462126560c9",
+       "property": "P6771",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6900": [
+     {
+      "id": "Q7350$d340cc70-40de-5809-3290-1795dfe3abe2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "パナマ運河"
+       },
+       "hash": "c7af008c55d5297c98bb4715d3266eacc4e9b52a",
+       "property": "P6900",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P691": [
+     {
+      "id": "Q7350$1236b22d-4cd6-fa5d-8231-68fd1fc6296a",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ge134395"
+       },
+       "hash": "0e686d57e98a4a9a22d983e3402e9fe9f3fff415",
+       "property": "P691",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Panamský průplav (Panama)"
+         },
+         "hash": "b5d05232124cee1095f4f39f3b475fe575cb2fcd",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7305": [
+     {
+      "id": "Q7350$f0559ad3-4fb5-ebe0-2f9a-e7f5981f75c0",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3953746"
+       },
+       "hash": "9b6ab4104e4dbadc8e67991083563ae25680bced",
+       "property": "P7305",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7666": [
+     {
+      "id": "Q7350$1793b1b4-4565-2528-62a1-ed47df179789",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "panamos-kanalas"
+       },
+       "hash": "f974e133540fd4ec2c444c4806aba62a919d9c01",
+       "property": "P7666",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7699": [
+     {
+      "id": "q7350$d9ebc30f-40b1-d641-ee5f-793b5a1e86ea",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "LNB:DKik;=Bz"
+       },
+       "hash": "218120ff0bb61c131bb1e83333b9deec6424a0fc",
+       "property": "P7699",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5177d4bf3d5ee350ad788c003b7b9cdc9d6e982e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315127596"
+           },
+           "hash": "4f281155b1856ad21b3a55602a73761c217eee16",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8034": [
+     {
+      "id": "q7350$45d64d55-4762-0f75-a44f-810fad0b3f87",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "497/1795"
+       },
+       "hash": "034897c391afa68494ea69571c270fadcfbdee1d",
+       "property": "P8034",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "5177d4bf3d5ee350ad788c003b7b9cdc9d6e982e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315127596"
+           },
+           "hash": "4f281155b1856ad21b3a55602a73761c217eee16",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8189": [
+     {
+      "id": "Q7350$6966FB7C-5AD5-4DBE-8A59-BF46EEB08C55",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "987007560651205171"
+       },
+       "hash": "8b8e0a022cf1d133c0332cc6e9dec8b3b3b10a4d",
+       "property": "P8189",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "ecb7a39cf436eb1fba419853af168ef9f2ba1dab",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q106509962",
+             "numeric-id": 106509962
+            }
+           },
+           "hash": "a03bb6ffe37be9554492f4eea5bd18afcb57df19",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8313": [
+     {
+      "id": "Q7350$4241069D-56AD-4761-BC5C-7D47A6FB4BB7",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Panamakanalen"
+       },
+       "hash": "d90ecc2ae32361b930541a35ceddea890ca26586",
+       "property": "P8313",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8408": [
+     {
+      "id": "Q7350$AB004F56-82EF-4904-80B3-9B30920D796C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "PanamaCanal"
+       },
+       "hash": "6719a7e4718027505cb63b23ab1bf7a5d2916e55",
+       "property": "P8408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a681f9dd95c90224547c404e11295f4f7dcf54e",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q64139102",
+             "numeric-id": 64139102
+            }
+           },
+           "hash": "9d5780dddffa8746637a9929a936ab6b0f601e24",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2020-07-09T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "622a5a27fa5b25e7e7984974e9db494cf8460990",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P88": [
+     {
+      "id": "Q7350$cfece69d-4164-2618-edf1-12a761e56c8d",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q17625883",
+         "numeric-id": 17625883
+        }
+       },
+       "hash": "041e5a2103ff5c7e4e55f2408da6b0ced3f7f3da",
+       "property": "P88",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8814": [
+     {
+      "id": "Q7350$554375CB-00F8-4968-99CA-1C7E504C01C1",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "03886731-n"
+       },
+       "hash": "f0705958eba9e9df8ebe053697913ca04229c5e1",
+       "property": "P8814",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P910": [
+     {
+      "id": "Q7350$EB612582-42CC-47B5-ACEC-FF2EEA818C2B",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q8963687",
+         "numeric-id": 8963687
+        }
+       },
+       "hash": "5c0649103a407dddefc09dc88168bbacbd85b6e5",
+       "property": "P910",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P9322": [
+     {
+      "id": "Q7350$FB98041F-2737-4095-9CF0-F2D03C058867",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0338002-Panamsky-pruplav-Panama"
+       },
+       "hash": "e07fb0e327300044237ab241227094ad96ab5b10",
+       "property": "P9322",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P935": [
+     {
+      "id": "Q7350$076A0408-7269-46E1-8A1B-A41DE3FCB2CC",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Panama Canal"
+       },
+       "hash": "16a2d489424f408a355f9b411049761a87514d05",
+       "property": "P935",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P989": [
+     {
+      "id": "Q7350$0117544D-7AA2-4C39-B7C7-D05C421610EF",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Fr-canal de panama.ogg"
+       },
+       "hash": "14892b94b4ae0dd29d529f25c8d52911ea5af139",
+       "property": "P989",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P10135": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 9,
+           "time": "+2006-00-00T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "2f350891f6a9172317d142c82a440511b5f1bb1f",
+         "property": "P10135",
+         "snaktype": "value"
+        }
+       ],
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q150",
+           "numeric-id": 150
+          }
+         },
+         "hash": "d197d0a5efa4b4c23a302a829dd3ef43684fe002",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407",
+       "P10135"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P9957": [
+     {
+      "id": "Q7350$420F1001-1DFB-4391-9CAD-E4234A29C264",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "6444"
+       },
+       "hash": "91ea4545f21e26642de6e49c9ebab4bc25700250",
+       "property": "P9957",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "190527dca615f4510213808b0e1cb81522b247f6",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1360745",
+             "numeric-id": 1360745
+            }
+           },
+           "hash": "9d638c2b86f0a48538336421421d81e676e6a966",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ]
+   },
+   "descriptions": {
+    "en": {
+     "language": "en",
+     "value": "large canal in Panama"
+    }
+   },
+   "id": "Q7350",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Panama Canal"
+    }
+   },
+   "lastrevid": 2585132579,
+   "modified": "2026-12-20T15:59:16Z",
+   "ns": 0,
+   "pageid": 8571,
+   "title": "Q7350",
+   "type": "item"
+  }
+ },
+ "success": 1
+}

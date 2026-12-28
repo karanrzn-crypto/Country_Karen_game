@@ -1,0 +1,2618 @@
+{
+ "entities": {
+  "Q79883": {
+   "claims": {
+    "P10": [
+     {
+      "id": "Q79883$9e991033-4b15-b3d9-fcb5-c7e5c286f337",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "\"Unsafe and Unprofessional Interaction with IRGCN FIAC in Strait of Hormuz\" May 10 2021.webm"
+       },
+       "hash": "d3f94f065229922983b419bb583461d3e0920323",
+       "property": "P10",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P10565": [
+     {
+      "id": "Q79883$03CA9204-F814-411E-8CF6-637657133D18",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "510295"
+       },
+       "hash": "c79b03bcd077b1441ee4e601b4e8ca143a056684",
+       "property": "P10565",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11493": [
+     {
+      "id": "Q79883$A66A29D5-8EA0-487F-99D6-711F3A00FC88",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Q28067"
+       },
+       "hash": "a52654985659c20dcd549f891d29f30e86e07ae1",
+       "property": "P11493",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11662": [
+     {
+      "id": "Q79883$EC0922DB-85A5-4EC4-B8D1-273E0E308607",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3541373"
+       },
+       "hash": "50fbb3a8478c532b2ab0e6d1d7264c7fd8894bb8",
+       "property": "P11662",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11832": [
+     {
+      "id": "Q79883$AF22C0B5-553E-4F32-9E02-6653D3C12374",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Straße von Hormuz.jpg"
+       },
+       "hash": "7b19f9e723db6180ba255e45f51ab42210541446",
+       "property": "P11832",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P2096": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "nb",
+           "text": "Satellittbilde av Hormuzstredet"
+          }
+         },
+         "hash": "0d919d6bffb4c1a0712ff97a412aa4d1d393d69c",
+         "property": "P2096",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "be",
+           "text": "Від са спадарожніка"
+          }
+         },
+         "hash": "0f405ea683e9de1bf086c48695ab385858094d0d",
+         "property": "P2096",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P2096"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12036": [
+     {
+      "id": "Q79883$B744E46A-AB39-4DF3-A569-496DE885D60C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "E0000000758"
+       },
+       "hash": "0922d2261528b8a80796a83bc4e3c0190cc7796e",
+       "property": "P12036",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1225": [
+     {
+      "id": "Q79883$7A3DED70-A70A-41C6-9C37-09B57BDD2F6C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10044320"
+       },
+       "hash": "85f7aa4f08ad9ecaf1965f3c21c0e78ae9305351",
+       "property": "P1225",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12385": [
+     {
+      "id": "Q79883$987e923d-5b3c-493d-ac71-a64b63f1b6fb",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ormuz"
+       },
+       "hash": "7db04869c1c3d93bb9a8d8cd8a7d8ff8a3e5bfde",
+       "property": "P12385",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1296": [
+     {
+      "id": "Q79883$917366d3-4ca3-11e0-d4c8-46890a937e0e",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0047698"
+       },
+       "hash": "b133f3a36a43e217d70095f10b2a9135b4c5fd31",
+       "property": "P1296",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13295": [
+     {
+      "id": "Q79883$C07F45A6-5BB0-471E-A4EE-C8AFA67223E9",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2587876"
+       },
+       "hash": "3f33292bfff8450d30b3b4c747f8fe3a37bc9eb4",
+       "property": "P13295",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1343": [
+     {
+      "id": "Q79883$C01AB108-1A18-47D6-8D9B-F9A8DCC09EDD",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q13028710",
+         "numeric-id": 13028710
+        }
+       },
+       "hash": "29abe4cefbcf757859967a40b2ef2f0b27fec0b2",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1476": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "be",
+           "text": "АРМУЗСКІ ПРАЛІЎ"
+          }
+         },
+         "hash": "e253317ef194a0905afdb8e23f5528bba3a23c0b",
+         "property": "P1476",
+         "snaktype": "value"
+        }
+       ],
+       "P304": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "496"
+         },
+         "hash": "a0b8ed5b75c045faed07269d158f6f1bf7beb3d9",
+         "property": "P304",
+         "snaktype": "value"
+        }
+       ],
+       "P478": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "1"
+         },
+         "hash": "585f4382f4aab7434102d16f63881d1c957b43a4",
+         "property": "P478",
+         "snaktype": "value"
+        }
+       ],
+       "P953": [
+        {
+         "datatype": "url",
+         "datavalue": {
+          "type": "string",
+          "value": "https://verbum.by/belen/%D0%90%D0%A0%D0%9C%D0%A3%D0%97%D0%A1%D0%9A%D0%86%20%D0%9F%D0%A0%D0%90%D0%9B%D0%86%D0%8E"
+         },
+         "hash": "093b71969ebc6c49a8ccc4a27234b8be54262f38",
+         "property": "P953",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P478",
+       "P304",
+       "P1476",
+       "P953"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13526": [
+     {
+      "id": "Q79883$1859588D-915B-4737-918B-E67BE4E3F433",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "strait-of-hormuz"
+       },
+       "hash": "a77f1bcde048e95ba1d52ede2e07743be244b4d4",
+       "property": "P13526",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13591": [
+     {
+      "id": "Q79883$E60C76A0-1025-4F62-8A30-AD45AAD5D265",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/b1a352a6-009a-4bcd-92e2-f6b9fc2b4a85"
+       },
+       "hash": "48d8d0a6c37ac7786ccca4a04ef341a9beff4d21",
+       "property": "P13591",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1368": [
+     {
+      "id": "Q79883$70c2a746-417c-e1d0-42a5-a92862acafb4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "000368317"
+       },
+       "hash": "39c57904eaca7c44b4b125696cb6f49efdf34cbe",
+       "property": "P1368",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1417": [
+     {
+      "id": "Q79883$E3336565-F370-43AA-9884-2E3D1EDA7665",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/Strait-of-Hormuz"
+       },
+       "hash": "bc5eac3cb90a76a35ccba06f85f786b6dff43d66",
+       "property": "P1417",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Strait of Hormuz"
+         },
+         "hash": "c19dfcbfcbd2b045f501d3296261faefc7a2c163",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P14541": [
+     {
+      "id": "Q79883$FCF0184E-2D10-4EE0-86B7-9A4BBD55088F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2Q6hI4"
+       },
+       "hash": "7fde6440b57418ac94b17b6de048fa46026bc6ac",
+       "property": "P14541",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "霍尔木兹海峡"
+         },
+         "hash": "86dffc23611954ac0f2d50a90f2bc5643a1f68e4",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P5017": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-12-23T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "20860ef249920f1d71fd99d87433a0948c50aae5",
+         "property": "P5017",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P5017"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P15156": [
+     {
+      "id": "Q79883$ACCE8926-C131-49AE-AC1C-BEAF1A1B3BD6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ホルムズ海峡"
+       },
+       "hash": "45c3e9c78b4ee5e186a16d69168a979a329ba6dd",
+       "property": "P15156",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1566": [
+     {
+      "id": "Q79883$9F4B0C4A-3133-490A-95C4-54FD2A882764",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "287878"
+       },
+       "hash": "962e0d0b5a5e478502a8605f6b482316342e6c76",
+       "property": "P1566",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "88694a0f4d1486770c269f7db16a1982f74da69d",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q830106",
+             "numeric-id": 830106
+            }
+           },
+           "hash": "1b3ef912a2bd61e18dd43abd184337eb010b2e96",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1584": [
+     {
+      "id": "Q79883$e28a96a7-4118-9c58-dd4c-0f4d75ddd35f",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1010946"
+       },
+       "hash": "3eccfaac67213e5377a88fffb292ca82992cf8bb",
+       "property": "P1584",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1617": [
+     {
+      "id": "Q79883$639b0acc-3dca-420f-9198-e2be2320a850",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "06b98038-9d81-4518-9b2b-61ff388e058c"
+       },
+       "hash": "a5006000b236f7cc1dcdf8d421424ffab6d227cc",
+       "property": "P1617",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "8582d8416671f1f2567247201bac753552435ca5",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q18336371",
+             "numeric-id": 18336371
+            }
+           },
+           "hash": "ea55dc6ac5c3ab77c77d4ae7979e3276d0d4cd20",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1621": [
+     {
+      "id": "Q79883$d7398757-4516-b02f-5ec3-34171c1bc1ef",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Hormuz-svg-en.svg"
+       },
+       "hash": "157cce2b1d37fd6bf935307a7a4ed989ac98d0d6",
+       "property": "P1621",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q1860",
+           "numeric-id": 1860
+          }
+         },
+         "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$586416a7-41a1-394b-c1fd-b20da50b9122",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Hormuz 2004-es.png"
+       },
+       "hash": "f3348adcceb1d6b8cec1f4f0ec2de53ca5c23d51",
+       "property": "P1621",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q1321",
+           "numeric-id": 1321
+          }
+         },
+         "hash": "ffe70325d10cfc55f0dca807ed80ca0b5b97c472",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$c4142f14-4270-920f-1636-42d8c6c90e7a",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Hormuz AR.jpg"
+       },
+       "hash": "9837f19ab0bc7e6156cab576f8ce75cc1ef317de",
+       "property": "P1621",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q13955",
+           "numeric-id": 13955
+          }
+         },
+         "hash": "1b1356fe89ad919c93fbcf2b7754a7a6ae114093",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$eacbcdb7-4a3a-83f3-9e38-04b9fc50382d",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Karte Straße von Hormus.svg"
+       },
+       "hash": "c8ca8811f8f354f0e7aef059f298c10852992739",
+       "property": "P1621",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q188",
+           "numeric-id": 188
+          }
+         },
+         "hash": "46bfd327b830f66f7061ea92d1be430c135fa91f",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1667": [
+     {
+      "id": "Q79883$A8703E33-075D-4708-9E8A-9E23B59AA09A",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "7002129"
+       },
+       "hash": "2ddbe364cebd74c4c57075126e849d98d371bf3b",
+       "property": "P1667",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P17": [
+     {
+      "id": "Q79883$88E8F5C1-FCC2-47BF-A243-9C16895B21A9",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q794",
+         "numeric-id": 794
+        }
+       },
+       "hash": "f04a6c4dcfe72579de0b7e32985a08f0ad868b7d",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "c4ebcc6d92162c082e01739fc15245224bfd7174",
+        "snaks": {
+         "P2326": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "10033433"
+           },
+           "hash": "2e543cd093df27521e8683fb054e1a328594544e",
+           "property": "P2326",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1194038",
+             "numeric-id": 1194038
+            }
+           },
+           "hash": "7648f66055f57f6227dd1f872bc4ed26c70da7c6",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2018-06-11T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "a372c95b03a3464736c5fd1d7ed86176f0c04973",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577",
+         "P2326"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$59e5b210-4074-2048-de96-7486d01d127c",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q842",
+         "numeric-id": 842
+        }
+       },
+       "hash": "a3b7b963c889f1b29fe3b43a5581d3bd6d29dbd0",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$9d5c9b9a-4815-7663-b78c-341efdf564fc",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q878",
+         "numeric-id": 878
+        }
+       },
+       "hash": "7de83bc3075bd3c57ead8c4d42073df5e85412a6",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1705": [
+     {
+      "id": "Q79883$6ceffadf-4042-8fe4-4f5b-982a83a91daa",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "fa",
+         "text": "تنگهٔ هرمز"
+        }
+       },
+       "hash": "a5b957bcfe6550ed132cfd96523122415ff20fa6",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P4239": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "fa",
+           "text": "تَنْگَهِٔ هُرْمُز"
+          }
+         },
+         "hash": "338a81b57cc56291c9c8de0c90b2de9adf49a749",
+         "property": "P4239",
+         "snaktype": "value"
+        }
+       ],
+       "P443": [
+        {
+         "datatype": "commonsMedia",
+         "datavalue": {
+          "type": "string",
+          "value": "Tangehye Hormuz.ogg"
+         },
+         "hash": "634aae68413b9b38b20580b6561b3b98e7bd963a",
+         "property": "P443",
+         "snaktype": "value"
+        }
+       ],
+       "P8991": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Tangah-ʼi Hurmuz"
+         },
+         "hash": "4a14b404b9036834a104b2fd12521473d7822674",
+         "property": "P8991",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P4239",
+       "P8991",
+       "P443"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$f3070923-4213-cd53-beec-5fdc4bb8e31d",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "ar",
+         "text": "مضيق هرمز"
+        }
+       },
+       "hash": "7989ba2d038e1e4afc0c42f585ec15be61735e26",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P4239": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "ar",
+           "text": "مَضِيقُ هُرْمُز"
+          }
+         },
+         "hash": "b986c9d36e1fd4193a0c34c5746cf9db1b350d5b",
+         "property": "P4239",
+         "snaktype": "value"
+        }
+       ],
+       "P8991": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Maḍīqu Hurmuz"
+         },
+         "hash": "3161b04aaed689ab61f96dce835821765601ae77",
+         "property": "P8991",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P4239",
+       "P8991"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P18": [
+     {
+      "id": "Q79883$a31c6bf2-4c8e-ba2a-d0a5-7b111e5caee8",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "تابش آفتاب از بین ابرها - panoramio.jpg"
+       },
+       "hash": "7e87f671cf25a25f3bb6c06fbf5b9439d49ed709",
+       "property": "P18",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P2096": [
+        {
+         "datatype": "monolingualtext",
+         "datavalue": {
+          "type": "monolingualtext",
+          "value": {
+           "language": "lb",
+           "text": "D'Strooss vun Hormus bei Bandar Abbas"
+          }
+         },
+         "hash": "2c8c0c83c9d50340b00f8deeb50deb89d609afb8",
+         "property": "P2096",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P2096"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1889": [
+     {
+      "id": "Q79883$a2909f1c-4550-ae88-e7dc-1fa5c7a043d6",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q231088",
+         "numeric-id": 231088
+        }
+       },
+       "hash": "ddc5e2247ec624b2654699bbf70b7e21342d3b55",
+       "property": "P1889",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P200": [
+     {
+      "id": "Q79883$50020052-516B-41BC-98CA-9E936ABEFBCA",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q5683829",
+         "numeric-id": 5683829
+        }
+       },
+       "hash": "97706e3134da70dd4d3609ff543d895e764a5e86",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$7E3AC4F9-E5D8-40D2-8C56-455C81E7FF37",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q5869255",
+         "numeric-id": 5869255
+        }
+       },
+       "hash": "00fe4121626186da10ce596e900e631cc2d05e6e",
+       "property": "P200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2049": [
+     {
+      "id": "Q79883$f8c53973-4832-dbeb-cf3c-002ffb8886b4",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+55",
+         "unit": "http://www.wikidata.org/entity/Q828224"
+        }
+       },
+       "hash": "79a7a09f329dead761dd93346333178d7ed81320",
+       "property": "P2049",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P205": [
+     {
+      "id": "Q79883$f510aaa6-4f31-169a-ce90-ed8f27428ebf",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q794",
+         "numeric-id": 794
+        }
+       },
+       "hash": "be71c4a477e9cefed6b72a36e9f5342d1128bd17",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$8e3a1e1b-48eb-3925-e0ef-83ca22c76f33",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q842",
+         "numeric-id": 842
+        }
+       },
+       "hash": "8df482f7b06b9b056d07dfec25bf2bf0123ebeb7",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$f92d4cac-4a41-2028-bedc-9743173d27ef",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q878",
+         "numeric-id": 878
+        }
+       },
+       "hash": "4db9db95234d4addff14287317a9378295a795ea",
+       "property": "P205",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P214": [
+     {
+      "id": "Q79883$D0A11057-63D2-4771-B5D3-C1B007469735",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "315526618"
+       },
+       "hash": "8e02c15c8a9b7d0ca59f0467f9df4c6ee6e61126",
+       "property": "P214",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "94cd09bdd3373d7b8eb4e3cc26e524afe7466ff7",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2015-08-02T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "bf4494cf3e2345d75aa355a5847a72d38ca6c55d",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$fb980283-43d4-6306-6102-fcb995f3b248",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "248537400"
+       },
+       "hash": "cc469bd263e1c2e30477c973f6d5c752e387c2b6",
+       "property": "P214",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2163": [
+     {
+      "id": "q79883$f843b62f-48db-bf4e-69c0-f5cf518bb0cf",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1242654"
+       },
+       "hash": "67399d1f06caf78f3f9a9712031158c814b9223c",
+       "property": "P2163",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0c69c9afb541bdebb889e98ccc6325cc3f23365e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315526618"
+           },
+           "hash": "8e02c15c8a9b7d0ca59f0467f9df4c6ee6e61126",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-12-24T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "c2ae7fe1a2cac3e3aa864f4fb37b60c946a863c2",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P227": [
+     {
+      "id": "Q79883$1f53ffbc-4096-1d3c-857f-a241715a22a6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4072628-9"
+       },
+       "hash": "f9229a009fbadebb15fbd7285d1fed476f0c6f94",
+       "property": "P227",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2326": [
+     {
+      "id": "Q79883$F272552A-339D-48D8-B880-B66A06F9D720",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10033433"
+       },
+       "hash": "2e543cd093df27521e8683fb054e1a328594544e",
+       "property": "P2326",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P242": [
+     {
+      "id": "Q79883$5c241d93-48a6-be3b-20e2-d39bd0a4326f",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Hormuz map.png"
+       },
+       "hash": "988cd2f97ef44eb019d1a96923447ff9dcf7215c",
+       "property": "P242",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q1860",
+           "numeric-id": 1860
+          }
+         },
+         "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q79883$e9239f54-4c5a-4c49-71c1-1422eac5e5ee",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Locatie Straat van Hormuz.PNG"
+       },
+       "hash": "39813cbea028aaf76aef15b5a316edc7e7ff519f",
+       "property": "P242",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P244": [
+     {
+      "id": "Q79883$44ba80ea-4c67-20c7-2daf-d6be6bdbc9e4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "sh85061987"
+       },
+       "hash": "008579a9235d18d7b7170bf3c5e8804f3314fec2",
+       "property": "P244",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2581": [
+     {
+      "id": "Q79883$ffbb1250-45a8-0753-da0a-acc055af0a42",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "00074527n"
+       },
+       "hash": "82bae6dc388fa7381f79c25415e4415bdcd90d9f",
+       "property": "P2581",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2789": [
+     {
+      "id": "Q79883$d83488fe-4e2e-df66-612e-1f6316427ac0",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q79948",
+         "numeric-id": 79948
+        }
+       },
+       "hash": "7d7d9a3ef7ccb06b8d2f9b3577486bf4496765a1",
+       "property": "P2789",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P560": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q667",
+           "numeric-id": 667
+          }
+         },
+         "hash": "471d9ddbaf0a88c1c4666f0b0b0a130bf04a370f",
+         "property": "P560",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P560"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2924": [
+     {
+      "id": "Q79883$15BE2A87-DBDD-4847-8590-FF30C5612E39",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2694338"
+       },
+       "hash": "995a04ca7a5e5ce35befa28de9335adad5e19ad2",
+       "property": "P2924",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "ОРМУЗСКИЙ ПРОЛИВ"
+         },
+         "hash": "303d2edcecadfc38b4e43314628c6909c9b2e231",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P31": [
+     {
+      "id": "Q79883$94b18dcf-42d9-d3a4-6a7a-3006dc1221d6",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q37901",
+         "numeric-id": 37901
+        }
+       },
+       "hash": "b233d1c74f4d1ea884c34a8420d4c98fd8c29ef9",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "c4ebcc6d92162c082e01739fc15245224bfd7174",
+        "snaks": {
+         "P2326": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "10033433"
+           },
+           "hash": "2e543cd093df27521e8683fb054e1a328594544e",
+           "property": "P2326",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1194038",
+             "numeric-id": 1194038
+            }
+           },
+           "hash": "7648f66055f57f6227dd1f872bc4ed26c70da7c6",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2018-06-11T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "a372c95b03a3464736c5fd1d7ed86176f0c04973",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577",
+         "P2326"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P3106": [
+     {
+      "id": "Q79883$21597550-C39A-4954-B5A6-AF503528F299",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "world/strait-of-hormuz"
+       },
+       "hash": "9485176b15eceaf381ec1d97b822d44a40ee0010",
+       "property": "P3106",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3221": [
+     {
+      "id": "Q79883$E5AD0E6C-A399-43AA-B6D3-8C16A2B2D9D3",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "destination/strait-of-hormuz"
+       },
+       "hash": "d8d8cf4a4300a0f3419f68aea6ba0bfc635f0e81",
+       "property": "P3221",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3451": [
+     {
+      "id": "Q79883$d37ce29c-4b41-7e75-b9ca-47770c32ce35",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "171022-N-VR594-0093 (38245775971).jpg"
+       },
+       "hash": "9c5778d10b01fb08ce960bc059f31b04bdfdb7cf",
+       "property": "P3451",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P361": [
+     {
+      "id": "Q79883$85580F6D-AEB6-4FC2-A629-C99589F41F12",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q34675",
+         "numeric-id": 34675
+        }
+       },
+       "hash": "e290f6746397d02e4b953cee95e434f220d6817b",
+       "property": "P361",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P3680": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q233611",
+           "numeric-id": 233611
+          }
+         },
+         "hash": "efde86509295c64404f5300289c558a3957eb52c",
+         "property": "P3680",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P3680"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P373": [
+     {
+      "id": "q79883$F3758CA1-14F5-48C0-B69A-803434A7DE35",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Hormuz"
+       },
+       "hash": "ae18cbf1673e0d3858dc5e20d075fcdb5e2479b7",
+       "property": "P373",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P402": [
+     {
+      "id": "Q79883$b195018f-42fa-fa07-f7fa-98c0e1092a23",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "9326284"
+       },
+       "hash": "3d702b72b7ef4fccbd0730a71955c5aa42a649bc",
+       "property": "P402",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4342": [
+     {
+      "id": "Q79883$BCF2D172-3DB7-447B-9D6A-96FE10B79C65",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Hormuzstredet"
+       },
+       "hash": "93760e885094a2c85f5e6556bb0cf7b3aa56fdcb",
+       "property": "P4342",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P443": [
+     {
+      "id": "Q79883$d5e8e6dc-1a99-4e9d-9411-225d991d9673",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "LL-Q13955 (ara)-Zinou2go-مضيق هرمز.wav"
+       },
+       "hash": "d3684b94d2891dd0e588ad30ff1d8aa6ef6542e8",
+       "property": "P443",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q13955",
+           "numeric-id": 13955
+          }
+         },
+         "hash": "1b1356fe89ad919c93fbcf2b7754a7a6ae114093",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "68281cd2d00bfd4199a3438cf06699ccdc3de053",
+        "snaks": {
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://lingualibre.fr/wiki/Q209239"
+           },
+           "hash": "1a19c62d0c59d98f2839e0d3663cae980b68b9b7",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P4511": [
+     {
+      "id": "Q79883$AAB75484-4C5F-42DA-BD30-B367F5D244B3",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+220",
+         "unit": "http://www.wikidata.org/entity/Q11573"
+        }
+       },
+       "hash": "ae77ab0bc2ce5a278a0dc8c1ffd88e41187fb8e0",
+       "property": "P4511",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "3bf39867b037e8e494a8389ae8a03bad6825a7fc",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q191168",
+             "numeric-id": 191168
+            }
+           },
+           "hash": "5946b91c53409c48f5f1fb0319ed41fc67a764da",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P4527": [
+     {
+      "id": "Q79883$e671501b-4d65-cb36-53bf-b83f46eea507",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "457213"
+       },
+       "hash": "cf9161f022aad6fbb08df701018a897eab42688d",
+       "property": "P4527",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Strait of Hormuz"
+         },
+         "hash": "c19dfcbfcbd2b045f501d3296261faefc7a2c163",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4619": [
+     {
+      "id": "q79883$3c40a214-406f-6e3f-8c04-14ea77e59b36",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "000071369"
+       },
+       "hash": "d16ef1f26a80d34df7b2a298b2759d6f66b07b3e",
+       "property": "P4619",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0c69c9afb541bdebb889e98ccc6325cc3f23365e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315526618"
+           },
+           "hash": "8e02c15c8a9b7d0ca59f0467f9df4c6ee6e61126",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-12-24T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "c2ae7fe1a2cac3e3aa864f4fb37b60c946a863c2",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P4839": [
+     {
+      "id": "Q79883$8975C7D0-BB04-4A24-BD4B-CA973D7878E6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Entity[\"Concept\", \"StraitOfHormuz::3689d\"]"
+       },
+       "hash": "871e051408381c987746d08c100de526ccd6e53b",
+       "property": "P4839",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5008": [
+     {
+      "id": "Q79883$502A5299-21BE-4650-AC96-A02B705C3F98",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6173448",
+         "numeric-id": 6173448
+        }
+       },
+       "hash": "136e3fbe19158e73e4bfebf3f2d98a9df8638b7e",
+       "property": "P5008",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P585": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-10-31T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "7661f66dd5b82a1ea92515ddb16c09ce3088edea",
+         "property": "P585",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P585"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5063": [
+     {
+      "id": "Q79883$3769585E-EF67-4A24-B071-E22D944D0567",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "i86253"
+       },
+       "hash": "e8daf89f2974c5c5d70f46b7671b58c6826057de",
+       "property": "P5063",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5555": [
+     {
+      "id": "Q79883$784c2973-4501-5e1d-e33a-7024e1c4181d",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Crude oil, condensate, and petroleum products transported through the Strait of Hormuz in 2014 through 2018 (48097472312).png"
+       },
+       "hash": "7020e3b8a9e32145ed8da9edba76c00a2c46c460",
+       "property": "P5555",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6081": [
+     {
+      "id": "Q79883$85d04a35-44fa-378c-a4bf-30e49d16d5aa",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2024774046"
+       },
+       "hash": "90a4f5f6fe16b196a8c6733670205f3ad849aada",
+       "property": "P6081",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Ормузский пролив"
+         },
+         "hash": "28f2858cb7efa293f533cdfcef24c4ed1113bedc",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P625": [
+     {
+      "id": "q79883$FF2BDEEC-AE55-421D-AEB3-4186CD7B9F7B",
+      "mainsnak": {
+       "datatype": "globe-coordinate",
+       "datavalue": {
+        "type": "globecoordinate",
+        "value": {
+         "altitude": null,
+         "globe": "http://www.wikidata.org/entity/Q2",
+         "latitude": 26.6,
+         "longitude": 56.5,
+         "precision": 0.016666666666666666
+        }
+       },
+       "hash": "4a02b4fbe0d0b79062933debabffacb2b252e1ff",
+       "property": "P625",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P646": [
+     {
+      "id": "Q79883$78498386-92B9-4ABC-B3A4-2E4A11F8D92D",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "/m/075t9"
+       },
+       "hash": "eaa0efea4b3130b6dfa6925573ff0f6b84028f03",
+       "property": "P646",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "2b00cb481cddcac7623114367489b5c194901c4a",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q15241312",
+             "numeric-id": 15241312
+            }
+           },
+           "hash": "a94b740202b097dd33355e0e6c00e54b9395e5e0",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2013-10-28T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "fde79ecb015112d2f29229ccc1ec514ed3e71fa2",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P6706": [
+     {
+      "id": "Q79883$B4B4C42A-6856-47E9-9836-CC14C4622CBA",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Hormuz,+strétto+di-"
+       },
+       "hash": "9f649b815b374ad4d7016c34b24916b8ec65fd44",
+       "property": "P6706",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Hormuz, strétto di-"
+         },
+         "hash": "c4958ebfe871ce15da85cc110c0b2f1165a3842b",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6771": [
+     {
+      "id": "Q79883$1369798b-482b-c0fa-94f1-a3f5f05e817c",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "293773"
+       },
+       "hash": "d3e429be243258aa60d0bcadebdf71fa4243a7b7",
+       "property": "P6771",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P706": [
+     {
+      "id": "Q79883$bd5e1a15-4442-76cd-25a6-28dc2224f7d7",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q34675",
+         "numeric-id": 34675
+        }
+       },
+       "hash": "e118fed10fb9da7540e02d6c9fad0fb9c1d66467",
+       "property": "P706",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7305": [
+     {
+      "id": "Q79883$255aaf0e-484f-87d9-1dbc-400c243e33f2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3951896"
+       },
+       "hash": "d73ae757abf55c678ab07e9ba01180e0c3b28665",
+       "property": "P7305",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7471": [
+     {
+      "id": "Q79883$9E7CEB21-B461-43F6-A1B9-8C88DEBAA1FF",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "32718"
+       },
+       "hash": "37b8235ec42f3ec653711e7157b1090dc5bae83e",
+       "property": "P7471",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7666": [
+     {
+      "id": "Q79883$019c96d6-436d-47cd-d650-64221efbc8ab",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "hormuzo-sasiauris"
+       },
+       "hash": "137e6de40a76be5a33dec94f25de5c9f79314bc3",
+       "property": "P7666",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7867": [
+     {
+      "id": "Q79883$8d37d53a-aac6-4f63-bf02-b1c2541683e2",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q84082637",
+         "numeric-id": 84082637
+        }
+       },
+       "hash": "45d7237dc28b1456c50099b0ea1318484d172e88",
+       "property": "P7867",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8189": [
+     {
+      "id": "q79883$f32b4a35-4087-da8c-eb71-bc5e7dcbd355",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "987007565306205171"
+       },
+       "hash": "cddb14245e3eac9aa4836d663a87a72971d2a4e8",
+       "property": "P8189",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0c69c9afb541bdebb889e98ccc6325cc3f23365e",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "315526618"
+           },
+           "hash": "8e02c15c8a9b7d0ca59f0467f9df4c6ee6e61126",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-12-24T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "c2ae7fe1a2cac3e3aa864f4fb37b60c946a863c2",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8309": [
+     {
+      "id": "Q79883$3dab7572-4c22-af1b-d099-2315c44d0a17",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "18-143228"
+       },
+       "hash": "deb58d989bcc0146b4f12d781384da1f43b4ce8c",
+       "property": "P8309",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8313": [
+     {
+      "id": "Q79883$AF0E5C64-33D7-4F3C-A138-FFCC43476C04",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Hormuzstrædet"
+       },
+       "hash": "4a5d6ee7b97c02a1249b097023882d03b0d3342e",
+       "property": "P8313",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8408": [
+     {
+      "id": "Q79883$E8C4AC5F-54C8-4F25-82B8-357385AD1835",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "StraitOfHormuz"
+       },
+       "hash": "c4baab024a172969abeab7881ea5c77211e6da5f",
+       "property": "P8408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a681f9dd95c90224547c404e11295f4f7dcf54e",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q64139102",
+             "numeric-id": 64139102
+            }
+           },
+           "hash": "9d5780dddffa8746637a9929a936ab6b0f601e24",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2020-07-09T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "622a5a27fa5b25e7e7984974e9db494cf8460990",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P8592": [
+     {
+      "id": "Q79883$c40d1726-414c-824d-38f5-a068c6fef9fc",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Strait of Hormuz from 35,000 Feet.jpg"
+       },
+       "hash": "b24a0301ed48b0f79726d14963aa92cfff7f968b",
+       "property": "P8592",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8714": [
+     {
+      "id": "Q79883$910595BD-2BAF-487E-B562-7BBF1489E8EE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "IRN.11.17_1"
+       },
+       "hash": "1734dbf2b2e3f6eceb6a9d0468e1577d1ef23e77",
+       "property": "P8714",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8814": [
+     {
+      "id": "Q79883$DA3065F1-CDE3-4134-B224-382F8D8C9A6F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "09469791-n"
+       },
+       "hash": "07499352783f4084a4614f7218286091452d9545",
+       "property": "P8814",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8885": [
+     {
+      "id": "Q79883$c5b03d2d-41e2-6916-7bd6-272fa105c2c1",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "호르무즈 해협"
+       },
+       "hash": "9cc221aec62ee6b54c8b21d2ba728ad38973ff04",
+       "property": "P8885",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P910": [
+     {
+      "id": "Q79883$ECC50D85-C072-4FFD-9010-23AD6FB0A03D",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q8818653",
+         "numeric-id": 8818653
+        }
+       },
+       "hash": "c98685dac0e889d5e528b1cb8f156bb7542f9dcb",
+       "property": "P910",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P9346": [
+     {
+      "id": "Q79883$A899AEA7-ED99-4DFD-AEB7-81354CD0718F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "détroit-d-ormuz"
+       },
+       "hash": "0871e00950730c901d463c3149f1a632b24de8b9",
+       "property": "P9346",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P9545": [
+     {
+      "id": "Q79883$AA8137D2-C6D2-4A39-8D11-18943CF5E79A",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "209758"
+       },
+       "hash": "3bcdd00dbf1cc24b8b063271ae178f8162f37504",
+       "property": "P9545",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ]
+   },
+   "descriptions": {
+    "en": {
+     "language": "en",
+     "value": "strait in the eastern Persian Gulf"
+    }
+   },
+   "id": "Q79883",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Strait of Hormuz"
+    }
+   },
+   "lastrevid": 2588736534,
+   "modified": "2026-12-26T19:44:06Z",
+   "ns": 0,
+   "pageid": 82425,
+   "title": "Q79883",
+   "type": "item"
+  }
+ },
+ "success": 1
+}

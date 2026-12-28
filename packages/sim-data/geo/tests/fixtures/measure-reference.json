@@ -1,0 +1,237 @@
+{
+ "_comment": "Geodesic reference table for packages/sim-data/geo measure tests. Independent implementation: pyproj 3.7.2 (Proj.4/GeographicLib Karney geodesics, WGS84). The spec pairs reproduce docs/spec/GEO.md#coordinate-systems within 0.1 percent.",
+ "independentImplementation": "pyproj-3.7.2-Geod-WGS84",
+ "cityPairs": [
+  {
+   "from": {
+    "name": "tehran",
+    "lat": 35.6892,
+    "lon": 51.389
+   },
+   "to": {
+    "name": "moscow",
+    "lat": 55.7558,
+    "lon": 37.6173
+   },
+   "geodesicKm": 2464.069,
+   "specKm": 2464.3,
+   "deltaPercentVsSpec": -0.009,
+   "note": "spec GEO#coordinate-systems row 1"
+  },
+  {
+   "from": {
+    "name": "cairo",
+    "lat": 30.0444,
+    "lon": 31.2357
+   },
+   "to": {
+    "name": "istanbul",
+    "lat": 41.0082,
+    "lon": 28.9784
+   },
+   "geodesicKm": 1233.425,
+   "specKm": 1234.1,
+   "deltaPercentVsSpec": -0.055,
+   "note": "spec GEO#coordinate-systems row 2"
+  },
+  {
+   "from": {
+    "name": "new-york",
+    "lat": 40.7128,
+    "lon": -74.006
+   },
+   "to": {
+    "name": "los-angeles",
+    "lat": 34.0522,
+    "lon": -118.2437
+   },
+   "geodesicKm": 3944.422,
+   "specKm": 3943.9,
+   "deltaPercentVsSpec": 0.013,
+   "note": "spec GEO#coordinate-systems row 3"
+  },
+  {
+   "from": {
+    "name": "tehran",
+    "lat": 35.6892,
+    "lon": 51.389
+   },
+   "to": {
+    "name": "beijing",
+    "lat": 39.9042,
+    "lon": 116.4074
+   },
+   "geodesicKm": 5617.747,
+   "specKm": null,
+   "deltaPercentVsSpec": null,
+   "note": "extended reference pair 4"
+  },
+  {
+   "from": {
+    "name": "london",
+    "lat": 51.5074,
+    "lon": -0.1278
+   },
+   "to": {
+    "name": "lagos",
+    "lat": 6.5244,
+    "lon": 3.3792
+   },
+   "geodesicKm": 4997.573,
+   "specKm": null,
+   "deltaPercentVsSpec": null,
+   "note": "extended reference pair 5"
+  },
+  {
+   "from": {
+    "name": "sydney",
+    "lat": -33.8688,
+    "lon": 151.2093
+   },
+   "to": {
+    "name": "wellington",
+    "lat": -41.2865,
+    "lon": 174.7762
+   },
+   "geodesicKm": 2229.734,
+   "specKm": null,
+   "deltaPercentVsSpec": null,
+   "note": "extended reference pair 6"
+  },
+  {
+   "from": {
+    "name": "sao-paulo",
+    "lat": -23.5505,
+    "lon": -46.6333
+   },
+   "to": {
+    "name": "cairo",
+    "lat": 30.0444,
+    "lon": 31.2357
+   },
+   "geodesicKm": 10211.946,
+   "specKm": null,
+   "deltaPercentVsSpec": null,
+   "note": "extended reference pair 7"
+  },
+  {
+   "from": {
+    "name": "tokyo",
+    "lat": 35.6762,
+    "lon": 139.6503
+   },
+   "to": {
+    "name": "singapore",
+    "lat": 1.3521,
+    "lon": 103.8198
+   },
+   "geodesicKm": 5303.237,
+   "specKm": null,
+   "deltaPercentVsSpec": null,
+   "note": "extended reference pair 8"
+  },
+  {
+   "from": {
+    "name": "delhi",
+    "lat": 28.6139,
+    "lon": 77.209
+   },
+   "to": {
+    "name": "mumbai",
+    "lat": 19.076,
+    "lon": 72.8777
+   },
+   "geodesicKm": 1144.526,
+   "specKm": null,
+   "deltaPercentVsSpec": null,
+   "note": "extended reference pair 9"
+  },
+  {
+   "from": {
+    "name": "reykjavik",
+    "lat": 64.1466,
+    "lon": -21.9426
+   },
+   "to": {
+    "name": "cape-town",
+    "lat": -33.9249,
+    "lon": 18.4241
+   },
+   "geodesicKm": 11433.597,
+   "specKm": null,
+   "deltaPercentVsSpec": null,
+   "note": "extended reference pair 10"
+  }
+ ],
+ "boxArea": {
+  "description": "2x2 degree box centred at lat 35 lon 0 (spec GEO#coordinate-systems authalic-area rejection test)",
+  "latMin": 34.0,
+  "latMax": 36.0,
+  "lonMin": -1.0,
+  "lonMax": 1.0,
+  "authalicKm2": 40508.174,
+  "specKm2": 40511
+ },
+ "provinceAreas": [
+  {
+   "name": "Luxembourg",
+   "admin": "Belgium",
+   "neId": 1159315373,
+   "authalicAreaKm2": 4436.627
+  },
+  {
+   "name": "Sakha (Yakutia)",
+   "admin": "Russia",
+   "neId": 1159313601,
+   "authalicAreaKm2": 3073324.669
+  },
+  {
+   "name": "Mazandaran",
+   "admin": "Iran",
+   "neId": 1159314275,
+   "authalicAreaKm2": 24754.012
+  },
+  {
+   "name": "Western Australia",
+   "admin": "Australia",
+   "neId": 1159315805,
+   "authalicAreaKm2": 2528141.315
+  },
+  {
+   "name": "Texas",
+   "admin": "United States of America",
+   "neId": 1159315211,
+   "authalicAreaKm2": 685340.567
+  },
+  {
+   "name": "Ontario",
+   "admin": "Canada",
+   "neId": 1159309687,
+   "authalicAreaKm2": 1077594.759
+  },
+  {
+   "name": "Amazonas",
+   "admin": "Brazil",
+   "neId": 1159307981,
+   "authalicAreaKm2": 1565684.526
+  },
+  {
+   "name": "Krasnoyarsk",
+   "admin": "Russia",
+   "neId": 1159313611,
+   "authalicAreaKm2": 2329234.93
+  },
+  {
+   "name": "Groningen",
+   "admin": "Netherlands",
+   "neId": 1159309651,
+   "authalicAreaKm2": 2396.11
+  },
+  {
+   "name": "Hokkaidō",
+   "admin": "Japan",
+   "neId": 1159309533,
+   "authalicAreaKm2": 78783.115
+  }
+ ]
+}

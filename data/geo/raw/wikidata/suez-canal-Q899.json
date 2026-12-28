@@ -1,0 +1,4779 @@
+{
+ "entities": {
+  "Q899": {
+   "claims": {
+    "P10": [
+     {
+      "id": "Q899$A6169951-B4E0-4FD7-BBD2-7BCDDBF6C145",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "1956-07-30 Suez Canal Seized.ogv"
+       },
+       "hash": "f248deb30d5a9442cae86ee2a5159fb6c5a20125",
+       "property": "P10",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1015": [
+     {
+      "id": "Q899$f60b9987-4f97-bf48-2c4a-fc540d2f9330",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "90591893"
+       },
+       "hash": "5f0fa70a0f4ce4202a707413ef07d6bc8e70a228",
+       "property": "P1015",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P10227": [
+     {
+      "id": "q899$085d6dd9-4b5f-f1ba-c4a8-43be06d18abd",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "vtls000154094"
+       },
+       "hash": "f9f9e4324bf31ac863a2f4286851307daf12c387",
+       "property": "P10227",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "2aa9a194f7522c7162d74891acfc3ed49698863a",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "2146095140600371077"
+           },
+           "hash": "2114d3b1f15893e4651c0b5df0ad6d77909ebaa8",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P10234": [
+     {
+      "id": "Q899$b38c56d8-472a-bb40-df6b-6d7a9bdd3d8f",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "suezkanal"
+       },
+       "hash": "09ba61b7c578f7f85e51efe33399d1a82dbce37d",
+       "property": "P10234",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P10283": [
+     {
+      "id": "Q899$AE0F7F52-F2B8-4A18-AEF1-D1550CABD985",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "C2991912704"
+       },
+       "hash": "d4300ae1907286647d70ad89f5131c69572b3720",
+       "property": "P10283",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "c13ba4d7902ead2693f79396bc25bd35d4d14030",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q107507571",
+             "numeric-id": 107507571
+            }
+           },
+           "hash": "4a4f26a5361b5707266e48e425bf2be2f99fd2ab",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2022-01-26T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "435834d08182bb9f3dbe974ba9840af0f12899cc",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ],
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://docs.openalex.org/download-snapshot/snapshot-data-format"
+           },
+           "hash": "a4a4bf53f22268815c51ec10fed608da703c9c7f",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813",
+         "P854"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P10565": [
+     {
+      "id": "Q899$D3A2BBF2-7280-4FDD-87E4-885F49CA3164",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "415935"
+       },
+       "hash": "cfe471ab141d34a40027d0f1570960d407616b88",
+       "property": "P10565",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "苏伊士运河"
+         },
+         "hash": "1ba1fe0ccd157c7adb126fbfabf7de84e48fae3c",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11408": [
+     {
+      "id": "Q899$20a9096a-430d-47fd-ac9e-30ec9ee6d073",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "スエズ運河"
+       },
+       "hash": "d71cc11d92e2ca8823d13c0eebd22597346375ef",
+       "property": "P11408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P11729": [
+     {
+      "id": "Q899$232501D7-830A-4E74-AEFA-34329FC3797E",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "74305"
+       },
+       "hash": "1b8b9726fa5e0e010d04366d70941646d4c1c569",
+       "property": "P11729",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12086": [
+     {
+      "id": "Q899$B13988AC-E360-47F8-974C-E80A6848BBC7",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Suezkanaal"
+       },
+       "hash": "d4bb03ae72733ae9c909eee2f7709bea7d46c6e2",
+       "property": "P12086",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P9675": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "44802"
+         },
+         "hash": "84a66fb9842601faa222f95060d1e5a97b211627",
+         "property": "P9675",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P9675"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1225": [
+     {
+      "id": "Q899$0246C8DC-8C39-4D9E-8997-54ECF35CAE25",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10044415"
+       },
+       "hash": "91a8ff2d8e2af424679ca58d2abd4e96e97ac86b",
+       "property": "P1225",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$5FAD4FAE-9D7E-4BAF-93D8-4285A33F5E60",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10641285"
+       },
+       "hash": "784df3a0cd1a0c0b221678006f819229f67111ac",
+       "property": "P1225",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12385": [
+     {
+      "id": "Q899$c58729e2-ad2d-4ea2-bbae-21914d664d4d",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "canal-de-suez"
+       },
+       "hash": "b5b5dc0acbc8e77610c441ab3f6003bf72705857",
+       "property": "P12385",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12582": [
+     {
+      "id": "Q899$C66EA863-A802-47C0-810C-493695535ECC",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "20120106131511316"
+       },
+       "hash": "5472d35026ecea5a67c0202ebd1e9ce582d0e365",
+       "property": "P12582",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12749": [
+     {
+      "id": "Q899$AF6FB06E-8C02-4940-AF10-9999CCB71358",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Q142655"
+       },
+       "hash": "a115c90726e8d3a51aee3ff7414b77442857263d",
+       "property": "P12749",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P12800": [
+     {
+      "id": "Q899$362B866F-4751-4277-B742-633E5437533C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "en:Suez_Canal"
+       },
+       "hash": "be4134057e493ae6bd01e5539e60269710fd3945",
+       "property": "P12800",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$85721B21-38E8-484B-BEE9-EDDD9D52ADC6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "fr:Canal_de_Suez"
+       },
+       "hash": "e96ad1b9222d74e49063ef020c1cc558859934b7",
+       "property": "P12800",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P9675": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "42085"
+         },
+         "hash": "3774961c8d5909117148c651ca2dbbe9231d1e32",
+         "property": "P9675",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P9675"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1296": [
+     {
+      "id": "Q899$5D3E1543-EAF3-4D12-8E23-199AE54F5DBE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0064473"
+       },
+       "hash": "a3e560b8326720332e0919b4183f90747390c541",
+       "property": "P1296",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13030": [
+     {
+      "id": "Q899$935A37A9-173A-4ADD-9830-648ABA78A2A5",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "location/2992"
+       },
+       "hash": "30bb1da94a6c40eab1ad9124927eb641b8ef6f85",
+       "property": "P13030",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13061": [
+     {
+      "id": "Q899$a3d19a36-4be6-dba9-566e-50aa74db50e3",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "12346940"
+       },
+       "hash": "85a77f5cb0113b7d2a1879035d8d3a0a3ad902e3",
+       "property": "P13061",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P131": [
+     {
+      "id": "Q899$22CF05DB-297D-406A-B271-14D23B640725",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q31070",
+         "numeric-id": 31070
+        }
+       },
+       "hash": "1965c5d8b76a7083e878b25fd815bbc364968295",
+       "property": "P131",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "007c3adaed75c6f98a027babf7f2a5f695020397",
+        "snaks": {
+         "P2326": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "-303685"
+           },
+           "hash": "037267ffecf3026b13cf00d0943ea775f4b7407b",
+           "property": "P2326",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1194038",
+             "numeric-id": 1194038
+            }
+           },
+           "hash": "7648f66055f57f6227dd1f872bc4ed26c70da7c6",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2018-06-11T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "a372c95b03a3464736c5fd1d7ed86176f0c04973",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577",
+         "P2326"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P13204": [
+     {
+      "id": "Q899$B697A0BB-6E69-4850-9E59-8C8E708160B5",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "nxmj28ck"
+       },
+       "hash": "5001f451154cb2b8f7b4d9090785baca1f90c406",
+       "property": "P13204",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1343": [
+     {
+      "id": "Q899$ca8e80ed-46b9-5821-a1c5-ca80a6b30aa0",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q602358",
+         "numeric-id": 602358
+        }
+       },
+       "hash": "88389772f86dcd7d415ddd029f601412e5cc894a",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24472888",
+           "numeric-id": 24472888
+          }
+         },
+         "hash": "01d46348395c08f66e15403d68721f09bcbc477d",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$0087e88b-4bd4-5892-2dbf-306630be807e",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q3181656",
+         "numeric-id": 3181656
+        }
+       },
+       "hash": "4cfd4eb1fe49d401455df557a7d9b1154f22a725",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Suez Canal"
+         },
+         "hash": "f7021a526bbcfee318038b45a5c99eda922260d2",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$6847250b-4f74-3c27-ae58-d992e6993cae",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q19180675",
+         "numeric-id": 19180675
+        }
+       },
+       "hash": "42346dfe9209b7359c1f5db829a368b38d407797",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q24753522",
+           "numeric-id": 24753522
+          }
+         },
+         "hash": "8896a815b20220a793b3070478d640730c94f57b",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$44AAA495-F328-408F-9740-FF2E1F062750",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q867541",
+         "numeric-id": 867541
+        }
+       },
+       "hash": "1e87e0f7d2db06ab0ef5ccabd7c6275641f36553",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q84691218",
+           "numeric-id": 84691218
+          }
+         },
+         "hash": "a09f30fbca4574cb5475ea1aed446e64d668d0cf",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$90667AB6-DE2B-44E3-8B43-369A0972BF0E",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q16082057",
+         "numeric-id": 16082057
+        }
+       },
+       "hash": "b9298ad2260162aaa6d63bd3882e152ca2bb5f3f",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q124018756",
+           "numeric-id": 124018756
+          }
+         },
+         "hash": "56eb16fb8c01b820be20504970d38d7ff8ec5c7c",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$8e5d19f1-4918-a496-462e-a955e8a092d5",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q137188516",
+         "numeric-id": 137188516
+        }
+       },
+       "hash": "ea3df82f564b3f058d7e386a25337137381572df",
+       "property": "P1343",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P577": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 9,
+           "time": "+1856-00-00T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "38d2d51ad8290a859a4f14202c3c9c7c874ed47a",
+         "property": "P577",
+         "snaktype": "value"
+        }
+       ],
+       "P805": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q137216892",
+           "numeric-id": 137216892
+          }
+         },
+         "hash": "91d532d762a68c799e0b2c30ab603a2a59490f57",
+         "property": "P805",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P805",
+       "P577"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13591": [
+     {
+      "id": "Q899$248575A2-A8CD-4967-9EE5-4A5452BE384D",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "place/a0c3a14e-4632-4e1b-95fc-4a2c7079549a"
+       },
+       "hash": "c07077c1aefd0ee4765dd71ba0d35025913e9076",
+       "property": "P13591",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13613": [
+     {
+      "id": "Q899$35afd6ae-43d4-eaed-fe14-aabdf5257102",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "189010"
+       },
+       "hash": "181ab387db21bed0b5633b7fead640537ea9b045",
+       "property": "P13613",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P137": [
+     {
+      "id": "Q899$b266db78-4332-8267-d81b-a81650f1ba51",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1542301",
+         "numeric-id": 1542301
+        }
+       },
+       "hash": "46c4ed5a29b140e781cead9f17576a67d0de3e5b",
+       "property": "P137",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P13772": [
+     {
+      "id": "Q899$7AAC40B0-0C8A-4183-AC7B-7635EFE6077C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "suez-canal"
+       },
+       "hash": "a1dbc81ca264df21ab20dcd05706c10e2a0245f5",
+       "property": "P13772",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$A08A596D-C7A3-456E-AA1F-AEA541C25CBE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "suez-canal-egypt"
+       },
+       "hash": "e7f454d50cc473a68468943eaad2d93f4f609a58",
+       "property": "P13772",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P138": [
+     {
+      "id": "Q899$3f775b95-47c7-2b1d-7273-c903815eb2b3",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q134514",
+         "numeric-id": 134514
+        }
+       },
+       "hash": "6393055448fb9b97e8c868af212cb8f7b7910dcd",
+       "property": "P138",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1417": [
+     {
+      "id": "Q899$4E256782-A4E8-4EAF-977A-EB5A03B4D802",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "topic/Suez-Canal"
+       },
+       "hash": "706c7cf6ece7412edc527cc959587f8f5bd382a2",
+       "property": "P1417",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Suez Canal"
+         },
+         "hash": "f7021a526bbcfee318038b45a5c99eda922260d2",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P2093": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Charles Gordon Smith"
+         },
+         "hash": "5573120682eb5cdc952074e4ac59d0de6123d638",
+         "property": "P2093",
+         "snaktype": "value"
+        },
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "William B. Fisher"
+         },
+         "hash": "e358e8e6a1f4c6c0bc040b9e5df628d233af6d34",
+         "property": "P2093",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P2093"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1424": [
+     {
+      "id": "Q899$7493067e-76e0-4d52-922b-3a6bbb6c2476",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6352759",
+         "numeric-id": 6352759
+        }
+       },
+       "hash": "3fe285d8a9991ea501e6e851d1fc1b4a24d434d6",
+       "property": "P1424",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "85ea5dd6c1f7cfe6ce2023766a9bee636cffdd9d",
+        "snaks": {
+         "P3452": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q6352759",
+             "numeric-id": 6352759
+            }
+           },
+           "hash": "f96c3d2cb7393a6a2bd60fe05d671ada621ce371",
+           "property": "P3452",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P3452"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1427": [
+     {
+      "id": "Q899$320cba6f-49e6-dbc3-8a69-5c78594da213",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q97",
+         "numeric-id": 97
+        }
+       },
+       "hash": "c590b3ae986a09825c7b3c3d28f601a8ac26f252",
+       "property": "P1427",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P625": [
+        {
+         "datatype": "globe-coordinate",
+         "datavalue": {
+          "type": "globecoordinate",
+          "value": {
+           "altitude": null,
+           "globe": "http://www.wikidata.org/entity/Q2",
+           "latitude": 31.26,
+           "longitude": 32.35,
+           "precision": 0.01
+          }
+         },
+         "hash": "4a6d24f719d032ce217b1d45e5c0ab379bdc9d1a",
+         "property": "P625",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P625"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1444": [
+     {
+      "id": "Q899$cd680d02-433d-266c-3633-3c09d1d20568",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1239",
+         "numeric-id": 1239
+        }
+       },
+       "hash": "a12959d76639f07c2b86b2d8b21dd0568af9bf9a",
+       "property": "P1444",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P625": [
+        {
+         "datatype": "globe-coordinate",
+         "datavalue": {
+          "type": "globecoordinate",
+          "value": {
+           "altitude": null,
+           "globe": "http://www.wikidata.org/entity/Q2",
+           "latitude": 29.92,
+           "longitude": 32.55,
+           "precision": 0.01
+          }
+         },
+         "hash": "acc744ae3008c1c945e5655f71950704a66cd79f",
+         "property": "P625",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P625"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1449": [
+     {
+      "id": "Q899$b1ed7a18-4b41-9769-e88f-f4fb0316437d",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "en",
+         "text": "Marlboro Canal"
+        }
+       },
+       "hash": "1f5d8a9ef417e45ec7ff3e89c723948fa1b2d201",
+       "property": "P1449",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P138": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q15075",
+           "numeric-id": 15075
+          }
+         },
+         "hash": "98d958327710428cb0d9a666a125926951675d0c",
+         "property": "P138",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P138"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0122e4f13b0ba3a0544d69bd007c3774602971c8",
+        "snaks": {
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://www.essca-knowledge.fr/tous-les-articles/eu-asia-institute-actus/the-marlboro-canal-or-the-standardisation-of-corruption/"
+           },
+           "hash": "b3662d20837ecbceb8768631f1977c0096e560f5",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P14541": [
+     {
+      "id": "Q899$F0B5F94F-F209-4E84-9736-1974AB242A64",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "VlvgH"
+       },
+       "hash": "05ad1d240f844a3691c42c1ed9ad6e448332341c",
+       "property": "P14541",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "苏伊士运河"
+         },
+         "hash": "1ba1fe0ccd157c7adb126fbfabf7de84e48fae3c",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P5017": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-12-23T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "20860ef249920f1d71fd99d87433a0948c50aae5",
+         "property": "P5017",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P5017"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P14983": [
+     {
+      "id": "Q899$2A9F60B7-B7D7-4EEC-9643-1A3EF73F5A12",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "5617243"
+       },
+       "hash": "b2864161f973969f65365ccee311d1d58be5b919",
+       "property": "P14983",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "d1b99edcc8372801b791985653a96bbb6de0e5a9",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q10856286",
+             "numeric-id": 10856286
+            }
+           },
+           "hash": "65fbf6f41413d0307df7f7c510274078ae50061a",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P15156": [
+     {
+      "id": "Q899$EF9C962A-8A3C-4014-9FCD-C878B48E0358",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "スエズ運河"
+       },
+       "hash": "9ef7c74a873485c23dadce519e6286a88cc21a96",
+       "property": "P15156",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1542": [
+     {
+      "id": "Q899$1940BC6E-2664-4A24-A04E-695AA93F2163",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q8194011",
+         "numeric-id": 8194011
+        }
+       },
+       "hash": "b8de4243aa26691074aef6dab317b65bca0f00a6",
+       "property": "P1542",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P155": [
+     {
+      "id": "Q899$9D98EBF2-762E-461A-B610-092EC850AD98",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q959073",
+         "numeric-id": 959073
+        }
+       },
+       "hash": "bb92d3e0b309376ec174d578d60e0baefb85a446",
+       "property": "P155",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0478eb7e138f1a8fb7de67410e2c472fd234969a",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q206855",
+             "numeric-id": 206855
+            }
+           },
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://ru.wikipedia.org/w/index.php?title=%D0%A1%D1%83%D1%8D%D1%86%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB&oldid=135555297"
+           },
+           "hash": "2a0bec427cce49bd8f4501f559800f06a7b3cacf",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2024-01-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "7b6dedff398df4ba11f19fc4d8aab26655a80406",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P813",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1566": [
+     {
+      "id": "Q899$FC102BBD-F71F-48EC-A903-68D933F3E9F5",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "347712"
+       },
+       "hash": "36b93953fabb6b8a5d66c63e8652c1f959d95b40",
+       "property": "P1566",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "bd49d3e4f67bc460ce7a06b6ac3027347cf5ee55",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q169514",
+             "numeric-id": 169514
+            }
+           },
+           "hash": "e84b0343e79e2a9aa8abadd7301051e15fba52d6",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1617": [
+     {
+      "id": "Q899$9D54E89E-4EA2-47B6-AAE1-B2BDBDACB8BD",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "d293d5f2-afc9-4098-806e-056e3955c9b8"
+       },
+       "hash": "f6f3394efecf836ac26eb842fd04da7ab7d1873d",
+       "property": "P1617",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "8582d8416671f1f2567247201bac753552435ca5",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q18336371",
+             "numeric-id": 18336371
+            }
+           },
+           "hash": "ea55dc6ac5c3ab77c77d4ae7979e3276d0d4cd20",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1619": [
+     {
+      "id": "Q899$4ca47df5-46c3-5f19-9766-e0317551d2c2",
+      "mainsnak": {
+       "datatype": "time",
+       "datavalue": {
+        "type": "time",
+        "value": {
+         "after": 0,
+         "before": 0,
+         "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+         "precision": 11,
+         "time": "+1869-11-17T00:00:00Z",
+         "timezone": 0
+        }
+       },
+       "hash": "4abcb0a16ba4de55e7a83db174d1f0bfb1303074",
+       "property": "P1619",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "ded59f2a30e46f84e67cf5f489afec2d3a1634ee",
+        "snaks": {
+         "P1683": [
+          {
+           "datatype": "monolingualtext",
+           "datavalue": {
+            "type": "monolingualtext",
+            "value": {
+             "language": "en",
+             "text": "The opening of the Suez Canal in 1869 was a major event in world history."
+            }
+           },
+           "hash": "0657a1ec3d383add9520a02264f4a48c07258f8f",
+           "property": "P1683",
+           "snaktype": "value"
+          }
+         ],
+         "P304": [
+          {
+           "datatype": "string",
+           "datavalue": {
+            "type": "string",
+            "value": "609"
+           },
+           "hash": "414ed345bba908850a13e1d7f90d9e581611382b",
+           "property": "P304",
+           "snaktype": "value"
+          }
+         ],
+         "P957": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "0-394-33966-5"
+           },
+           "hash": "2c0eab6cb354fd1967ca1ba278cc061802f3757b",
+           "property": "P957",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P957",
+         "P304",
+         "P1683"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1621": [
+     {
+      "id": "Q899$4c78f9e6-47c1-8544-45ad-eafb45452f83",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Suez canal blank.jpg"
+       },
+       "hash": "0f174301e47c8293d7345d893c2aeaa7d89d0192",
+       "property": "P1621",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P17": [
+     {
+      "id": "q899$c743855d-4be5-ebbb-2989-1f16e95d97d3",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q79",
+         "numeric-id": 79
+        }
+       },
+       "hash": "7bf9c4cd680d9122b1c90fdd14203a8c5c3f8fdc",
+       "property": "P17",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "a755a5729c886fa77dfc8595ca0f55ea34f8ad7d",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q14325227",
+             "numeric-id": 14325227
+            }
+           },
+           "hash": "4a3dc0ee49894fafbe0e03911bf32d5239897b67",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       },
+       {
+        "hash": "007c3adaed75c6f98a027babf7f2a5f695020397",
+        "snaks": {
+         "P2326": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "-303685"
+           },
+           "hash": "037267ffecf3026b13cf00d0943ea775f4b7407b",
+           "property": "P2326",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1194038",
+             "numeric-id": 1194038
+            }
+           },
+           "hash": "7648f66055f57f6227dd1f872bc4ed26c70da7c6",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2018-06-11T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "a372c95b03a3464736c5fd1d7ed86176f0c04973",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577",
+         "P2326"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P1705": [
+     {
+      "id": "Q899$7ab38ffd-4f15-78db-131d-3070b0ae7261",
+      "mainsnak": {
+       "datatype": "monolingualtext",
+       "datavalue": {
+        "type": "monolingualtext",
+        "value": {
+         "language": "ar",
+         "text": "قناة السويس"
+        }
+       },
+       "hash": "fbeea5bc868d10bad3c236135400d980198aecd7",
+       "property": "P1705",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "b326c0330b71036cf4d27e25fc19f36b0adc8f5a",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q58251",
+             "numeric-id": 58251
+            }
+           },
+           "hash": "4a713f1b9c73c024784e593b0da93f2244c86d3f",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://az.wikipedia.org/?oldid=5868724"
+           },
+           "hash": "3ecfdc91c48743828fc77beac8631c453c6f64bf",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P176": [
+     {
+      "id": "Q899$A00A0A78-D247-4A27-A28E-3A309F9D32FA",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q959814",
+         "numeric-id": 959814
+        }
+       },
+       "hash": "a6d02768c9a6987f6af908859177037ece1b6a27",
+       "property": "P176",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0478eb7e138f1a8fb7de67410e2c472fd234969a",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q206855",
+             "numeric-id": 206855
+            }
+           },
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://ru.wikipedia.org/w/index.php?title=%D0%A1%D1%83%D1%8D%D1%86%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB&oldid=135555297"
+           },
+           "hash": "2a0bec427cce49bd8f4501f559800f06a7b3cacf",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2024-01-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "7b6dedff398df4ba11f19fc4d8aab26655a80406",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P813",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P18": [
+     {
+      "id": "Q899$AFC3C442-ACE0-43B3-9249-17348C6F3ABF",
+      "mainsnak": {
+       "datatype": "commonsMedia",
+       "datavalue": {
+        "type": "string",
+        "value": "Suez Canal, Egypt (31596166706).jpg"
+       },
+       "hash": "17dbb6b7c33a187ad3401c381792248f17d11270",
+       "property": "P18",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P1937": [
+     {
+      "id": "Q899$05dee04b-4716-76c6-3060-86e9504c4d4f",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "EGSCN"
+       },
+       "hash": "dd18c83ec3a9e6187833d5627f9f8792ed0826a7",
+       "property": "P1937",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2004": [
+     {
+      "id": "Q899$93DBC1CF-723E-4293-9309-2554E4139CB2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "333109"
+       },
+       "hash": "cb455d94c75f54e0ce08d742b49a57916d2eebc2",
+       "property": "P2004",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2043": [
+     {
+      "id": "Q899$9e236060-411f-a5cf-01d8-f0041940650e",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+193.3",
+         "unit": "http://www.wikidata.org/entity/Q828224"
+        }
+       },
+       "hash": "942aed07d222ca5db33f9b14bc5d3950817280f6",
+       "property": "P2043",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2044": [
+     {
+      "id": "Q899$c63900f7-4305-703e-1e99-f6413f3be06a",
+      "mainsnak": {
+       "datatype": "quantity",
+       "datavalue": {
+        "type": "quantity",
+        "value": {
+         "amount": "+0",
+         "unit": "http://www.wikidata.org/entity/Q11573"
+        }
+       },
+       "hash": "e36988e6d23d3049497734926dfaa6f08f19e880",
+       "property": "P2044",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P214": [
+     {
+      "id": "Q899$e63d5f69-462e-af6d-84eb-ec61b208421f",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "2146095140600371077"
+       },
+       "hash": "2114d3b1f15893e4651c0b5df0ad6d77909ebaa8",
+       "property": "P214",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2163": [
+     {
+      "id": "q899$1a5e0e68-4ba1-8c91-d331-4683bfe61f58",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1245830"
+       },
+       "hash": "676f9413678dec1821c2397bd0bfeccd06c6ee30",
+       "property": "P2163",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "d179eca21f8b3786774781bd52f2e5eea4e462e8",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "2146095140600371077"
+           },
+           "hash": "2114d3b1f15893e4651c0b5df0ad6d77909ebaa8",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2024-10-04T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "f2bf7a072f6f62870d4db73d861de64c8a0d36a1",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2184": [
+     {
+      "id": "Q899$21f372d6-4044-e67e-fedb-5b3d96576073",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q1517501",
+         "numeric-id": 1517501
+        }
+       },
+       "hash": "b6787d29319af51dff8a87a5c8ccb438401d2827",
+       "property": "P2184",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P227": [
+     {
+      "id": "Q899$ED2E4E8E-02DB-4295-B022-9D31F4B1A56B",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4058518-9"
+       },
+       "hash": "de410806b7eb67f14673a832df4c544f30da3abd",
+       "property": "P227",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q48183",
+             "numeric-id": 48183
+            }
+           },
+           "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2326": [
+     {
+      "id": "Q899$09F3DCC6-8954-4000-BE19-267682DC7AFD",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "-303685"
+       },
+       "hash": "037267ffecf3026b13cf00d0943ea775f4b7407b",
+       "property": "P2326",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P244": [
+     {
+      "id": "Q899$8F289C72-658F-435C-831D-9D9AE0FC2569",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "sh85129633"
+       },
+       "hash": "0f833574c212f1009ab58aeea80179f2337c712f",
+       "property": "P244",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Suez Canal (Egypt)"
+         },
+         "hash": "f574fda8be72f951caaaf5c6f5f848c29bfeb5b6",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "ac5d47e9fbcc281bc0d27a205ae02e22ad24ce31",
+        "snaks": {
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2019-04-03T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "0dcf4f64e93fdcc654e2c7534285881fe48b9f3d",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ],
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://github.com/JohnMarkOckerbloom/ftl/blob/master/data/wikimap"
+           },
+           "hash": "b560dc6b281a39d061e189d2eb299a426a06f1a2",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P268": [
+     {
+      "id": "Q899$5d3115b4-4d4e-66ae-8256-07700ff87b3f",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "119333319"
+       },
+       "hash": "d7c0e6232415d73b2b21645d78ac07362e88850f",
+       "property": "P268",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$bdfb8270-46e3-460a-76fd-b6be680f6fcc",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "15307480n"
+       },
+       "hash": "65808e43186ff33822d2cca4aaf70ceec1d81ef6",
+       "property": "P268",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P269": [
+     {
+      "id": "q899$94fb7f17-44fa-1b35-3aaf-723cd16962a5",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "02724962X"
+       },
+       "hash": "2f2be0ec6d16aab51b2ad8ee6762597766f34fa2",
+       "property": "P269",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Suez, Canal de (Égypte)"
+         },
+         "hash": "7646c003fb5dece65ddbee07489f94fad6bfceab",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P3831": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q136204045",
+           "numeric-id": 136204045
+          }
+         },
+         "hash": "174b9c1ffb90fb55e6eaf2b653d414fa571dbaa9",
+         "property": "P3831",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P3831"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "d179eca21f8b3786774781bd52f2e5eea4e462e8",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "2146095140600371077"
+           },
+           "hash": "2114d3b1f15893e4651c0b5df0ad6d77909ebaa8",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2024-10-04T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "f2bf7a072f6f62870d4db73d861de64c8a0d36a1",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P2789": [
+     {
+      "id": "Q899$9f580d04-45ac-5ba3-91c5-18b14ff301a0",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q23406",
+         "numeric-id": 23406
+        }
+       },
+       "hash": "405ee64f9c274177036c49e8d122d91aade17be5",
+       "property": "P2789",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$f6681eef-45aa-8354-21f8-a964c9754416",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q4918",
+         "numeric-id": 4918
+        }
+       },
+       "hash": "ca1a1bc1c630cb102eff11aea760c508c6e3a95b",
+       "property": "P2789",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2924": [
+     {
+      "id": "Q899$F8380471-988A-4B82-93FB-AAB0ABA29BAD",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "4175743"
+       },
+       "hash": "20702ec20469296945d7a3ce0ff969e7364ca074",
+       "property": "P2924",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "СУЭЦКИЙ КАНАЛ"
+         },
+         "hash": "e010f293064ed366c1c84534a487cb1ad7cd178d",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P2966": [
+     {
+      "id": "Q899$55596C5A-0ACE-4CA0-9995-C84E1A2A1414",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "suez-canal-egypt-3"
+       },
+       "hash": "02f1cd79a1127a89d91a4ea71e89c7df25daa220",
+       "property": "P2966",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P31": [
+     {
+      "id": "q899$056500BF-6492-491D-85E3-06E5D5C35D72",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q949819",
+         "numeric-id": 949819
+        }
+       },
+       "hash": "a2e71ef8e7fadb9ab7d51ba486a9908447c3db70",
+       "property": "P31",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3106": [
+     {
+      "id": "Q899$76c9cc01-49c1-cc4c-34be-28210d0421a2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "world/suez-canal"
+       },
+       "hash": "67249c9477e727e4c0192c1bf0644cc6ae8670e7",
+       "property": "P3106",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3219": [
+     {
+      "id": "Q899$A43589D8-97B1-4382-93C0-7D29B65CD0DA",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "canal-de-suez"
+       },
+       "hash": "66025ec2ec83663e516b626aa78fb43222098c55",
+       "property": "P3219",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$75353AA1-80C1-4639-9CF6-C9CF65C83481",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ouverture-du-canal-de-suez"
+       },
+       "hash": "291e22bb43520e51e7e06311bd446bc71241f0b0",
+       "property": "P3219",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3417": [
+     {
+      "id": "Q899$DC547693-188E-4C5C-A2B2-7A0264E888ED",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Suez-Canal"
+       },
+       "hash": "11b5b025d4f7daf2e21fe1523fed95c4d46c9c81",
+       "property": "P3417",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3553": [
+     {
+      "id": "Q899$B5D8F4D0-036C-4D01-B942-1D02D3C32D50",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "19999801"
+       },
+       "hash": "da8858207212900cba5126e66ef139a5599fce93",
+       "property": "P3553",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "苏伊士运河"
+         },
+         "hash": "1ba1fe0ccd157c7adb126fbfabf7de84e48fae3c",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P3633": [
+     {
+      "id": "Q899$BB7B099A-F946-481A-9203-88B60A963484",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "x21072"
+       },
+       "hash": "1c48912b568932da66cf336a726b56c978e2c5b5",
+       "property": "P3633",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P373": [
+     {
+      "id": "q899$94EC4362-02D4-4443-A6EB-611A8225D295",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Suez Canal"
+       },
+       "hash": "5e91f7e7a08a8e0ce509bfceb8317efe36d77358",
+       "property": "P373",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "c456dc5cd2117249948c288206ff3f8b1bf574f0",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q8449",
+             "numeric-id": 8449
+            }
+           },
+           "hash": "e17507043402fe54ae6c4d65cc51f46cec987de9",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P3984": [
+     {
+      "id": "Q899$ADE9008C-FB0F-47A1-9A35-D13761EF3CCB",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "SuezCanalMemes"
+       },
+       "hash": "2c5cfe2e527074a93b81f6bbae6cfb3f15a3826c",
+       "property": "P3984",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q1860",
+           "numeric-id": 1860
+          }
+         },
+         "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P402": [
+     {
+      "id": "Q899$6c2e3278-4251-11d9-747b-164012320918",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "7682094"
+       },
+       "hash": "e0b3d077df7f30df526aaeea55d5d13faf5e618e",
+       "property": "P402",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4212": [
+     {
+      "id": "Q899$F4274302-A72F-47FE-ABE1-B6E5FA33C0F3",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "pcrtTqrszeDLA5"
+       },
+       "hash": "c716562a80ece116c4900f55c303fdf057533cda",
+       "property": "P4212",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4342": [
+     {
+      "id": "Q899$5821B2F4-9BD4-44E9-85F1-979DC1F7C4FE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Suezkanalen"
+       },
+       "hash": "b6c2548b3117d5f25d043c472d8941b79338acd5",
+       "property": "P4342",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P454": [
+     {
+      "id": "Q899$DC5448ED-0D82-486D-8D9B-81A536EC5706",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "10000183"
+       },
+       "hash": "f0e6ec6f098e692252f48d7a141d9f6320fada57",
+       "property": "P454",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4619": [
+     {
+      "id": "Q899$2a23d596-4e09-4c1f-3ebe-1959f75a75a6",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "000141311"
+       },
+       "hash": "c311bd2df758d9def21cc937114777e59dd5aa5d",
+       "property": "P4619",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4801": [
+     {
+      "id": "Q899$B3190B0C-F6C5-4F03-8D35-630BC479DEE1",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "geographicAreas/fu"
+       },
+       "hash": "b7ccedfd868b43bd7c8c70b1b2f1d0f303a3f136",
+       "property": "P4801",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P4839": [
+     {
+      "id": "Q899$75CB0468-29FC-467B-8656-2BD43E1F2B9E",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Entity[\"Canal\", \"SuezCanal::xsbd4\"]"
+       },
+       "hash": "934311fbaffabb0cfe88a0a5cb76d93ded7a306a",
+       "property": "P4839",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$7F778A17-850D-4320-8C64-E56AD3ED871D",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Entity[\"HistoricalEvent\", \"SuezCanalOpens\"]"
+       },
+       "hash": "4b21ece4f2029dd86d1138bc52a1186b40d22261",
+       "property": "P4839",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5008": [
+     {
+      "id": "Q899$1CC27528-4DF5-4874-AEAF-962919C36F70",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q5460604",
+         "numeric-id": 5460604
+        }
+       },
+       "hash": "d8037e40c3d12c404489a97a78937213939ff1cd",
+       "property": "P5008",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$43C65D5B-AE05-4525-898A-A5D6BBBA9B28",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6173448",
+         "numeric-id": 6173448
+        }
+       },
+       "hash": "136e3fbe19158e73e4bfebf3f2d98a9df8638b7e",
+       "property": "P5008",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P585": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2022-10-31T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "7661f66dd5b82a1ea92515ddb16c09ce3088edea",
+         "property": "P585",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P585"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5019": [
+     {
+      "id": "Q899$c516e974-4d20-296e-f666-592cd82fb39c",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "suezkanal"
+       },
+       "hash": "2ab0ec363e4532d42c47799fcd453368992174d6",
+       "property": "P5019",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5063": [
+     {
+      "id": "Q899$D61A072A-0D2E-4D94-AD06-8D3CF95479C8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "i83516"
+       },
+       "hash": "804cca16e13eff633be8023d7c84b0d0e5673063",
+       "property": "P5063",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5198": [
+     {
+      "id": "Q899$7D904F1C-ECFB-4CF3-9833-F7A1E4416F0F",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "294939458"
+       },
+       "hash": "1860553f06c18b7694a45c587df160f5aa2325bf",
+       "property": "P5198",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "79edfa1a06cafd8628dfe2d34e2b666a3a0f6709",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54856619",
+             "numeric-id": 54856619
+            }
+           },
+           "hash": "07bce20409df9893dbeaf5cb676993d94c44fcab",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2018-06-13T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "2aba6f84692a5130d57a35d59700002e93e420de",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P5437": [
+     {
+      "id": "Q899$048fd0e4-4444-1f99-f66a-d47cab2fe391",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "5103"
+       },
+       "hash": "b7b8066a594f204bb972f9618ab19e88364bd9a1",
+       "property": "P5437",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P459": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q1266546",
+           "numeric-id": 1266546
+          }
+         },
+         "hash": "3084e3b8a8327068d29db87271ae41c0e0c567fc",
+         "property": "P459",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P459"
+      ],
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "29d9261d3b24be2fb72a4e345a3e45cdf28eeed5",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1370467",
+             "numeric-id": 1370467
+            }
+           },
+           "hash": "4b222ea31b6fcd95c95734ce289e8c0b903041e9",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/eurovoc"
+           },
+           "hash": "906490cb26d50131e0290371d0ce82d503c6c5e9",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P854"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P5587": [
+     {
+      "id": "Q899$D2E46642-A552-4A5F-9E14-77BA1A64A506",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "nl0227m656nxmb4"
+       },
+       "hash": "51a9be2c9231bbedd117bb34ad00b926ba6a742d",
+       "property": "P5587",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P559": [
+     {
+      "id": "Q899$a6df020d-4e10-31cd-1b20-af3487d0a042",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q748696",
+         "numeric-id": 748696
+        }
+       },
+       "hash": "780ea6c69fe1000e48ea12daed3b4bc65c1129fa",
+       "property": "P559",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P560": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q659",
+           "numeric-id": 659
+          }
+         },
+         "hash": "65fa737a0440ea984bf6e71dbe37c3d032354b5a",
+         "property": "P560",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P560"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$8af20f8e-45c5-1a4d-7eb7-e725a76c8a42",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q12158588",
+         "numeric-id": 12158588
+        }
+       },
+       "hash": "356ea4a6824a1e487b613fcb829946baf64c2e1e",
+       "property": "P559",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P560": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q667",
+           "numeric-id": 667
+          }
+         },
+         "hash": "471d9ddbaf0a88c1c4666f0b0b0a130bf04a370f",
+         "property": "P560",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P560"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$6e791a6d-4c92-62dd-5d4a-0fa2d7419572",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q134509",
+         "numeric-id": 134509
+        }
+       },
+       "hash": "bbf14b390adcea4a444a17deea3bfe79f039e174",
+       "property": "P559",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$ab42825d-4ed0-1375-089d-bf95a45007d8",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6349617",
+         "numeric-id": 6349617
+        }
+       },
+       "hash": "d1fbdc63e8989a4cddc250040a36ec23f3c71679",
+       "property": "P559",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5817": [
+     {
+      "id": "Q899$a685dace-4c57-f209-3bdd-3462fb16ff91",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q55654238",
+         "numeric-id": 55654238
+        }
+       },
+       "hash": "3a5c47216c1ed20dc4a40d9bcde91e515d6a6966",
+       "property": "P5817",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P5904": [
+     {
+      "id": "Q899$03eae6ec-4a8b-1a3e-ec2c-2b5a180aba71",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "suez-canal"
+       },
+       "hash": "29ff0e613d6654fff099ffc2711ed6e395277f53",
+       "property": "P5904",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6058": [
+     {
+      "id": "Q899$c6ac9399-4b8f-6f42-6d86-dca23f6d4cdf",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "divers/canal_de_Suez/145440"
+       },
+       "hash": "cd53ab8b475ed5eeaac982724fc432589080d9c8",
+       "property": "P6058",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$fbd9effd-4334-dcaa-7545-b337ede8e987",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "images/Canal_de_Suez/1314308"
+       },
+       "hash": "1c9fb6744fb04e9f4f0b6f0704568002c50875f3",
+       "property": "P6058",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6200": [
+     {
+      "id": "Q899$ebb8db54-46b2-2262-1a29-ef7b26fad37a",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "cpg9kem8x3qt"
+       },
+       "hash": "ad1527028b5327cc88266d29e6adeaacf1376299",
+       "property": "P6200",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P625": [
+     {
+      "id": "q899$CAB74285-6BF3-420A-9F04-AF69320301F6",
+      "mainsnak": {
+       "datatype": "globe-coordinate",
+       "datavalue": {
+        "type": "globecoordinate",
+        "value": {
+         "altitude": null,
+         "globe": "http://www.wikidata.org/entity/Q2",
+         "latitude": 30.705,
+         "longitude": 32.344166666667,
+         "precision": null
+        }
+       },
+       "hash": "3ebfafab0e9c2988db69f96a029068accf6829fa",
+       "property": "P625",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q328",
+             "numeric-id": 328
+            }
+           },
+           "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P6385": [
+     {
+      "id": "Q899$9392d057-48e9-0d8c-bca2-7278e6a2d6ac",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "istoriya/SUETSKI_KANAL.html"
+       },
+       "hash": "1429192361ca27b9a84f0f349e63a21db711fbe3",
+       "property": "P6385",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6404": [
+     {
+      "id": "Q899$C4024564-47F1-4A4A-85E1-128BAB6FBBFF",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "canale-di-suez"
+       },
+       "hash": "fcbf87edd888f2390c87569aa5915385350fbbdc",
+       "property": "P6404",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Suez, Canale di"
+         },
+         "hash": "191c554bf8d5a06665704713878e6095e7dc599a",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ],
+       "P577": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 9,
+           "time": "+2011-01-01T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "d2a40d22655021267a9386d3086e000722b5a2d3",
+         "property": "P577",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810",
+       "P577"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P646": [
+     {
+      "id": "Q899$7AC10457-B8CC-4535-95FD-628A55054248",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "/m/0783n"
+       },
+       "hash": "df7c0993b4b6e85b6042e7ddd34ffa9c7c575509",
+       "property": "P646",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "2b00cb481cddcac7623114367489b5c194901c4a",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q15241312",
+             "numeric-id": 15241312
+            }
+           },
+           "hash": "a94b740202b097dd33355e0e6c00e54b9395e5e0",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P577": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2013-10-28T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "fde79ecb015112d2f29229ccc1ec514ed3e71fa2",
+           "property": "P577",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P577"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P6573": [
+     {
+      "id": "Q899$1625C0AD-ACE6-4815-92A8-D309D1205952",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Sues-Kanal"
+       },
+       "hash": "56d4bdefe9803955bf7cc00df9507919de6422ca",
+       "property": "P6573",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6706": [
+     {
+      "id": "Q899$3E064F4B-AA3B-49D0-ACBD-E69361686047",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "Sùez,+canale+di-"
+       },
+       "hash": "888372d6d4393fce42369f1ab56a399799216fd5",
+       "property": "P6706",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Sùez, canale di-"
+         },
+         "hash": "2a23ea1852228def8a2827600ed528ca32600677",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6713": [
+     {
+      "id": "Q899$7DDCDD36-312B-4B03-8F32-CA46A3A84339",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "PL1279"
+       },
+       "hash": "3533e8805ea3c7fb6536553fb41a884b3a826650",
+       "property": "P6713",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P6900": [
+     {
+      "id": "Q899$0417c2af-4f7f-519a-d35f-d48518c0d672",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "スエズ運河"
+       },
+       "hash": "46ce4b5f6e441f845f3e1621588c065a2beb7877",
+       "property": "P6900",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P691": [
+     {
+      "id": "Q899$b48d1fe2-4f70-fd75-e831-ec41eeffb16a",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "ge131001"
+       },
+       "hash": "06cc9adfb9464141eb8b2ba3a44c0e94968065f2",
+       "property": "P691",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P1810": [
+        {
+         "datatype": "string",
+         "datavalue": {
+          "type": "string",
+          "value": "Suezský průplav (Egypt)"
+         },
+         "hash": "49c973510843b6574da10b15bd06443f5fb21e98",
+         "property": "P1810",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P1810"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P706": [
+     {
+      "id": "Q899$ce32ddd4-4b37-fa9c-7158-f3d35697331a",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q46291",
+         "numeric-id": 46291
+        }
+       },
+       "hash": "8cf83345db036b779612ce2ac58753608c5ef479",
+       "property": "P706",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7305": [
+     {
+      "id": "Q899$1e351f09-4ebf-51a9-30b8-21f35a2eadc4",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "3981099"
+       },
+       "hash": "ad81f0fc9fb3986416e450e903196defdabf0e76",
+       "property": "P7305",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7369": [
+     {
+      "id": "q899$8b1d0db2-4080-f071-d3aa-8c0e326104ec",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "000276302"
+       },
+       "hash": "8a301d8a37ec51d63ccdc8c85e33470fef8c4e2d",
+       "property": "P7369",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "2aa9a194f7522c7162d74891acfc3ed49698863a",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "2146095140600371077"
+           },
+           "hash": "2114d3b1f15893e4651c0b5df0ad6d77909ebaa8",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2023-10-23T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "e6afbd2c74741e88df4699ec517e18f466be17d4",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P7666": [
+     {
+      "id": "Q899$2f4ca783-4728-9b28-9410-3f381b7a036d",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "sueco-kanalas"
+       },
+       "hash": "e94877da3652d2fe07d9597d8976a86bde116ec8",
+       "property": "P7666",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P7678": [
+     {
+      "id": "Q899$dca0a669-42b9-6343-349c-97a49674b7a8",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "5340980"
+       },
+       "hash": "51bddc98cbef1794b10e844992e12e328414db1d",
+       "property": "P7678",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P793": [
+     {
+      "id": "Q899$c93f8795-47c9-146a-1eb5-51faa3b96b8d",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q385378",
+         "numeric-id": 385378
+        }
+       },
+       "hash": "23db98c2dae78eaf160e2008602eed7c73f16ef8",
+       "property": "P793",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P176": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q959814",
+           "numeric-id": 959814
+          }
+         },
+         "hash": "a6d02768c9a6987f6af908859177037ece1b6a27",
+         "property": "P176",
+         "snaktype": "value"
+        }
+       ],
+       "P580": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+1859-04-25T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "f25dee4b3d751652b3531c0d348f56a7514cd3e9",
+         "property": "P580",
+         "snaktype": "value"
+        }
+       ],
+       "P582": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 9,
+           "time": "+1869-00-00T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "3a11ba24117c367012624ceed4c32abb50d4a1ab",
+         "property": "P582",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P580",
+       "P582",
+       "P176"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$7a5c77ef-44d4-8904-4419-118d656c0172",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q106185868",
+         "numeric-id": 106185868
+        }
+       },
+       "hash": "7b5e5f7ea201ff9b44604ab54fd1e351fe955735",
+       "property": "P793",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P580": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2021-03-23T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "caa1d54c2dce0de8ff20cd74058f6c48334c0750",
+         "property": "P580",
+         "snaktype": "value"
+        }
+       ],
+       "P582": [
+        {
+         "datatype": "time",
+         "datavalue": {
+          "type": "time",
+          "value": {
+           "after": 0,
+           "before": 0,
+           "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+           "precision": 11,
+           "time": "+2021-03-29T00:00:00Z",
+           "timezone": 0
+          }
+         },
+         "hash": "b09a010bde7c00859f06125a6bb0de856ae632d9",
+         "property": "P582",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P580",
+       "P582"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$02C5EA79-0D07-42E7-BEAB-C4E738378E57",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q18211063",
+         "numeric-id": 18211063
+        }
+       },
+       "hash": "434339ee7c21ba703d716dd7ee317877fbb6d7e0",
+       "property": "P793",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0478eb7e138f1a8fb7de67410e2c472fd234969a",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q206855",
+             "numeric-id": 206855
+            }
+           },
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://ru.wikipedia.org/w/index.php?title=%D0%A1%D1%83%D1%8D%D1%86%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB&oldid=135555297"
+           },
+           "hash": "2a0bec427cce49bd8f4501f559800f06a7b3cacf",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2024-01-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "7b6dedff398df4ba11f19fc4d8aab26655a80406",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P813",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q899$16CCA8C5-369D-4404-B71A-1EA1E570FFB7",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q49101",
+         "numeric-id": 49101
+        }
+       },
+       "hash": "4aaa557b00d0102d89d44286a645f50d1bc734d2",
+       "property": "P793",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0478eb7e138f1a8fb7de67410e2c472fd234969a",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q206855",
+             "numeric-id": 206855
+            }
+           },
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://ru.wikipedia.org/w/index.php?title=%D0%A1%D1%83%D1%8D%D1%86%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB&oldid=135555297"
+           },
+           "hash": "2a0bec427cce49bd8f4501f559800f06a7b3cacf",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2024-01-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "7b6dedff398df4ba11f19fc4d8aab26655a80406",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P813",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q899$86825513-5409-4A05-AE2F-9DA82F9A5F2E",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q49077",
+         "numeric-id": 49077
+        }
+       },
+       "hash": "81b7016d9aac4486c801b1d2e3f40db04af5f9b2",
+       "property": "P793",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0478eb7e138f1a8fb7de67410e2c472fd234969a",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q206855",
+             "numeric-id": 206855
+            }
+           },
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://ru.wikipedia.org/w/index.php?title=%D0%A1%D1%83%D1%8D%D1%86%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB&oldid=135555297"
+           },
+           "hash": "2a0bec427cce49bd8f4501f559800f06a7b3cacf",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2024-01-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "7b6dedff398df4ba11f19fc4d8aab26655a80406",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P813",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q899$E157CA77-E5FB-4C41-9EB8-785826427FBD",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q49100",
+         "numeric-id": 49100
+        }
+       },
+       "hash": "9fc1ab2ebf7b07209fe4458f2bcf55096d366b00",
+       "property": "P793",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0478eb7e138f1a8fb7de67410e2c472fd234969a",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q206855",
+             "numeric-id": 206855
+            }
+           },
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://ru.wikipedia.org/w/index.php?title=%D0%A1%D1%83%D1%8D%D1%86%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB&oldid=135555297"
+           },
+           "hash": "2a0bec427cce49bd8f4501f559800f06a7b3cacf",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2024-01-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "7b6dedff398df4ba11f19fc4d8aab26655a80406",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P813",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     },
+     {
+      "id": "Q899$1C77CFB2-B397-4FA4-98A9-7150C2BEFCF8",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q317519",
+         "numeric-id": 317519
+        }
+       },
+       "hash": "55c0dca15fbb3c5e80f736f684dd33e1c921a559",
+       "property": "P793",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "0478eb7e138f1a8fb7de67410e2c472fd234969a",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q206855",
+             "numeric-id": 206855
+            }
+           },
+           "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ],
+         "P4656": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://ru.wikipedia.org/w/index.php?title=%D0%A1%D1%83%D1%8D%D1%86%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB&oldid=135555297"
+           },
+           "hash": "2a0bec427cce49bd8f4501f559800f06a7b3cacf",
+           "property": "P4656",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2024-01-17T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "7b6dedff398df4ba11f19fc4d8aab26655a80406",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143",
+         "P813",
+         "P4656"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P7982": [
+     {
+      "id": "Q899$E0BF8E23-2BCE-4BAC-8E6C-EC94EA7D5B71",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "58651"
+       },
+       "hash": "e90bdb18a4bf7e84088fd3ed9ab354b1ea1a5bd3",
+       "property": "P7982",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8189": [
+     {
+      "id": "Q899$24CE8EBB-D493-459D-B0CE-594E719CB2EC",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "987007543848205171"
+       },
+       "hash": "b0347c72d6b02166d2d31be13adbf7d4d69ffe1f",
+       "property": "P8189",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8349": [
+     {
+      "id": "Q899$347764C3-8CD4-4544-99A4-F3A249E5A3DC",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "47612"
+       },
+       "hash": "0d7f45795fbe7eddbf9307914956792b786c77f1",
+       "property": "P8349",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P84": [
+     {
+      "id": "Q899$24f2ea14-44a5-c5b1-ce09-665d0103b68a",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q209169",
+         "numeric-id": 209169
+        }
+       },
+       "hash": "04b0838e14412e089ed10eafebe6afba25b2e33a",
+       "property": "P84",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     },
+     {
+      "id": "Q899$1359ac03-4050-c956-f767-d8aa8b81a8d1",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q78836",
+         "numeric-id": 78836
+        }
+       },
+       "hash": "83dd05f81038efff56456c89255e9b61ad624b42",
+       "property": "P84",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8408": [
+     {
+      "id": "Q899$DEB00409-4BF6-4307-A65E-554EBCF2712C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "SuezCanal"
+       },
+       "hash": "2d2867631abe28553e0f3d1b0fed37e32a6d7db5",
+       "property": "P8408",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9a681f9dd95c90224547c404e11295f4f7dcf54e",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q64139102",
+             "numeric-id": 64139102
+            }
+           },
+           "hash": "9d5780dddffa8746637a9929a936ab6b0f601e24",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2020-07-09T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "622a5a27fa5b25e7e7984974e9db494cf8460990",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P856": [
+     {
+      "id": "Q899$D245490F-50FE-486A-91D2-B4671ABE883E",
+      "mainsnak": {
+       "datatype": "url",
+       "datavalue": {
+        "type": "string",
+        "value": "https://suezcanal.gov.eg"
+       },
+       "hash": "2ef569131f11e534724cc218fe6f40a4591e5832",
+       "property": "P856",
+       "snaktype": "value"
+      },
+      "qualifiers": {
+       "P407": [
+        {
+         "datatype": "wikibase-item",
+         "datavalue": {
+          "type": "wikibase-entityid",
+          "value": {
+           "entity-type": "item",
+           "id": "Q13955",
+           "numeric-id": 13955
+          }
+         },
+         "hash": "1b1356fe89ad919c93fbcf2b7754a7a6ae114093",
+         "property": "P407",
+         "snaktype": "value"
+        }
+       ]
+      },
+      "qualifiers-order": [
+       "P407"
+      ],
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P8814": [
+     {
+      "id": "Q899$E866BA28-727D-4E71-BE86-201F5B2FFA30",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "08920604-n"
+       },
+       "hash": "4340bb61aa2431a7f0c53c55037e5184f55552ab",
+       "property": "P8814",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P906": [
+     {
+      "id": "Q899$2517308e-4ee4-ea52-d6ad-148bdafe5287",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "163296"
+       },
+       "hash": "62f477ce58dfc4da0a13fc541a33169b766c6a47",
+       "property": "P906",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P910": [
+     {
+      "id": "Q899$5C0B90C0-074F-4BC5-87AC-1631291B1A7C",
+      "mainsnak": {
+       "datatype": "wikibase-item",
+       "datavalue": {
+        "type": "wikibase-entityid",
+        "value": {
+         "entity-type": "item",
+         "id": "Q6620833",
+         "numeric-id": 6620833
+        }
+       },
+       "hash": "8199569741ea0ae24ad68f98b115aa8d81049e42",
+       "property": "P910",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P9322": [
+     {
+      "id": "Q899$FD4CA6EA-799F-4F94-A5B5-5F32AFEB03AE",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "0374945-Suezsky-pruplav-Egypt"
+       },
+       "hash": "ab70daf3716581a08935e31811e117083dcd60f4",
+       "property": "P9322",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P935": [
+     {
+      "id": "Q899$B17223C3-E65C-4083-B4BB-7C7D1209DC8F",
+      "mainsnak": {
+       "datatype": "string",
+       "datavalue": {
+        "type": "string",
+        "value": "Suez Canal"
+       },
+       "hash": "812722314fcc1905181b297b25bc5578b4adadd6",
+       "property": "P935",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "3bf39867b037e8e494a8389ae8a03bad6825a7fc",
+        "snaks": {
+         "P143": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q191168",
+             "numeric-id": 191168
+            }
+           },
+           "hash": "5946b91c53409c48f5f1fb0319ed41fc67a764da",
+           "property": "P143",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P143"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P9368": [
+     {
+      "id": "Q899$1EC6319A-CA9C-4C40-A9ED-574D927A74F2",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "suez-canal"
+       },
+       "hash": "16f4a45144d7b510573cbcb5e4c587dbd262a9fc",
+       "property": "P9368",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "9fec45ea54c87c1a2e1dabc0e19a027cb855ed50",
+        "snaks": {
+         "P1476": [
+          {
+           "datatype": "monolingualtext",
+           "datavalue": {
+            "type": "monolingualtext",
+            "value": {
+             "language": "en",
+             "text": "SUEZ CANAL latest news & coverage"
+            }
+           },
+           "hash": "5542a2edf26406e6c1ecc58262fd8a7cbc2a6588",
+           "property": "P1476",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2021-03-29T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "5cac987721190718131660eb0dcff9a42668ed54",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ],
+         "P854": [
+          {
+           "datatype": "url",
+           "datavalue": {
+            "type": "string",
+            "value": "https://www.channelnewsasia.com/news/topic/suez-canal"
+           },
+           "hash": "dfc610e096e219e2c354c5e8ad9df6304b8fd9eb",
+           "property": "P854",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P854",
+         "P1476",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P949": [
+     {
+      "id": "Q899$79318D2E-B679-405F-8CBB-44AF894D3C6C",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "000061066"
+       },
+       "hash": "d292382a50df3902ed5df2822639d4afb8dd74ee",
+       "property": "P949",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "20bc1ff83d39243aa406940aee8d4a7973d4ed26",
+        "snaks": {
+         "P214": [
+          {
+           "datatype": "external-id",
+           "datavalue": {
+            "type": "string",
+            "value": "139560417"
+           },
+           "hash": "da2bdce36c61760ad38b69acd3568c3347a0c91d",
+           "property": "P214",
+           "snaktype": "value"
+          }
+         ],
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q54919",
+             "numeric-id": 54919
+            }
+           },
+           "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ],
+         "P813": [
+          {
+           "datatype": "time",
+           "datavalue": {
+            "type": "time",
+            "value": {
+             "after": 0,
+             "before": 0,
+             "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+             "precision": 11,
+             "time": "+2016-04-01T00:00:00Z",
+             "timezone": 0
+            }
+           },
+           "hash": "d4f3d264b7badd664450b52ec0157875b216257f",
+           "property": "P813",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248",
+         "P214",
+         "P813"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ],
+    "P950": [
+     {
+      "id": "Q899$f98e9932-4eaa-4b1e-1ab8-53bed90b5e0e",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "XX451056"
+       },
+       "hash": "f605ff055949a585ab0357734dc1c347c0278040",
+       "property": "P950",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P9545": [
+     {
+      "id": "Q899$C480F35F-ACC9-482D-B43D-1E13E239AE0D",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "232164"
+       },
+       "hash": "12df5435fcd34ec5ac6e11edea3ad328274be54a",
+       "property": "P9545",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "type": "statement"
+     }
+    ],
+    "P9957": [
+     {
+      "id": "Q899$BF160877-6BF4-4CA2-93B1-BBB9817D988E",
+      "mainsnak": {
+       "datatype": "external-id",
+       "datavalue": {
+        "type": "string",
+        "value": "1138"
+       },
+       "hash": "869715155e4465ea8273b6605ce508114cda3e4a",
+       "property": "P9957",
+       "snaktype": "value"
+      },
+      "rank": "normal",
+      "references": [
+       {
+        "hash": "190527dca615f4510213808b0e1cb81522b247f6",
+        "snaks": {
+         "P248": [
+          {
+           "datatype": "wikibase-item",
+           "datavalue": {
+            "type": "wikibase-entityid",
+            "value": {
+             "entity-type": "item",
+             "id": "Q1360745",
+             "numeric-id": 1360745
+            }
+           },
+           "hash": "9d638c2b86f0a48538336421421d81e676e6a966",
+           "property": "P248",
+           "snaktype": "value"
+          }
+         ]
+        },
+        "snaks-order": [
+         "P248"
+        ]
+       }
+      ],
+      "type": "statement"
+     }
+    ]
+   },
+   "descriptions": {
+    "en": {
+     "language": "en",
+     "value": "artificial sea-level waterway in Egypt"
+    }
+   },
+   "id": "Q899",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Suez Canal"
+    }
+   },
+   "lastrevid": 2589042575,
+   "modified": "2026-12-27T04:29:47Z",
+   "ns": 0,
+   "pageid": 1222,
+   "title": "Q899",
+   "type": "item"
+  }
+ },
+ "success": 1
+}
