@@ -1,8 +1,8 @@
 /**
- * @farmandeh/geo — public anchor (P05 wave 1).
+ * @farmandeh/geo — public anchor (P05 waves 1-2).
  *
- * The geo data package exposes exactly two public groups in this wave
- * (ADR-0002 amendment 2026-12-28; owner GEO):
+ * The geo data package exposes exactly five public groups (ADR-0002
+ * amendment 2026-12-28; owner GEO):
  *
  *  - MEASUREMENT — geodesic distance (inverse Vincenty) and authalic
  *    equal-area polygon area on the WGS84 ellipsoid, every result carrying
@@ -10,6 +10,17 @@
  *  - DERIVATION — per-province derived attributes (area, area-weighted
  *    centroid, antimeridian-aware bbox) computed from source geometry
  *    (WBS-008051, rule D4: computed only, never eyeballed).
+ *  - IDENTITY — the frozen stable-ID format (ASM-GEO-02, frozen by
+ *    WBS-008017): per-namespace monotonic uint32 counters with permanent
+ *    retirement gravestones (GEO.007 never-recycle) and the append-only
+ *    mapping-record writer of the split/merge/transfer lifecycle ledger.
+ *  - TOPOLOGY — the geometry topology validator (WBS-008018): ring
+ *    closure, ring degeneracy, self-intersection and the coverage checks
+ *    (identical-edge multiplicity, proper crossings, containment, gaps)
+ *    with a typed, canonically ordered issue list.
+ *  - ADJACENCY — the province adjacency graph from shared borders
+ *    (WBS-008021): ID-ordered neighbour lists, symmetry validation,
+ *    island report and the single-encloser encirclement records.
  *
  * Version stamp: GEO_API_VERSION=1. Adding exports is backward compatible;
  * changing a published shape bumps this version and is recorded in the
@@ -33,6 +44,47 @@ import {
   type MeasureResult,
 } from "./measure.ts";
 import { deriveProvinceAttributes, type DerivedProvinceAttributes, type DeriveResult } from "./derive.ts";
+import {
+  COUNTRY_ISO_MAX,
+  COUNTRY_RESERVED_BASE,
+  IdAllocator,
+  MappingRecordWriter,
+  MAX_ID,
+  MIN_ID,
+  SHARE_WEIGHT_SUM_TOLERANCE,
+  checkMappingConsistency,
+  formatStableId,
+  parseStableId,
+  type IdAllocatorState,
+  type IdError,
+  type IdNamespace,
+  type IdResult,
+  type MappingError,
+  type MappingEventType,
+  type MappingRecord,
+  type MappingRecordInput,
+  type MappingResult,
+} from "./ids.ts";
+import {
+  DEFAULT_VERTEX_TOLERANCE_DEG,
+  validateFeatureRings,
+  validateTopology,
+  type TopologyErrorCode,
+  type TopologyFeature,
+  type TopologyIssue,
+  type TopologyOptions,
+  type TopologyReport,
+} from "./topology.ts";
+import {
+  buildAdjacencyGraph,
+  type AdjacencyError,
+  type AdjacencyFeature,
+  type AdjacencyGraph,
+  type AdjacencyNode,
+  type AdjacencyOptions,
+  type AdjacencyReport,
+  type AdjacencyResult,
+} from "./adjacency.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -52,3 +104,44 @@ export type { GeoJsonMultiPolygon, GeoJsonPolygon, GeoJsonPolygonGeometry, LonLa
 // ---- derivation group (WBS-008051) --------------------------------------
 export { deriveProvinceAttributes };
 export type { DerivedProvinceAttributes, DeriveResult };
+
+// ---- identity group (WBS-008017) -----------------------------------------
+export {
+  COUNTRY_ISO_MAX,
+  COUNTRY_RESERVED_BASE,
+  IdAllocator,
+  MappingRecordWriter,
+  MAX_ID,
+  MIN_ID,
+  SHARE_WEIGHT_SUM_TOLERANCE,
+  checkMappingConsistency,
+  formatStableId,
+  parseStableId,
+};
+export type {
+  IdAllocatorState,
+  IdError,
+  IdNamespace,
+  IdResult,
+  MappingError,
+  MappingEventType,
+  MappingRecord,
+  MappingRecordInput,
+  MappingResult,
+};
+
+// ---- topology group (WBS-008018) -----------------------------------------
+export { DEFAULT_VERTEX_TOLERANCE_DEG, validateFeatureRings, validateTopology };
+export type { TopologyErrorCode, TopologyFeature, TopologyIssue, TopologyOptions, TopologyReport };
+
+// ---- adjacency group (WBS-008021) ----------------------------------------
+export { buildAdjacencyGraph };
+export type {
+  AdjacencyError,
+  AdjacencyFeature,
+  AdjacencyGraph,
+  AdjacencyNode,
+  AdjacencyOptions,
+  AdjacencyReport,
+  AdjacencyResult,
+};
