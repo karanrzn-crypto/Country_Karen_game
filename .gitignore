@@ -14,3 +14,7 @@ pages-deploy
 /src/
 /public/
 tsconfig.json
+
+# اعتبارنامهٔ پوش — هرگز در گیت نباشد (push protection GH013)
+scripts/.token
+*.token
