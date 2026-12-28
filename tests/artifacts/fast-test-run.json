@@ -1,11 +1,13 @@
 {
   "stage": "fast-test",
-  "command": "vitest run --config packages/test-utils/vitest.config.ts",
+  "command": "vitest run --config /home/z/my-project/game-v2/node_modules/.tmp-fast-check/green-12689-5638185/vitest.config.ts",
   "include": "packages/**/tests/**/*.test.ts",
   "exitCode": 0,
-  "durationMs": 142690,
-  "budgetMinutes": 10,
-  "withinBudget": true,
-  "verdict": "PASS",
-  "failureReasons": []
+  "durationMs": 465,
+  "budgetMinutes": 0.000001,
+  "withinBudget": false,
+  "verdict": "FAIL",
+  "failureReasons": [
+    "budget breach: 465ms > 0.06ms (0.000001 min)"
+  ]
 }

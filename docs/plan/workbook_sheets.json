@@ -87589,6 +87589,34 @@
    "PASS",
    "2026-12-29",
    "packages/sim-data/geo/tests/settlements-dataset.test.ts"
+  ],
+  [
+   "TC-0424",
+   "WBS-008027",
+   "GEO",
+   "P05",
+   "UT,DA,PT",
+   "Country border dissolve + the GEO.017 shared-border consistency check: synthetic fixtures (same-country edge cancellation, cross-country border on both sides, enclave hole rings, the channel/lake/sliver gap-ledger paths, winding refusal, determinism, excluded-countries ledger) and committed-dataset locks",
+   "unit+dataset: the dissolve over the committed 4,589 provinces re-derives the committed borders.geojson.br feature-for-feature (manifest sha256-verified); GEO.017 re-runs against the province-level inter-country edge set; the topology validator re-runs over the 252 country features",
+   "all locks hold: 252 features 0 without source, 68,555 shared edges 0 mismatches, the 71-row gap ledger fully discharged (0 REQUIRES-RULE), 0 overlaps, spot structures (Iran 31 provinces in the 1.4-1.9M km2 band, the Lesotho hole, Italy's two enclaves)",
+   "Y",
+   "PASS",
+   "2026-12-29",
+   "packages/sim-data/geo/tests/borders.test.ts"
+  ],
+  [
+   "TC-0425",
+   "WBS-008027",
+   "GEO",
+   "P05",
+   "UT,DA",
+   "The claims/status marker table: synthetic marker derivation (iso-tilde + dispute-note, per-row evidence fields, note census, the literal 'none' acceptance path) and committed-dataset locks (196 rows 0 without source-or-none, the 188/9/1 marker census, Kosovo/Nagorno-Karabakh/Golan spot rows, the 6 rows outside the province dataset flagged, the full note census reviewable in the report)",
+   "unit+dataset: validateClaimsTable over the committed claims.json (manifest sha256-verified) + deriveClaimMarkers on synthetic fixtures",
+   "acceptance 2 holds hermetically; the mechanical marker rules are locked (West Bank/Gaza Strip correctly absent — their status lives in the sov/adm0 pair, deliberately not a marker)",
+   "Y",
+   "PASS",
+   "2026-12-29",
+   "packages/sim-data/geo/tests/claims.test.ts"
   ]
  ],
  "11_TRACEABILITY": [
@@ -95709,6 +95737,17 @@
    "P05 wave 4 — the settlement block (WBS-008047, WBS-008048, WBS-008049, WBS-008050 — 4 tasks): the licence-audited settlement-points source (Natural Earth ne_10m_populated_places_simple v5.1.2, public domain via LA-2026-005 riding the archived NE dedication; GeoNames CC-BY and OSM ODbL candidates rejected), the uniform-grid province spatial index (point-in-province with the smallest-id shared-border tie-break and bbox intersection, every output ID-ordered; 100,000 seeded points match an independent brute-force scan 100% at p95 0.057 ms against the proposed 1 ms budget; per-part antimeridian classification separating genuine wraps from pole-spanning bands — the Antarctica band bug was caught by the property itself and fixed in-wave), the GEO.043 settlement record model + validator (exactly-one point-or-footprint geometry, mandatory footprint bbox, the exactly-one-parent gate, the POP/URB field-ownership guard, batch monotonic ids), and the committed settlement dataset: 7,321 of 7,342 points assigned to 2,783 provinces with 0 parentless rows, 100% source+confidence coverage, the 21 unassignable offshore/outline points excluded with a per-row ledger, and the manifest turned into a shared artifact that preserves foreign entries (the pipeline-order wipe of the wave-3 tier pins was caught by the manifest diff and fixed in-wave). TC-0420..TC-0423 registered (44 tests); verify six-stage green; geo coverage 96.08 lines / 88.10 branches (gate 80/70).",
    "WBS-008047, WBS-008048, WBS-008049, WBS-008050",
    "P05/GEO: the game now has its settlement layer anchored to real geography — every settlement is a validated record with exactly one parent province resolvable through the same spatial index the picker will use, on a fully licence-audited public-domain source chain. Next per the plan: the borders/claims dataset (WBS-008027) and the GEO render pipeline tasks of P05.",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-032",
+   "2026-12-29",
+   "v1.22",
+   "Wave completion",
+   "P05 wave 5 — the border/claims dataset task (WBS-008027): the country border dataset borders.geojson.br (252 administering entities; Antarctica excluded per DEC-007/ASM-GEO-01 with a ledger row) derived from the committed provinces by dissolve-by-admin shared-edge cancellation over the topology edge identity (rule R7: 370,791 interior edges cancelled / 68,555 land borders kept one half-edge per country / 404,766 coast edges kept; vertices byte-untouched, rings stitched by the angular right-face rule and normalised to RFC 7946 — 17 enclave hole rings incl. Lesotho and the Vatican/San Marino pair), the claims table claims.json (farmandeh/geo-claims@1: 196 rows = 188 iso-tilde + 9 dispute-note markers with per-row evidence; sov/adm0 codes verbatim and the X1-coding sov!=adm0 comparison deliberately not a marker — 675-feature noise documented), and the discharge of the 71-edge gap work-list from the wave-2 topology validator with a per-row evidence ledger (68 ocean/estuary notches kept as coastline, the enclosed Caspian shoreline evidenced by 7 committed hydrography features, the 2 Uruguay-river channel quads kept as unowned channel slivers under the documented <=100 km2 rule; 0 REQUIRES-RULE, nothing fabricated over water). Acceptance: 100 percent of border features carry the complete source record (audit LA-2026-001), a source or 'none' in every claims row, and GEO.017 shared borders 0 mismatches — all 68,555 province-level inter-country edges identical in the country dataset; the country topology re-run shows 0 overlaps with every residual gap-rule edge traced to a ledger row. New module groups in @farmandeh/geo: BORDERS (dissolveProvincesByCountry, collectIntercountryBorderEdges, validateSharedBorders, validateBorderDataset, POCKET_SLIVER_MAX_KM2) and CLAIMS (deriveClaimMarkers, DISPUTE_NOTE_VALUES, validateClaimsTable); build pipeline section 4c with the claims floor guard (an empty table can never pass vacuously). 27 new tests in 2 suites (TC-0424/TC-0425); verify six-stage green; geo coverage 95.5 lines / 84.6 branches (gate 80/70). Review P05-RV-5: PASS with four independent cross-checks — area conservation to 1.11e-13 percent relative (country sum == province sum == 134,466,170.088 km2), shared-edge reconciliation with the topology suite's locked 439,346, coordinate provenance (0 of 525,389 vertices alien), and the Iran/Turkey 202-edge identity — plus two findings closed in-wave (the rejected sov!=adm0 marker candidate; the claims floor guard). P05 now stands at 17/94; overall 920 -> 921 of 2,705.",
+   "WBS-008027",
+   "The scenario-start country geometry and the claim/status marker registry that SCN/TER consume are now in the repo, derived licence-clean from the pinned audited source with every gap accounted for; the next GEO data tasks are the per-province territory layer references (WBS-008026), the disputed-name alias table (WBS-008028) and the elevation/land-cover rasters (WBS-008024/008025), then the render tasks (WBS-008057/008058).",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]
