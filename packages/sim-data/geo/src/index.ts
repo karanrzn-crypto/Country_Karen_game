@@ -32,6 +32,16 @@
  *    continuous-zoom selector over [0, 22] with typed refusals, tier
  *    generation over a source feature list and the tier size report
  *    in decimal MB.
+ *  - SPATIAL INDEX — the uniform-grid province index (WBS-008050):
+ *    point-in-province queries with the smallest-id shared-border
+ *    tie-break and bounding-box intersection queries, every output
+ *    ID-ordered; the antimeridian frame rules of the grid cover are
+ *    documented in the module header.
+ *  - SETTLEMENT — the GEO.043 settlement record model and validator
+ *    (WBS-008049): point-or-footprint geometry (exactly one), the
+ *    exactly-one-parent rule with typed refusals for 0/2+ candidates,
+ *    mandatory footprint bounding boxes, the POP/URB field-ownership
+ *    guard and the monotonic-id batch invariant.
  *
  * Version stamp: GEO_API_VERSION=1. Adding exports is backward compatible;
  * changing a published shape bumps this version and is recorded in the
@@ -131,6 +141,37 @@ import {
   type LodTierSizeRow,
   type LodZoomClass,
 } from "./lod.ts";
+import {
+  buildSpatialIndex,
+  DEFAULT_SPATIAL_CELL_SIZE_DEG,
+  LAT_DOMAIN,
+  LON_DOMAIN,
+  type SpatialBboxResult,
+  type SpatialIndex,
+  type SpatialIndexError,
+  type SpatialIndexFeature,
+  type SpatialIndexOptions,
+  type SpatialIndexReport,
+  type SpatialIndexResult,
+  type SpatialPointResult,
+} from "./spatial-index.ts";
+import {
+  SETTLEMENT_CLASSES,
+  validateSettlementBatch,
+  validateSettlementRecord,
+  type SettlementClass,
+  type SettlementError,
+  type SettlementFlags,
+  type SettlementFlagsInput,
+  type SettlementFootprintInput,
+  type SettlementGeometry,
+  type SettlementPointInput,
+  type SettlementRecord,
+  type SettlementRecordInput,
+  type SettlementValidationOptions,
+  type SettlementValidationResult,
+  type SettlementBatchResult,
+} from "./settlement.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -229,4 +270,34 @@ export type {
   LodTierResult,
   LodTierSizeRow,
   LodZoomClass,
+};
+
+// ---- spatial-index group (WBS-008050) --------------------------------------
+export { buildSpatialIndex, DEFAULT_SPATIAL_CELL_SIZE_DEG, LAT_DOMAIN, LON_DOMAIN };
+export type {
+  SpatialBboxResult,
+  SpatialIndex,
+  SpatialIndexError,
+  SpatialIndexFeature,
+  SpatialIndexOptions,
+  SpatialIndexReport,
+  SpatialIndexResult,
+  SpatialPointResult,
+};
+
+// ---- settlement group (WBS-008049) -----------------------------------------
+export { SETTLEMENT_CLASSES, validateSettlementBatch, validateSettlementRecord };
+export type {
+  SettlementClass,
+  SettlementError,
+  SettlementFlags,
+  SettlementFlagsInput,
+  SettlementFootprintInput,
+  SettlementGeometry,
+  SettlementPointInput,
+  SettlementRecord,
+  SettlementRecordInput,
+  SettlementValidationOptions,
+  SettlementValidationResult,
+  SettlementBatchResult,
 };

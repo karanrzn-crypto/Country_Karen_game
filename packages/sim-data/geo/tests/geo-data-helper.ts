@@ -50,6 +50,23 @@ export interface ChokepointRow {
   confidence: string;
 }
 
+/** One settlement row of the committed dataset (WBS-008048). */
+export interface SettlementFeature {
+  type: "Feature";
+  properties: {
+    settlementId: number;
+    nameKey: string;
+    class: "city" | "town" | "village";
+    parentProvinceId: number;
+    source: { dataset: string; version: string; neId: number; featureClass: string | null };
+    confidence: string;
+    name: string;
+    admin0: string | null;
+    admin1: string | null;
+  };
+  geometry: { type: "Point"; coordinates: [number, number] } | null;
+}
+
 function sha256(text: string): string {
   return createHash("sha256").update(Buffer.from(text, "utf8")).digest("hex");
 }
@@ -97,8 +114,24 @@ export function loadChokepoints(): ChokepointRow[] {
   return doc.chokepoints;
 }
 
+let settlementsCache: SettlementFeature[] | null = null;
+/** All settlement features (7,321, WBS-008048) — manifest sha256-verified. */
+export function loadSettlements(): SettlementFeature[] {
+  if (settlementsCache) return settlementsCache;
+  const doc = loadBrotliJson("settlements.geojson") as { features: SettlementFeature[] };
+  settlementsCache = doc.features;
+  return settlementsCache;
+}
+
 /** The committed validation/accuracy reports. */
-export function loadReport(name: "provinces-validation" | "hydrography-validation" | "projection-accuracy" | "lod-tiers"): unknown {
+export function loadReport(
+  name:
+    | "provinces-validation"
+    | "hydrography-validation"
+    | "projection-accuracy"
+    | "lod-tiers"
+    | "settlements-validation",
+): unknown {
   return JSON.parse(readFileSync(join(GEO_DIR, "reports", `${name}.json`), "utf8"));
 }
 

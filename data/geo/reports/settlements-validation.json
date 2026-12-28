@@ -1,0 +1,238 @@
+{
+ "type": "farmandeh/geo-settlements-validation@1",
+ "acceptance": {
+  "sourceFeatureCount": 7342,
+  "datasetFeatureCount": 7321,
+  "withoutParentProvinceId": 0,
+  "withoutSourceField": 0,
+  "withoutConfidenceField": 0,
+  "modelBatchValidation": "the whole kept batch passes the WBS-008049 record validator (exactly-one parent, known province ids, monotonic ids)",
+  "parentCrossCheck": "parents are assigned by the WBS-008050 spatial index over the committed provinces (provinceId = neId); the hermetic lock TC-0423 re-queries every row against a freshly built index",
+  "pass": true
+ },
+ "source": {
+  "publisher": "Natural Earth",
+  "dataset": "ne_10m_populated_places_simple",
+  "version": "5.1.2",
+  "tag": "v5.1.2",
+  "licence": "Public Domain (direct dedication)",
+  "auditId": "LA-2026-005",
+  "confidenceLayer": "documented"
+ },
+ "idRules": {
+  "settlementId": "monotonic 1..N over the KEPT rows in source order (assigned after exclusion; GEO#id-lifecycle, never recycled)",
+  "parentProvinceId": "the containing province's neId (the stable source identity of the committed provinces dataset)",
+  "nameKey": "settlement.ne.<ne_id> (unique, traceable to the pinned source blob)"
+ },
+ "classRule": "every row carries class='city' — the {city, town, village} differentiation needs POP-owned values and is deliberately not guessed from non-ingested columns (GEO.043)",
+ "fieldOwnership": "population/economic columns of the source are NOT ingested (POP/URB own settlement values; WBS-008049 ownership guard)",
+ "geometryRule": "Point coordinates pass through byte-untouched (R1)",
+ "excludedUnassigned": [
+  {
+   "neId": 1159115665,
+   "name": "Viana Do Castelo",
+   "admin": "Portugal",
+   "featureClass": "Admin-1 capital",
+   "lon": -8.844138,
+   "lat": 41.696235,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159121931,
+   "name": "Daru",
+   "admin": "Papua New Guinea",
+   "featureClass": "Admin-1 capital",
+   "lon": 143.233723,
+   "lat": -9.109152,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159122289,
+   "name": "El Porvenir",
+   "admin": "Panama",
+   "featureClass": "Admin-1 capital",
+   "lon": -78.971963,
+   "lat": 9.541686,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159122745,
+   "name": "San Andrés",
+   "admin": "Colombia",
+   "featureClass": "Admin-1 capital",
+   "lon": -81.690327,
+   "lat": 12.562137,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159128019,
+   "name": "Huacho",
+   "admin": "Peru",
+   "featureClass": "Populated place",
+   "lon": -77.61995,
+   "lat": -11.110034,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159132339,
+   "name": "Jabal Ali",
+   "admin": "United Arab Emirates",
+   "featureClass": "Populated place",
+   "lon": 55.01074,
+   "lat": 24.976239,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159133705,
+   "name": "Bar Harbor",
+   "admin": "United States of America",
+   "featureClass": "Populated place",
+   "lon": -68.204375,
+   "lat": 44.387896,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159146069,
+   "name": "La Romana",
+   "admin": "Dominican Republic",
+   "featureClass": "Admin-1 capital",
+   "lon": -68.966602,
+   "lat": 18.417001,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159146073,
+   "name": "Trepassey",
+   "admin": "Canada",
+   "featureClass": "Populated place",
+   "lon": -53.363291,
+   "lat": 46.736978,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159146075,
+   "name": "Capitan Arturo Prat Station",
+   "admin": "Antarctica",
+   "featureClass": "Scientific station",
+   "lon": -59.683318,
+   "lat": -62.499507,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159146077,
+   "name": "Marambio Base",
+   "admin": "Antarctica",
+   "featureClass": "Scientific station",
+   "lon": -56.650015,
+   "lat": -64.232889,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159146079,
+   "name": "Zucchelli Station",
+   "admin": "Antarctica",
+   "featureClass": "Scientific station",
+   "lon": 164.219027,
+   "lat": -74.619193,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159146159,
+   "name": "Kullorsuaq",
+   "admin": "Greenland",
+   "featureClass": "Populated place",
+   "lon": -57.224986,
+   "lat": 74.578063,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159146161,
+   "name": "Tasiusaq",
+   "admin": "Greenland",
+   "featureClass": "Populated place",
+   "lon": -56.059814,
+   "lat": 73.369002,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159147925,
+   "name": "Salaverry",
+   "admin": "Peru",
+   "featureClass": "Populated place",
+   "lon": -78.989995,
+   "lat": -8.220029,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159148951,
+   "name": "Rio Grande",
+   "admin": "Argentina",
+   "featureClass": "Populated place",
+   "lon": -67.698995,
+   "lat": -53.791446,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159149081,
+   "name": "Tasiilaq",
+   "admin": "Greenland",
+   "featureClass": "Admin-1 capital",
+   "lon": -37.633737,
+   "lat": 65.601869,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159149091,
+   "name": "Savissivik",
+   "admin": "Greenland",
+   "featureClass": "Populated place",
+   "lon": -65.112481,
+   "lat": 76.019476,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159149093,
+   "name": "Kangersuatsiaq",
+   "admin": "Greenland",
+   "featureClass": "Populated place",
+   "lon": -55.549119,
+   "lat": 72.37964,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159149095,
+   "name": "Uummannaq",
+   "admin": "Greenland",
+   "featureClass": "Populated place",
+   "lon": -52.122934,
+   "lat": 70.675023,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  },
+  {
+   "neId": 1159151087,
+   "name": "Puerto Deseado",
+   "admin": "Argentina",
+   "featureClass": "Populated place",
+   "lon": -65.899968,
+   "lat": -47.75002,
+   "reason": "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)"
+  }
+ ],
+ "stats": {
+  "assigned": 7321,
+  "excludedUnassigned": 21,
+  "distinctParentProvinces": 2783,
+  "bySourceFeatureClass": {
+   "Admin-1 capital": 2253,
+   "Admin-1 region capital": 71,
+   "Admin-0 region capital": 28,
+   "Historic place": 6,
+   "Populated place": 4709,
+   "Admin-0 capital": 202,
+   "Scientific station": 37,
+   "Meteorological Station": 1,
+   "Populated Place": 1,
+   "Admin-0 capital alt": 13
+  }
+ }
+}

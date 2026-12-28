@@ -178,6 +178,20 @@
   "reports/lod-tiers.json": {
    "sha256": "f5a856c8942cb2e36a8d835e7edca021117907544456fbbffac800379c1d0226",
    "bytes": 2166
+  },
+  "settlements.geojson": {
+   "sha256": "f9b3063118d622a5aaf1ea5632ae5b9ed651d946f229a3d67433806bc63d00ff",
+   "bytes": 3000510,
+   "features": 7321
+  },
+  "settlements.geojson.br": {
+   "sha256": "d95db97a17ec203b47a482aa172016c7708e889973e16794ba65e48c67684b1c",
+   "bytes": 192857,
+   "decompressesTo": "settlements.geojson"
+  },
+  "reports/settlements-validation.json": {
+   "sha256": "85bc322b98071308644c6daf63a6e7e01ba9437435c4cbf0e915f418a1d30113",
+   "bytes": 8732
   }
  }
 }

@@ -17,13 +17,16 @@
  *   ne_50m_lakes.geojson                     (Natural Earth v5.1.2)
  *   wikidata/<slug>-<QID>.json               (14 archived API snapshots)
  *   licences/*.txt                           (archived licence statements)
+ *   ne_10m_populated_places_simple.geojson   (Natural Earth v5.1.2, WBS-008047)
  *
  * Outputs (data/geo/):
  *   provinces.geojson + provinces.geojson.br     (WBS-008016; only .br in git)
  *   hydrography.geojson + hydrography.geojson.br (WBS-008022; only .br in git)
  *   chokepoints.json                             (WBS-008023; in git)
+ *   settlements.geojson + settlements.geojson.br (WBS-008048; only .br in git)
  *   reports/provinces-validation.json            (WBS-008016 audit)
  *   reports/hydrography-validation.json          (WBS-008022 audit)
+ *   reports/settlements-validation.json          (WBS-008048 audit)
  *   reports/projection-accuracy.json             (WBS-008036 data-audit sweep)
  *   manifest.json                                (all sha256 + counts)
  *
@@ -47,6 +50,15 @@
  *       practice); in-domain vertices must return within 1 mm, out-of-
  *       domain (Antarctic pole) vertices are counted per feature in the
  *       accuracy report.
+ *   R6  Settlement parents are assigned ONLY by the point-in-province
+ *       query of the WBS-008050 spatial index over the committed provinces
+ *       (provinceId = neId, the stable source identity). Points resolving
+ *       no parent (offshore/outline points) are EXCLUDED from the dataset
+ *       with a per-row ledger in the validation report — the at-sea
+ *       nearest-province fallback is out of scope (WBS-008050 boundary) and
+ *       a parentless row would violate the 0-without-parent acceptance.
+ *       The whole kept batch must pass the WBS-008049 record validator
+ *       (exactly-one parent, known province ids) before it is written.
  *
  * Usage: node scripts/build-geo-data.mjs   (from the repo root)
  * Exit 0 = build + all audits pass; 1 = audit failure; 2 = usage/io error.
@@ -336,6 +348,106 @@ for (const f of provinceFeatures) {
 }
 console.log(`  ${totalVertices.toLocaleString("en-US")} vertices swept; in-domain max error ${worst.errorM.toExponential(3)} m (${worst.name}); clamped (Antarctic) ${totalClamped}`);
 
+// ---- 4b. settlements dataset (WBS-008048) --------------------------------
+console.log("== 4b. settlements dataset (parent assignment) ==");
+// licence-audit-before-load rule: the approved source record gates the read
+const settlementSourceRecord = readJson(join(GEO, "settlements-source.json"));
+const sSrc = settlementSourceRecord.settlementSources?.[0];
+if (!sSrc) fail("settlements-source.json lists no settlement source");
+if (sSrc.audit?.result !== "approved" || sSrc.audit?.compatible !== true) {
+  fail(`settlement source ${sSrc.dataset} is not licence-approved (audit ${sSrc.audit?.auditId}: ${sSrc.audit?.result}) — load refused (ADR-0010)`);
+}
+if (sSrc.sha256 !== inputs[RAW_FILES.settlements].sha256) {
+  fail("settlements-source.json sha256 disagrees with the verified raw blob");
+}
+// the geo package (workspace source; the same loader pattern as build-geo-tiers.mjs)
+const { buildSpatialIndex, validateSettlementBatch } = await import(
+  "../packages/sim-data/geo/src/index.ts"
+);
+// R6: the index over the committed provinces; provinceId = neId
+const indexFeatures = provinceFeatures.map((f) => ({
+  provinceId: f.properties.neId,
+  geometry: f.geometry,
+}));
+const indexBuilt = buildSpatialIndex(indexFeatures);
+if (!indexBuilt.ok) fail(`spatial index build failed: ${indexBuilt.error.code} ${indexBuilt.error.detail}`);
+
+const settlementsRaw = readJson(join(RAW, RAW_FILES.settlements));
+const settlementInputs = [];
+const settlementFeatures = [];
+const unassignedRows = [];
+const featureClassCounts = {};
+let settlementSeq = 0;
+for (const f of settlementsRaw.features) {
+  const p = f.properties ?? {};
+  const coords = f.geometry?.coordinates;
+  if (!Array.isArray(coords) || coords.length < 2) {
+    unassignedRows.push({
+      neId: p.ne_id ?? null, name: p.name ?? null, admin: p.adm0name ?? null,
+      featureClass: p.featurecla ?? null, lon: null, lat: null,
+      reason: "no Point geometry",
+    });
+    continue;
+  }
+  const lon = coords[0];
+  const lat = coords[1];
+  const q = indexBuilt.index.queryProvinceAt(lon, lat);
+  if (!q.ok) fail(`point query refused for ${p.name}: ${q.error.code} ${q.error.detail}`);
+  if (q.provinceId === null) {
+    unassignedRows.push({
+      neId: p.ne_id ?? null, name: p.name ?? null, admin: p.adm0name ?? null,
+      featureClass: p.featurecla ?? null, lon, lat,
+      reason: "point-in-province resolved no parent (offshore/outline point); the at-sea nearest-province fallback is out of scope (WBS-008050 boundary)",
+    });
+    continue;
+  }
+  settlementSeq += 1;
+  const featureClass = p.featurecla ?? null;
+  if (featureClass !== null) featureClassCounts[featureClass] = (featureClassCounts[featureClass] ?? 0) + 1;
+  const nameKey = `settlement.ne.${p.ne_id}`;
+  settlementInputs.push({
+    settlementId: settlementSeq,
+    nameKey,
+    class: "city", // documented: size-class differentiation needs POP-owned values (GEO.043)
+    point: { lon, lat },
+    parentProvinceIds: [q.provinceId],
+  });
+  settlementFeatures.push({
+    type: "Feature",
+    properties: {
+      settlementId: settlementSeq,
+      nameKey,
+      class: "city",
+      parentProvinceId: q.provinceId,
+      source: { dataset: sSrc.dataset, version: sSrc.version, neId: p.ne_id, featureClass },
+      confidence: sSrc.confidence, // "documented" — traceable to the pinned blob (AUTO-044)
+      name: p.name,
+      admin0: p.adm0name ?? null,
+      admin1: p.adm1name ?? null,
+    },
+    geometry: f.geometry, // R1: byte-untouched
+  });
+}
+// the model gate: the whole kept batch must pass the WBS-008049 validator
+const knownProvinceIds = provinceFeatures.map((f) => f.properties.neId);
+const batch = validateSettlementBatch(settlementInputs, { knownProvinceIds });
+if (!batch.ok) {
+  fail(`settlement batch rejected by the record model at index ${batch.index}: ${batch.error.code} — ${batch.error.detail}`);
+}
+// acceptance audits
+const withoutParent = settlementFeatures.filter((f) => f.properties.parentProvinceId == null).length;
+const withoutSource = settlementFeatures.filter((f) => !f.properties.source?.dataset || !f.properties.source?.version || f.properties.source?.neId == null).length;
+const withoutConfidence = settlementFeatures.filter((f) => typeof f.properties.confidence !== "string" || f.properties.confidence.length === 0).length;
+if (withoutParent !== 0) fail(`${withoutParent} settlement rows without a parent province id`);
+if (withoutSource !== 0) fail(`${withoutSource} settlement rows without a complete source field`);
+if (withoutConfidence !== 0) fail(`${withoutConfidence} settlement rows without a confidence field`);
+const distinctParents = new Set(settlementFeatures.map((f) => f.properties.parentProvinceId)).size;
+console.log(
+  `  ${settlementFeatures.length} settlements assigned to ${distinctParents} provinces ` +
+  `(source ${settlementsRaw.features.length}; excluded ${unassignedRows.length} unassignable; ` +
+  `0 without parent; 0 without source/confidence)`,
+);
+
 // ---- 5. write outputs ----------------------------------------------------
 console.log("== 5. outputs ==");
 mkdirSync(REPORTS, { recursive: true });
@@ -365,6 +477,16 @@ console.log(`  hydrography.geojson ${(hydroStats.bytes / 1e6).toFixed(1)} MB -> 
 const chokeDoc = JSON.stringify({ type: "farmandeh/geo-chokepoints@1", chokepoints }, null, 1);
 outputs["chokepoints.json"] = { ...writeText(join(GEO, "chokepoints.json"), chokeDoc + "\n"), rows: chokepoints.length };
 console.log(`  chokepoints.json ${outputs["chokepoints.json"].bytes} B`);
+
+// settlements.geojson (+ brotli)
+const settlementsDoc = JSON.stringify({ type: "FeatureCollection", features: settlementFeatures });
+const setStats = writeText(join(GEO, "settlements.geojson"), settlementsDoc);
+const setBr = brotli(settlementsDoc);
+writeFileSync(join(GEO, "settlements.geojson.br"), setBr);
+if (brotliDecompressSync(setBr).toString("utf8") !== settlementsDoc) fail("settlements brotli round-trip mismatch");
+outputs["settlements.geojson"] = { ...setStats, features: settlementFeatures.length };
+outputs["settlements.geojson.br"] = { sha256: sha256(setBr), bytes: setBr.length, decompressesTo: "settlements.geojson" };
+console.log(`  settlements.geojson ${(setStats.bytes / 1e6).toFixed(1)} MB -> .br ${(setBr.length / 1e6).toFixed(1)} MB`);
 
 // reports
 const provincesReport = {
@@ -397,6 +519,45 @@ const hydroReport = {
 };
 outputs["reports/hydrography-validation.json"] = writeText(join(REPORTS, "hydrography-validation.json"), JSON.stringify(hydroReport, null, 1) + "\n");
 
+const settlementsReport = {
+  type: "farmandeh/geo-settlements-validation@1",
+  acceptance: {
+    sourceFeatureCount: settlementsRaw.features.length,
+    datasetFeatureCount: settlementFeatures.length,
+    withoutParentProvinceId: 0,
+    withoutSourceField: 0,
+    withoutConfidenceField: 0,
+    modelBatchValidation: "the whole kept batch passes the WBS-008049 record validator (exactly-one parent, known province ids, monotonic ids)",
+    parentCrossCheck: "parents are assigned by the WBS-008050 spatial index over the committed provinces (provinceId = neId); the hermetic lock TC-0423 re-queries every row against a freshly built index",
+    pass: true,
+  },
+  source: {
+    publisher: "Natural Earth",
+    dataset: sSrc.dataset,
+    version: sSrc.version,
+    tag: NE_TAG,
+    licence: sSrc.licence.name,
+    auditId: sSrc.audit.auditId,
+    confidenceLayer: sSrc.confidence,
+  },
+  idRules: {
+    settlementId: "monotonic 1..N over the KEPT rows in source order (assigned after exclusion; GEO#id-lifecycle, never recycled)",
+    parentProvinceId: "the containing province's neId (the stable source identity of the committed provinces dataset)",
+    nameKey: "settlement.ne.<ne_id> (unique, traceable to the pinned source blob)",
+  },
+  classRule: "every row carries class='city' — the {city, town, village} differentiation needs POP-owned values and is deliberately not guessed from non-ingested columns (GEO.043)",
+  fieldOwnership: "population/economic columns of the source are NOT ingested (POP/URB own settlement values; WBS-008049 ownership guard)",
+  geometryRule: "Point coordinates pass through byte-untouched (R1)",
+  excludedUnassigned: unassignedRows,
+  stats: {
+    assigned: settlementFeatures.length,
+    excludedUnassigned: unassignedRows.length,
+    distinctParentProvinces: distinctParents,
+    bySourceFeatureClass: featureClassCounts,
+  },
+};
+outputs["reports/settlements-validation.json"] = writeText(join(REPORTS, "settlements-validation.json"), JSON.stringify(settlementsReport, null, 1) + "\n");
+
 const accuracyReport = {
   type: "farmandeh/geo-projection-accuracy@1",
   acceptance: {
@@ -408,10 +569,25 @@ const accuracyReport = {
   method: "EPSG:3857 forward (x=R*lon, y=R*ln(tan(pi/4+lat/2))) then inverse (atan-based), float64",
 };
 outputs["reports/projection-accuracy.json"] = writeText(join(REPORTS, "projection-accuracy.json"), JSON.stringify(accuracyReport, null, 1) + "\n");
-console.log("  reports/provinces-validation.json, hydrography-validation.json, projection-accuracy.json");
+console.log("  reports/provinces-validation.json, hydrography-validation.json, settlements-validation.json, projection-accuracy.json");
 
-// manifest (no timestamps — the git history is the build record)
-const manifest = { type: "farmandeh/geo-manifest@1", naturalEarthTag: NE_TAG, inputs, outputs };
-writeText(join(GEO, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
+// manifest (no timestamps — the git history is the build record).
+// The manifest is a SHARED artifact: output entries owned by other
+// builders (e.g. the LOD tiers of scripts/build-geo-tiers.mjs) are
+// PRESERVED so the pipeline order never destroys their pins; this
+// script owns and overwrites exactly its own entries.
+const manifestPath = join(GEO, "manifest.json");
+let manifest = { type: "farmandeh/geo-manifest@1", naturalEarthTag: NE_TAG, inputs, outputs };
+if (existsSync(manifestPath)) {
+  const prev = readJson(manifestPath);
+  if (prev?.type === manifest.type && prev.outputs && typeof prev.outputs === "object") {
+    const merged = { ...prev.outputs };
+    for (const [key, value] of Object.entries(outputs)) merged[key] = value;
+    manifest = { ...prev, naturalEarthTag: NE_TAG, inputs, outputs: merged };
+    console.log("  manifest.json (preserved foreign entries: " +
+      Object.keys(prev.outputs).filter((k) => !Object.hasOwn(outputs, k)).length + ")");
+  }
+}
+writeText(manifestPath, JSON.stringify(manifest, null, 1) + "\n");
 console.log("  manifest.json");
 console.log("\nbuild-geo-data: ALL AUDITS PASS");
