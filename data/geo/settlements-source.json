@@ -1,0 +1,37 @@
+{
+  "_comment": "GEO settlement-points source record (WBS-008047) — one audited public-domain settlement source, recorded BEFORE any load. The licence record is audit row LA-2026-005 in data/geo/source-register.json; the raw blob sha256 is verified on every build by scripts/build-geo-data.mjs (settlements input). The settlement dataset itself (parent assignment via point-in-province) is built by WBS-008048. Confidence layer (AUTO-044): documented — every value is traceable to the pinned source blob.",
+  "type": "farmandeh/geo-settlements-source@1",
+  "settlementSources": [
+    {
+      "name": "Natural Earth",
+      "dataset": "ne_10m_populated_places_simple",
+      "version": "5.1.2",
+      "kind": "data",
+      "origin": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places_simple.geojson",
+      "localPath": "data/geo/raw/ne_10m_populated_places_simple.geojson",
+      "sha256": "fd3fa867a320cbd5c5b6bb5bc550afeec2939fb2cef688e508007282a55ac42f",
+      "bytes": 4932147,
+      "sourceClass": "settlement-points",
+      "licence": {
+        "name": "Public Domain (direct dedication)",
+        "spdx": null,
+        "provenance": "data/geo/raw/licences/natural-earth-terms.txt"
+      },
+      "audit": {
+        "auditId": "LA-2026-005",
+        "result": "approved",
+        "verdict": "approved L9 (ADR-0010 amendment 2026-12-28)",
+        "compatible": true,
+        "reviewer": "P05 wave 4 session (WBS-008047 acquisition); independent review P05-RV-4 pending with the wave",
+        "date": "2026-12-28"
+      },
+      "confidence": "documented",
+      "characteristics": {
+        "featureCount": 7342,
+        "geometryType": "Point",
+        "identityField": "ne_id",
+        "notes": "Settlement point source for WBS-008047..008050. Rides the same archived Natural Earth v5.1.2 public-domain dedication as LA-2026-001..003 (same publisher, same release tag, same licence file); the GeoNames cities candidate (CC-BY 4.0 attribution obligation) and the OSM candidate (ODbL share-alike) were NOT taken. Only point identity fields are in scope for GEO (ne_id, name, admin names, coordinates, feature class); population/economic columns of the source are owned by the POP domain and are NOT ingested by this record. 119 rows lack adm1name in the source — parent assignment is by point-in-province (WBS-008048), not by name matching."
+      }
+    }
+  ]
+}

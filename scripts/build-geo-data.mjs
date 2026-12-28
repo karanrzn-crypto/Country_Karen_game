@@ -67,6 +67,9 @@ const RAW_FILES = {
   "coastline": "ne_50m_coastline.geojson",
   "rivers": "ne_50m_rivers_lake_centerlines.geojson",
   "lakes": "ne_50m_lakes.geojson",
+  // WBS-008047: settlement points are pinned + verified at this stage; the
+  // settlement dataset itself (parent assignment) is built by WBS-008048.
+  "settlements": "ne_10m_populated_places_simple.geojson",
 };
 
 // ---- acceptance bounds (workbook WBS-008016/008022/008023/008036) --------
@@ -109,6 +112,7 @@ const expectedSha = {
   "coastline": register.audits.find((a) => a.source.sourceClass === "coastline").source.sha256,
   "rivers": register.audits.find((a) => a.source.sourceClass === "hydrography").source.sha256.split(" ; ")[0],
   "lakes": register.audits.find((a) => a.source.sourceClass === "hydrography").source.sha256.split(" ; ")[1],
+  "settlements": register.audits.find((a) => a.source.sourceClass === "settlement-points").source.sha256,
 };
 const inputs = {};
 for (const [key, file] of Object.entries(RAW_FILES)) {
