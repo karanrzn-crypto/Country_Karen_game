@@ -21,3 +21,6 @@ coverage/
 data/geo/raw/*.geojson
 data/geo/provinces.geojson
 data/geo/hydrography.geojson
+# LOD tier materialisations stay untracked like the other plain datasets;
+# the versioned .br artifacts ARE committed (P05 wave 3)
+data/geo/tiers/*.geojson

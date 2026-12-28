@@ -21,6 +21,17 @@
  *  - ADJACENCY — the province adjacency graph from shared borders
  *    (WBS-008021): ID-ordered neighbour lists, symmetry validation,
  *    island report and the single-encloser encirclement records.
+ *  - SIMPLIFICATION — shared-edge-preserving geometry simplification
+ *    (WBS-008019): rings decomposed into junction-to-junction arcs on
+ *    the topology edge identity, each arc simplified once (iterative
+ *    Douglas-Peucker in a per-arc locally-metric plane) and reused by
+ *    every referencing ring, plus the independent shared-edge integrity
+ *    verifier of the acceptance property.
+ *  - LOD — the four zoom-class geometry tiers and the deterministic
+ *    tier selector (WBS-008020): proposed per-tier tolerances, the pure
+ *    continuous-zoom selector over [0, 22] with typed refusals, tier
+ *    generation over a source feature list and the tier size report
+ *    in decimal MB.
  *
  * Version stamp: GEO_API_VERSION=1. Adding exports is backward compatible;
  * changing a published shape bumps this version and is recorded in the
@@ -85,6 +96,41 @@ import {
   type AdjacencyReport,
   type AdjacencyResult,
 } from "./adjacency.ts";
+import {
+  KM_PER_DEGREE_LATITUDE,
+  simplifyFeatures,
+  verifySharedEdgeIntegrity,
+  type SharedEdgeIntegrityReport,
+  type SimplifyError,
+  type SimplifyErrorCode,
+  type SimplifyFeature,
+  type SimplifyOptions,
+  type SimplifyResult,
+  type SimplifyStats,
+} from "./simplify.ts";
+import {
+  buildTierJson,
+  generateLodTiers,
+  lodTierNameOfClass,
+  lodZoomClassOfZoom,
+  selectLodTier,
+  utf8ByteLength,
+  LOD_TIER_BY_CLASS,
+  LOD_TIER_TOLERANCES_KM,
+  LOD_ZOOM_CLASS_BOUNDARIES,
+  LOD_ZOOM_MAX,
+  LOD_ZOOM_MIN,
+  type LodClassResult,
+  type LodError,
+  type LodErrorCode,
+  type LodGenerationOptions,
+  type LodGenerationResult,
+  type LodTier,
+  type LodTierName,
+  type LodTierResult,
+  type LodTierSizeRow,
+  type LodZoomClass,
+} from "./lod.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -144,4 +190,43 @@ export type {
   AdjacencyOptions,
   AdjacencyReport,
   AdjacencyResult,
+};
+
+// ---- simplification group (WBS-008019) ------------------------------------
+export { KM_PER_DEGREE_LATITUDE, simplifyFeatures, verifySharedEdgeIntegrity };
+export type {
+  SharedEdgeIntegrityReport,
+  SimplifyError,
+  SimplifyErrorCode,
+  SimplifyFeature,
+  SimplifyOptions,
+  SimplifyResult,
+  SimplifyStats,
+};
+
+// ---- lod group (WBS-008020) ------------------------------------------------
+export {
+  buildTierJson,
+  generateLodTiers,
+  lodTierNameOfClass,
+  lodZoomClassOfZoom,
+  selectLodTier,
+  utf8ByteLength,
+  LOD_TIER_BY_CLASS,
+  LOD_TIER_TOLERANCES_KM,
+  LOD_ZOOM_CLASS_BOUNDARIES,
+  LOD_ZOOM_MAX,
+  LOD_ZOOM_MIN,
+};
+export type {
+  LodClassResult,
+  LodError,
+  LodErrorCode,
+  LodGenerationOptions,
+  LodGenerationResult,
+  LodTier,
+  LodTierName,
+  LodTierResult,
+  LodTierSizeRow,
+  LodZoomClass,
 };

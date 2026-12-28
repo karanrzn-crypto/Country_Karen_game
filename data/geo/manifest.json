@@ -118,6 +118,62 @@
   "reports/projection-accuracy.json": {
    "sha256": "3217ecfaf0d32bc6009d6268e9bb111918f296c7d6996237777db13014504dec",
    "bytes": 1034
+  },
+  "tiers/world.geojson": {
+   "sha256": "e1871b910ee9c12f3d21d7f83b3ecf5a44db6f91a430695ebf42f21419ebd66c",
+   "bytes": 3398003,
+   "tier": "world",
+   "zoomClass": 1,
+   "toleranceKm": 10,
+   "decompressesTo": "tiers/world.geojson"
+  },
+  "tiers/world.geojson.br": {
+   "sha256": "f63f826f11980d94729eb7cf8e902ad7cdf0d5f5c7bce544017bc0154b4188c5",
+   "bytes": 725108,
+   "decompressesTo": "tiers/world.geojson"
+  },
+  "tiers/regional.geojson": {
+   "sha256": "271c154507dd9ec7bb1d4d9b937d90d96f8180efa6137f642cb23178d074be62",
+   "bytes": 3768695,
+   "tier": "regional",
+   "zoomClass": 2,
+   "toleranceKm": 5,
+   "decompressesTo": "tiers/regional.geojson"
+  },
+  "tiers/regional.geojson.br": {
+   "sha256": "d0ddc80ef0d6eadf1c1567a6e4041815751b6e97d5141fe49b8429548bd4c8f7",
+   "bytes": 805943,
+   "decompressesTo": "tiers/regional.geojson"
+  },
+  "tiers/province.geojson": {
+   "sha256": "dfff3f418fd55839263c757d9fdc2b63a4253266d344563591653d795ee1c37f",
+   "bytes": 5889914,
+   "tier": "province",
+   "zoomClass": 3,
+   "toleranceKm": 2,
+   "decompressesTo": "tiers/province.geojson"
+  },
+  "tiers/province.geojson.br": {
+   "sha256": "3d9a91ae9673a7c3b1880d70db763f3dc83da933d2aabde15f2055455343d3f5",
+   "bytes": 1282380,
+   "decompressesTo": "tiers/province.geojson"
+  },
+  "tiers/city.geojson": {
+   "sha256": "d2969444f465ba7beae03aa4c425129b97cad0cd6afa039b30854e2ac9474534",
+   "bytes": 12809448,
+   "tier": "city",
+   "zoomClass": 4,
+   "toleranceKm": 0.5,
+   "decompressesTo": "tiers/city.geojson"
+  },
+  "tiers/city.geojson.br": {
+   "sha256": "3a1a511c0b5385e17f31d1e808f16558ed7416ef9c6a39e690c7e6b46f77e7c7",
+   "bytes": 2791195,
+   "decompressesTo": "tiers/city.geojson"
+  },
+  "reports/lod-tiers.json": {
+   "sha256": "f5a856c8942cb2e36a8d835e7edca021117907544456fbbffac800379c1d0226",
+   "bytes": 2166
   }
  }
 }

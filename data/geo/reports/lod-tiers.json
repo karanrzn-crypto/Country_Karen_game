@@ -1,0 +1,101 @@
+{
+ "type": "farmandeh/geo-lod-tiers@1",
+ "tierOrder": [
+  "world",
+  "regional",
+  "province",
+  "city"
+ ],
+ "rows": [
+  {
+   "tier": "world",
+   "zoomClass": 1,
+   "toleranceKm": 10,
+   "featureCount": 4589,
+   "inputVertexCount": 1283458,
+   "outputVertexCount": 121636,
+   "reductionPct": 90.52,
+   "jsonBytes": 3398003,
+   "jsonMB": 3.4
+  },
+  {
+   "tier": "regional",
+   "zoomClass": 2,
+   "toleranceKm": 5,
+   "featureCount": 4589,
+   "inputVertexCount": 1283458,
+   "outputVertexCount": 138700,
+   "reductionPct": 89.19,
+   "jsonBytes": 3768695,
+   "jsonMB": 3.77
+  },
+  {
+   "tier": "province",
+   "zoomClass": 3,
+   "toleranceKm": 2,
+   "featureCount": 4589,
+   "inputVertexCount": 1283458,
+   "outputVertexCount": 234031,
+   "reductionPct": 81.77,
+   "jsonBytes": 5889914,
+   "jsonMB": 5.89
+  },
+  {
+   "tier": "city",
+   "zoomClass": 4,
+   "toleranceKm": 0.5,
+   "featureCount": 4589,
+   "inputVertexCount": 1283458,
+   "outputVertexCount": 544217,
+   "reductionPct": 57.6,
+   "jsonBytes": 12809448,
+   "jsonMB": 12.81
+  }
+ ],
+ "integrity": [
+  {
+   "tier": "world",
+   "sharedEdgeCount": 25387,
+   "multiUseEdgeCount": 0,
+   "sameFeatureBothSidesCount": 0,
+   "unknownNeighbourPairCount": 0,
+   "lostBorderPairCount": 0,
+   "simplifiedEdgeCount": 96250,
+   "sourceEdgeCount": 844112,
+   "sourcePairCount": 10769
+  },
+  {
+   "tier": "regional",
+   "sharedEdgeCount": 39168,
+   "multiUseEdgeCount": 0,
+   "sameFeatureBothSidesCount": 0,
+   "unknownNeighbourPairCount": 0,
+   "lostBorderPairCount": 0,
+   "simplifiedEdgeCount": 99533,
+   "sourceEdgeCount": 844112,
+   "sourcePairCount": 10769
+  },
+  {
+   "tier": "province",
+   "sharedEdgeCount": 74022,
+   "multiUseEdgeCount": 0,
+   "sameFeatureBothSidesCount": 0,
+   "unknownNeighbourPairCount": 0,
+   "lostBorderPairCount": 0,
+   "simplifiedEdgeCount": 160010,
+   "sourceEdgeCount": 844112,
+   "sourcePairCount": 10769
+  },
+  {
+   "tier": "city",
+   "sharedEdgeCount": 170510,
+   "multiUseEdgeCount": 0,
+   "sameFeatureBothSidesCount": 0,
+   "unknownNeighbourPairCount": 0,
+   "lostBorderPairCount": 0,
+   "simplifiedEdgeCount": 373708,
+   "sourceEdgeCount": 844112,
+   "sourcePairCount": 10769
+  }
+ ]
+}

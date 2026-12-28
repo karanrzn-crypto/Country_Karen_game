@@ -98,6 +98,17 @@ export function loadChokepoints(): ChokepointRow[] {
 }
 
 /** The committed validation/accuracy reports. */
-export function loadReport(name: "provinces-validation" | "hydrography-validation" | "projection-accuracy"): unknown {
+export function loadReport(name: "provinces-validation" | "hydrography-validation" | "projection-accuracy" | "lod-tiers"): unknown {
   return JSON.parse(readFileSync(join(GEO_DIR, "reports", `${name}.json`), "utf8"));
+}
+
+export interface LodTierDocument {
+  type: "FeatureCollection";
+  tier: string;
+  features: { type: "Feature"; properties: { name?: string }; geometry: unknown }[];
+}
+
+/** A committed LOD tier artifact (P05 wave 3), manifest sha256-verified. */
+export function loadLodTier(tier: "world" | "regional" | "province" | "city"): LodTierDocument {
+  return loadBrotliJson(`tiers/${tier}.geojson`) as LodTierDocument;
 }
