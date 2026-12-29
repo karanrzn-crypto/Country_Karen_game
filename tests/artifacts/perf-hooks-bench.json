@@ -9,15 +9,15 @@
   "memorySampleEvery": 16,
   "estimator": "min of 7 interleaved rounds (PERF-SMOKE-v3 — scheduler noise is additive; the least-contended round estimates the true overhead)",
   "rounds": [
-    -4.456,
-    3.666,
-    3.773,
-    3.337,
-    3.37,
-    3.064,
-    2.429
+    -3.973,
+    2.847,
+    2.705,
+    2.765,
+    2.747,
+    2.371,
+    26.661
   ],
-  "minOverheadPercent": -4.456,
+  "minOverheadPercent": -3.973,
   "budgetPercent": 5,
   "accumulatorUsed": true,
   "verdict": "PASS"
