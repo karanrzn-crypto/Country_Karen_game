@@ -6,14 +6,17 @@
  * edges of the ADR-0002 matrix — 12 members since the P03/TST amendment,
  * WBS-006021..006039; EXTENDED by the P05 wave 1 amendment of 2026-12-28:
  * 13 members -> 138 forbidden edges, fixture suite grown to 4 violations
- * + 3 clean — the two new fixtures validate the sim-data/geo leaf edges).
+ * + 3 clean — the two new fixtures validate the sim-data/geo leaf edges;
+ * EXTENDED by the P05 wave 7 amendment of 2026-12-29: 14 members ->
+ * 163 forbidden edges, fixture suite grown to 5 violations + 4 clean —
+ * the two new fixtures validate the tools/geo dev-only member edges).
  *
  * Runs depcruise over the fixture directories (packages/ui/fixtures/boundary,
  * packages/render-map/fixtures/boundary, packages/sim-data/geo/fixtures/boundary
  * and packages/sim-core/fixtures/boundary — 4 seeded violations + 3 clean),
  * parses the JSON report and asserts:
- *   - the .dependency-cruiser.cjs rule set has exactly 138 rules (MONO-E01..E138);
- *   - exactly 4 violations fire, one per seeded fixture, each with a MONO-E* rule;
+ *   - the .dependency-cruiser.cjs rule set has exactly 163 rules (MONO-E01..E163);
+ *   - exactly 5 violations fire, one per seeded fixture, each with a MONO-E* rule;
  *   - neither clean fixture appears in the violations.
  * Writes the run log to tests/artifacts/boundary-rule-check.json.
  * Exit 0 = rules verified; 1 = assertion failure; 2 = runner crash.
@@ -32,6 +35,7 @@ const FIXTURE_DIRS = [
   "packages/render-map/fixtures/boundary/**/*.ts",
   "packages/sim-data/geo/fixtures/boundary/**/*.ts",
   "packages/sim-core/fixtures/boundary/**/*.ts",
+  "packages/tools/geo/fixtures/boundary/**/*.ts",
 ];
 
 const EXPECTED_VIOLATIONS = [
@@ -39,11 +43,13 @@ const EXPECTED_VIOLATIONS = [
   "v-ui-to-data-scenario.fixture.ts",
   "v-rendermap-to-ui.fixture.ts",
   "v-geo-to-simcore.fixture.ts",
+  "v-geotools-to-simcore.fixture.ts",
 ];
 const EXPECTED_CLEAN = [
   "c-ui-to-contracts.fixture.ts",
   "c-rendermap-to-contracts.fixture.ts",
   "c-simcore-to-geo.fixture.ts",
+  "c-geotools-to-geo.fixture.ts",
 ];
 
 try {
@@ -51,9 +57,9 @@ try {
   const cfg = (await import(CONFIG)).default ?? (await import(CONFIG));
   const ruleCount = cfg.forbidden.length;
   const ruleNames = cfg.forbidden.map((r) => r.name);
-  const countOk = ruleCount === 138
+  const countOk = ruleCount === 163
     && ruleNames[0] === "MONO-E01"
-    && ruleNames[ruleNames.length - 1] === "MONO-E138";
+    && ruleNames[ruleNames.length - 1] === "MONO-E163";
 
   // ---- fixture run (glob args — depcruise does not expand bare dirs) -----
   let raw = "";
@@ -85,7 +91,7 @@ try {
   const cruisedFiles = (report.modules ?? []).map((m) => String(m.source).replace(/^.*\//, ""));
   const allFixturesCruised = [...EXPECTED_VIOLATIONS, ...EXPECTED_CLEAN].every((f) => cruisedFiles.includes(f));
 
-  const ok = countOk && allFixturesCruised && fired.length === 4 && falsePositives.length === 0 && extraViolations.length === 0;
+  const ok = countOk && allFixturesCruised && fired.length === 5 && falsePositives.length === 0 && extraViolations.length === 0;
 
   const log = {
     ranAt: new Date().toISOString(),
@@ -96,16 +102,16 @@ try {
   mkdirSync(join(ROOT, "tests/artifacts"), { recursive: true });
   writeFileSync(join(ROOT, "tests/artifacts/boundary-rule-check.json"), JSON.stringify(log, null, 2) + "\n");
 
-  console.log(`rule set: ${ruleCount} rules (expected 138) — ${countOk ? "OK" : "FAIL"}`);
+  console.log(`rule set: ${ruleCount} rules (expected 163) — ${countOk ? "OK" : "FAIL"}`);
   console.log(`modules cruised: ${cruised} (7 fixtures + followed targets); all 7 fixtures present: ${allFixturesCruised}`);
-  console.log(`violations fired: ${fired.length}/4 — ${fired.join(", ") || "none"}`);
+  console.log(`violations fired: ${fired.length}/5 — ${fired.join(", ") || "none"}`);
   console.log(`false positives on clean fixtures: ${falsePositives.length}${falsePositives.length ? " (" + falsePositives.join(", ") + ")" : ""}`);
   console.log(`unexpected extra violations: ${extraViolations.length}`);
   if (!ok) {
     console.error("BOUNDARY RULE TEST FAILED");
     process.exit(1);
   }
-  console.log("BOUNDARY RULE TEST: 4/4 violations detected + 3/3 clean fixtures pass — PASS");
+  console.log("BOUNDARY RULE TEST: 5/5 violations detected + 4/4 clean fixtures pass — PASS");
   process.exit(0);
 } catch (e) {
   console.error("BOUNDARY RULE TEST CRASHED:", e);

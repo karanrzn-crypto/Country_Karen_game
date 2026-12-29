@@ -3,10 +3,10 @@
  * amended WBS-006021..006039, then by the P05 wave 1 ADR-0002 amendment
  * of 2026-12-28).
  *
- * Rule set = EXACTLY the 138 forbidden edges of the ADR-0002 dependency
- * matrix (13 members -> 156 ordered pairs - 18 allowed = 138 forbidden; see
- * scripts/test-boundary-rules.mjs for the fixture suite: 3 violations +
- * 2 clean cases). One rule per forbidden edge, named MONO-E01..E138.
+ * Rule set = EXACTLY the 163 forbidden edges of the ADR-0002 dependency
+ * matrix (14 members -> 182 ordered pairs - 19 allowed = 163 forbidden; see
+ * scripts/test-boundary-rules.mjs for the fixture suite: 5 violations +
+ * 4 clean cases). One rule per forbidden edge, named MONO-E01..E163.
  * The 5 P03/TST dev-only members (test-utils, tools/flaky, tools/evidence,
  * tools/regression, tools/catalog) are leaves with zero allowed workspace
  * edges: product packages can never import them, which is what keeps
@@ -25,7 +25,7 @@
  * render-map -> contracts | ui -> contracts, render-map | data-scenario ->
  * contracts | perf -> contracts, sim-core, render-map, ui, geo | desktop ->
  * all | test-utils/flaky/evidence/regression/catalog -> none (dev-only
- * leaves) | geo -> none (data leaf).
+ * leaves) | geo -> none (data leaf) | geotools -> geo (dev-only tool).
  */
 const P = {
   contracts: "^packages/contracts",
@@ -41,6 +41,7 @@ const P = {
   regression: "^packages/tools/regression",
   catalog: "^packages/tools/catalog",
   geo: "^packages/sim-data/geo",
+  geotools: "^packages/tools/geo",
 };
 const ALLOWED = {
   contracts: [],
@@ -56,6 +57,9 @@ const ALLOWED = {
   regression: [],
   catalog: [],
   geo: [],
+  // P05 wave 7 (ADR-0002 amendment 2026-12-29): the dev-only geo
+  // diagnostics tool reads exactly one product package — geo (WBS-008041).
+  geotools: ["geo"],
 };
 
 const forbidden = [];
@@ -73,7 +77,7 @@ for (const [from, tos] of Object.entries(ALLOWED)) {
     });
   }
 }
-if (n !== 138) throw new Error(`matrix generation bug: expected 138 forbidden edges, got ${n}`);
+if (n !== 163) throw new Error(`matrix generation bug: expected 163 forbidden edges, got ${n}`);
 
 module.exports = {
   forbidden,

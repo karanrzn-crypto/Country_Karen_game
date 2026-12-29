@@ -31,9 +31,11 @@ const EXPECTED = [
   "packages/tools/regression", "packages/tools/catalog",
   // P05 wave 1 (ADR-0002 amendment 2026-12-28): the geo data package
   "packages/sim-data/geo",
+  // P05 wave 7 (ADR-0002 amendment 2026-12-29): the geo diagnostics tool
+  "packages/tools/geo",
 ];
 const errors = [];
-if (members.length !== 13) errors.push(`workspace lists ${members.length} packages, expected exactly 13`);
+if (members.length !== 14) errors.push(`workspace lists ${members.length} packages, expected exactly 14`);
 for (const m of EXPECTED) if (!members.includes(m)) errors.push(`workspace missing member ${m}`);
 for (const m of members) if (!EXPECTED.includes(m)) errors.push(`workspace has unexpected member ${m}`);
 
@@ -67,6 +69,10 @@ const ALLOWED = {
   // LEAF (zero workspace deps); readable by sim-core (INF spatial service),
   // the perf harness and the desktop app.
   "@farmandeh/geo": [],
+  // P05 wave 7 (ADR-0002 amendment 2026-12-29): the dev-only geo
+  // diagnostics tool reads exactly ONE product package — @farmandeh/geo
+  // (WBS-008041); nothing ever imports the tool itself.
+  "@farmandeh/geotools": ["@farmandeh/geo"],
 };
 const RANGE = /[\^~><]| \*$/;
 
@@ -123,4 +129,4 @@ if (errors.length) {
   for (const e of errors) console.error("  - " + e);
   process.exit(1);
 }
-console.log("workspace check: structure OK — PASS (12 members, matrix-clean, deps within pinned stack, exact versions only)");
+console.log("workspace check: structure OK — PASS (14 members, matrix-clean, deps within pinned stack, exact versions only)");

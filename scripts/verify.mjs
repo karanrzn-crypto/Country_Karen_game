@@ -54,6 +54,8 @@ const PACKAGES = [
   "packages/tools/regression", "packages/tools/catalog",
   // P05 wave 1 (ADR-0002 amendment 2026-12-28): the geo data package
   "packages/sim-data/geo",
+  // P05 wave 7 (ADR-0002 amendment 2026-12-29): the geo diagnostics tool
+  "packages/tools/geo",
 ];
 
 const UNIT_SCRIPTS = [

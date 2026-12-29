@@ -1,0 +1,10 @@
+{
+  "name": "@farmandeh/geotools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Geo diagnostics report generator (WBS-008041): a machine-readable JSON report of province count, per-tier geometry sizes in MB, topology validation results and adjacency statistics for the lab and the build. Interactive dashboards are deliberately not included. Dev-only tool member per the ADR-0002 amendment of 2026-12-29 (14th member): it reads the @farmandeh/geo data package (the one allowed product edge) and nothing product-side ever imports it.",
+  "dependencies": {
+    "@farmandeh/geo": "workspace:*"
+  }
+}

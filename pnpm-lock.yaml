@@ -219,6 +219,9 @@ importers:
       '@eslint/js':
         specifier: 10.0.1
         version: 10.0.1(eslint@10.17.0(supports-color@7.2.0))
+      '@farmandeh/sim-core':
+        specifier: workspace:*
+        version: link:packages/sim-core
       '@farmandeh/test-utils':
         specifier: workspace:*
         version: link:packages/test-utils
@@ -300,6 +303,12 @@ importers:
   packages/tools/evidence: {}
 
   packages/tools/flaky: {}
+
+  packages/tools/geo:
+    dependencies:
+      '@farmandeh/geo':
+        specifier: workspace:*
+        version: link:../../sim-data/geo
 
   packages/tools/perf:
     dependencies:

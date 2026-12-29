@@ -72,6 +72,16 @@
  *    references (WBS-008026): three independent fields by stable country
  *    id with field-presence, id-domain and known-id gates, duplicate-free
  *    ascending claimant sets and a zero-field-loss round-trip contract.
+ *  - SCHEMA — the frozen, versioned GEO record schema (WBS-008055):
+ *    the consolidated document over the province / settlement / border
+ *    record shapes (one version field each, 0 untyped fields), its
+ *    structural self-check and the uniform per-record validator with the
+ *    version and kind gates (GEO-SCHEMA-*).
+ *  - SERIALIZE — the byte-stable payload serializer of the mutable geo
+ *    state (WBS-008039): the territory layers and the id-mapping ledger
+ *    as u32-version-prefixed canonical JSON payloads, the typed decode
+ *    refusals (GEO-SER-*) and the structurally SAV-compatible chunk
+ *    registrations (the composition hooks of the WBS-008062 round-trip).
  *
  * Version stamp: GEO_API_VERSION=1. Adding exports is backward compatible;
  * changing a published shape bumps this version and is recorded in the
@@ -286,6 +296,48 @@ import {
   type TerritoryValidationOptions,
   type TerritoryValidationResult,
 } from "./territory-layers.ts";
+import {
+  BORDER_RECORD_VERSION,
+  GEO_RECORD_KINDS,
+  GEO_RECORD_SCHEMA,
+  GEO_SCHEMA_VERSION,
+  PROVINCE_RECORD_VERSION,
+  SETTLEMENT_RECORD_VERSION,
+  checkSchemaDocument,
+  recordVersionOf,
+  validateGeoRecord,
+  type GeoRecordKind,
+  type GeoRecordSchema,
+  type GeoSchemaDocument,
+  type GeoSchemaError,
+  type GeoSchemaErrorCode,
+  type GeoSchemaField,
+  type GeoSchemaValidationOptions,
+  type GeoValidatedRecord,
+  type SchemaPrimitive,
+  type SchemaType,
+} from "./schema.ts";
+import {
+  GEO_MAPPING_CHUNK_ID,
+  GEO_TERRITORY_CHUNK_ID,
+  MAPPING_LEDGER_PAYLOAD_VERSION,
+  TERRITORY_LAYERS_PAYLOAD_VERSION,
+  buildMappingChunkRegistration,
+  buildTerritoryChunkRegistration,
+  deserializeMappingLedger,
+  deserializeTerritoryLayers,
+  serializeMappingLedger,
+  serializeTerritoryLayers,
+  type GeoChunkRegistration,
+  type MappingChunkSink,
+  type MappingChunkSource,
+  type MappingLedgerState,
+  type SerializeError,
+  type SerializeErrorCode,
+  type SerializeResult,
+  type TerritoryChunkSink,
+  type TerritoryChunkSource,
+} from "./serialize.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -503,4 +555,54 @@ export type {
   TerritoryLayerRecord,
   TerritoryValidationOptions,
   TerritoryValidationResult,
+};
+
+// ---- schema group (WBS-008055) --------------------------------------------------
+export {
+  BORDER_RECORD_VERSION,
+  GEO_RECORD_KINDS,
+  GEO_RECORD_SCHEMA,
+  GEO_SCHEMA_VERSION,
+  PROVINCE_RECORD_VERSION,
+  SETTLEMENT_RECORD_VERSION,
+  checkSchemaDocument,
+  recordVersionOf,
+  validateGeoRecord,
+};
+export type {
+  GeoRecordKind,
+  GeoRecordSchema,
+  GeoSchemaDocument,
+  GeoSchemaError,
+  GeoSchemaErrorCode,
+  GeoSchemaField,
+  GeoSchemaValidationOptions,
+  GeoValidatedRecord,
+  SchemaPrimitive,
+  SchemaType,
+};
+
+// ---- serialize group (WBS-008039) ------------------------------------------------
+export {
+  GEO_MAPPING_CHUNK_ID,
+  GEO_TERRITORY_CHUNK_ID,
+  MAPPING_LEDGER_PAYLOAD_VERSION,
+  TERRITORY_LAYERS_PAYLOAD_VERSION,
+  buildMappingChunkRegistration,
+  buildTerritoryChunkRegistration,
+  deserializeMappingLedger,
+  deserializeTerritoryLayers,
+  serializeMappingLedger,
+  serializeTerritoryLayers,
+};
+export type {
+  GeoChunkRegistration,
+  MappingChunkSink,
+  MappingChunkSource,
+  MappingLedgerState,
+  SerializeError,
+  SerializeErrorCode,
+  SerializeResult,
+  TerritoryChunkSink,
+  TerritoryChunkSource,
 };

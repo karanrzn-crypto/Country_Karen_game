@@ -190,6 +190,27 @@ export function validateSettlementRecord(
     };
   }
   // ---- geometry: exactly one of point / footprint ---------------------------
+  // (in-wave hardening, P05 wave 7 / WBS-008055: a PRESENT key of the wrong
+  // type — null or a non-object — is a typed refusal, never a crash; the
+  // consolidated schema gate feeds untrusted rows through this validator)
+  if (input.point !== undefined && (input.point === null || typeof input.point !== "object")) {
+    return {
+      ok: false,
+      error: {
+        code: "GEO-SET-POINT-INVALID",
+        detail: `point must be a {lon, lat} object when present, got ${JSON.stringify(input.point)}`,
+      },
+    };
+  }
+  if (input.footprint !== undefined && (input.footprint === null || typeof input.footprint !== "object")) {
+    return {
+      ok: false,
+      error: {
+        code: "GEO-SET-FOOTPRINT-REF-INVALID",
+        detail: `footprint must be a {footprintRef, bbox} object when present, got ${JSON.stringify(input.footprint)}`,
+      },
+    };
+  }
   const hasPoint = input.point !== undefined;
   const hasFootprint = input.footprint !== undefined;
   if (hasPoint === hasFootprint) {
@@ -297,6 +318,15 @@ export function validateSettlementRecord(
   // ---- flags -----------------------------------------------------------------
   const flagsIn = input.flags;
   const flags: SettlementFlags = {};
+  if (flagsIn !== undefined && (flagsIn === null || typeof flagsIn !== "object")) {
+    return {
+      ok: false,
+      error: {
+        code: "GEO-SET-FLAGS-INVALID",
+        detail: `flags must be an object when present, got ${JSON.stringify(flagsIn)}`,
+      },
+    };
+  }
   if (flagsIn !== undefined) {
     if (flagsIn.isCoastal !== undefined && typeof flagsIn.isCoastal !== "boolean") {
       return {

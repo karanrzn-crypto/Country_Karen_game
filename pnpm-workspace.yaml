@@ -5,6 +5,9 @@
 # fast-check, @vitest/coverage-v8) is pinned at the root (ADR-0001 table).
 # P05 wave 1 added the 13th member: packages/sim-data/geo (@farmandeh/geo,
 # ADR-0002 amendment 2026-12-28) — the real-geography data package (leaf).
+# P05 wave 7 added the 14th member: packages/tools/geo (@farmandeh/geotools,
+# ADR-0002 amendment 2026-12-29) — the dev-only geo diagnostics tool; it
+# reads exactly one product package, @farmandeh/geo (WBS-008041).
 packages:
   - apps/desktop
   - packages/contracts
@@ -19,6 +22,7 @@ packages:
   - packages/tools/regression
   - packages/tools/catalog
   - packages/sim-data/geo
+  - packages/tools/geo
 
 # pnpm 12 settings home (https://pnpm.io/settings). Only esbuild is allowed to
 # run install scripts: its postinstall links the pinned platform binary
