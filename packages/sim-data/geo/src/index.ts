@@ -82,6 +82,12 @@
  *    as u32-version-prefixed canonical JSON payloads, the typed decode
  *    refusals (GEO-SER-*) and the structurally SAV-compatible chunk
  *    registrations (the composition hooks of the WBS-008062 round-trip).
+ *  - SAMPLING — the elevation/land-cover sampling query (WBS-008053,
+ *    P05 wave 9): point queries over the committed terrain/land-cover
+ *    tiles (explicit unknowns with reasons — never silent nulls; typed
+ *    out-of-grid refusals) and per-province mean/min/max elevation plus
+ *    land-cover class shares over exactly the cell centres inside the
+ *    province polygon (even-odd scanline, the raster build's own rule).
  *
  * Version stamp: GEO_API_VERSION=1. Adding exports is backward compatible;
  * changing a published shape bumps this version and is recorded in the
@@ -362,6 +368,22 @@ import {
   type RasterTileHeader,
 } from "./raster-records.ts";
 import { deriveDisputedNames, validateNamesTable, type DisputedNameRow, type DisputedNameSourceFeature, type DisputedNamesError, type DisputedNamesOptions, type DisputedNamesResult, type DisputedNamesTable, type NameAlias, type NamesTableReport } from "./names.ts";
+import {
+  createRasterSampling,
+  type ElevationSample,
+  type LandCoverClassRef,
+  type LandCoverSample,
+  type LandCoverShare,
+  type PointSample,
+  type ProvinceAggregateInput,
+  type ProvinceElevationStats,
+  type ProvinceRasterAggregate,
+  type RasterSampling,
+  type RasterSamplingInputs,
+  type RasterTileReader,
+  type SampleError,
+  type SampleErrorCode,
+} from "./sample.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -668,4 +690,22 @@ export type {
   DisputedNamesTable,
   NameAlias,
   NamesTableReport,
+};
+
+// ---- sampling group (WBS-008053, P05 wave 9) --------------------------------------
+export { createRasterSampling };
+export type {
+  ElevationSample,
+  LandCoverClassRef,
+  LandCoverSample,
+  LandCoverShare,
+  PointSample,
+  ProvinceAggregateInput,
+  ProvinceElevationStats,
+  ProvinceRasterAggregate,
+  RasterSampling,
+  RasterSamplingInputs,
+  RasterTileReader,
+  SampleError,
+  SampleErrorCode,
 };
