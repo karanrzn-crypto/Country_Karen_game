@@ -136,8 +136,11 @@ describe("TC-0412 source register locks (WBS-008015)", () => {
       expect(a.verdict).toMatch(/^approved L[0-9]/);
       expect(a.reviewer.length).toBeGreaterThan(0);
       expect(a.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      // 100 percent public-domain or compatible (PD dedication / CC0)
-      expect(/public domain|CC0/i.test(a.licence.name + " " + a.verdict)).toBe(true);
+      // 100 percent on the ADR-0010 data allowlist: the L7/L8/L9 entries
+      // (CC0 / CC-BY-4.0 / public-domain dedication). The wave-8 rasters
+      // (LA-2026-006 ETOPO public domain, LA-2026-007 CCI CC-BY-4.0) brought
+      // the register's first L8 row — licensed data per ADR-0010 entry 8.
+      expect(/public domain|CC0|CC-BY-4\.0/i.test(a.licence.name + " " + a.verdict)).toBe(true);
     }
     // the two required source classes of the acceptance are present
     const classes = new Set(register.audits.map((a) => a.source.sourceClass));

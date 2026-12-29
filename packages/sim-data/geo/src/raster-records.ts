@@ -334,7 +334,15 @@ export function validateLandCoverLegendFile(legend: unknown): LandCoverLegendAud
       }
     }
   }
-  const coverage = universe.size === covered.size && [...universe].every((v) => covered.has(v));
+  // coverage check without Set iteration (LINT-DET-ORDER): CCI_LCCS_CLASS_UNIVERSE
+  // is the fixed canonical order — every universe value must be covered and
+  // the covered count must equal the universe size (no extras possible: the
+  // seenSource duplicate/universe checks above already reject them)
+  let uncoveredUniverseValues = 0;
+  for (let i = 0; i < CCI_LCCS_CLASS_UNIVERSE.length; i++) {
+    if (!covered.has(CCI_LCCS_CLASS_UNIVERSE[i]!)) uncoveredUniverseValues += 1;
+  }
+  const coverage = uncoveredUniverseValues === 0 && covered.size === universe.size;
   const classCount = classes.length;
   const uniqueIds = seenIds.size;
   const pass =

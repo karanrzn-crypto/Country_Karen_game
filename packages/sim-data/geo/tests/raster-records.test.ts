@@ -194,7 +194,12 @@ describe("TC-0436 raster records — synthetic fixtures (WBS-008024/008025)", ()
         seen.add(s);
       }
     }
-    expect([...seen].sort((a, b) => a - b)).toEqual([...CCI_LCCS_CLASS_UNIVERSE].sort((a, b) => a - b));
+    // coverage over the canonical universe array (no Set iteration/spread —
+    // LINT-DET-ORDER); disjointness is proven by the no-duplicate assertions
+    expect(seen.size).toBe(CCI_LCCS_CLASS_UNIVERSE.length);
+    for (let i = 0; i < CCI_LCCS_CLASS_UNIVERSE.length; i++) {
+      expect(seen.has(CCI_LCCS_CLASS_UNIVERSE[i]!)).toBe(true);
+    }
     expect(LANDCOVER_LEGEND_VERSION).toBe(1);
     expect(LANDCOVER_NO_DATA).toBe(0);
   });
@@ -354,8 +359,10 @@ describe("TC-0436 dataset locks — the committed raster artifacts", () => {
     expect(audit.landCells).toBeGreaterThan(250_000_000);
     expect(audit.landCells).toBeLessThan(350_000_000);
     expect(audit.storedMB).toBeLessThanOrEqual(1500);
-    // JS-side re-add of the stored size (independent of the Python writer)
-    const reAdded = manifest.tiles.reduce((s, t) => s + t.bytes, 0);
+    // JS-side re-add of the stored size (independent of the Python writer;
+    // explicit integer loop — LINT-DET-ORDER forbids floating .reduce)
+    let reAdded = 0;
+    for (const t of manifest.tiles) reAdded += t.bytes;
     expect(reAdded).toBe(manifest.totals.storedBytes);
   });
 
