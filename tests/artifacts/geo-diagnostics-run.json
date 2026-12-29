@@ -1,0 +1,52 @@
+{
+  "type": "farmandeh/geo-diagnostics@1",
+  "provinceCount": 4589,
+  "tiers": [
+    {
+      "tier": "world",
+      "sizeMb": 3.4,
+      "featureCount": 4589,
+      "vertexCount": 130134
+    },
+    {
+      "tier": "regional",
+      "sizeMb": 3.77,
+      "featureCount": 4589,
+      "vertexCount": 147198
+    },
+    {
+      "tier": "province",
+      "sizeMb": 5.89,
+      "featureCount": 4589,
+      "vertexCount": 242529
+    },
+    {
+      "tier": "city",
+      "sizeMb": 12.81,
+      "featureCount": 4589,
+      "vertexCount": 552715
+    }
+  ],
+  "topology": {
+    "issueCount": 71,
+    "openRingCount": 0,
+    "degenerateRingCount": 0,
+    "selfIntersectionCount": 0,
+    "overlapCount": 0,
+    "gapCount": 71,
+    "featureCount": 4589,
+    "nullGeometryCount": 0,
+    "ringCount": 8497,
+    "sharedEdgeCount": 439346,
+    "boundaryEdgeCount": 404766,
+    "multiUseEdgeCount": 0
+  },
+  "adjacency": {
+    "featureCount": 4589,
+    "edgeCount": 10769,
+    "islandCount": 261,
+    "enclosureCount": 111,
+    "shortestSharedBorderM": 37.24705373598436,
+    "longestSharedBorderM": 3507920.645956231
+  }
+}

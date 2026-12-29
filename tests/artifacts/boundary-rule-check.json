@@ -1,6 +1,6 @@
 {
-  "ranAt": "2026-12-29T04:05:12.477Z",
-  "ruleCount": 138,
+  "ranAt": "2026-12-29T05:35:14.280Z",
+  "ruleCount": 163,
   "ruleNames": [
     "MONO-E01",
     "MONO-E02",
@@ -139,37 +139,68 @@
     "MONO-E135",
     "MONO-E136",
     "MONO-E137",
-    "MONO-E138"
+    "MONO-E138",
+    "MONO-E139",
+    "MONO-E140",
+    "MONO-E141",
+    "MONO-E142",
+    "MONO-E143",
+    "MONO-E144",
+    "MONO-E145",
+    "MONO-E146",
+    "MONO-E147",
+    "MONO-E148",
+    "MONO-E149",
+    "MONO-E150",
+    "MONO-E151",
+    "MONO-E152",
+    "MONO-E153",
+    "MONO-E154",
+    "MONO-E155",
+    "MONO-E156",
+    "MONO-E157",
+    "MONO-E158",
+    "MONO-E159",
+    "MONO-E160",
+    "MONO-E161",
+    "MONO-E162",
+    "MONO-E163"
   ],
-  "totalCruised": 12,
+  "totalCruised": 15,
   "allFixturesCruised": true,
   "violations": [
     {
       "from": "v-geo-to-simcore.fixture.ts",
       "to": "index.ts",
-      "rule": "MONO-E128"
+      "rule": "MONO-E140"
+    },
+    {
+      "from": "v-geotools-to-simcore.fixture.ts",
+      "to": "index.ts",
+      "rule": "MONO-E153"
     },
     {
       "from": "v-rendermap-to-ui.fixture.ts",
       "to": "index.ts",
-      "rule": "MONO-E24"
+      "rule": "MONO-E26"
     },
     {
       "from": "v-ui-to-simcore.fixture.ts",
       "to": "index.ts",
-      "rule": "MONO-E34"
+      "rule": "MONO-E37"
     },
     {
       "from": "v-ui-to-data-scenario.fixture.ts",
       "to": "index.ts",
-      "rule": "MONO-E35"
+      "rule": "MONO-E38"
     }
   ],
   "fired": [
     "v-ui-to-simcore.fixture.ts",
     "v-ui-to-data-scenario.fixture.ts",
     "v-rendermap-to-ui.fixture.ts",
-    "v-geo-to-simcore.fixture.ts"
+    "v-geo-to-simcore.fixture.ts",
+    "v-geotools-to-simcore.fixture.ts"
   ],
   "falsePositives": [],
   "extraViolations": [],
