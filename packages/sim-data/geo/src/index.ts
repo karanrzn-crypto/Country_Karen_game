@@ -53,6 +53,25 @@
  *    (WBS-008027): the iso-tilde and dispute-note markers with verbatim
  *    notes, the note-value census for review and the per-row source
  *    acceptance audit.
+ *  - GRAPH QUERY — neighbour lookup and hop distance over the adjacency
+ *    graph (WBS-008052): ascending neighbour lists by province id, the
+ *    unweighted shortest-path hop count and the lexicographically
+ *    smallest shortest path (ID-ordered tie-breaking); structural
+ *    breaches (duplicates, unknown neighbours, self-loops, asymmetry)
+ *    are typed refusals, ordering is normalised.
+ *  - HYDRO VALIDATION — the chokepoint on-water and coastline-closure
+ *    validator (WBS-008056): strait positions outside all land provinces
+ *    within a documented shore tolerance (the WBS-008050 index decides
+ *    containment; canals are exempt by rule and census-counted), and the
+ *    closed-mark-vs-geometry coastline closure check with typed errors.
+ *  - LOADER ERRORS — strict typed loaders for the committed province,
+ *    border and claims records (WBS-008040): every rejection names the
+ *    record id and the broken rule; batches are all-or-nothing so a
+ *    malformed record can never load silently.
+ *  - TERRITORY LAYERS — the per-province legal/control/claims layer
+ *    references (WBS-008026): three independent fields by stable country
+ *    id with field-presence, id-domain and known-id gates, duplicate-free
+ *    ascending claimant sets and a zero-field-loss round-trip contract.
  *
  * Version stamp: GEO_API_VERSION=1. Adding exports is backward compatible;
  * changing a published shape bumps this version and is recorded in the
@@ -217,6 +236,56 @@ import {
   type ClaimSourceFeature,
   type ClaimsTableReport,
 } from "./claims.ts";
+import {
+  buildGraphQueryIndex,
+  type GraphQueryError,
+  type GraphQueryErrorCode,
+  type GraphQueryIndex,
+  type GraphQueryIndexReport,
+  type GraphQueryIndexResult,
+  type HopPathResult,
+  type HopResult,
+  type NeighbourResult,
+} from "./graph-query.ts";
+import {
+  validateHydrography,
+  type HydroChokepointRecord,
+  type HydroCoastlineRecord,
+  type HydroCensus,
+  type HydroErrorCode,
+  type HydroIssue,
+  type HydroLandProvince,
+  type HydroValidationOptions,
+  type HydroValidationReport,
+} from "./hydro-validate.ts";
+import {
+  loadBorderRecords,
+  loadClaimRecords,
+  loadProvinceRecords,
+  validateBorderRecord,
+  validateClaimRecord,
+  validateProvinceRecord,
+  type BorderRecord,
+  type ClaimTableRecord,
+  type LoaderBatchResult,
+  type LoaderError,
+  type LoaderErrorCode,
+  type LoaderSingleResult,
+  type ProvinceRecord,
+} from "./loader-errors.ts";
+import {
+  roundTripTerritoryRecord,
+  serializeTerritoryRecord,
+  validateTerritoryBatch,
+  validateTerritoryLayers,
+  type TerritoryBatchResult,
+  type TerritoryError,
+  type TerritoryErrorCode,
+  type TerritoryLayerInput,
+  type TerritoryLayerRecord,
+  type TerritoryValidationOptions,
+  type TerritoryValidationResult,
+} from "./territory-layers.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -377,4 +446,61 @@ export type {
   ClaimRow,
   ClaimSourceFeature,
   ClaimsTableReport,
+};
+
+// ---- graph-query group (WBS-008052) ------------------------------------------
+export { buildGraphQueryIndex };
+export type {
+  GraphQueryError,
+  GraphQueryErrorCode,
+  GraphQueryIndex,
+  GraphQueryIndexReport,
+  GraphQueryIndexResult,
+  HopPathResult,
+  HopResult,
+  NeighbourResult,
+};
+
+// ---- hydro-validation group (WBS-008056) --------------------------------------
+export { validateHydrography };
+export type {
+  HydroChokepointRecord,
+  HydroCoastlineRecord,
+  HydroCensus,
+  HydroErrorCode,
+  HydroIssue,
+  HydroLandProvince,
+  HydroValidationOptions,
+  HydroValidationReport,
+};
+
+// ---- loader-errors group (WBS-008040) -----------------------------------------
+export {
+  loadBorderRecords,
+  loadClaimRecords,
+  loadProvinceRecords,
+  validateBorderRecord,
+  validateClaimRecord,
+  validateProvinceRecord,
+};
+export type {
+  BorderRecord,
+  ClaimTableRecord,
+  LoaderBatchResult,
+  LoaderError,
+  LoaderErrorCode,
+  LoaderSingleResult,
+  ProvinceRecord,
+};
+
+// ---- territory-layers group (WBS-008026) ---------------------------------------
+export { roundTripTerritoryRecord, serializeTerritoryRecord, validateTerritoryBatch, validateTerritoryLayers };
+export type {
+  TerritoryBatchResult,
+  TerritoryError,
+  TerritoryErrorCode,
+  TerritoryLayerInput,
+  TerritoryLayerRecord,
+  TerritoryValidationOptions,
+  TerritoryValidationResult,
 };
