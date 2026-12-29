@@ -87757,6 +87757,34 @@
    "PASS",
    "2026-12-29",
    "packages/tools/geo/tests/diagnostics.test.ts"
+  ],
+  [
+   "TC-0436",
+   "WBS-008024, WBS-008025",
+   "GEO",
+   "P05",
+   "UT,DA",
+   "The terrain/land-cover raster record contract: the versioned 20-byte tile container (GEL1/GCL1 + zlib-6 body), the frozen 18-class land-cover legend, the raster manifests and the committed artifacts (WBS-008024/WBS-008025)",
+   "unit+dataset: synthetic tile round-trips and every typed rejection (bad magic, truncated header, corrupt body, zero dims, out-of-grid, wrong cell size, wrong sentinel, unlisted class with pixel row/col); the frozen-legend invariants and the legend validator's seeded mutations (duplicate id, below-minimum count, unknown token, out-of-universe source value, coverage hole, no-data/version mismatch); the manifest validator's seeded mutations; dataset locks over the committed legend/manifests/tiles (ledger tiles inflate, sha256 match, land cells re-count; the untracked elevation tiles byte-locked where materialised)",
+   "tiles round-trip byte-exact; all 8 rejection codes fire with the tile id and pixel coordinates in the detail; the legend covers the 37-value CCI universe disjointly with ids 1..18 and ART tokens; the manifests pass (1,433 tiles each, every tile sourced + resolved, totals re-add, budget holds, census keys all listed); committed land-cover tile files match their manifest sha256 and re-count their land cells",
+   "Y",
+   "PASS",
+   "2026-12-29",
+   "packages/sim-data/geo/tests/raster-records.test.ts"
+  ],
+  [
+   "TC-0437",
+   "WBS-008028",
+   "GEO",
+   "P05",
+   "UT,DA",
+   "The disputed-name alias table: derivation over the dispute-note marker class, sourced aliases, the AUTO-045/OQ-004 policy record and the committed names-disputed.json locks (WBS-008028)",
+   "unit+dataset: synthetic fixtures (marker-class boundary — tilde and benign notes are NOT rows; sourced deduped aliases in the fixed slot order; canonical neId ordering; the no-standard-name typed refusal; the policy block; the validator's seeded mutations incl. a table that decides the open policy) + dataset locks (9 rows = the complete dispute-note census, every acceptance field present, the cross-file claims lock, the Stepanakert/Golan spot rows with the verbatim source aliases)",
+   "exactly the dispute-note features become rows (9/9); every row: 1 standard name, >= 1 sourced alias, a note, disputed+hatch flags, a complete source record — 0 rows without a note; the validator fails every seeded mutation; the committed table passes with OQ-004 recorded open (decidedHere=false)",
+   "Y",
+   "PASS",
+   "2026-12-29",
+   "packages/sim-data/geo/tests/names.test.ts"
   ]
  ],
  "11_TRACEABILITY": [
@@ -95910,6 +95938,17 @@
    "P05 wave 7 — the schema freeze + serializer block (WBS-008055, WBS-008039, WBS-008038, WBS-008062, WBS-008041 — 5 tasks): the frozen versioned GEO record schema (the consolidated province/settlement/border document, one version field each, 0 untyped fields, uniform validator with version+kind gates; the settlement validator's null-geometry/null-flags crashes hardened into typed refusals in-wave), the byte-stable payload serializer in the SAV chunk shape (u32 version prefix + canonical JSON; territory layers in ascending provinceId canonical form + the id-mapping ledger with the never-recycle check enforced on load; structurally SAV-compatible chunk registrations so the leaf never imports SAV), the golden replay of province ID stability (50 fixed events, stored golden hash 0x4a9fe5b3, 20/20 identical, 0 reused ids, reorder mutation changes the hash), the SAV container round-trip integration (4,589 province layer records + ledger through a real SaveRegistry/SaveApi with deflate-6: 0 field differences, identical kernel FNV-1a-64 state hash in 10/10 runs, byte-identical saves, 10/10 one-byte corruptions detected with the sink never running) and the GEO diagnostics report as the 14th workspace member @farmandeh/geotools (ADR-0002 amendment 2026-12-29: dev-only tool, one product edge geotools -> geo; fixed-shape JSON report of province count / per-tier MB / topology errors / adjacency stats, no timestamps, 3/3 byte-identical runs; committed data/geo/reports/diagnostics.json artifact). TC-0431..TC-0435 registered (34 tests); verify six-stage green (737 tests / 116 files, fast-test 254.4 s of the 10 min budget); the CLI spawn skips under coverage instrumentation (FARMANDEH_COVERAGE precedent — OOM under instrumentation, documented).",
    "WBS-008055, WBS-008039, WBS-008038, WBS-008062, WBS-008041",
    "P05/GEO: the record schema is frozen with validators, the mutable geo state now persists through the real SAV container with a byte-stable versioned payload, province ID stability has its golden replay, and the lab/build has its machine-readable diagnostics report. Next per the plan: the disputed-name alias table (WBS-008028), the raster cluster (WBS-008024/008025/008053), the 5 km candidate grid (WBS-008029) and the map layer/style API (WBS-008031).",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-035",
+   "2026-12-29",
+   "v1.25",
+   "Wave completion",
+   "P05 wave 8 — the raster + disputed-names block (WBS-008024, WBS-008025, WBS-008028 — 3 tasks): the elevation raster pipeline for the shaded-relief input (audited ETOPO 2022 30s public-domain source LA-2026-006; 1,433 land-clipped int16-metre tiles of 600x600 at 30 arc-sec, deflate-6 behind the versioned GEL1 header, 283.25 MB stored / 1,031.76 MB raw under the 1,500 MB budget; per-tile manifest ledger with source+resolution+sha256 on every tile; the tile files untracked per the FND-P5 large-data policy with the manifest as the byte anchor; 8/8 build + 12/12 review spot cells matching the independent rounding), the land-cover raster with the FROZEN 18-class game legend (audited Copernicus ESA CCI 2020 300 m source LA-2026-007 CC-BY-4.0 with the attribution string recorded for AUTO-062; 3x3 exact-block majority resampling onto the terrain grid with lowest-id tie-break; legend generated from the TS constant as the single source of truth, covering the 37-value source universe exactly; 36.61 MB committed tiles with 0 unlisted pixels — enforced at build census AND at TS load time; 6/6 build + 20/20 review blocks matching independent majorities) and the disputed-name alias table (the complete 9-feature dispute-note census with sourced standard names + aliases + hatch flags + verbatim notes, AUTO-045 interim policy with OQ-004 recorded open and decidedHere=false). Plus: two licence-audit records with archived statements (LA-2026-006 L9 / LA-2026-007 L8 — the register's first L8 row), the TC-0412 register lock updated to the full ADR-0010 data allowlist, the raster TS contract module (raster-records.ts) and names.ts in the leaf geo package, and the deterministic build/relock pipeline scripts. TC-0436/TC-0437 registered (27 tests); verify six-stage green (764 tests / 118 files, fast-test 260.4 s of the 10 min budget; geo coverage 95.01 lines / 84.81 branches).",
+   "WBS-008024, WBS-008025, WBS-008028",
+   "P05/GEO: the GEO data stack now has its terrain and land-cover rasters with a frozen class legend and licence-clean sources, plus the disputed-names data for the AUTO-045 display rule. Next per the plan: the elevation/land-cover sampling query (WBS-008053), the district/land-use decision record (WBS-008054), the 5 km candidate grid (WBS-008029), then the render block (WBS-008057 MapLibre adapter, WBS-008058 base map).",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]
