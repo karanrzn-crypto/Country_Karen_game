@@ -338,6 +338,30 @@ import {
   type TerritoryChunkSink,
   type TerritoryChunkSource,
 } from "./serialize.ts";
+// P05 wave 8 (WBS-008024/008025/WBS-008028)
+import {
+  CCI_LCCS_CLASS_UNIVERSE,
+  ELEVATION_NO_DATA,
+  LANDCOVER_COLOUR_TOKENS,
+  LANDCOVER_LEGEND,
+  LANDCOVER_LEGEND_VERSION,
+  LANDCOVER_NO_DATA,
+  RASTER_TILE_GRID,
+  RASTER_TILE_HEADER_BYTES,
+  decodeRasterTileHeader,
+  inflateElevationTile,
+  inflateLandCoverTile,
+  validateLandCoverLegendFile,
+  validateRasterManifest,
+  type LandCoverClass,
+  type LandCoverLegendAudit,
+  type RasterErrorCode,
+  type RasterManifestAudit,
+  type RasterManifestTileRow,
+  type RasterTile,
+  type RasterTileHeader,
+} from "./raster-records.ts";
+import { deriveDisputedNames, validateNamesTable, type DisputedNameRow, type DisputedNameSourceFeature, type DisputedNamesError, type DisputedNamesOptions, type DisputedNamesResult, type DisputedNamesTable, type NameAlias, type NamesTableReport } from "./names.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -605,4 +629,43 @@ export type {
   SerializeResult,
   TerritoryChunkSink,
   TerritoryChunkSource,
+};
+
+// ---- raster records group (WBS-008024/WBS-008025, P05 wave 8) --------------------
+export {
+  CCI_LCCS_CLASS_UNIVERSE,
+  ELEVATION_NO_DATA,
+  LANDCOVER_COLOUR_TOKENS,
+  LANDCOVER_LEGEND,
+  LANDCOVER_LEGEND_VERSION,
+  LANDCOVER_NO_DATA,
+  RASTER_TILE_GRID,
+  RASTER_TILE_HEADER_BYTES,
+  decodeRasterTileHeader,
+  inflateElevationTile,
+  inflateLandCoverTile,
+  validateLandCoverLegendFile,
+  validateRasterManifest,
+};
+export type {
+  LandCoverClass,
+  LandCoverLegendAudit,
+  RasterErrorCode,
+  RasterManifestAudit,
+  RasterManifestTileRow,
+  RasterTile,
+  RasterTileHeader,
+};
+
+// ---- disputed names group (WBS-008028, P05 wave 8) --------------------------------
+export { deriveDisputedNames, validateNamesTable };
+export type {
+  DisputedNameRow,
+  DisputedNameSourceFeature,
+  DisputedNamesError,
+  DisputedNamesOptions,
+  DisputedNamesResult,
+  DisputedNamesTable,
+  NameAlias,
+  NamesTableReport,
 };

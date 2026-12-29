@@ -225,6 +225,34 @@
   "reports/borders-validation.json": {
    "sha256": "2828e8d6ad650e2f222c48c9c5adcb99738d4a65bf7f204d8449294b38af64a8",
    "bytes": 54613
+  },
+  "names-disputed.json": {
+   "sha256": "2743e707d7768001c1082942ef0e89364a7f59cfbd46e02630e0e1a3df9d92ae",
+   "bytes": 6312,
+   "rows": 9
+  },
+  "terrain/manifest.json": {
+   "sha256": "3c44d56b7058fea9211c4894c1223fc7b2112b35a79e7f599e2f2f6decc27e97",
+   "bytes": 625541,
+   "tileCount": 1433
+  },
+  "landcover/manifest.json": {
+   "sha256": "b8e0492b99f9e4f96e0e58071cd767966d7e117f42f979951ae89672c9f7244e",
+   "bytes": 552163,
+   "tileCount": 1433
+  },
+  "landcover/legend.json": {
+   "sha256": "e55e1a0b230fcca993787325adf90c033e1ba72e824eb54685379fc237855849",
+   "bytes": 4506,
+   "classCount": 18
+  },
+  "reports/terrain-validation.json": {
+   "sha256": "ea0386c890733e2a363fd1a59b1e36e049fbeea1a987ae5b8facaef7841d2562",
+   "bytes": 3485
+  },
+  "reports/landcover-validation.json": {
+   "sha256": "b576eda6b71735e1e474a4ee12e5a4357793f756f3047b0215ddc35a7430e1ce",
+   "bytes": 4134
   }
  }
 }

@@ -1,0 +1,137 @@
+{
+ "type": "farmandeh/geo-terrain-validation@1",
+ "acceptance": {
+  "tileCount": 1433,
+  "tilesWithoutSource": 0,
+  "totalRasterSizeMB": 283.25,
+  "totalRasterSizeRawMB": 1031.76,
+  "sizeBudgetMB": 1500,
+  "sizeBudgetPass": true,
+  "etopoNodataInsideExtent": 0,
+  "spotChecksPassed": 8,
+  "pass": true
+ },
+ "method": {
+  "source": {
+   "auditId": "LA-2026-006",
+   "name": "NOAA NCEI",
+   "dataset": "ETOPO_2022_v1_30s_N90W180_surface (surface elevation GeoTIFF, 30 arc-second global grid)",
+   "version": "ETOPO 2022 v1 (2022-09 release)",
+   "origin": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/30s/30s_surface_elev_gtif/ETOPO_2022_v1_30s_N90W180_surface.tif",
+   "sha256": "8630abc401cc6bdd30b507a68d3eb9eda5b65f5636f7199e4b1eefd476b5a9e2",
+   "sourceClass": "elevation",
+   "licence": "Public Domain (US Government work; NOAA/NCEI)",
+   "verdict": "approved L9 (17 U.S.C. 105; ADR-0010 entry 9)"
+  },
+  "grid": {
+   "tileRows": 36,
+   "tileCols": 72,
+   "tileHeightCells": 600,
+   "tileWidthCells": 600,
+   "cellSizeArcSec": 30,
+   "crs": "EPSG:4326",
+   "originLon": -180.0,
+   "originLat": 90.0
+  },
+  "clip": "a cell belongs to the province extent iff its center lies inside any committed province polygon (provinces.geojson, WBS-008016; rasterize all_touched=false)",
+  "rounding": "numpy rint (ties-to-even) float32 -> int16 metres",
+  "codec": "zlib deflate level 6 behind the versioned 20-byte header (magic GEL1)",
+  "determinism": "fixed inputs (sha256-pinned), fixed order, no timestamps; the manifest sha256 ledger re-pins every written tile byte"
+ },
+ "totals": {
+  "tileCount": 1433,
+  "landCells": 308472144,
+  "storedBytes": 283254057,
+  "storedMB": 283.25,
+  "rawBytes": 1031760000,
+  "rawMB": 1031.76,
+  "sizeBudgetMB": 1500,
+  "budgetPass": true,
+  "minElevationM": -2908,
+  "maxElevationM": 8354,
+  "noDataCells": 207407856,
+  "etopoNodataInsideExtent": 0
+ },
+ "spotChecks": [
+  {
+   "label": "Everest summit cone",
+   "lon": 86.925,
+   "lat": 27.9881,
+   "tile": "r12c53",
+   "sourceFloatM": 8353.8330078125,
+   "storedInt16M": 8354,
+   "expectedRintM": 8354,
+   "match": true
+  },
+  {
+   "label": "Damavand",
+   "lon": 52.1094,
+   "lat": 35.955,
+   "tile": "r10c46",
+   "sourceFloatM": 5427.326171875,
+   "storedInt16M": 5427,
+   "expectedRintM": 5427,
+   "match": true
+  },
+  {
+   "label": "Dead Sea shore",
+   "lon": 35.47,
+   "lat": 31.55,
+   "tile": "r11c43",
+   "sourceFloatM": -427.0,
+   "storedInt16M": -427,
+   "expectedRintM": -427,
+   "match": true
+  },
+  {
+   "label": "Mont Blanc",
+   "lon": 6.8652,
+   "lat": 45.8326,
+   "tile": "r08c37",
+   "sourceFloatM": 4448.21533203125,
+   "storedInt16M": 4448,
+   "expectedRintM": 4448,
+   "match": true
+  },
+  {
+   "label": "Kilimanjaro",
+   "lon": 37.3556,
+   "lat": -3.0674,
+   "tile": "r18c43",
+   "sourceFloatM": 5758.12158203125,
+   "storedInt16M": 5758,
+   "expectedRintM": 5758,
+   "match": true
+  },
+  {
+   "label": "Aconcagua",
+   "lon": -70.0114,
+   "lat": -32.6532,
+   "tile": "r24c21",
+   "sourceFloatM": 6665.96875,
+   "storedInt16M": 6666,
+   "expectedRintM": 6666,
+   "match": true
+  },
+  {
+   "label": "Tehran",
+   "lon": 51.42,
+   "lat": 35.69,
+   "tile": "r10c46",
+   "sourceFloatM": 1157.4541015625,
+   "storedInt16M": 1157,
+   "expectedRintM": 1157,
+   "match": true
+  },
+  {
+   "label": "Uluru",
+   "lon": 131.0363,
+   "lat": -25.3444,
+   "tile": "r23c62",
+   "sourceFloatM": 798.03955078125,
+   "storedInt16M": 798,
+   "expectedRintM": 798,
+   "match": true
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+Licence audit archive — ETOPO 2022 (NOAA NCEI) global relief model
+===================================================================
+Audit id: LA-2026-006 (data/geo/source-register.json)
+Archived: 2026-12-29 (P05 wave 8, WBS-008024)
+Licence verdict: L9 — direct public-domain dedication (US Government work),
+ADR-0010 table entry 9 (data/asset scope).
+
+1. VERBATIM COPYRIGHT TAG EMBEDDED IN THE PINNED ARTIFACT
+---------------------------------------------------------
+The pinned GeoTIFF (ETOPO_2022_v1_30s_N90W180_surface.tif,
+sha256 8630abc401cc6bdd30b507a68d3eb9eda5b65f5636f7199e4b1eefd476b5a9e2)
+carries this TIFF tag, read with GDAL on 2026-12-29:
+
+  TIFFTAG_COPYRIGHT: DOC/NOAA/NESDIS/NCEI > National Centers for
+  Environmental Information, NESDIS, NOAA, U.S. Department of Commerce
+
+2. NOAA WEB STATEMENT ON PUBLIC-DOMAIN STATUS OF ITS INFORMATION
+---------------------------------------------------------------
+The National Weather Service disclaimer page (NOAA), fetched 2026-12-29
+from https://www.weather.gov/disclaimer , states verbatim:
+
+  "The information on National Weather Service (NWS) Web pages are in the
+  public domain, unless specifically noted otherwise, and may be used
+  without charge for any lawful purpose so long as you do not: 1) claim it
+  is your own (e.g., by claiming copyright for NWS information -- see
+  below), 2) use it in a manner that implies an endorsement or affiliation
+  with NOAA/NWS, or 3) modify its content and then present it as official
+  government material."
+
+3. LEGAL BASIS
+--------------
+Works of the United States Government (of which NOAA/NCEI is a part) are
+not subject to copyright protection in the United States (17 U.S.C.
+Sec. 105). NCEI distributes ETOPO 2022 as a U.S. Government work.
+
+4. PINNED ORIGIN
+----------------
+https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/30s/30s_surface_elev_gtif/ETOPO_2022_v1_30s_N90W180_surface.tif
+sha256 8630abc401cc6bdd30b507a68d3eb9eda5b65f5636f7199e4b1eefd476b5a9e2
+bytes  1585813987
+dataset version: ETOPO 2022 v1 (release 2022-09, file last-modified 2022-10-04)
+variable: surface elevation (topography + ice surface + bathymetry),
+          EGM2008 height, float32 metres, 30 arc-second global grid.
+
+L9 requirements check (ADR-0010): dedication statement archived (items
+1-3 above) — yes; independent review of this audit record — the wave-8
+independent review (P05-RV-8) re-verifies this record.

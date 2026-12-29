@@ -1,0 +1,179 @@
+{
+ "type": "farmandeh/geo-landcover-validation@1",
+ "acceptance": {
+  "legendClassCount": 18,
+  "legendUniqueIds": 18,
+  "legendMinClasses": 8,
+  "legendPass": true,
+  "pixelsWithUnlistedClass": 0,
+  "sourceValuesOutsideUniverse": 0,
+  "spotChecksPassed": 6,
+  "pass": true
+ },
+ "method": {
+  "source": {
+   "auditId": "LA-2026-007",
+   "name": "Copernicus ESA CCI land cover (via GLADE Zenodo mirror, DOI 10.5281/zenodo.21085632)",
+   "dataset": "land_cover_lccs_class_2020_v2_1_1 (lccs_class, 300 m global grid, year 2020)",
+   "version": "v2.1.1",
+   "origin": "https://zenodo.org/records/21085632/files/land_cover_lccs_class_2020_v2_1_1.nc?download=1",
+   "sha256": "c41fddc61da1fc4c5a83f4c57f0dc1c224acc55217da9b33bc5bb3b578fbd2ad",
+   "sourceClass": "land-cover",
+   "licence": "CC-BY-4.0 (distribution licence of the pinned mirror copy; upstream Copernicus free-full-open-use policy)",
+   "verdict": "approved L8 (ADR-0010 entry 8: attribution in the AUTO-062 file)"
+  },
+  "legend": "the frozen 18-class game legend (data/geo/landcover/legend.json) generated from the TS constant LANDCOVER_LEGEND — single source of truth",
+  "majorityRule": "3x3 exact-block majority of game classes (map each source cell to its game class first, then count over the 9 cells); ties break to the lowest class id; the 129600/3 and 8100/3 divisions are exact so blocks never straddle source chunk boundaries",
+  "codec": "zlib deflate level 6 behind the versioned 20-byte header (magic GCL1)"
+ },
+ "classCensus": {
+  "0": 207407856,
+  "1": 24294420,
+  "2": 3321326,
+  "3": 9613890,
+  "4": 15491530,
+  "5": 15268610,
+  "6": 18636055,
+  "7": 12829700,
+  "8": 3915777,
+  "9": 5400584,
+  "10": 21490516,
+  "11": 19200406,
+  "12": 4782275,
+  "13": 17457475,
+  "14": 4997457,
+  "15": 1076432,
+  "16": 27567837,
+  "17": 96441429,
+  "18": 6686425
+ },
+ "sourceCensus": {
+  "10": 105009519,
+  "11": 102087508,
+  "12": 2415511,
+  "20": 29796402,
+  "30": 48088904,
+  "40": 44613941,
+  "50": 137316150,
+  "60": 84649974,
+  "61": 11061590,
+  "62": 39391781,
+  "70": 113472860,
+  "71": 45563958,
+  "72": 19882,
+  "80": 109865531,
+  "81": 55745,
+  "82": 21,
+  "90": 37417117,
+  "100": 58048747,
+  "110": 15730987,
+  "120": 140408175,
+  "121": 3007375,
+  "122": 32663372,
+  "130": 177774130,
+  "140": 42447574,
+  "150": 155885143,
+  "151": 61,
+  "152": 1072086,
+  "153": 3664319,
+  "160": 11677666,
+  "170": 2394625,
+  "180": 34499895,
+  "190": 10933052,
+  "200": 247641877,
+  "201": 1572727,
+  "202": 1244423,
+  "210": 5675137546,
+  "220": 871449826
+ },
+ "totals": {
+  "tileCount": 1433,
+  "landCells": 308472144,
+  "storedBytes": 36607587,
+  "storedMB": 36.61,
+  "rawBytes": 515880000,
+  "rawMB": 515.88,
+  "sizeBudgetMB": 1500,
+  "budgetPass": true
+ },
+ "spotChecks": [
+  {
+   "label": "Amazon forest",
+   "lon": -63.1,
+   "lat": -3.5,
+   "tile": "r18c23",
+   "sourceBlockClasses": [
+    50
+   ],
+   "majorityGameClass": 4,
+   "storedGameClass": 4,
+   "expectedClass": 4,
+   "match": true
+  },
+  {
+   "label": "Sahara bare",
+   "lon": 10.0,
+   "lat": 24.0,
+   "tile": "r13c38",
+   "sourceBlockClasses": [
+    200
+   ],
+   "majorityGameClass": 16,
+   "storedGameClass": 16,
+   "expectedClass": 16,
+   "match": true
+  },
+  {
+   "label": "Greenland ice sheet",
+   "lon": -41.0,
+   "lat": 72.0,
+   "tile": "r03c27",
+   "sourceBlockClasses": [
+    220
+   ],
+   "majorityGameClass": 17,
+   "storedGameClass": 17,
+   "expectedClass": 17,
+   "match": true
+  },
+  {
+   "label": "Caspian outside extent",
+   "lon": 50.5,
+   "lat": 41.5,
+   "tile": "r09c46",
+   "sourceBlockClasses": [
+    210
+   ],
+   "majorityGameClass": 18,
+   "storedGameClass": 0,
+   "expectedClass": "outside",
+   "match": true
+  },
+  {
+   "label": "Tehran basin",
+   "lon": 51.42,
+   "lat": 35.69,
+   "tile": "r10c46",
+   "sourceBlockClasses": [
+    190
+   ],
+   "majorityGameClass": 15,
+   "storedGameClass": 15,
+   "expectedClass": null,
+   "match": true
+  },
+  {
+   "label": "Ganges cropland",
+   "lon": 88.0,
+   "lat": 23.5,
+   "tile": "r13c53",
+   "sourceBlockClasses": [
+    20
+   ],
+   "majorityGameClass": 2,
+   "storedGameClass": 2,
+   "expectedClass": null,
+   "match": true
+  }
+ ]
+}

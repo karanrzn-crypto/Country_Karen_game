@@ -10,7 +10,7 @@
  * feed a test.
  */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brotliDecompressSync } from "node:zlib";
@@ -208,4 +208,61 @@ export function loadClaims(): ClaimsRow[] {
   }
   claimsCache = (JSON.parse(text) as { rows: ClaimsRow[] }).rows;
   return claimsCache;
+}
+
+/** Generic manifest-verified JSON loader for the wave-8 raster products. */
+function loadManifestVerifiedJson<T>(relPath: string, manifestKey: string, rebuildHint: string): T {
+  const text = readFileSync(join(GEO_DIR, relPath), "utf8");
+  const manifest = JSON.parse(
+    readFileSync(join(GEO_DIR, "manifest.json"), "utf8"),
+  ) as GeoDatasetManifest;
+  const entry = (manifest.outputs as Record<string, { sha256?: string }>)[manifestKey];
+  if (!entry?.sha256) throw new Error(`manifest has no sha256 for ${manifestKey}`);
+  const digest = sha256(text);
+  if (digest !== entry.sha256) {
+    throw new Error(`${relPath}: sha256 ${digest} does not match the manifest ${entry.sha256} — ${rebuildHint}`);
+  }
+  return JSON.parse(text) as T;
+}
+
+let namesDisputedCache: unknown = null;
+/** The committed disputed-names table (9 rows, WBS-008028). */
+export function loadNamesDisputed(): { type: string; policy: unknown; rows: unknown[] } {
+  if (namesDisputedCache) return namesDisputedCache as { type: string; policy: unknown; rows: unknown[] };
+  namesDisputedCache = loadManifestVerifiedJson("names-disputed.json", "names-disputed.json", "rebuild with scripts/build-geo-data.mjs");
+  return namesDisputedCache as { type: string; policy: unknown; rows: unknown[] };
+}
+
+let legendCache: unknown = null;
+/** The committed land-cover legend (18 classes, WBS-008025). */
+export function loadLandCoverLegend(): unknown {
+  if (legendCache) return legendCache;
+  legendCache = loadManifestVerifiedJson("landcover/legend.json", "landcover/legend.json", "rebuild with scripts/build-geo-rasters.mjs");
+  return legendCache;
+}
+
+let terrainManifestCache: unknown = null;
+/** The committed terrain manifest (the per-tile ledger, WBS-008024). */
+export function loadTerrainManifest(): unknown {
+  if (terrainManifestCache) return terrainManifestCache;
+  terrainManifestCache = loadManifestVerifiedJson("terrain/manifest.json", "terrain/manifest.json", "rebuild with scripts/build-geo-rasters.mjs");
+  return terrainManifestCache;
+}
+
+let landcoverManifestCache: unknown = null;
+/** The committed land-cover manifest (the per-tile ledger, WBS-008025). */
+export function loadLandCoverManifest(): unknown {
+  if (landcoverManifestCache) return landcoverManifestCache;
+  landcoverManifestCache = loadManifestVerifiedJson("landcover/manifest.json", "landcover/manifest.json", "rebuild with scripts/build-geo-rasters.mjs");
+  return landcoverManifestCache;
+}
+
+/** Read a committed raster tile file raw (land-cover tiles are in git; terrain tiles exist wherever the build was run). */
+export function readTileBytes(product: "terrain" | "landcover", tileFile: string): Uint8Array {
+  return new Uint8Array(readFileSync(join(GEO_DIR, product, tileFile)));
+}
+
+/** Whether the untracked terrain tile files are materialised on this machine. */
+export function terrainTilesMaterialised(): boolean {
+  return existsSync(join(GEO_DIR, "terrain", "tiles"));
 }

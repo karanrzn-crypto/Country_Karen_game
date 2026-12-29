@@ -26,6 +26,7 @@
  *   settlements.geojson + settlements.geojson.br (WBS-008048; only .br in git)
  *   borders.geojson + borders.geojson.br       (WBS-008027; only .br in git)
  *   claims.json                                 (WBS-008027; in git)
+ *   names-disputed.json                         (WBS-008028; in git)
  *   reports/provinces-validation.json            (WBS-008016 audit)
  *   reports/hydrography-validation.json          (WBS-008022 audit)
  *   reports/settlements-validation.json          (WBS-008048 audit)
@@ -386,6 +387,8 @@ const {
   validateBorderDataset,
   deriveClaimMarkers,
   validateClaimsTable,
+  deriveDisputedNames,
+  validateNamesTable,
 } = await import(
   "../packages/sim-data/geo/src/index.ts"
 );
@@ -603,6 +606,38 @@ console.log(
     `claims ${claimsDerived.stats.rowCount} rows (${claimsDerived.stats.tildeCount} tilde, ${claimsDerived.stats.disputeNoteCount} dispute-note)`,
 );
 
+// names-disputed table (WBS-008028) — the dispute-note marker class with
+// the source's own standard names and aliases. Same raw features, the
+// name-carrying fields (never hand-typed, D4).
+const nameInput = adminSrc.features.map((f) => ({
+  neId: f.properties.ne_id ?? null,
+  name: f.properties.name ?? null,
+  nameAlt: f.properties.name_alt ?? null,
+  nameEn: f.properties.name_en ?? null,
+  gnName: f.properties.gn_name ?? null,
+  gnsName: f.properties.gns_name ?? null,
+  woeName: f.properties.woe_name ?? null,
+  nameFa: f.properties.name_fa ?? null,
+  note: f.properties.note ?? null,
+  admin: f.properties.admin ?? null,
+  isoCode: f.properties.iso_3166_2 ?? null,
+}));
+const namesDerived = deriveDisputedNames(nameInput, {
+  dataset: "ne_10m_admin_1_states_provinces",
+  version: "5.1.2",
+});
+if (!namesDerived.ok) fail(`names-disputed derivation refused: ${namesDerived.error.code} — ${namesDerived.error.detail}`);
+// floor guard: the pinned blob carries exactly 9 dispute-note features — a
+// collapse below 5 means the alias/name field mapping lost the source fields
+if (namesDerived.stats.disputeNoteFeatureCount < 5 || namesDerived.stats.rowsWithoutAlias > 0) {
+  fail(
+    `names-disputed derivation collapsed: ${namesDerived.stats.disputeNoteFeatureCount} dispute-note features, ` +
+    `${namesDerived.stats.rowsWithoutAlias} rows without an alias (the pinned blob carries 9, each with aliases) — check the source field mapping`,
+  );
+}
+const namesAudit = validateNamesTable(namesDerived.table);
+if (!namesAudit.pass) fail(`names-disputed table audit failed: ${JSON.stringify(namesAudit)}`);
+
 // ---- 5. write outputs ----------------------------------------------------
 console.log("== 5. outputs ==");
 mkdirSync(REPORTS, { recursive: true });
@@ -671,6 +706,12 @@ const claimsDoc = JSON.stringify(
 );
 outputs["claims.json"] = { ...writeText(join(GEO, "claims.json"), claimsDoc + "\n"), rows: claimsDerived.rows.length };
 console.log(`  claims.json ${outputs["claims.json"].bytes} B (${claimsDerived.rows.length} rows)`);
+
+// names-disputed.json — WBS-008028 (the committed table object as derived;
+// the policy block records the open OQ-004 status without deciding it)
+const namesDoc = JSON.stringify(namesDerived.table);
+outputs["names-disputed.json"] = { ...writeText(join(GEO, "names-disputed.json"), namesDoc + "\n"), rows: namesDerived.table.rows.length };
+console.log(`  names-disputed.json ${outputs["names-disputed.json"].bytes} B (${namesDerived.table.rows.length} rows, ${namesDerived.stats.aliasFieldCensus.filter((c) => c.count > 0).length} alias fields in use)`);
 
 // reports
 const provincesReport = {

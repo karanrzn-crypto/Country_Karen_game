@@ -1,0 +1,54 @@
+Licence audit archive — Copernicus ESA CCI land cover (lccs_class), 2020, v2.1.1
+================================================================================
+Audit id: LA-2026-007 (data/geo/source-register.json)
+Archived: 2026-12-29 (P05 wave 8, WBS-008025)
+Licence verdict: L8 — CC-BY-4.0 (attribution in the automatic attribution
+file per AUTO-062), ADR-0010 table entry 8 (data/asset scope).
+
+1. LICENCE OF THE PINNED ARTIFACT (verbatim machine record)
+-----------------------------------------------------------
+The pinned artifact is distributed by the GLADE mirror on Zenodo, record
+21085632, DOI 10.5281/zenodo.21085632. The complete machine-readable
+Zenodo API record (fetched 2026-12-29, archived verbatim as
+zenodo-21085632-cci-lc-2020-v211.json next to this file) states:
+
+  title:    "Copernicus ESA CCI land cover (lccs_class), 2020, v2_1_1 -
+             GLADE mirror"
+  license:  {"id": "cc-by-4.0"}
+  creators: ["Copernicus Climate Change Service (C3S)", "UCLouvain"]
+  file:     land_cover_lccs_class_2020_v2_1_1.nc
+            size 337309918 bytes
+            checksum md5:f163c07e5770d698104bd48232c83567
+            (verified against the pinned download on 2026-12-29: MATCH)
+
+The canonical CC-BY-4.0 legal code is archived verbatim as
+cc-by-4.0-legalcode.txt next to this file
+(source https://creativecommons.org/licenses/by/4.0/legalcode.txt ,
+fetched 2026-12-29, 18657 bytes).
+
+2. UPSTREAM ORIGIN AND ATTRIBUTION STRING
+-----------------------------------------
+Upstream product: Copernicus Climate Change Service (C3S) / ESA Climate
+Change Initiative — Land Cover, version v2.1.1, year 2020, variable
+lccs_class, 300 m global grid. The Zenodo record is a third-party mirror
+of the third-party product; the licence carried by that distribution is
+CC-BY-4.0.
+
+Attribution string for the AUTO-062 automatic attribution file:
+
+  Land cover classification (lccs_class), 2020, v2.1.1 — Copernicus
+  Climate Change Service (C3S) / ESA Climate Change Initiative / UCLouvain,
+  via the GLADE mirror (Zenodo DOI 10.5281/zenodo.21085632), CC-BY-4.0.
+
+3. PINNED ORIGIN
+----------------
+https://zenodo.org/records/21085632/files/land_cover_lccs_class_2020_v2_1_1.nc?download=1
+sha256 c41fddc61da1fc4c5a83f4c57f0dc1c224acc55217da9b33bc5bb3b578fbd2ad
+bytes  337309918
+grid: 129600 x 64800 uint8 cells, 1/360 deg cell size (~300 m at the
+equator), cell centres at (+-180 -/+ (j+0.5)/360, 90 - (i+0.5)/360).
+
+L8 requirements check (ADR-0010): attribution in the automatic
+attribution file (AUTO-062) — the attribution string of item 2 is carried
+in the source register row for the generator to pick up; the licence text
+is standard SPDX CC-BY-4.0 (canonical text archived).
