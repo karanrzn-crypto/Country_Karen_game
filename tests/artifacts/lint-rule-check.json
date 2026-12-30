@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-29T10:09:29.422Z",
+  "ranAt": "2026-12-30T16:05:18.597Z",
   "cases": [
     {
       "file": "packages/sim-core/fixtures/lint/no-date-violation.fixture.ts",
