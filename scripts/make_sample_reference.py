@@ -178,7 +178,9 @@ def main():
 
     # ---- 20 tile-absent coordinates (grid positions not in the manifest) ----
     have = {t["id"] for t in tiles}
-    absent_positions = [(tr_, tc_) for tr_ in range(36) for tc_ in range(72) if f"r{tr_}c{tc_}" not in have]
+    # manifest ids are zero-padded (r01c15) — the probe must use the same format,
+    # otherwise every tile counts as absent and land tiles get picked
+    absent_positions = [(tr_, tc_) for tr_ in range(36) for tc_ in range(72) if f"r{tr_:02d}c{tc_:02d}" not in have]
     stride2 = max(1, len(absent_positions) // 20)
     for k, (tr_, tc_) in enumerate(absent_positions[::stride2][:20]):
         r = tr_ * TILE_CELLS + (k * 313) % TILE_CELLS
@@ -190,7 +192,7 @@ def main():
             "lat": round(lat, 7),
             "cellRow": r,
             "cellCol": c,
-            "tileId": f"r{tr_}c{tc_}",
+            "tileId": f"r{tr_:02d}c{tc_:02d}",
         })
     log(f"20 tile-absent coordinates derived ({len(absent_positions)} all-water tiles available)")
 
@@ -259,7 +261,10 @@ def main():
             bad = sorted({int(v) for v in block.ravel()[mapped.ravel() == 255]})
             sys.exit(f"make-sample-reference: unmapped CCI values {bad} inside ({name}, {admin})")
         n = rows * cols
-        blk = mapped.reshape(rows, 3, cols, 3).reshape(n, 9)
+        # per-cell 3x3 blocks: the transpose (0,2,1,3) is what makes each flat
+        # group of 9 the (dy,dx) neighbourhood of ONE cell — without it the
+        # groups mix neighbouring cells across sub-rows (caught by TC-0438)
+        blk = mapped.reshape(rows, 3, cols, 3).transpose(0, 2, 1, 3).reshape(n, 9)
         counts = np.zeros((n, max_class + 1), dtype=np.int8)
         idx = np.arange(n, dtype=np.int32)
         for i in range(9):

@@ -147,7 +147,9 @@ describe("TC-0438 sampling — synthetic refusals (WBS-008053)", () => {
     expect(agg.aggregate.geometryCells).toBe(3600);
     expect(agg.aggregate.landCoverCells).toBe(3600);
     expect(agg.aggregate.sentinelDisagreementCells).toBe(0);
-    const shareSum = agg.aggregate.landCoverShares.reduce((a, sh) => a + sh.share, 0);
+    // DET-R2: explicit ordered accumulation instead of a floating .reduce
+    let shareSum = 0;
+    for (const sh of agg.aggregate.landCoverShares) shareSum += sh.share;
     expect(Math.abs(shareSum - 1)).toBeLessThan(1e-6);
     for (const sh of agg.aggregate.landCoverShares) {
       expect(sh.cells).toBeGreaterThan(0);
@@ -271,7 +273,9 @@ describe("TC-0438 sampling — dataset locks against the reference (WBS-008053)"
         expect(JSON.stringify(s.samplePoint(coords[i]!.lon, coords[i]!.lat))).toBe(first[i]);
       }
     }
-  });
+    // 1,000 zlib inflates take ~4-5 s on the shared runner — the default 5 s
+    // per-test timeout flakes; give the property room (TC-0438)
+  }, 30_000);
 
   it("the Caspian cell returns the explicit sentinel-cell unknown for both rasters", () => {
     const s = buildSampling();

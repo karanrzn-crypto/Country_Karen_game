@@ -1,0 +1,1444 @@
+{
+ "type": "farmandeh/geo-sample-reference@1",
+ "note": "independent reference for the WBS-008053 sampling acceptance, generated from the pinned raw sources (rasterio ETOPO windowed reads; the 3x3 exact-block majority recomputed from the CCI NetCDF; per-tile cell-centre land masks via rasterio) — never from the committed tile binaries or the TS sampler; deterministic, no timestamps",
+ "grid": {
+  "cellArcsec": 30,
+  "tileRows": 36,
+  "tileCols": 72,
+  "tileCells": 600
+ },
+ "coordinates": [
+  {
+   "kind": "sampled",
+   "lon": -100.0125,
+   "lat": 80.1041667,
+   "cellRow": 1187,
+   "cellCol": 9598,
+   "tileId": "r01c15",
+   "expectedElevationM": -2,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": 36.6458333,
+   "lat": 80.1708333,
+   "cellRow": 1179,
+   "cellCol": 25997,
+   "tileId": "r01c43",
+   "expectedElevationM": -31,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": -65.0125,
+   "lat": 79.9291667,
+   "cellRow": 1208,
+   "cellCol": 13798,
+   "tileId": "r02c22",
+   "expectedElevationM": -60,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": 94.4291667,
+   "lat": 79.9625,
+   "cellRow": 1204,
+   "cellCol": 32931,
+   "tileId": "r02c54",
+   "expectedElevationM": 39,
+   "expectedLandCoverClassId": 16
+  },
+  {
+   "kind": "sampled",
+   "lon": -96.3875,
+   "lat": 74.9458333,
+   "cellRow": 1806,
+   "cellCol": 10033,
+   "tileId": "r03c16",
+   "expectedElevationM": 1,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": 60.0041667,
+   "lat": 74.9208333,
+   "cellRow": 1809,
+   "cellCol": 28800,
+   "tileId": "r03c48",
+   "expectedElevationM": 324,
+   "expectedLandCoverClassId": 16
+  },
+  {
+   "kind": "sampled",
+   "lon": 179.9458333,
+   "lat": 71.5291667,
+   "cellRow": 2216,
+   "cellCol": 43193,
+   "tileId": "r03c71",
+   "expectedElevationM": -1,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": -68.0041667,
+   "lat": 69.9041667,
+   "cellRow": 2411,
+   "cellCol": 13439,
+   "tileId": "r04c22",
+   "expectedElevationM": 188,
+   "expectedLandCoverClassId": 12
+  },
+  {
+   "kind": "sampled",
+   "lon": 70.1375,
+   "lat": 69.8875,
+   "cellRow": 2413,
+   "cellCol": 30016,
+   "tileId": "r04c50",
+   "expectedElevationM": 54,
+   "expectedLandCoverClassId": 13
+  },
+  {
+   "kind": "sampled",
+   "lon": -174.9958333,
+   "lat": 64.8708333,
+   "cellRow": 3015,
+   "cellCol": 600,
+   "tileId": "r05c01",
+   "expectedElevationM": 93,
+   "expectedLandCoverClassId": 12
+  },
+  {
+   "kind": "sampled",
+   "lon": -52.1541667,
+   "lat": 64.8625,
+   "cellRow": 3016,
+   "cellCol": 15341,
+   "tileId": "r05c25",
+   "expectedElevationM": 4,
+   "expectedLandCoverClassId": 11
+  },
+  {
+   "kind": "sampled",
+   "lon": 79.5625,
+   "lat": 64.8541667,
+   "cellRow": 3017,
+   "cellCol": 31147,
+   "tileId": "r05c51",
+   "expectedElevationM": 37,
+   "expectedLandCoverClassId": 13
+  },
+  {
+   "kind": "sampled",
+   "lon": -162.0208333,
+   "lat": 59.8375,
+   "cellRow": 3619,
+   "cellCol": 2157,
+   "tileId": "r06c03",
+   "expectedElevationM": 7,
+   "expectedLandCoverClassId": 11
+  },
+  {
+   "kind": "sampled",
+   "lon": -5.0041667,
+   "lat": 58.6125,
+   "cellRow": 3766,
+   "cellCol": 20999,
+   "tileId": "r06c34",
+   "expectedElevationM": 83,
+   "expectedLandCoverClassId": 14
+  },
+  {
+   "kind": "sampled",
+   "lon": 113.9875,
+   "lat": 59.8125,
+   "cellRow": 3622,
+   "cellCol": 35278,
+   "tileId": "r06c58",
+   "expectedElevationM": 403,
+   "expectedLandCoverClassId": 7
+  },
+  {
+   "kind": "sampled",
+   "lon": -107.8708333,
+   "lat": 54.7958333,
+   "cellRow": 4224,
+   "cellCol": 8655,
+   "tileId": "r07c14",
+   "expectedElevationM": 468,
+   "expectedLandCoverClassId": 6
+  },
+  {
+   "kind": "sampled",
+   "lon": 45.2708333,
+   "lat": 54.7791667,
+   "cellRow": 4226,
+   "cellCol": 27032,
+   "tileId": "r07c45",
+   "expectedElevationM": 153,
+   "expectedLandCoverClassId": 5
+  },
+  {
+   "kind": "sampled",
+   "lon": 172.7625,
+   "lat": 53.0125,
+   "cellRow": 4438,
+   "cellCol": 42331,
+   "tileId": "r07c70",
+   "expectedElevationM": -14,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": 16.5541667,
+   "lat": 49.7541667,
+   "cellRow": 4829,
+   "cellCol": 23586,
+   "tileId": "r08c39",
+   "expectedElevationM": 593,
+   "expectedLandCoverClassId": 1
+  },
+  {
+   "kind": "sampled",
+   "lon": 134.6958333,
+   "lat": 49.7458333,
+   "cellRow": 4830,
+   "cellCol": 37763,
+   "tileId": "r08c62",
+   "expectedElevationM": 237,
+   "expectedLandCoverClassId": 8
+  },
+  {
+   "kind": "sampled",
+   "lon": 14.4041667,
+   "lat": 44.7291667,
+   "cellRow": 5432,
+   "cellCol": 23328,
+   "tileId": "r09c38",
+   "expectedElevationM": 126,
+   "expectedLandCoverClassId": 6
+  },
+  {
+   "kind": "sampled",
+   "lon": 125.9791667,
+   "lat": 44.7125,
+   "cellRow": 5434,
+   "cellCol": 36717,
+   "tileId": "r09c61",
+   "expectedElevationM": 155,
+   "expectedLandCoverClassId": 2
+  },
+  {
+   "kind": "sampled",
+   "lon": 19.6791667,
+   "lat": 39.7041667,
+   "cellRow": 6035,
+   "cellCol": 23961,
+   "tileId": "r10c39",
+   "expectedElevationM": 43,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": 130.8708333,
+   "lat": 37.5375,
+   "cellRow": 6295,
+   "cellCol": 37304,
+   "tileId": "r10c62",
+   "expectedElevationM": 86,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": 32.6208333,
+   "lat": 34.6708333,
+   "cellRow": 6639,
+   "cellCol": 25514,
+   "tileId": "r11c42",
+   "expectedElevationM": 67,
+   "expectedLandCoverClassId": 16
+  },
+  {
+   "kind": "sampled",
+   "lon": -177.3708333,
+   "lat": 28.2125,
+   "cellRow": 7414,
+   "cellCol": 315,
+   "tileId": "r12c00",
+   "expectedElevationM": 7,
+   "expectedLandCoverClassId": 13
+  },
+  {
+   "kind": "sampled",
+   "lon": 41.6875,
+   "lat": 29.6458333,
+   "cellRow": 7242,
+   "cellCol": 26602,
+   "tileId": "r12c44",
+   "expectedElevationM": 573,
+   "expectedLandCoverClassId": 16
+  },
+  {
+   "kind": "sampled",
+   "lon": -105.1708333,
+   "lat": 24.6375,
+   "cellRow": 7843,
+   "cellCol": 8979,
+   "tileId": "r13c14",
+   "expectedElevationM": 2411,
+   "expectedLandCoverClassId": 6
+  },
+  {
+   "kind": "sampled",
+   "lon": 55.0041667,
+   "lat": 24.6125,
+   "cellRow": 7846,
+   "cellCol": 28200,
+   "tileId": "r13c47",
+   "expectedElevationM": 69,
+   "expectedLandCoverClassId": 16
+  },
+  {
+   "kind": "sampled",
+   "lon": -98.8875,
+   "lat": 19.6041667,
+   "cellRow": 8447,
+   "cellCol": 9733,
+   "tileId": "r14c16",
+   "expectedElevationM": 2278,
+   "expectedLandCoverClassId": 1
+  },
+  {
+   "kind": "sampled",
+   "lon": 49.2541667,
+   "lat": 19.5958333,
+   "cellRow": 8448,
+   "cellCol": 27510,
+   "tileId": "r14c45",
+   "expectedElevationM": 339,
+   "expectedLandCoverClassId": 16
+  },
+  {
+   "kind": "sampled",
+   "lon": -61.0041667,
+   "lat": 14.5791667,
+   "cellRow": 9050,
+   "cellCol": 14279,
+   "tileId": "r15c23",
+   "expectedElevationM": 3,
+   "expectedLandCoverClassId": 4
+  },
+  {
+   "kind": "sampled",
+   "lon": 100.5375,
+   "lat": 14.5625,
+   "cellRow": 9052,
+   "cellCol": 33664,
+   "tileId": "r15c56",
+   "expectedElevationM": 5,
+   "expectedLandCoverClassId": 2
+  },
+  {
+   "kind": "sampled",
+   "lon": 13.6791667,
+   "lat": 9.5541667,
+   "cellRow": 9653,
+   "cellCol": 23241,
+   "tileId": "r16c38",
+   "expectedElevationM": 352,
+   "expectedLandCoverClassId": 11
+  },
+  {
+   "kind": "sampled",
+   "lon": 149.6791667,
+   "lat": 8.6125,
+   "cellRow": 9766,
+   "cellCol": 39561,
+   "tileId": "r16c65",
+   "expectedElevationM": -306,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": 14.9625,
+   "lat": 4.5291667,
+   "cellRow": 10256,
+   "cellCol": 23395,
+   "tileId": "r17c38",
+   "expectedElevationM": 652,
+   "expectedLandCoverClassId": 5
+  },
+  {
+   "kind": "sampled",
+   "lon": -154.9791667,
+   "lat": -4.0375,
+   "cellRow": 11284,
+   "cellCol": 3002,
+   "tileId": "r18c05",
+   "expectedElevationM": -857,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": 73.2458333,
+   "lat": -0.5791667,
+   "cellRow": 10869,
+   "cellCol": 30389,
+   "tileId": "r18c50",
+   "expectedElevationM": -394,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": -65.6125,
+   "lat": -5.5125,
+   "cellRow": 11461,
+   "cellCol": 13726,
+   "tileId": "r19c22",
+   "expectedElevationM": 83,
+   "expectedLandCoverClassId": 4
+  },
+  {
+   "kind": "sampled",
+   "lon": 122.5791667,
+   "lat": -5.5291667,
+   "cellRow": 11463,
+   "cellCol": 36309,
+   "tileId": "r19c60",
+   "expectedElevationM": 98,
+   "expectedLandCoverClassId": 1
+  },
+  {
+   "kind": "sampled",
+   "lon": -59.3291667,
+   "lat": -10.5458333,
+   "cellRow": 12065,
+   "cellCol": 14480,
+   "tileId": "r20c24",
+   "expectedElevationM": 296,
+   "expectedLandCoverClassId": 4
+  },
+  {
+   "kind": "sampled",
+   "lon": 149.8791667,
+   "lat": -10.5541667,
+   "cellRow": 12066,
+   "cellCol": 39585,
+   "tileId": "r20c65",
+   "expectedElevationM": 46,
+   "expectedLandCoverClassId": 4
+  },
+  {
+   "kind": "sampled",
+   "lon": -5.6708333,
+   "lat": -15.9041667,
+   "cellRow": 12708,
+   "cellCol": 20919,
+   "tileId": "r21c34",
+   "expectedElevationM": 2348,
+   "expectedLandCoverClassId": 13
+  },
+  {
+   "kind": "sampled",
+   "lon": -174.9208333,
+   "lat": -21.2958333,
+   "cellRow": 13355,
+   "cellCol": 609,
+   "tileId": "r22c01",
+   "expectedElevationM": 131,
+   "expectedLandCoverClassId": 3
+  },
+  {
+   "kind": "sampled",
+   "lon": 48.2375,
+   "lat": -20.5958333,
+   "cellRow": 13271,
+   "cellCol": 27388,
+   "tileId": "r22c45",
+   "expectedElevationM": 277,
+   "expectedLandCoverClassId": 3
+  },
+  {
+   "kind": "sampled",
+   "lon": -58.6208333,
+   "lat": -25.6125,
+   "cellRow": 13873,
+   "cellCol": 14565,
+   "tileId": "r23c24",
+   "expectedElevationM": 75,
+   "expectedLandCoverClassId": 14
+  },
+  {
+   "kind": "sampled",
+   "lon": -65.4791667,
+   "lat": -30.6208333,
+   "cellRow": 14474,
+   "cellCol": 13742,
+   "tileId": "r24c22",
+   "expectedElevationM": 233,
+   "expectedLandCoverClassId": 11
+  },
+  {
+   "kind": "sampled",
+   "lon": -12.2958333,
+   "lat": -37.0625,
+   "cellRow": 15247,
+   "cellCol": 20124,
+   "tileId": "r25c33",
+   "expectedElevationM": -6,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": -69.1958333,
+   "lat": -45.6541667,
+   "cellRow": 16278,
+   "cellCol": 13296,
+   "tileId": "r27c22",
+   "expectedElevationM": 280,
+   "expectedLandCoverClassId": 13
+  },
+  {
+   "kind": "sampled",
+   "lon": -27.5875,
+   "lat": -56.2791667,
+   "cellRow": 17553,
+   "cellCol": 18289,
+   "tileId": "r29c30",
+   "expectedElevationM": 1,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": 94.9041667,
+   "lat": -66.4791667,
+   "cellRow": 18777,
+   "cellCol": 32988,
+   "tileId": "r31c54",
+   "expectedElevationM": -246,
+   "expectedLandCoverClassId": 18
+  },
+  {
+   "kind": "sampled",
+   "lon": -98.8375,
+   "lat": -71.7625,
+   "cellRow": 19411,
+   "cellCol": 9739,
+   "tileId": "r32c16",
+   "expectedElevationM": -75,
+   "expectedLandCoverClassId": 17
+  },
+  {
+   "kind": "sampled",
+   "lon": 48.3708333,
+   "lat": -70.7041667,
+   "cellRow": 19284,
+   "cellCol": 27404,
+   "tileId": "r32c45",
+   "expectedElevationM": 2586,
+   "expectedLandCoverClassId": 17
+  },
+  {
+   "kind": "sampled",
+   "lon": 162.0541667,
+   "lat": -70.7208333,
+   "cellRow": 19286,
+   "cellCol": 41046,
+   "tileId": "r32c68",
+   "expectedElevationM": 55,
+   "expectedLandCoverClassId": 17
+  },
+  {
+   "kind": "sampled",
+   "lon": -64.9958333,
+   "lat": -75.7375,
+   "cellRow": 19888,
+   "cellCol": 13800,
+   "tileId": "r33c23",
+   "expectedElevationM": 341,
+   "expectedLandCoverClassId": 17
+  },
+  {
+   "kind": "sampled",
+   "lon": 52.7958333,
+   "lat": -75.7458333,
+   "cellRow": 19889,
+   "cellCol": 27935,
+   "tileId": "r33c46",
+   "expectedElevationM": 3219,
+   "expectedLandCoverClassId": 17
+  },
+  {
+   "kind": "sampled",
+   "lon": 166.7375,
+   "lat": -77.1625,
+   "cellRow": 20059,
+   "cellCol": 41608,
+   "tileId": "r33c69",
+   "expectedElevationM": -20,
+   "expectedLandCoverClassId": 17
+  },
+  {
+   "kind": "sampled",
+   "lon": -68.6958333,
+   "lat": -80.9625,
+   "cellRow": 20515,
+   "cellCol": 13356,
+   "tileId": "r34c22",
+   "expectedElevationM": 125,
+   "expectedLandCoverClassId": 17
+  },
+  {
+   "kind": "sampled",
+   "lon": 47.2208333,
+   "lat": -80.7875,
+   "cellRow": 20494,
+   "cellCol": 27266,
+   "tileId": "r34c45",
+   "expectedElevationM": 3705,
+   "expectedLandCoverClassId": 17
+  },
+  {
+   "kind": "sampled",
+   "lon": 160.0041667,
+   "lat": -80.8458333,
+   "cellRow": 20501,
+   "cellCol": 40800,
+   "tileId": "r34c68",
+   "expectedElevationM": 115,
+   "expectedLandCoverClassId": 17
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -179.9958333,
+   "lat": 89.9958333,
+   "cellRow": 0,
+   "cellCol": 0,
+   "tileId": "r00c00"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": 106.1125,
+   "lat": 87.3875,
+   "cellRow": 313,
+   "cellCol": 34333,
+   "tileId": "r00c57"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -152.7791667,
+   "lat": 79.7791667,
+   "cellRow": 1226,
+   "cellCol": 3266,
+   "tileId": "r02c05"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -141.6708333,
+   "lat": 52.1708333,
+   "cellRow": 4539,
+   "cellCol": 4599,
+   "tileId": "r07c07"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": 164.4375,
+   "lat": 44.5625,
+   "cellRow": 5452,
+   "cellCol": 41332,
+   "tileId": "r09c68"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": 160.5458333,
+   "lat": 31.9541667,
+   "cellRow": 6965,
+   "cellCol": 40865,
+   "tileId": "r11c68"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": 156.6541667,
+   "lat": 24.3458333,
+   "cellRow": 7878,
+   "cellCol": 40398,
+   "tileId": "r13c67"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": 87.7625,
+   "lat": 11.7375,
+   "cellRow": 9391,
+   "cellCol": 32131,
+   "tileId": "r15c53"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": 3.8708333,
+   "lat": 4.1291667,
+   "cellRow": 10304,
+   "cellCol": 22064,
+   "tileId": "r17c36"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -95.0208333,
+   "lat": -8.4791667,
+   "cellRow": 11817,
+   "cellCol": 10197,
+   "tileId": "r19c16"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -103.9125,
+   "lat": -16.0875,
+   "cellRow": 12730,
+   "cellCol": 9130,
+   "tileId": "r21c15"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": 107.1958333,
+   "lat": -23.6958333,
+   "cellRow": 13643,
+   "cellCol": 34463,
+   "tileId": "r22c57"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -121.6958333,
+   "lat": -31.3041667,
+   "cellRow": 14556,
+   "cellCol": 6996,
+   "tileId": "r24c11"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -85.5875,
+   "lat": -38.9125,
+   "cellRow": 15469,
+   "cellCol": 11329,
+   "tileId": "r25c18"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -94.4791667,
+   "lat": -41.5208333,
+   "cellRow": 15782,
+   "cellCol": 10262,
+   "tileId": "r26c17"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -113.3708333,
+   "lat": -49.1291667,
+   "cellRow": 16695,
+   "cellCol": 7995,
+   "tileId": "r27c13"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -137.2625,
+   "lat": -51.7375,
+   "cellRow": 17008,
+   "cellCol": 5128,
+   "tileId": "r28c08"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": -151.1541667,
+   "lat": -59.3458333,
+   "cellRow": 17921,
+   "cellCol": 3461,
+   "tileId": "r29c05"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": 154.9541667,
+   "lat": -56.9541667,
+   "cellRow": 17634,
+   "cellCol": 40194,
+   "tileId": "r29c66"
+  },
+  {
+   "kind": "tile-absent",
+   "lon": 101.0625,
+   "lat": -64.5625,
+   "cellRow": 18547,
+   "cellCol": 33727,
+   "tileId": "r30c56"
+  },
+  {
+   "kind": "sentinel",
+   "lon": -104.9958333,
+   "lat": 84.9958333,
+   "cellRow": 600,
+   "cellCol": 9000,
+   "tileId": "r01c15"
+  },
+  {
+   "kind": "sentinel",
+   "lon": 35.1125,
+   "lat": 84.9875,
+   "cellRow": 601,
+   "cellCol": 25813,
+   "tileId": "r01c43"
+  },
+  {
+   "kind": "sentinel",
+   "lon": -69.7791667,
+   "lat": 79.9791667,
+   "cellRow": 1202,
+   "cellCol": 13226,
+   "tileId": "r02c22"
+  },
+  {
+   "kind": "sentinel",
+   "lon": 90.3291667,
+   "lat": 79.9708333,
+   "cellRow": 1203,
+   "cellCol": 32439,
+   "tileId": "r02c54"
+  },
+  {
+   "kind": "sentinel",
+   "lon": -99.5625,
+   "lat": 74.9625,
+   "cellRow": 1804,
+   "cellCol": 9652,
+   "tileId": "r03c16"
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 180.0,
+   "lat": 0.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 180.5,
+   "lat": 10.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 200.0,
+   "lat": 20.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": -180.1,
+   "lat": 0.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": -181.0,
+   "lat": -10.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 0.0,
+   "lat": 90.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 0.0,
+   "lat": 95.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 10.0,
+   "lat": 90.5
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": -10.0,
+   "lat": 100.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 0.0,
+   "lat": -90.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 0.0,
+   "lat": -90.5
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": -45.0,
+   "lat": -95.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 180.0001,
+   "lat": 45.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": 200.0,
+   "lat": -80.0
+  },
+  {
+   "kind": "out-of-grid",
+   "lon": -360.0,
+   "lat": 45.0
+  }
+ ],
+ "provinces": [
+  {
+   "provinceId": 1159315589,
+   "name": "Monaco",
+   "admin": "Monaco",
+   "geometryCells": 30,
+   "expectedElevation": {
+    "meanM": 326.6,
+    "minM": 44,
+    "maxM": 594,
+    "cells": 30
+   },
+   "expectedLandCoverCells": 30,
+   "expectedShares": [
+    {
+     "classId": 1,
+     "cells": 12,
+     "share": 0.4
+    },
+    {
+     "classId": 15,
+     "cells": 9,
+     "share": 0.3
+    },
+    {
+     "classId": 6,
+     "cells": 4,
+     "share": 0.133333
+    },
+    {
+     "classId": 11,
+     "cells": 3,
+     "share": 0.1
+    },
+    {
+     "classId": 18,
+     "cells": 2,
+     "share": 0.066667
+    }
+   ]
+  },
+  {
+   "provinceId": 1159315475,
+   "name": "Isle of Man",
+   "admin": "Isle of Man",
+   "geometryCells": 1145,
+   "expectedElevation": {
+    "meanM": 133.938,
+    "minM": -19,
+    "maxM": 553,
+    "cells": 1145
+   },
+   "expectedLandCoverCells": 1145,
+   "expectedShares": [
+    {
+     "classId": 10,
+     "cells": 820,
+     "share": 0.716157
+    },
+    {
+     "classId": 1,
+     "cells": 94,
+     "share": 0.082096
+    },
+    {
+     "classId": 6,
+     "cells": 83,
+     "share": 0.072489
+    },
+    {
+     "classId": 18,
+     "cells": 47,
+     "share": 0.041048
+    },
+    {
+     "classId": 9,
+     "cells": 36,
+     "share": 0.031441
+    },
+    {
+     "classId": 15,
+     "cells": 27,
+     "share": 0.023581
+    },
+    {
+     "classId": 3,
+     "cells": 21,
+     "share": 0.018341
+    },
+    {
+     "classId": 16,
+     "cells": 17,
+     "share": 0.014847
+    }
+   ]
+  },
+  {
+   "provinceId": 1159315683,
+   "name": "Gibraltar",
+   "admin": "Gibraltar",
+   "geometryCells": 4,
+   "expectedElevation": {
+    "meanM": 134.0,
+    "minM": 14,
+    "maxM": 189,
+    "cells": 4
+   },
+   "expectedLandCoverCells": 4,
+   "expectedShares": [
+    {
+     "classId": 15,
+     "cells": 2,
+     "share": 0.5
+    },
+    {
+     "classId": 6,
+     "cells": 1,
+     "share": 0.25
+    },
+    {
+     "classId": 9,
+     "cells": 1,
+     "share": 0.25
+    }
+   ]
+  },
+  {
+   "provinceId": 1159312769,
+   "name": "Berlin",
+   "admin": "Germany",
+   "geometryCells": 1693,
+   "expectedElevation": {
+    "meanM": 44.356,
+    "minM": 28,
+    "maxM": 88,
+    "cells": 1693
+   },
+   "expectedLandCoverCells": 1693,
+   "expectedShares": [
+    {
+     "classId": 15,
+     "cells": 1114,
+     "share": 0.658004
+    },
+    {
+     "classId": 6,
+     "cells": 187,
+     "share": 0.110455
+    },
+    {
+     "classId": 8,
+     "cells": 135,
+     "share": 0.07974
+    },
+    {
+     "classId": 1,
+     "cells": 101,
+     "share": 0.059657
+    },
+    {
+     "classId": 18,
+     "cells": 82,
+     "share": 0.048435
+    },
+    {
+     "classId": 5,
+     "cells": 29,
+     "share": 0.017129
+    },
+    {
+     "classId": 9,
+     "cells": 23,
+     "share": 0.013585
+    },
+    {
+     "classId": 3,
+     "cells": 13,
+     "share": 0.007679
+    },
+    {
+     "classId": 10,
+     "cells": 9,
+     "share": 0.005316
+    }
+   ]
+  },
+  {
+   "provinceId": 1159310985,
+   "name": "Hamburg",
+   "admin": "Germany",
+   "geometryCells": 1511,
+   "expectedElevation": {
+    "meanM": 17.079,
+    "minM": -5,
+    "maxM": 96,
+    "cells": 1511
+   },
+   "expectedLandCoverCells": 1511,
+   "expectedShares": [
+    {
+     "classId": 15,
+     "cells": 786,
+     "share": 0.520185
+    },
+    {
+     "classId": 1,
+     "cells": 282,
+     "share": 0.186631
+    },
+    {
+     "classId": 10,
+     "cells": 156,
+     "share": 0.103243
+    },
+    {
+     "classId": 9,
+     "cells": 72,
+     "share": 0.047651
+    },
+    {
+     "classId": 3,
+     "cells": 60,
+     "share": 0.039709
+    },
+    {
+     "classId": 6,
+     "cells": 42,
+     "share": 0.027796
+    },
+    {
+     "classId": 18,
+     "cells": 39,
+     "share": 0.025811
+    },
+    {
+     "classId": 8,
+     "cells": 37,
+     "share": 0.024487
+    },
+    {
+     "classId": 5,
+     "cells": 35,
+     "share": 0.023163
+    },
+    {
+     "classId": 13,
+     "cells": 2,
+     "share": 0.001324
+    }
+   ]
+  },
+  {
+   "provinceId": 1159310981,
+   "name": "Bremen",
+   "admin": "Germany",
+   "geometryCells": 752,
+   "expectedElevation": {
+    "meanM": 5.594,
+    "minM": -9,
+    "maxM": 36,
+    "cells": 752
+   },
+   "expectedLandCoverCells": 752,
+   "expectedShares": [
+    {
+     "classId": 15,
+     "cells": 352,
+     "share": 0.468085
+    },
+    {
+     "classId": 10,
+     "cells": 219,
+     "share": 0.291223
+    },
+    {
+     "classId": 3,
+     "cells": 60,
+     "share": 0.079787
+    },
+    {
+     "classId": 1,
+     "cells": 40,
+     "share": 0.053191
+    },
+    {
+     "classId": 9,
+     "cells": 34,
+     "share": 0.045213
+    },
+    {
+     "classId": 18,
+     "cells": 23,
+     "share": 0.030585
+    },
+    {
+     "classId": 6,
+     "cells": 15,
+     "share": 0.019947
+    },
+    {
+     "classId": 5,
+     "cells": 6,
+     "share": 0.007979
+    },
+    {
+     "classId": 8,
+     "cells": 2,
+     "share": 0.00266
+    },
+    {
+     "classId": 14,
+     "cells": 1,
+     "share": 0.00133
+    }
+   ]
+  },
+  {
+   "provinceId": 1159313297,
+   "name": "Australian Capital Territory",
+   "admin": "Australia",
+   "geometryCells": 3361,
+   "expectedElevation": {
+    "meanM": 909.697,
+    "minM": 457,
+    "maxM": 1826,
+    "cells": 3361
+   },
+   "expectedLandCoverCells": 3361,
+   "expectedShares": [
+    {
+     "classId": 4,
+     "cells": 1656,
+     "share": 0.492711
+    },
+    {
+     "classId": 11,
+     "cells": 590,
+     "share": 0.175543
+    },
+    {
+     "classId": 3,
+     "cells": 428,
+     "share": 0.127343
+    },
+    {
+     "classId": 15,
+     "cells": 334,
+     "share": 0.099375
+    },
+    {
+     "classId": 5,
+     "cells": 245,
+     "share": 0.072895
+    },
+    {
+     "classId": 9,
+     "cells": 58,
+     "share": 0.017257
+    },
+    {
+     "classId": 1,
+     "cells": 37,
+     "share": 0.011009
+    },
+    {
+     "classId": 18,
+     "cells": 11,
+     "share": 0.003273
+    },
+    {
+     "classId": 10,
+     "cells": 1,
+     "share": 0.000298
+    },
+    {
+     "classId": 14,
+     "cells": 1,
+     "share": 0.000298
+    }
+   ]
+  },
+  {
+   "provinceId": 1159315327,
+   "name": "District of Columbia",
+   "admin": "United States of America",
+   "geometryCells": 242,
+   "expectedElevation": {
+    "meanM": 43.26,
+    "minM": -1,
+    "maxM": 116,
+    "cells": 242
+   },
+   "expectedLandCoverCells": 242,
+   "expectedShares": [
+    {
+     "classId": 15,
+     "cells": 211,
+     "share": 0.871901
+    },
+    {
+     "classId": 5,
+     "cells": 12,
+     "share": 0.049587
+    },
+    {
+     "classId": 9,
+     "cells": 11,
+     "share": 0.045455
+    },
+    {
+     "classId": 7,
+     "cells": 2,
+     "share": 0.008264
+    },
+    {
+     "classId": 10,
+     "cells": 2,
+     "share": 0.008264
+    },
+    {
+     "classId": 18,
+     "cells": 2,
+     "share": 0.008264
+    },
+    {
+     "classId": 1,
+     "cells": 1,
+     "share": 0.004132
+    },
+    {
+     "classId": 16,
+     "cells": 1,
+     "share": 0.004132
+    }
+   ]
+  },
+  {
+   "provinceId": 1159314297,
+   "name": "Qom",
+   "admin": "Iran",
+   "geometryCells": 16444,
+   "expectedElevation": {
+    "meanM": 1117.984,
+    "minM": 780,
+    "maxM": 3085,
+    "cells": 16444
+   },
+   "expectedLandCoverCells": 16444,
+   "expectedShares": [
+    {
+     "classId": 16,
+     "cells": 13240,
+     "share": 0.805157
+    },
+    {
+     "classId": 1,
+     "cells": 1339,
+     "share": 0.081428
+    },
+    {
+     "classId": 13,
+     "cells": 872,
+     "share": 0.053028
+    },
+    {
+     "classId": 10,
+     "cells": 413,
+     "share": 0.025116
+    },
+    {
+     "classId": 11,
+     "cells": 283,
+     "share": 0.01721
+    },
+    {
+     "classId": 3,
+     "cells": 176,
+     "share": 0.010703
+    },
+    {
+     "classId": 15,
+     "cells": 112,
+     "share": 0.006811
+    },
+    {
+     "classId": 9,
+     "cells": 8,
+     "share": 0.000486
+    },
+    {
+     "classId": 14,
+     "cells": 1,
+     "share": 6.1e-05
+    }
+   ]
+  },
+  {
+   "provinceId": 1159317125,
+   "name": "Alborz",
+   "admin": "Iran",
+   "geometryCells": 6706,
+   "expectedElevation": {
+    "meanM": 1874.531,
+    "minM": 1126,
+    "maxM": 3972,
+    "cells": 6706
+   },
+   "expectedLandCoverCells": 6706,
+   "expectedShares": [
+    {
+     "classId": 16,
+     "cells": 1505,
+     "share": 0.224426
+    },
+    {
+     "classId": 13,
+     "cells": 1207,
+     "share": 0.179988
+    },
+    {
+     "classId": 1,
+     "cells": 1140,
+     "share": 0.169997
+    },
+    {
+     "classId": 10,
+     "cells": 1095,
+     "share": 0.163287
+    },
+    {
+     "classId": 11,
+     "cells": 815,
+     "share": 0.121533
+    },
+    {
+     "classId": 3,
+     "cells": 631,
+     "share": 0.094095
+    },
+    {
+     "classId": 15,
+     "cells": 276,
+     "share": 0.041157
+    },
+    {
+     "classId": 9,
+     "cells": 25,
+     "share": 0.003728
+    },
+    {
+     "classId": 18,
+     "cells": 12,
+     "share": 0.001789
+    }
+   ]
+  }
+ ]
+}

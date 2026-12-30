@@ -200,12 +200,12 @@ export function createRasterSampling(inputs: RasterSamplingInputs): RasterSampli
 
   function samplePoint(lon: number, lat: number): { ok: true; result: PointSample } | { ok: false; error: SampleError } {
     if (typeof lon !== "number" || !Number.isFinite(lon) || typeof lat !== "number" || !Number.isFinite(lat) ||
-      lon < -180 || lon >= 180 || lat < -90 || lat >= 90) {
+      lon < -180 || lon >= 180 || lat <= -90 || lat >= 90) {
       return {
         ok: false,
         error: {
           code: "GEO-SAMPLE-OUT-OF-GRID",
-          detail: `coordinate (${lon}, ${lat}) is outside the world domain lon [-180, 180), lat [-90, 90) of the 30-arcsecond grid`,
+          detail: `coordinate (${lon}, ${lat}) is outside the world domain lon [-180, 180), lat (-90, 90) of the 30-arcsecond grid`,
         },
       };
     }
@@ -213,7 +213,8 @@ export function createRasterSampling(inputs: RasterSamplingInputs): RasterSampli
     const cellCol = Math.floor((lon + 180) * CELLS_PER_DEG);
     const tileRow = Math.floor(cellRow / RASTER_TILE_GRID.tileHeightCells);
     const tileCol = Math.floor(cellCol / RASTER_TILE_GRID.tileWidthCells);
-    const tileId = `r${tileRow}c${tileCol}`;
+    // manifest ledger ids are the zero-padded build format r01c15 (build-geo-rasters-py tid)
+    const tileId = `r${String(tileRow).padStart(2, "0")}c${String(tileCol).padStart(2, "0")}`;
     const inRow = cellRow % RASTER_TILE_GRID.tileHeightCells;
     const inCol = cellCol % RASTER_TILE_GRID.tileWidthCells;
     const cellIndex = inRow * RASTER_TILE_GRID.tileWidthCells + inCol;
@@ -320,7 +321,7 @@ export function createRasterSampling(inputs: RasterSamplingInputs): RasterSampli
     const tileColEnd = Math.ceil(colEnd / RASTER_TILE_GRID.tileWidthCells);
     for (let tr = tileRowStart; tr < tileRowEnd; tr++) {
       for (let tc = tileColStart; tc < tileColEnd; tc++) {
-        const tileId = `r${tr}c${tc}`;
+        const tileId = `r${String(tr).padStart(2, "0")}c${String(tc).padStart(2, "0")}`;
         const terrainRow = terrainByTileId.get(tileId);
         const lcRow = landcoverByTileId.get(tileId);
         const terrainBytes = terrainRow === undefined ? null : inputs.readTile("terrain", terrainRow.file);
