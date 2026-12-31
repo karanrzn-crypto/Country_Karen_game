@@ -87827,6 +87827,62 @@
    "PASS",
    "2026-12-31",
    "packages/sim-data/geo/tests/districts-decision.test.ts"
+  ],
+  [
+   "TC-0441",
+   "WBS-008030",
+   "GEO",
+   "P05",
+   "UT,PT",
+   "The vector/tile cache with keyed invalidation: budget, replay hit rate, stale-free loop, LRU and the typed refusals (WBS-008030)",
+   "unit+property: a synthetic tiling with shared-border tiles; the 1,000-step replay (hit-rate gate); the 1,000-change stale-free loop; LRU-by-access-order with capacity eviction; canonical key ordering; typed refusals (tier/coords/cap/empty province set)",
+   "one-province invalidation touches <= 4 tiles per zoom tier and exactly the tiles listing it; hit rate 98% >= 90% over the 1,000-step replay with exactly the 20 scripted cold misses; 0 stale tiles in 1,000 changes; every eviction report in canonical order",
+   "Y",
+   "PASS",
+   "2026-12-31",
+   "packages/render-map/tests/tile-cache.test.ts"
+  ],
+  [
+   "TC-0442",
+   "WBS-008031",
+   "GEO",
+   "P05",
+   "UT",
+   "The map layer/style API — the 30-case contract test (WBS-008031)",
+   "contract: 30 numbered cases over registerLayer/replace, batch setLayerColors (atomic unknown-ID and colour-format refusals with offending indices), setSymbols (kind check, 2,000 ceiling, malformed/duplicate refusals), unregister, query, the (zIndex, id) snapshot order, stats, input copying and the JSON round-trip",
+   "30 of 30 contract cases pass; unknown-ID rejection is atomic (nothing applied); the draw order is (zIndex asc, id asc) regardless of registration order; every public output is plain data (JSON round-trip equal)",
+   "Y",
+   "PASS",
+   "2026-12-31",
+   "packages/render-map/tests/layer-api.test.ts"
+  ],
+  [
+   "TC-0443",
+   "WBS-008032",
+   "GEO",
+   "P05",
+   "UT,PT",
+   "Province/city/symbol picking with the GEO.013 priority table (WBS-008032)",
+   "unit+property: 1,000 scripted clicks over a 5x4 grid world (cities/dynamic symbols); the 50-of-50 overlap walk over the full 8-row table; inclusive tolerance boundaries; even-odd holes; invisibility; purity; rect-select; typed refusals",
+   "1,000 of 1,000 clicks resolve to one stable id; 0 in-province picks return a null id; 50/50 overlap cases match the table (smallest-id tie-break); tolerances inclusive at 12.0/8.0 px; same query + same world => identical result",
+   "Y",
+   "PASS",
+   "2026-12-31",
+   "packages/render-map/tests/picking.test.ts"
+  ],
+  [
+   "TC-0444",
+   "WBS-008033",
+   "GEO",
+   "P05",
+   "UT",
+   "The map event hub: single-emission walk, snapshot contract and payload purity (WBS-008033)",
+   "unit: the 100-interaction walk (25 selected + 50 hovered + 25 views) over 3 subscriber channels; subscription order; mid-emit self-unsubscribe; idempotent unsubscribe; JSON round-trip of every payload; typed refusals incl. refused-emits-deliver-nothing",
+   "exactly one delivery per subscriber per emit (100 of 100, no doubles); handlers in subscription order; the in-flight event still delivered to a self-unsubscribing handler; every payload JSON-round-trips (0 engine objects)",
+   "Y",
+   "PASS",
+   "2026-12-31",
+   "packages/render-map/tests/events.test.ts"
   ]
  ],
  "11_TRACEABILITY": [
@@ -96002,6 +96058,17 @@
    "P05 wave 9 — the raster query + placement-foundation block (WBS-008053, WBS-008029, WBS-008054 — 3 tasks): the elevation/land-cover sampling query (point queries over the wave-8 raster tiles with EXPLICIT outside-extent unknowns — ocean tiles and coastal sentinel cells never leak the -32768/0 sentinels — plus per-province aggregation: mean/min/max elevation + the class histogram with the dominant class, 100/100 point queries and 10-province aggregates within 1% against independent references), the 5 km candidate grid index with the lazy per-province cache (a geographically uniform lattice — per-row longitude step at the row's own latitude — Vincenty-verified within 5% across five latitudes, identical repeated-query results, sub-50 ms first queries, typed GEO-GRID-* refusals) and the district/land-use data-source decision record (GADM/OSM rejected on licence, Natural Earth insufficient granularity, WorldCover not taken on scale; the PROCEDURAL (URB) baseline with its explicit reason; 0 candidates without licence status). TC-0438/TC-0439/TC-0440 registered (17 tests); the geo suite green at 264 tests / 29 files.",
    "WBS-008053, WBS-008029, WBS-008054",
    "P05/GEO: the raster stack now answers coordinate queries and province aggregates with explicit unknowns, the placement foundation has its 5 km candidate lattice, and the district baseline is pinned procedural (licence-clean). Next per the plan: the render block (WBS-008057 MapLibre adapter, WBS-008058 base map) and the remaining P05 query/decision tasks.",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-037",
+   "2026-12-31",
+   "v1.27",
+   "Wave completion",
+   "P05 wave 10 — the map render foundation block (WBS-008030, WBS-008031, WBS-008032, WBS-008033 — 4 tasks): the vector/tile cache with keyed invalidation (zoom-tier + tile-coordinate keys, every put declares its provinces, one-province change evicts exactly the listed tiles — at most 4 per tier on the acceptance tiling — with canonical eviction reports, LRU-by-access-order, a 98% hit rate over the 1,000-step replay and 0 stale tiles in 1,000 changes), the layer/style API (typed register/replace, atomic batch colour updates with unknown-ID rejection and offending indices, the 2,000-symbol ceiling, the deterministic (zIndex, id) draw order, 30/30 contract cases, 0 engine types in public signatures), the GEO.013 picking hit-test (12/8/0 px tolerances, smallest-id tie-break, 1,000/1,000 scripted clicks, 50/50 overlap cases, even-odd holes, rect-select) and the map event hub (three stable-payload events, exactly one delivery per subscriber per emit, the mid-emit snapshot contract, refused emits deliver nothing). TC-0441/TC-0442/TC-0443/TC-0444 registered (61 tests in 4 suites, 807 ms); the render-map package leaves the empty-shell state (tsconfig cache/tests, package description updated).",
+   "WBS-008030, WBS-008031, WBS-008032, WBS-008033",
+   "P05/GEO: the RenderMap contract now has its engine-free foundation — cache, layer state, hit-test and events — all pure typed modules the adapter (WBS-008057) and the base world view (WBS-008058) build on. Next per the plan: the map tuning parameter file (WBS-008034, now unblocked by picking), then the MapLibre GL JS adapter (WBS-008057) and the base world map view (WBS-008058).",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]
