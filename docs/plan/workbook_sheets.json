@@ -87911,6 +87911,20 @@
    "PASS",
    "2026-12-31",
    "packages/render-map/tests/map-config-wiring.test.ts"
+  ],
+  [
+   "TC-0447",
+   "WBS-008057",
+   "GEO",
+   "P05",
+   "UT,IT",
+   "The MapLibre adapter behind the RenderMap interface — the 30-case contract + 5 hardening cases (WBS-008057)",
+   "contract: 30 numbered cases over the six RenderMap methods and five events against a recording fake engine — addLayer (plain handle, engine source/style docs with promoteId + baked visibility, canonical (zIndex, id) draw order, the full-replace re-sync with live-colour re-apply, typed rejections with zero engine calls, layer-ready exactly once), batch setLayerColors (one setFeatureState per update, atomic unknown-ID/colour refusals, transparent legal, empty no-op), setSymbols (collection replace with promoted ids, the committed ceiling, kind/malformed refusals), pick (projection through the engine, priority tiers, cross-layer tie-breaks, invisibility + non-fill exclusion, purity per camera with re-projection, the typed tolerance refusal), setCamera (class->band-lower-bound mapping from the committed config, jump vs ease by animateMs, typed centre/zoom/animation refusals), the events (settle -> camera-changed + view-changed with class math, longitude canonicalisation and payload dedupe, pick-hover lifecycle + province-hovered mapping + dedupe, frame-stats forward + engine error and throw paths, on() validation + idempotent unsubscribe) and the adapter-level guarantees (the misconfigured refusal pattern with a functional event channel, zero engine-package imports by source scan) + 5 post-close hardening cases: unusable frame statistics refused RM-AD-BAD-FRAME-STATS, an unreadable/out-of-bounds engine camera answered with none + RM-AD-ENGINE-ERROR (settle emits nothing), engine throws in the per-frame paths healed by the next addLayer (the registry keeps the symbols), the refused adapter's event channel validating and delivering, and mid-emit self-unsubscribe still receiving the in-flight event (snapshot delivery)",
+   "35 of 35 cases pass (30 contract + 5 hardening); the adapter implements 100% of RenderMap methods (0 missing); 0 MapLibre types in public signatures (no engine-package import, every output JSON round-trip safe); every tuning value injected from the committed map-config (zoom family 5 + layerRegistry 3 + picking 2 — the wiring is total)",
+   "Y",
+   "PASS",
+   "2026-12-31",
+   "packages/render-map/tests/maplibre-adapter.test.ts"
   ]
  ],
  "11_TRACEABILITY": [
@@ -96108,6 +96122,17 @@
    "P05 wave 11 — the map tuning parameter file (WBS-008034): the single committed source of every map tuning parameter (data/geo/map-config.json, the exact serialization of the frozen MAP_CONFIG constant, manifest-pinned) — zoom domain and class thresholds, per-tier simplification tolerances, the candidate-grid spacing, the tile-cache cap, the GEO.013 picking tolerances and the layer-registry limits: 16 parameters in 6 families, each with unit and proposed value, schema-checked 100% with all 11 seeded mutations refused. The consumers derive (lod/candidate-grid import MAP_CONFIG value-for-value) or inject (the render-map modules take REQUIRED options — no defaults to drift; a misconfigured registry is the typed refused-registry RM-LAYER-BAD-CONFIG) — the parameter audit proves ZERO tuning values hard-coded in consumer source. Riding the wave, the post-close quality review of wave 10 closed four findings in layer-api/tile-cache: registered geometries and symbols are now DEEP-FROZEN PRIVATE COPIES (the documented copy guarantee holds by construction — mutating the caller's objects or a snapshot's can never corrupt the registry), the misused error codes were split into RM-LAYER-BAD-KIND/RM-LAYER-BAD-GEOMETRY, setLayerColors reports the total live assignments across every layer the batch touched, and the tile-cache documentation states the refused-cache and invalid-key counting rules precisely. TC-0445/TC-0446 registered (13 tests in 2 suites); TC-0442 grew to 34 cases.",
    "WBS-008034",
    "P05/GEO: every map tuning value now lives in one auditable file — P28 re-tunes the file, never the code, and the MapLibre adapter (WBS-008057, next per the plan) has its injection contract fixed: it reads this file at init and drives the cache/registry/picker options. The layer registry's isolation guarantee is now structural (frozen copies), closing the one real defect the post-close review of wave 10 found.",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-039",
+   "2026-12-31",
+   "v1.29",
+   "Wave completion",
+   "P05 wave 12 — the MapLibre GL JS adapter behind the RenderMap interface (WBS-008057): all six RenderMap methods of GEO.010 plus the five RenderMap events, implemented over a project-owned PLAIN engine port with zero maplibre-gl imports anywhere in the package (a real map binds at the desktop edge with dumb arg-shuffling in WBS-008058; the suite binds a recording fake). The wave-10 foundation is composed: the layer registry as the single layer-state store, the pure GEO.013 hit-test answering pick, the map event hub with the adapter as producer. Acceptance 100%: the 30/30 contract suite (TC-0447), 100% of methods (0 missing, counted by reflection) and 0 MapLibre types in public signatures (source scan + JSON round-trips). Engine sync is a full deterministic re-sync in canonical (zIndex, id) order with live-colour re-apply; the per-frame paths stay incremental (setFeatureState per colour, one setGeoJsonData per symbol set). Camera classes map to continuous zoom ONLY through the committed map-config zoom family; engine longitudes are canonicalised into [-180, 180); settles emit on payload change only. Every failure is a typed render-error (registry RM-LAYER-* and pick RM-PICK-* pass through, the adapter adds the RM-AD-* family); a misconfigured adapter is the always-refusing adapter with a fully functional event channel; an engine throw becomes RM-AD-ENGINE-ERROR and the next addLayer heals partial state. The tile cache stays unwired on purpose (tiling lands with WBS-008058/P28, which own the slicing scheme).",
+   "WBS-008057",
+   "P05/GEO: the map engine is now behind the swap-safe contract — the PixiJS fallback (AUTO-053) would implement the same six methods against the same foundation, and the base world view (WBS-008058, next per the plan) assembles the real map by binding a MapLibre GL JS map to the engine port and injecting the committed map-config values.",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]
