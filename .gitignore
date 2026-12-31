@@ -51,3 +51,6 @@ data/geo/.rasters-progress.json
 # python bytecode
 __pycache__/
 *.pyc
+
+# WBS-008058 session bundle (esbuild output, generated)
+apps/desktop/scripts/session-bundle.mjs

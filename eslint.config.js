@@ -37,6 +37,10 @@ export default defineConfig([
     "packages/**/fixtures/**",  // lint/boundary fixtures — test inputs, not product code
     "spikes/**",                // P02 headless spikes (root)
     "packages/ui/spikes/shell/dist/**",
+    // WBS-008058: the esbuild-bundled session page (generated from
+    // apps/desktop/scripts/session-entry.ts — the source is linted, the
+    // bundle is a build product with the inlined engine)
+    "apps/desktop/scripts/session-bundle.mjs",
   ]),
   js.configs.recommended,
   {
@@ -80,7 +84,7 @@ export default defineConfig([
     // outside the simulation core) and test-utils (perf hooks measure wall
     // time and memory on purpose; LINT-DET-DATE stays scoped to the sim
     // core) run under Node.
-    files: ["scripts/**/*.mjs", "scripts/**/*.cjs", "tools/**/*.mjs", "packages/tools/perf/**/*.ts", "packages/test-utils/**/*.ts", "packages/tools/flaky/**/*.ts", "packages/tools/evidence/**/*.ts", "packages/tools/regression/**/*.ts", "packages/tools/catalog/**/*.ts", ".dependency-cruiser.cjs", "eslint.config.js"],
+    files: ["scripts/**/*.mjs", "scripts/**/*.cjs", "tools/**/*.mjs", "packages/tools/perf/**/*.ts", "packages/test-utils/**/*.ts", "packages/tools/flaky/**/*.ts", "packages/tools/evidence/**/*.ts", "packages/tools/regression/**/*.ts", "packages/tools/catalog/**/*.ts", "apps/desktop/scripts/**/*.mjs", ".dependency-cruiser.cjs", "eslint.config.js"],
     languageOptions: { globals: { ...globals.node } },
   },
   {

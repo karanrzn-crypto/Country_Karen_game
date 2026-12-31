@@ -1,0 +1,106 @@
+{
+  "benchmarkId": "GEO-BASEMAP-SESSION-v1",
+  "seed": {
+    "hex": "0x9e3779b97f4a7c15",
+    "scenarioId": "GEO-BASEMAP-SESSION-v1 (4,589 committed provinces + 252 borders, real MapLibre GL JS 6.22.0 over SwiftShader, one 100%-recolour batch + pointer/keyboard camera paths + scripted session)"
+  },
+  "environment": {
+    "hardwareClass": "sandbox-headless (NOT the PRF#hardware reference class; per PRF#gates these numbers are pre-reference early-evaluation — final ADR-0007 gate verdicts require the target-class run)",
+    "platform": "linux x64 (Chromium headless via Playwright 1.57.0, viewport 1280x800, DPR 1)",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "totalMemGB": 4,
+    "gpuDriver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) — WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buildId": "421bac3+GEO-BASEMAP-SESSION-v1",
+    "nodeVersion": "v24.24.0",
+    "harnessVersion": "perf-harness/0.1.0 (P02 skeleton)"
+  },
+  "runStatistics": {
+    "boot": {
+      "maplibreVersion": "6.22.0",
+      "provinces": 4589,
+      "countries": 252,
+      "engineErrors": [],
+      "layerReadyEvents": []
+    },
+    "recolour": {
+      "batches": 27,
+      "provincesPerBatch": 4589,
+      "firstBatchMs": 17.699999999720603,
+      "maxBatchMs": 233.90000000037253,
+      "lastBatchMs": 2.3999999999068677,
+      "fullReadback": {
+        "checked": 4589,
+        "matched": 4589,
+        "mismatchedIds": []
+      },
+      "spotChecks": {
+        "checked": 13500,
+        "matched": 13500
+      }
+    },
+    "pointerPath": {
+      "verified": true,
+      "cameraDelta": "-18.4626deg lon, 0.359 zoom"
+    },
+    "keyboardPath": {
+      "verified": true,
+      "keyboardMoves": 6
+    },
+    "sessionLoop": {
+      "durationMs": 300470,
+      "ops": 182,
+      "recolourBatches": 27,
+      "cameraChangedEvents": 131,
+      "pickHoverEvents": 34,
+      "provinceHoveredEvents": 34,
+      "renderErrors": []
+    },
+    "exceptions": {
+      "windowErrors": [],
+      "unhandledRejections": []
+    },
+    "pageConsoleErrors": []
+  },
+  "verdict": {
+    "overall": "PASS",
+    "checks": [
+      {
+        "name": "render-provinces-4500",
+        "result": "pass",
+        "measured": "4589",
+        "note": "committed provinces rendered (>= 4500); layers ready: "
+      },
+      {
+        "name": "recolour-100-one-update",
+        "result": "pass",
+        "measured": "4589/4589",
+        "note": "first batch 18ms, one setLayerColors update, getFeatureState readback"
+      },
+      {
+        "name": "pan-zoom-pointer",
+        "result": "pass",
+        "measured": "-18.463deg/0.36zoom",
+        "note": "2 drags + 2 wheel clicks, camera moved and settled through camera-changed"
+      },
+      {
+        "name": "pan-zoom-keyboard",
+        "result": "pass",
+        "measured": "6 moves",
+        "note": "6 presses (Home reset, 2 pan, +, -, Home) through setCamera — deterministic from the boot camera; settled through camera-changed"
+      },
+      {
+        "name": "zero-unhandled-5min",
+        "result": "pass",
+        "measured": "0 errors / 0 rejections",
+        "note": "over 300s (182 ops, 27 recolour batches)"
+      },
+      {
+        "name": "recolour-spot-readbacks",
+        "result": "pass",
+        "measured": "13500/13500",
+        "note": "seeded 500-province spot checks across every scripted batch"
+      }
+    ]
+  }
+}

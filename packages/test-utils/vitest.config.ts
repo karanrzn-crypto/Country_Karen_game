@@ -9,12 +9,14 @@
 import { defineBaseTestConfig } from "./vitest.base.ts";
 
 export default defineBaseTestConfig({
-  include: ["packages/**/tests/**/*.test.ts"],
+  // P05 wave 13 (WBS-008058): the desktop-edge map tests join the suite —
+  // the binding/data/view/keyboard modules live under apps/desktop/src/map.
+  include: ["packages/**/tests/**/*.test.ts", "apps/desktop/tests/**/*.test.ts"],
   coverage: {
     provider: "v8",
     reporter: ["json-summary", "text"],
     reportsDirectory: "coverage",
     // measure SOURCE files of workspace packages, not the tests themselves
-    include: ["packages/**/src/**/*.ts"],
+    include: ["packages/**/src/**/*.ts", "apps/desktop/src/**/*.ts"],
   },
 });

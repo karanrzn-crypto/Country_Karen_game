@@ -261,6 +261,9 @@ importers:
       '@farmandeh/data-scenario':
         specifier: workspace:*
         version: link:../../packages/data-scenario
+      '@farmandeh/geo':
+        specifier: workspace:*
+        version: link:../../packages/sim-data/geo
       '@farmandeh/perf':
         specifier: workspace:*
         version: link:../../packages/tools/perf

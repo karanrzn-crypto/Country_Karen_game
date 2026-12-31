@@ -1,6 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
   "include": [
-    "src"
-  ]
+    "src",
+    "scripts"
+  ],
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"]
+  }
 }
