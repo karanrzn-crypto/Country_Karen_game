@@ -10,7 +10,6 @@
  */
 export {
   createTileCache,
-  TILE_CACHE_DEFAULT_MAX_ENTRIES,
   type TileCache,
   type TileCacheKey,
   type TileTier,
@@ -22,14 +21,13 @@ export {
   type TileCachePutOk,
   type TileCacheInvalidateResult,
   type TileCacheInvalidationOk,
+  type TileCacheOptions,
 } from "../cache/tile-cache.ts";
 
 export {
   createLayerRegistry,
-  LAYER_Z_INDEX_MIN,
-  LAYER_Z_INDEX_MAX,
-  SYMBOL_SET_LIMIT,
   type LayerRegistry,
+  type LayerRegistryOptions,
   type LayerId,
   type FeatureId,
   type LayerKind,

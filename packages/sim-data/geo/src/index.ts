@@ -408,6 +408,17 @@ import {
   type DistrictsSourceDecision,
   type DistrictsSourceVerdict,
 } from "./districts-decision.ts";
+import {
+  MAP_CONFIG,
+  validateMapConfig,
+  type MapConfig,
+  type MapConfigIssue,
+  type MapConfigParameter,
+  type MapConfigReport,
+  type MapConfigSimplification,
+  type MapConfigUnit,
+  type MapConfigZoom,
+} from "./map-config.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -757,4 +768,16 @@ export type {
   DistrictsSourceClass,
   DistrictsSourceDecision,
   DistrictsSourceVerdict,
+};
+
+// ---- map tuning parameter file (WBS-008034, P05 wave 11) --------------------------
+export { MAP_CONFIG, validateMapConfig };
+export type {
+  MapConfig,
+  MapConfigIssue,
+  MapConfigParameter,
+  MapConfigReport,
+  MapConfigSimplification,
+  MapConfigUnit,
+  MapConfigZoom,
 };

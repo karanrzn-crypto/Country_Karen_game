@@ -28,10 +28,22 @@
  *    deduped set.
  */
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   createTileCache,
   type TileCacheKey,
 } from "../src/index.ts";
+
+// the committed map tuning parameter file (WBS-008034) — the single source
+// of the proposed cap; this suite constructs with it exactly as the adapter
+// will (no test-side duplicate of the value)
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const MAP_CONFIG = JSON.parse(readFileSync(join(REPO_ROOT, "data", "geo", "map-config.json"), "utf8")) as {
+  tileCache: { maxEntries: { value: number } };
+};
+const CAP = MAP_CONFIG.tileCache.maxEntries.value;
 
 /** A province -> tiles tiling inside the acceptance budget (<= 4 per tier). */
 const TILING: Record<string, TileCacheKey[]> = {
@@ -76,7 +88,7 @@ function fillFromTiling(cache: ReturnType<typeof createTileCache<string>>): void
 
 describe("TC-0441 tile cache with keyed invalidation (WBS-008030)", () => {
   it("stores and reads back tiles; counters and hit rate are exact", () => {
-    const cache = createTileCache<string>();
+    const cache = createTileCache<string>({ maxEntries: CAP });
     expect(cache.put({ tier: 1, x: 0, y: 0 }, "a", ["P-A"])).toEqual({
       ok: true, evictedByCapacity: [], replaced: false,
     });
@@ -86,7 +98,7 @@ describe("TC-0441 tile cache with keyed invalidation (WBS-008030)", () => {
   });
 
   it("a replaced tile reports replaced:true and the new payload wins", () => {
-    const cache = createTileCache<string>();
+    const cache = createTileCache<string>({ maxEntries: CAP });
     cache.put({ tier: 3, x: 1, y: 1 }, "old", ["P-A"]);
     const result = cache.put({ tier: 3, x: 1, y: 1 }, "new", ["P-A", "P-B"]);
     expect(result).toEqual({ ok: true, evictedByCapacity: [], replaced: true });
@@ -95,7 +107,7 @@ describe("TC-0441 tile cache with keyed invalidation (WBS-008030)", () => {
   });
 
   it("keyed invalidation: one province change touches only its tiles, within the <=4-per-tier budget", () => {
-    const cache = createTileCache<string>();
+    const cache = createTileCache<string>({ maxEntries: CAP });
     fillFromTiling(cache);
     const before = cache.keys();
     expect(before.length).toBeGreaterThan(0);
@@ -132,7 +144,7 @@ describe("TC-0441 tile cache with keyed invalidation (WBS-008030)", () => {
   });
 
   it("invalidation is idempotent for unknown provinces and dedupes repeated ids", () => {
-    const cache = createTileCache<string>();
+    const cache = createTileCache<string>({ maxEntries: CAP });
     fillFromTiling(cache);
     const before = cache.keys().length;
     expect(cache.invalidateProvince("P-UNKNOWN")).toEqual({ ok: true, evicted: [] });
@@ -144,7 +156,7 @@ describe("TC-0441 tile cache with keyed invalidation (WBS-008030)", () => {
   });
 
   it("the 1,000-step replay keeps the hit rate >= 90%", () => {
-    const cache = createTileCache<string>();
+    const cache = createTileCache<string>({ maxEntries: CAP });
     fillFromTiling(cache);
     const allKeys = cache.keys();
     // never-cached cold area keys (scrolling into unseen tiles): 1 per 50 steps
@@ -178,7 +190,7 @@ describe("TC-0441 tile cache with keyed invalidation (WBS-008030)", () => {
   });
 
   it("the 1,000-change loop leaves 0 stale tiles", () => {
-    const cache = createTileCache<string>();
+    const cache = createTileCache<string>({ maxEntries: CAP });
     fillFromTiling(cache);
     const provinces = ["P-A", "P-B", "P-C"];
     for (let change = 0; change < 1000; change += 1) {
@@ -220,7 +232,7 @@ describe("TC-0441 tile cache with keyed invalidation (WBS-008030)", () => {
   });
 
   it("keys() and eviction reports are in the canonical (tier, x, y) order", () => {
-    const cache = createTileCache<string>();
+    const cache = createTileCache<string>({ maxEntries: CAP });
     // insert deliberately out of order
     cache.put({ tier: 4, x: 0, y: 0 }, "d", ["P-A"]);
     cache.put({ tier: 1, x: 9, y: 9 }, "a", ["P-B"]);
@@ -237,7 +249,7 @@ describe("TC-0441 tile cache with keyed invalidation (WBS-008030)", () => {
   });
 
   it("typed refusals: bad tier, bad coords, bad cap, empty province set", () => {
-    const cache = createTileCache<string>();
+    const cache = createTileCache<string>({ maxEntries: CAP });
     expect(cache.put({ tier: 0 as TileCacheKey["tier"], x: 0, y: 0 }, "x", ["P-A"])).toMatchObject({ ok: false, error: { code: "RM-CACHE-BAD-TIER" } });
     expect(cache.put({ tier: 5 as TileCacheKey["tier"], x: 0, y: 0 }, "x", ["P-A"])).toMatchObject({ ok: false, error: { code: "RM-CACHE-BAD-TIER" } });
     expect(cache.put({ tier: 1, x: -1, y: 0 }, "x", ["P-A"])).toMatchObject({ ok: false, error: { code: "RM-CACHE-BAD-COORDS" } });
@@ -251,7 +263,7 @@ describe("TC-0441 tile cache with keyed invalidation (WBS-008030)", () => {
   });
 
   it("a get on a bad key counts nothing and misses cleanly", () => {
-    const cache = createTileCache<string>();
+    const cache = createTileCache<string>({ maxEntries: CAP });
     cache.put({ tier: 1, x: 0, y: 0 }, "a", ["P-A"]);
     expect(cache.get({ tier: 9 as TileCacheKey["tier"], x: 0, y: 0 })).toEqual({ ok: true, hit: false });
     expect(cache.stats()).toMatchObject({ hits: 0, misses: 0 }); // bad keys are not evidence

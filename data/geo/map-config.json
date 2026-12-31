@@ -1,0 +1,83 @@
+{
+ "type": "farmandeh/geo-map-config@1",
+ "zoom": {
+  "min": {
+   "value": 0,
+   "unit": "zoom-level"
+  },
+  "max": {
+   "value": 22,
+   "unit": "zoom-level"
+  },
+  "classBoundaries": {
+   "worldMaxExclusive": {
+    "value": 5,
+    "unit": "zoom-level"
+   },
+   "regionalMaxExclusive": {
+    "value": 8,
+    "unit": "zoom-level"
+   },
+   "provinceMaxExclusive": {
+    "value": 11,
+    "unit": "zoom-level"
+   }
+  }
+ },
+ "simplification": {
+  "toleranceKm": {
+   "world": {
+    "value": 10,
+    "unit": "km"
+   },
+   "regional": {
+    "value": 5,
+    "unit": "km"
+   },
+   "province": {
+    "value": 2,
+    "unit": "km"
+   },
+   "city": {
+    "value": 0.5,
+    "unit": "km"
+   }
+  }
+ },
+ "candidateGrid": {
+  "spacingKm": {
+   "value": 5,
+   "unit": "km"
+  }
+ },
+ "tileCache": {
+  "maxEntries": {
+   "value": 2048,
+   "unit": "entries"
+  }
+ },
+ "picking": {
+  "dynamicSymbolPx": {
+   "value": 12,
+   "unit": "px"
+  },
+  "citySymbolPx": {
+   "value": 8,
+   "unit": "px"
+  }
+ },
+ "layerRegistry": {
+  "symbolSetLimit": {
+   "value": 2000,
+   "unit": "symbols"
+  },
+  "zIndexMin": {
+   "value": 0,
+   "unit": "z-band"
+  },
+  "zIndexMax": {
+   "value": 23,
+   "unit": "z-band"
+  }
+ }
+}

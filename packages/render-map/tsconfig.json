@@ -4,5 +4,8 @@
     "src",
     "cache",
     "tests"
-  ]
+  ],
+  "compilerOptions": {
+    "types": ["node"]
+  }
 }

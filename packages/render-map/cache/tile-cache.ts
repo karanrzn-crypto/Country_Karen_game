@@ -16,10 +16,11 @@
  *
  * WHAT THIS MODULE IS NOT. It is not a tile slicer (the adapter decides how
  * geometry is cut into tiles) and not the P28 tuning owner: the entry cap
- * and any byte accounting are PROPOSED here and re-tuned by the P28
- * optimisation tasks through the map-config file (WBS-008034). It never
- * renders, never projects and never touches the filesystem; payloads are
- * opaque values handed in by the caller.
+ * comes from the CALLER (the committed map-config file data/geo/
+ * map-config.json is the single source of proposed values, WBS-008034; the
+ * adapter passes it; P28 re-tunes the file). It never renders, never
+ * projects and never touches the filesystem; payloads are opaque values
+ * handed in by the caller.
  *
  * DISCIPLINE (the project determinism rules, applied by convention even
  * though LINT-DET-DATE/RAND/ORDER scope is the simulation core):
@@ -111,7 +112,7 @@ export type TileCacheInvalidateResult = TileCacheInvalidationOk | TileCacheError
 export interface TileCache<TPayload> {
   /** Store/replace one tile. Moves the key to most-recently-used. */
   put(key: TileCacheKey, payload: TPayload, provinceIds: ReadonlyArray<string>): TileCachePutResult;
-  /** Read one tile. Counts hit or miss. A miss NEVER returns a stale payload. */
+  /** Read one tile. Counts hit or miss on VALID keys (a structurally invalid key answers the miss shape WITHOUT counting — a caller bug is not a cache event). A miss NEVER returns a stale payload. */
   get(key: TileCacheKey): { ok: true; hit: boolean; payload?: TPayload };
   /**
    * Keyed invalidation: remove exactly the tiles that list ANY of the given
@@ -128,9 +129,6 @@ export interface TileCache<TPayload> {
   /** The province set a live tile declared, canonical (sorted, deduped). Pure read. */
   provinceSetOf(key: TileCacheKey): { ok: true; provinces: string[] } | { ok: false };
 }
-
-/** PROPOSED default entry cap (P28 re-tunes through the map-config file). */
-export const TILE_CACHE_DEFAULT_MAX_ENTRIES = 2048;
 
 // ---- implementation -----------------------------------------------------------
 
@@ -173,13 +171,19 @@ function sortedUnique(ids: ReadonlyArray<string>): string[] {
 }
 
 /**
- * Build a tile cache. `maxEntries` is the PROPOSED capacity (LRU by access
- * order); P28 tunes it through the map-config file (WBS-008034).
+ * Build a tile cache. The entry cap (LRU by access order) is a REQUIRED
+ * option — the committed map tuning parameter file (data/geo/map-config.json,
+ * WBS-008034) is the single source of the proposed value and the adapter
+ * injects it; this module never defaults it (no value can drift from the
+ * file). A cap that is not an integer >= 1 yields the refused cache below.
  */
-export function createTileCache<TPayload>(
-  options: { maxEntries?: number } = {},
-): TileCache<TPayload> {
-  const maxEntries = options.maxEntries ?? TILE_CACHE_DEFAULT_MAX_ENTRIES;
+export interface TileCacheOptions {
+  /** the maximum number of live tile entries (the map-config tileCache.maxEntries value) */
+  maxEntries: number;
+}
+
+export function createTileCache<TPayload>(options: TileCacheOptions): TileCache<TPayload> {
+  const maxEntries = options.maxEntries;
   if (!Number.isInteger(maxEntries) || maxEntries < 1) {
     // refuse construction with a misconfigured cap by returning a cache whose
     // every operation is the typed refusal — construction itself never throws
@@ -328,7 +332,12 @@ export function createTileCache<TPayload>(
   return cache;
 }
 
-/** A cache whose construction was refused: every operation is the typed refusal. */
+/**
+ * A cache whose construction was refused: every operation that CAN carry
+ * an error is the typed refusal; the error-free result shapes (get, keys,
+ * stats, provinceSetOf — their types have no error variant) answer their
+ * empty/miss forms, so a refused cache can never serve an entry.
+ */
 function refusedCache<TPayload>(error: TileCacheError): TileCache<TPayload> {
   const refusal = (): TileCacheError => error;
   return {

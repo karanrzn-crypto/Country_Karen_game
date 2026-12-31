@@ -13,8 +13,10 @@
  * (the adapter owns camera, picking and event plumbing) and not a style
  * system (ART owns visual style content; colours here are opaque
  * "#RRGGBB" / "transparent" strings handed in by the domains). It never
- * reads the filesystem and never mutates caller inputs — specs are copied
- * on register.
+ * reads the filesystem and never mutates caller inputs — registered specs
+ * are deep-copied to FROZEN private copies on register (mutating the
+ * caller's geometry or symbol objects afterwards — or a snapshot's — can
+ * never corrupt the registry; locked by the isolation cases of TC-0442).
  *
  * CONTRACT RULES IMPLEMENTED (spec GEO#rendermap-interface, rules 1..6):
  *  - every method is typed in and out; zero `any` (rule 1);
@@ -34,9 +36,14 @@
  * Per-layer `version` counters increment on every mutation, so an adapter
  * can cheaply detect which layers changed.
  *
- * PROPOSED LIMITS (re-tuned by P28 through the map-config file,
- * WBS-008034): the symbol-set ceiling of 2,000 per layer and the z-index
- * band 0..23 (ADR-0007 gate 2) are enforced here as typed refusals.
+ * LIMITS (the committed map tuning parameter file, WBS-008034 — the single
+ * source of the proposed values; P28 re-tunes the FILE): the symbol-set
+ * ceiling and the z-index band (ADR-0007 gate 2) arrive as REQUIRED
+ * registry options and are enforced here as typed refusals — this module
+ * carries no tuning default that could drift from the file, and a
+ * MISCONFIGURED registry (bad ceiling / inverted band) is the
+ * always-refusing RM-LAYER-BAD-CONFIG registry (the refused-cache pattern:
+ * construction never throws, but nothing can be registered on it).
  */
 // ---- public types -------------------------------------------------------------
 
@@ -72,7 +79,7 @@ export interface LayerSpec {
   id: LayerId;
   kind: LayerKind;
   features: ReadonlyArray<LayerFeature>;
-  /** draw band 0..23 (ADR-0007 gate 2); ties draw in ascending id order */
+  /** the z-index draw band (ADR-0007 gate 2; the bounds come from the map-config) — ties draw in ascending id order */
   zIndex: number;
   visible: boolean;
 }
@@ -102,8 +109,12 @@ export interface SymbolSpec {
 export type LayerApiErrorCode =
   /** empty layer id — ids are stable keys, "" is not addressable */
   | "RM-LAYER-EMPTY-ID"
-  /** zIndex outside 0..23 (ADR-0007 gate 2) */
+  /** unknown layer kind — only the seven spec kinds exist */
+  | "RM-LAYER-BAD-KIND"
+  /** zIndex outside the configured band (ADR-0007 gate 2) */
   | "RM-LAYER-BAD-Z-INDEX"
+  /** a feature carries no valid GeoJSON geometry (deep position check) */
+  | "RM-LAYER-BAD-GEOMETRY"
   /** duplicate feature id inside one layer — identity must be unique */
   | "RM-LAYER-DUP-FEATURE"
   /** unknown layer id */
@@ -117,7 +128,9 @@ export type LayerApiErrorCode =
   /** symbols set on a non-symbol layer kind */
   | "RM-LAYER-NOT-SYMBOL-LAYER"
   /** malformed symbol (empty id/icon, non-finite numbers, out-of-range coords) */
-  | "RM-LAYER-BAD-SYMBOL";
+  | "RM-LAYER-BAD-SYMBOL"
+  /** the registry was constructed with invalid options — every operation refuses */
+  | "RM-LAYER-BAD-CONFIG";
 
 export interface LayerApiError {
   ok: false;
@@ -140,7 +153,7 @@ export interface LayerHandleOk {
 
 export interface ColorApplyOk {
   ok: true;
-  /** number of colour assignments now live on this layer after the batch */
+  /** colour assignments now live across EVERY layer this batch touched (after the batch) */
   applied: number;
 }
 
@@ -151,13 +164,13 @@ export interface LayerSnapshot {
   visible: boolean;
   /** canonical ascending feature ids of this layer */
   featureIds: FeatureId[];
-  /** feature geometry by id (a copy — mutating it cannot corrupt the registry) */
+  /** feature geometry by id — the registry's FROZEN private copy (a mutation attempt throws; the registry can never be corrupted through a snapshot) */
   features: Array<{ id: FeatureId; geometry: GeoJsonGeometry }>;
   /** live colour assignments, canonical ascending by featureId */
   colors: Array<{ featureId: FeatureId; color: string }>;
-  /** the full symbol set when this is a symbol layer, else empty */
+  /** the full symbol set when this is a symbol layer, else empty (frozen private copies) */
   symbols: SymbolSpec[];
-  /** 1 at registration, +1 on every mutation (replace/colours/symbols) */
+  /** 1 at registration, +1 on every mutation (full replace; per applied colour update; symbol-set replace) */
   version: number;
 }
 
@@ -180,11 +193,39 @@ export type SetSymbolsResult = { ok: true; count: number } | LayerApiError;
 export type UnregisterLayerResult = { ok: true } | LayerApiError;
 export type QueryLayerResult = { ok: true; layer: LayerSnapshot } | LayerApiError;
 
-// ---- limits (PROPOSED; P28 re-tunes via map-config WBS-008034) -------------------
+// ---- registry options (the map-config values, WBS-008034) ------------------------
 
-export const LAYER_Z_INDEX_MIN = 0;
-export const LAYER_Z_INDEX_MAX = 23;
-export const SYMBOL_SET_LIMIT = 2000;
+/**
+ * The registry limits — REQUIRED, from the committed map tuning parameter
+ * file (data/geo/map-config.json, layerRegistry family); this module never
+ * defaults them (the adapter injects; no value can drift from the file).
+ */
+export interface LayerRegistryOptions {
+  /** the symbol-set ceiling per symbol layer (map-config layerRegistry.symbolSetLimit) */
+  symbolSetLimit: number;
+  /** the lower end of the z-index draw band (map-config layerRegistry.zIndexMin) */
+  zIndexMin: number;
+  /** the upper end of the z-index draw band (map-config layerRegistry.zIndexMax) */
+  zIndexMax: number;
+}
+
+/** The layer registry (the object shape createLayerRegistry builds). */
+export interface LayerRegistry {
+  /** Register a layer (add, or full-replace when the id exists). */
+  registerLayer(spec: LayerSpec): RegisterLayerResult;
+  /** Batch colour update — ATOMIC (rule 3). */
+  setLayerColors(updates: ReadonlyArray<ColorUpdate>): SetLayerColorsResult;
+  /** Replace the full symbol set of a symbol layer. */
+  setSymbols(layerId: LayerId, symbols: ReadonlyArray<SymbolSpec>): SetSymbolsResult;
+  /** Remove a layer. */
+  unregisterLayer(layerId: LayerId): UnregisterLayerResult;
+  /** Full snapshot of one layer (a defensive copy). */
+  queryLayer(layerId: LayerId): QueryLayerResult;
+  /** The engine-facing ordered snapshot. */
+  getSnapshot(): RenderSnapshot;
+  /** Registry-wide counters. */
+  stats(): LayerRegistryStats;
+}
 
 const COLOR_HEX = /^#[0-9A-Fa-f]{6}$/;
 const LITERAL_TRANSPARENT = "transparent";
@@ -197,12 +238,60 @@ function isLayerKind(kind: string): kind is LayerKind {
   );
 }
 
+/** A position is exactly a finite [lon, lat] pair (the declared tuple type). */
+function isPosition(p: unknown): boolean {
+  return Array.isArray(p) && p.length === 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]);
+}
+
+/** Positions at every nesting level (Point pair / line / rings / polygons). */
+function allPositions(coords: readonly unknown[], depth: number): boolean {
+  if (depth === 0) return isPosition(coords);
+  return coords.length > 0 && coords.every((child) => Array.isArray(child) && allPositions(child, depth - 1));
+}
+
 function isGeometry(g: GeoJsonGeometry): boolean {
   if (g === null || typeof g !== "object") return false;
   const type = (g as { type?: unknown }).type;
   const coords = (g as { coordinates?: unknown }).coordinates;
   if (!Array.isArray(coords) || coords.length === 0) return false;
-  return type === "Point" || type === "LineString" || type === "Polygon" || type === "MultiPolygon";
+  if (type === "Point") return allPositions(coords, 0);
+  if (type === "LineString") return allPositions(coords, 1);
+  if (type === "Polygon") return allPositions(coords, 2);
+  if (type === "MultiPolygon") return allPositions(coords, 3);
+  return false;
+}
+
+type Position = readonly [number, number];
+
+function clonePosition(p: Position): Position {
+  return [p[0], p[1]];
+}
+
+/**
+ * Deep copy of a plain GeoJSON geometry. The registry stores PRIVATE,
+ * FROZEN copies (deepFreeze below): mutating the caller's object after
+ * registration can never corrupt the registry, and snapshots can share
+ * the frozen private copies safely (a mutation attempt throws).
+ */
+function cloneGeometry(g: GeoJsonGeometry): GeoJsonGeometry {
+  if (g.type === "Point") return { type: "Point", coordinates: clonePosition(g.coordinates) };
+  if (g.type === "LineString") return { type: "LineString", coordinates: g.coordinates.map(clonePosition) };
+  if (g.type === "Polygon") return { type: "Polygon", coordinates: g.coordinates.map((r) => r.map(clonePosition)) };
+  return { type: "MultiPolygon", coordinates: g.coordinates.map((p) => p.map((r) => r.map(clonePosition))) };
+}
+
+/** Freezes plain data deeply (arrays + objects) — the stored copies are immutable by construction. */
+function deepFreeze<T>(value: T): T {
+  if (Array.isArray(value)) {
+    for (const child of value) deepFreeze(child);
+    Object.freeze(value);
+    return value;
+  }
+  if (value !== null && typeof value === "object") {
+    for (const key of Object.keys(value)) deepFreeze((value as Record<string, unknown>)[key]);
+    Object.freeze(value);
+  }
+  return value;
 }
 
 function validSymbol(s: SymbolSpec): boolean {
@@ -228,8 +317,43 @@ interface LiveLayer {
   version: number;
 }
 
-/** Build the layer/style registry. */
-export function createLayerRegistry() {
+/**
+ * A registry whose construction was refused: every operation that CAN
+ * carry an error is the typed RM-LAYER-BAD-CONFIG refusal; the error-free
+ * result shapes (getSnapshot, stats) answer empty — nothing can ever be
+ * registered on a misconfigured registry.
+ */
+function refusedRegistry(message: string): LayerRegistry {
+  const refusal = (): LayerApiError => ({ ok: false, error: { code: "RM-LAYER-BAD-CONFIG", message } });
+  return {
+    registerLayer: refusal,
+    setLayerColors: refusal,
+    setSymbols: refusal,
+    unregisterLayer: refusal,
+    queryLayer: refusal,
+    getSnapshot: () => ({ layers: [] }),
+    stats: () => ({ layers: 0, features: 0, symbolLayers: 0, symbols: 0, colorAssignments: 0 }),
+  };
+}
+
+/**
+ * Build the layer/style registry. The limits are REQUIRED options whose
+ * values come from the committed map-config (WBS-008034) — see
+ * LayerRegistryOptions. A misconfigured cap/band yields the
+ * always-refusing registry instead of a throw.
+ */
+export function createLayerRegistry(options: LayerRegistryOptions): LayerRegistry {
+  const symbolSetLimit = options.symbolSetLimit;
+  const zIndexMin = options.zIndexMin;
+  const zIndexMax = options.zIndexMax;
+  if (
+    !Number.isInteger(symbolSetLimit) || symbolSetLimit < 1
+    || !Number.isInteger(zIndexMin) || !Number.isInteger(zIndexMax) || !(zIndexMin <= zIndexMax)
+  ) {
+    return refusedRegistry(
+      `registry options invalid: symbolSetLimit must be an integer >= 1 and the z band integers with zIndexMin <= zIndexMax, got symbolSetLimit=${symbolSetLimit}, zIndexMin=${zIndexMin}, zIndexMax=${zIndexMax} (the committed map-config values, WBS-008034)`,
+    );
+  }
   const layers = new Map<LayerId, LiveLayer>();
 
   function snapshotOf(layer: LiveLayer): LayerSnapshot {
@@ -253,10 +377,10 @@ export function createLayerRegistry() {
         return { ok: false, error: { code: "RM-LAYER-EMPTY-ID", message: "layer id must be a non-empty string (stable key, GEO-R12)" } };
       }
       if (!isLayerKind(spec.kind)) {
-        return { ok: false, error: { code: "RM-LAYER-EMPTY-ID", message: `unknown layer kind "${String(spec.kind)}"` } };
+        return { ok: false, error: { code: "RM-LAYER-BAD-KIND", message: `unknown layer kind "${String(spec.kind)}" (the seven spec kinds only)` } };
       }
-      if (!Number.isInteger(spec.zIndex) || spec.zIndex < LAYER_Z_INDEX_MIN || spec.zIndex > LAYER_Z_INDEX_MAX) {
-        return { ok: false, error: { code: "RM-LAYER-BAD-Z-INDEX", message: `zIndex must be an integer ${LAYER_Z_INDEX_MIN}..${LAYER_Z_INDEX_MAX} (ADR-0007 gate 2), got ${spec.zIndex}` } };
+      if (!Number.isInteger(spec.zIndex) || spec.zIndex < zIndexMin || spec.zIndex > zIndexMax) {
+        return { ok: false, error: { code: "RM-LAYER-BAD-Z-INDEX", message: `zIndex must be an integer ${zIndexMin}..${zIndexMax} (ADR-0007 gate 2, the map-config band), got ${spec.zIndex}` } };
       }
       const seen = new Set<FeatureId>();
       for (const feature of spec.features) {
@@ -267,7 +391,7 @@ export function createLayerRegistry() {
           return { ok: false, error: { code: "RM-LAYER-DUP-FEATURE", message: `duplicate feature id "${feature.id}" in layer "${spec.id}" — feature identity must be unique inside a layer` } };
         }
         if (!isGeometry(feature.geometry)) {
-          return { ok: false, error: { code: "RM-LAYER-BAD-Z-INDEX", message: `feature "${feature.id}" has no valid GeoJSON geometry (Point/LineString/Polygon/MultiPolygon)` } };
+          return { ok: false, error: { code: "RM-LAYER-BAD-GEOMETRY", message: `feature "${feature.id}" has no valid GeoJSON geometry (Point/LineString/Polygon/MultiPolygon with finite [lon, lat] positions at every level)` } };
         }
         seen.add(feature.id);
       }
@@ -283,7 +407,7 @@ export function createLayerRegistry() {
         symbols: [],
         version: replaced ? (layers.get(spec.id) as LiveLayer).version + 1 : 1,
       };
-      for (const feature of spec.features) live.features.set(feature.id, feature.geometry);
+      for (const feature of spec.features) live.features.set(feature.id, deepFreeze(cloneGeometry(feature.geometry)));
       layers.set(spec.id, live);
       return { ok: true, handle: { id: spec.id }, replaced };
     },
@@ -316,16 +440,23 @@ export function createLayerRegistry() {
       if (offending.length > 0) {
         return { ok: false, error: { code: "RM-LAYER-UNKNOWN", message: messages.join("; "), offending } };
       }
+      const touched: LayerId[] = []; // first-seen order over the batch (deterministic; no Set iteration)
+      const seenLayerIds = new Set<LayerId>();
       for (const update of updates) {
         const layer = layers.get(update.layerId) as LiveLayer;
+        if (!seenLayerIds.has(update.layerId)) {
+          seenLayerIds.add(update.layerId);
+          touched.push(update.layerId);
+        }
         layer.colors.set(update.featureId, update.color);
         layer.version += 1;
       }
-      const first = updates.length > 0 ? layers.get((updates[0] as ColorUpdate).layerId) : undefined;
-      return { ok: true, applied: first ? first.colors.size : 0 };
+      let applied = 0;
+      for (const id of touched) applied += (layers.get(id) as LiveLayer).colors.size;
+      return { ok: true, applied };
     },
 
-    /** Replace the full symbol set of a symbol layer (≤ 2,000, proposed). */
+    /** Replace the full symbol set of a symbol layer (the configured ceiling). */
     setSymbols(layerId: LayerId, symbols: ReadonlyArray<SymbolSpec>): SetSymbolsResult {
       const layer = layers.get(layerId);
       if (!layer) {
@@ -334,8 +465,8 @@ export function createLayerRegistry() {
       if (layer.kind !== "city-symbol" && layer.kind !== "dynamic-symbol") {
         return { ok: false, error: { code: "RM-LAYER-NOT-SYMBOL-LAYER", message: `layer "${layerId}" is kind "${layer.kind}" — symbols are only set on city-symbol/dynamic-symbol layers` } };
       }
-      if (symbols.length > SYMBOL_SET_LIMIT) {
-        return { ok: false, error: { code: "RM-LAYER-SYMBOL-LIMIT", message: `symbol set of ${symbols.length} exceeds the proposed ceiling of ${SYMBOL_SET_LIMIT} (spec GEO#rendermap-interface; P28 re-tunes)` } };
+      if (symbols.length > symbolSetLimit) {
+        return { ok: false, error: { code: "RM-LAYER-SYMBOL-LIMIT", message: `symbol set of ${symbols.length} exceeds the configured ceiling of ${symbolSetLimit} (spec GEO#rendermap-interface; the map-config value, P28 re-tunes)` } };
       }
       const seen = new Set<FeatureId>();
       for (const symbol of symbols) {
@@ -347,7 +478,9 @@ export function createLayerRegistry() {
         }
         seen.add(symbol.id);
       }
-      layer.symbols = [...symbols];
+      // PRIVATE frozen copies — mutating the caller's symbol objects after
+      // setSymbols can never corrupt the registry
+      layer.symbols = deepFreeze(symbols.map((s) => ({ ...s, at: { ...s.at } })) as SymbolSpec[]);
       layer.version += 1;
       return { ok: true, count: layer.symbols.length };
     },
@@ -397,6 +530,3 @@ export function createLayerRegistry() {
     },
   };
 }
-
-/** Layer-registry type alias (the object shape returned above). */
-export type LayerRegistry = ReturnType<typeof createLayerRegistry>;

@@ -44,6 +44,7 @@
  * cells are emitted row-major.
  */
 import { KM_PER_DEGREE_LATITUDE } from "./simplify.ts";
+import { MAP_CONFIG } from "./map-config.ts";
 
 // ---- public types -------------------------------------------------------------
 
@@ -192,8 +193,11 @@ function lonInsideCrossings(lon: number, xs: number[]): boolean {
 
 // ---- the lattice generator -----------------------------------------------------
 
-/** The default proposed spacing (km) — the WBS-008029 acceptance value. */
-export const CANDIDATE_GRID_SPACING_KM = 5;
+/**
+ * The default lattice spacing (km) — DERIVED from the committed map-config
+ * (WBS-008034; the WBS-008029 acceptance proposal; P28 re-tunes the file).
+ */
+export const CANDIDATE_GRID_SPACING_KM = MAP_CONFIG.candidateGrid.spacingKm.value;
 
 /**
  * Generates the lattice cells for one province (pure — no cache, no state):

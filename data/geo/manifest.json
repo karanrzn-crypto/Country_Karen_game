@@ -258,6 +258,11 @@
    "sha256": "3f51229e2e37fa173cd02de4b6384dd4943ca965bb9f864d2a032e84a845552c",
    "bytes": 2724,
    "candidates": 5
+  },
+  "map-config.json": {
+   "sha256": "25110d18d61ba8309c5dee5f8debdbb92bd606d2a359017f4dc9a7e540c08af7",
+   "bytes": 1181,
+   "parameters": 16
   }
  }
 }

@@ -21,10 +21,11 @@
  * consumers join tier geometry back to province records by array index (the
  * geometryTierRefs column of the entity model).
  *
- * Tolerances and zoom boundaries are PROPOSED constants (ASM-GEO-06 "values
- * are proposals until P28 tuning"): they are exported as named constants so
- * the map tuning parameter file (WBS-008034) can externalise them later, and
- * they can be overridden per call through the options object. The measured
+ * Tolerances and zoom boundaries are the ASM-GEO-06 proposals ("values are
+ * proposals until P28 tuning"): as of WBS-008034 they DERIVE from the
+ * committed map tuning parameter file (MAP_CONFIG — data/geo/map-config.json,
+ * the single source; P28 re-tunes the file, never this code) and they can
+ * still be overridden per call through the options object. The measured
  * effect of the defaults on the committed 4,589-province dataset is locked
  * in the tests (TC-0419) and recorded in data/geo/reports/lod-tiers.json.
  *
@@ -46,6 +47,7 @@ import {
   type SimplifyOptions,
   type SimplifyStats,
 } from "./simplify.ts";
+import { MAP_CONFIG } from "./map-config.ts";
 
 /** The four zoom classes of the GEO zoom-transition design (spec order). */
 export type LodZoomClass = 1 | 2 | 3 | 4;
@@ -53,14 +55,17 @@ export type LodZoomClass = 1 | 2 | 3 | 4;
 /** Tier names, one per zoom class (spec GEO#zoom-transitions). */
 export type LodTierName = "world" | "regional" | "province" | "city";
 
-/** Inclusive continuous-zoom domain of the selector (proposed 0..22). */
-export const LOD_ZOOM_MIN = 0;
-export const LOD_ZOOM_MAX = 22;
+/**
+ * Inclusive continuous-zoom domain of the selector — DERIVED from the
+ * committed map-config (WBS-008034; proposed until P28 re-measures).
+ */
+export const LOD_ZOOM_MIN = MAP_CONFIG.zoom.min.value;
+export const LOD_ZOOM_MAX = MAP_CONFIG.zoom.max.value;
 
 /**
  * Exclusive upper zoom boundaries of the three lower classes (the fourth
- * extends to LOD_ZOOM_MAX). PROPOSED (ASM-GEO-06) — externalised by the
- * map-config file in WBS-008034 and re-measured from frame time in P28.
+ * extends to LOD_ZOOM_MAX). DERIVED from the committed map-config
+ * (WBS-008034; the ASM-GEO-06 proposals — P28 re-measures from frame time).
  */
 export const LOD_ZOOM_CLASS_BOUNDARIES: {
   /** zoom < worldMaxExclusive is the world class. */
@@ -70,22 +75,23 @@ export const LOD_ZOOM_CLASS_BOUNDARIES: {
   /** regionalMaxExclusive <= zoom < provinceMaxExclusive is the province class. */
   provinceMaxExclusive: number;
 } = {
-  worldMaxExclusive: 5,
-  regionalMaxExclusive: 8,
-  provinceMaxExclusive: 11,
+  worldMaxExclusive: MAP_CONFIG.zoom.classBoundaries.worldMaxExclusive.value,
+  regionalMaxExclusive: MAP_CONFIG.zoom.classBoundaries.regionalMaxExclusive.value,
+  provinceMaxExclusive: MAP_CONFIG.zoom.classBoundaries.provinceMaxExclusive.value,
 };
 
 /**
- * Douglas-Peucker tolerance per tier in kilometres — PROPOSED (ASM-GEO-06),
- * externalised by WBS-008034; the coarsest tier comfortably clears the
- * "vertex count reduced by at least 50% at the coarse tier" acceptance
- * (measured 90.6% on the committed dataset at 10 km).
+ * Douglas-Peucker tolerance per tier in kilometres — DERIVED from the
+ * committed map-config (WBS-008034; the ASM-GEO-06 proposals; P28
+ * re-measures); the coarsest tier comfortably clears the "vertex count
+ * reduced by at least 50% at the coarse tier" acceptance (measured 90.6%
+ * on the committed dataset at 10 km).
  */
 export const LOD_TIER_TOLERANCES_KM: Record<LodTierName, number> = {
-  world: 10,
-  regional: 5,
-  province: 2,
-  city: 0.5,
+  world: MAP_CONFIG.simplification.toleranceKm.world.value,
+  regional: MAP_CONFIG.simplification.toleranceKm.regional.value,
+  province: MAP_CONFIG.simplification.toleranceKm.province.value,
+  city: MAP_CONFIG.simplification.toleranceKm.city.value,
 };
 
 /** Tier name per zoom class (spec table order). */
