@@ -22,9 +22,9 @@
     },
     {
       "package": "packages/render-map",
-      "linesPct": 98.33,
-      "branchesPct": 91.74,
-      "files": 4,
+      "linesPct": 97.51,
+      "branchesPct": 92.53,
+      "files": 5,
       "skipped": false,
       "failures": []
     },

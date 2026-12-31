@@ -80,3 +80,23 @@ export {
   type EmitResult,
   type SubscribeResult,
 } from "./events.ts";
+
+export {
+  createMapLibreAdapter,
+  type MapLibreAdapter,
+  type RenderMap,
+  type RenderMapEvent,
+  type RenderMapEventType,
+  type CameraSpec,
+  type LayerHandle,
+  type AdapterErrorCode,
+  type AdapterError,
+  type MapLibreEngine,
+  type MapLibreAdapterOptions,
+  type MapZoomBands,
+  type EngineLngLat,
+  type EngineFeature,
+  type EngineFeatureCollection,
+  type EngineGeoJsonSource,
+  type EngineStyleLayer,
+} from "./maplibre-adapter.ts";
