@@ -87925,6 +87925,20 @@
    "PASS",
    "2026-12-31",
    "packages/render-map/tests/maplibre-adapter.test.ts"
+  ],
+  [
+   "TC-0448",
+   "WBS-008058",
+   "GEO",
+   "P05",
+   "UT,IT",
+   "The base world map view in the UI shell — the desktop-edge engine binding, the validated base layers, the view assembly, the keyboard camera path and the real-map scripted session (WBS-008058)",
+   "unit: 43 tests across 4 files over recording fakes — the binding's arg-shuffling exactness (every port method forwards verbatim; a synchronous MapLibre throw becomes an onEngineError report and never escapes; the map's 'error' events route into the channel; setGeoJsonData narrows the source at run time and reports missing/non-GeoJSON sources; moveend/mousemove wiring; onFrameStats accepted and never fired; plain-data read copies), the data pipeline (synthetic shape/loader/vertex/z-band refusals with the offending path named + REAL-dataset locks: 4,589 + 252 features build clean, unique String(neId) ids, polygonal geometries, byte-faithful spot ring, determinism), the view assembly (config-injected adapter, boot camera jump at the class-1 band lower bound, tracked camera follows camera-changed payloads, registry refusals abort with zero engine writes, malformed options refused, the ONE-BATCH 4,589-province recolour over the real committed dataset through a recording engine) and the keyboard path (per-class pan steps, WGS84 clamps, zoom class steps with domain clamping, Home reset, modifier/unknown-key ignores, the pending-base compounding with settle re-sync, the silent misconfigured controller, total dispose, movesIssued telemetry). integration: the real-map scripted session artifact (apps/desktop/artifacts/base-map-session.json, GEO-BASEMAP-SESSION-v1) — the REAL modules + the REAL maplibre-gl 6.22.0 on the REAL committed datasets over SwiftShader Chromium: 4,589 provinces rendered, 4,589/4,589 recoloured in ONE scripted update (17.7 ms first batch, full getFeatureState readback), pointer path (real drags + wheel: camera moved and settled), keyboard path (6 deterministic setCamera moves from the boot camera), 300.5 s scripted session with 182 mixed ops and 27 recolour batches — 0 window errors, 0 unhandled rejections, 0 render-error events, 13,500/13,500 seeded spot readbacks",
+   "43 of 43 unit cases pass + the 6/6 session checks PASS (render-provinces-4500, recolour-100-one-update, pan-zoom-pointer, pan-zoom-keyboard, zero-unhandled-5min, recolour-spot-readbacks); every tuning value injected from the committed map-config (registry 3 + picking 2 + zoom 5) or the edge-owned interaction options (keyboard pan steps + animation) — nothing defaults inside",
+   "Y",
+   "PASS",
+   "2026-12-31",
+   "apps/desktop/tests/bind-maplibre-engine.test.ts; apps/desktop/tests/base-map-data.test.ts; apps/desktop/tests/base-map-view.test.ts; apps/desktop/tests/keyboard-camera.test.ts; apps/desktop/scripts/base-map-session.mjs (session driver)"
   ]
  ],
  "11_TRACEABILITY": [
@@ -96133,6 +96147,17 @@
    "P05 wave 12 — the MapLibre GL JS adapter behind the RenderMap interface (WBS-008057): all six RenderMap methods of GEO.010 plus the five RenderMap events, implemented over a project-owned PLAIN engine port with zero maplibre-gl imports anywhere in the package (a real map binds at the desktop edge with dumb arg-shuffling in WBS-008058; the suite binds a recording fake). The wave-10 foundation is composed: the layer registry as the single layer-state store, the pure GEO.013 hit-test answering pick, the map event hub with the adapter as producer. Acceptance 100%: the 30/30 contract suite (TC-0447), 100% of methods (0 missing, counted by reflection) and 0 MapLibre types in public signatures (source scan + JSON round-trips). Engine sync is a full deterministic re-sync in canonical (zIndex, id) order with live-colour re-apply; the per-frame paths stay incremental (setFeatureState per colour, one setGeoJsonData per symbol set). Camera classes map to continuous zoom ONLY through the committed map-config zoom family; engine longitudes are canonicalised into [-180, 180); settles emit on payload change only. Every failure is a typed render-error (registry RM-LAYER-* and pick RM-PICK-* pass through, the adapter adds the RM-AD-* family); a misconfigured adapter is the always-refusing adapter with a fully functional event channel; an engine throw becomes RM-AD-ENGINE-ERROR and the next addLayer heals partial state. The tile cache stays unwired on purpose (tiling lands with WBS-008058/P28, which own the slicing scheme).",
    "WBS-008057",
    "P05/GEO: the map engine is now behind the swap-safe contract — the PixiJS fallback (AUTO-053) would implement the same six methods against the same foundation, and the base world view (WBS-008058, next per the plan) assembles the real map by binding a MapLibre GL JS map to the engine port and injecting the committed map-config values.",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-040",
+   "2026-12-31",
+   "v1.30",
+   "Wave completion",
+   "P05 wave 13 — the base world map view in the UI shell (WBS-008058): the desktop edge binds a REAL MapLibre GL JS map (the pinned maplibre-gl 6.22.0) to the WBS-008057 engine port with dumb arg-shuffling and zero game logic, assembles the view from the committed map-config families and the committed datasets (4,589 provinces + 252 border entities through the frozen geo batch loaders with a real per-vertex narrowing), and adds the KEYBOARD camera path (arrows/+/-/Home with the pending-base semantics — consecutive keys compound on absolute targets, every camera-changed payload re-syncs the base; edge-owned interaction parameters as required options, deliberately outside the frozen map tuning). Acceptance 100% on the real-map scripted session over SwiftShader Chromium (GEO-BASEMAP-SESSION-v1, PASS 6/6): 4,589 provinces rendered (>= the 4,500 clause), recolour applied to 100% of provinces in ONE scripted setLayerColors update (17.7 ms first batch, full getFeatureState readback 4,589/4,589, 13,500/13,500 seeded spot checks across 27 batches — the promoteId string-id path verified on the real engine), pan and zoom by pointer (real Playwright drags + wheel) and keyboard (6 deterministic setCamera moves), 0 unhandled exceptions over the 300.5 s scripted session (182 mixed ops, 0 render-errors, 131 camera settles, 34 hover events). The unit suite TC-0448 (43 tests in 4 files — the desktop package joins the repo fast-test suite; the vitest include, test-fast.yml and coverage sourceInclude were extended, apps/desktop ungated per the coverage config) locks the protocol with recording fakes. Three real defects were caught and fixed in-wave by the strict review: the MapLibre v6 'load' race (the listener is now subscribed immediately after Map construction — the trivial background style loads long before the dataset fetches finish), the keyboard controller's dispose leak (the adapter subscription is now unsubscribed), and the view's unvalidated boot camera (now fully validated up front). Environment honesty per PRF#gates: SwiftShader software WebGL is a pre-reference signal — the engine decision stays queued for the reference machine (ADR-0007).",
+   "WBS-008058",
+   "P05/GEO: the base world map is live at the desktop edge — the remaining M03 map tasks build on it (the zoom transition controller WBS-008059 next per the plan, then the province identity continuity test WBS-008060 and the pick-to-selection integration WBS-008061; the final engine decision on the reference machine per ADR-0007, with the PixiJS path AUTO-053 behind the same RenderMap contract if the gates fail).",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]

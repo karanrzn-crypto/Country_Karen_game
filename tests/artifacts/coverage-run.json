@@ -5,6 +5,14 @@
   "verdict": "PASS",
   "rows": [
     {
+      "package": "apps/desktop",
+      "linesPct": 98.95,
+      "branchesPct": 92.05,
+      "files": 6,
+      "skipped": false,
+      "failures": []
+    },
+    {
       "package": "packages/contracts",
       "linesPct": 0,
       "branchesPct": 0,
@@ -22,8 +30,8 @@
     },
     {
       "package": "packages/render-map",
-      "linesPct": 97.51,
-      "branchesPct": 92.53,
+      "linesPct": 97.92,
+      "branchesPct": 93.3,
       "files": 5,
       "skipped": false,
       "failures": []
@@ -39,7 +47,7 @@
     {
       "package": "packages/sim-data/geo",
       "linesPct": 94.79,
-      "branchesPct": 84.17,
+      "branchesPct": 84.2,
       "files": 24,
       "skipped": false,
       "failures": []
