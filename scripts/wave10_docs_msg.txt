@@ -1,0 +1,15 @@
+docs(P05 wave 10): CHG-037 ledger — 4 tasks WBS-008030/008031/008032/008033 -> COMPLETED & VERIFIED with evidence + P05-RV-10 verdicts + the changelog row + the executed-test registrations TC-0441..TC-0444 in 10_TEST_CATALOG; wbs_all.json, tasks_by_system/GEO.json and workbook_sheets.json digests regenerated — 941/2705 (34.8%), P05: 37/94, GEO: 56/77
+
+Evidence on THIS machine: the new render-map suites green at 61 tests / 4 files
+(TC-0441 the tile-cache acceptance — 10 tests incl. the <=4-tiles-per-tier
+invalidation budget, the 1,000-step replay at 98% hit rate and the
+1,000-change stale-free loop; TC-0442 the 30-case layer/style contract;
+TC-0443 the GEO.013 picking acceptance — 1,000/1,000 scripted clicks and
+50/50 overlap cases; TC-0444 the event-hub single-emission walk); the repo
+suite green at 841 tests / 125 files in 273.7 s (fast-test within the
+10-min budget); verify six-stage green with coverage gate PASS (render-map reports covered source files for the first time: 99.5 lines / 93.0 branches; geo 94.7/84.1, sim-core 91.4/84.5); P05-RV-10 independent review PASS with 6 numeric
+cross-check groups (R1 200/200 exact evicted sets + R2 exact counters of a
+fresh 2,000-op script vs a pure-python set-algebra model; R3 60/60 + R4
+40/40 picking winners vs a hand-rolled python euclidean/even-odd; R5 the
+(zIndex, id) snapshot order of a fresh 8-layer script; R6 exact delivery
+counts of a fresh 150-interaction script).
