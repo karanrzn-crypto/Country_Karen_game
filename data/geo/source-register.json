@@ -145,6 +145,15 @@
         "provenance": "data/geo/raw/licences/cci-lc-2020-v211-ccby40.txt ; data/geo/raw/licences/zenodo-21085632-cci-lc-2020-v211.json ; data/geo/raw/licences/cc-by-4.0-legalcode.txt"
       },
       "verdict": "approved L8 (ADR-0010 entry 8: attribution in the AUTO-062 file)",
+      "substitute": {
+        "note": "the Zenodo mirror became unreachable from the build network (HTTP 403 unusual-traffic, domain-wide, 2026-12-30); the pipeline input was rebuilt from the ORIGINAL Copernicus C3S product hosted on Microsoft Planetary Computer and proven data-equivalent: the 37-value source census matches exactly over all 8,398,080,000 cells (scripts/cci_extract.log, 2026-12-30) and the full 1433-tile regeneration from the substitute is byte-identical (verify_landcover_regen.py pattern)",
+        "origin": "https://landcoverdata.blob.core.windows.net/esa-cci-lc/netcdf/C3S-LC-L4-LCCS-Map-300m-P1Y-2020-v2.1.1.nc",
+        "originFile": "C3S-LC-L4-LCCS-Map-300m-P1Y-2020-v2.1.1.nc",
+        "sha256": "8ab65ee6c5671c9a7a92e4b315a5b8efd858e6d3210bef2cb3a3e67f775f5be0",
+        "bytes": 2343958010,
+        "extractedTo": "raw/cci/land_cover_lccs_class_2020_v2_1_1.nc",
+        "extractedBy": "scripts/extract_cci_substitute.py (GLADE-format lccs_class-only NetCDF4, zlib-4+shuffle)"
+      },
       "reviewer": "P05-RV-8 (independent review, wave 8)",
       "date": "2026-12-29",
       "notes": "GEO#data-precision-and-licensing land-cover candidate row 2 (ESA CCI CC-BY; the MODIS MCD12Q1 candidate needs an Earthdata account for retrieval and the ESA WorldCover 10m candidate is terabyte-scale for global coverage — both documented as not taken). Zenodo md5 f163c07e5770d698104bd48232c83567 verified against the pinned download. Resampled to the terrain grid (30 arc-sec) by 3x3 exact-block majority with lowest-id tie-break (WBS-008025) — a fixed 18-class game legend decoupled from source versioning carries the class contract; the raw source classes are never stored."
