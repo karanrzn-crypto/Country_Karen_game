@@ -384,6 +384,30 @@ import {
   type SampleError,
   type SampleErrorCode,
 } from "./sample.ts";
+import {
+  buildCandidateGrid,
+  CANDIDATE_GRID_SPACING_KM,
+  generateCandidateCells,
+  type CandidateCell,
+  type CandidateGrid,
+  type CandidateGridCellsResult,
+  type CandidateGridError,
+  type CandidateGridErrorCode,
+  type CandidateGridOptions,
+  type CandidateGridQuery,
+  type CandidateGridResult,
+} from "./candidate-grid.ts";
+import {
+  DISTRICTS_SOURCE_DECISION,
+  validateDistrictsDecision,
+  type DistrictsDecisionIssue,
+  type DistrictsDecisionReport,
+  type DistrictsSourceBaseline,
+  type DistrictsSourceCandidate,
+  type DistrictsSourceClass,
+  type DistrictsSourceDecision,
+  type DistrictsSourceVerdict,
+} from "./districts-decision.ts";
 
 export const GEO_API_VERSION = 1;
 
@@ -708,4 +732,29 @@ export type {
   RasterTileReader,
   SampleError,
   SampleErrorCode,
+};
+
+// ---- candidate grid (WBS-008029, P05 wave 9) --------------------------------------
+export { buildCandidateGrid, CANDIDATE_GRID_SPACING_KM, generateCandidateCells };
+export type {
+  CandidateCell,
+  CandidateGrid,
+  CandidateGridCellsResult,
+  CandidateGridError,
+  CandidateGridErrorCode,
+  CandidateGridOptions,
+  CandidateGridQuery,
+  CandidateGridResult,
+};
+
+// ---- districts source decision (WBS-008054, P05 wave 9) ---------------------------
+export { DISTRICTS_SOURCE_DECISION, validateDistrictsDecision };
+export type {
+  DistrictsDecisionIssue,
+  DistrictsDecisionReport,
+  DistrictsSourceBaseline,
+  DistrictsSourceCandidate,
+  DistrictsSourceClass,
+  DistrictsSourceDecision,
+  DistrictsSourceVerdict,
 };

@@ -175,7 +175,7 @@ describe("TC-0435 geo diagnostics report — synthetic fixtures (WBS-008041)", (
 });
 
 describe("TC-0435 geo diagnostics report — the committed dataset (WBS-008041)", () => {
-  it("locks the dataset numbers and cross-checks the tier sizes against the committed lod report", { timeout: 120_000 }, () => {
+  it("locks the dataset numbers and cross-checks the tier sizes against the committed lod report", { timeout: process.env.FARMANDEH_COVERAGE ? 600_000 : 120_000 }, () => {
     const sources: GeoDiagnosticsSources = {
       provinces: loadProvinceFeatures(GEO_DIR),
       tiers: loadTierSources(GEO_DIR),
@@ -235,7 +235,7 @@ describe("TC-0435 geo diagnostics report — the committed dataset (WBS-008041)"
   // packages/test-utils/tests/perf-hooks.test.ts).
   it.skipIf(process.env.FARMANDEH_COVERAGE === "1")(
     "the COMMAND writes the same report the generator produces (run log)",
-    { timeout: 120_000 },
+    { timeout: process.env.FARMANDEH_COVERAGE ? 600_000 : 120_000 },
     () => {
     const output = join(REPO_ROOT, "tests", "artifacts", "geo-diagnostics-run.json");
     execFileSync(process.execPath, [join(import.meta.dirname, "..", "src", "cli.ts"), output], {

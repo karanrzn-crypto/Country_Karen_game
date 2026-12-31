@@ -1,0 +1,63 @@
+{
+ "type": "farmandeh/geo-districts-source-decision@1",
+ "candidates": [
+  {
+   "id": "gadm-4-1-admin2-3",
+   "name": "GADM v4.1 admin-2/admin-3 boundaries",
+   "sourceClass": "districts",
+   "kind": "data",
+   "licenceStatus": "REJECTED-LICENCE — free-for-non-commercial, not on the ADR-0010 allowlist",
+   "verdict": "rejected-licence",
+   "reason": "the GADM licence terms permit non-commercial use only, which is not an allowlisted licence family in ADR-0010 (L6 audit gate)"
+  },
+  {
+   "id": "osm-admin-landuse",
+   "name": "OpenStreetMap administrative boundaries + land-use polygons",
+   "sourceClass": "districts+land-use",
+   "kind": "data",
+   "licenceStatus": "REJECTED-LICENCE — ODbL 1.0 share-alike, on the ADR-0010 explicit reject list",
+   "verdict": "rejected-licence",
+   "reason": "ODbL 1.0 share-alike is explicitly rejected by ADR-0010; the share-alike obligation is incompatible with the game's distribution terms"
+  },
+  {
+   "id": "natural-earth-admin1",
+   "name": "Natural Earth admin-1 states/provinces",
+   "sourceClass": "districts",
+   "kind": "data",
+   "licenceStatus": "ALLOWED — public domain (NE v5.1.2 dedication, audit LA-2026-001)",
+   "verdict": "insufficient-granularity",
+   "reason": "province level only — no district-level geometry; kept as the committed base layer the procedural rules sit on top of"
+  },
+  {
+   "id": "esa-worldcover-10m",
+   "name": "ESA WorldCover 10 m land cover",
+   "sourceClass": "land-use",
+   "kind": "data",
+   "licenceStatus": "ALLOWED — CC-BY-4.0 (audit-family L8)",
+   "verdict": "not-taken",
+   "reason": "terabyte-scale global 10 m raster for a land-use need already served by the committed 300 m CCI raster of wave 8"
+  },
+  {
+   "id": "procedural-first-party",
+   "name": "Procedural first-party district generation",
+   "sourceClass": "procedural",
+   "kind": "procedural",
+   "licenceStatus": "FIRST-PARTY — no external licence; in-house generation keeps the licence-clean guarantee",
+   "verdict": "chosen-fallback",
+   "reason": "no district-level dataset with a licence on the ADR-0010 allowlist exists at a feasible scale, so districts are generated procedurally"
+  }
+ ],
+ "baseline": {
+  "mode": "procedural",
+  "owner": "URB",
+  "reasons": [
+   "no district-level dataset with a licence on the ADR-0010 allowlist exists at a feasible scale, so the licence-clean guarantee is kept by generating districts procedurally"
+  ],
+  "baseLayers": [
+   "provinces.geojson (Natural Earth admin-1 v5.1.2, committed base layer)",
+   "settlements.geojson (Natural Earth populated places, committed)",
+   "terrain raster (ETOPO 2022 30s, committed wave-8 grid)",
+   "land-cover raster (ESA CCI 2020 300 m, committed wave-8 grid)"
+  ]
+ }
+}

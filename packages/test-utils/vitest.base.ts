@@ -57,8 +57,12 @@ export function defineBaseTestConfig(input: BaseTestConfigInput = {}) {
   return defineConfig({
     test: {
       include: input.include ?? ["packages/**/tests/**/*.test.ts"],
-      // vitest 5 spelling of the 30 s default test timeout (WBS-006022)
-      testTimeout: 30_000,
+      // vitest 5 spelling of the 30 s default test timeout (WBS-006022);
+      // under the coverage stage (FARMANDEH_COVERAGE=1 set by
+      // scripts/run-coverage.mjs) the v8 instrumentation slows every suite
+      // 2-4x, so the default scales ×5 — the PERF-SMOKE-v2 sensitivity
+      // pattern (a timing claim under instrumentation is not evidence)
+      testTimeout: process.env.FARMANDEH_COVERAGE ? 150_000 : 30_000,
       reporters: ["default", createSeedLineReporter(seed), ...(input.extraReporters ?? [])],
       // deterministic module order per run (no shuffle in CI; sequence.seed
       // still exists so a shuffled LOCAL run is reproducible)

@@ -58,7 +58,6 @@ import { fileURLToPath } from "node:url";
 const REPO = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const GEO = path.join(REPO, "data", "geo");
 const REGISTER = JSON.parse(fs.readFileSync(path.join(GEO, "source-register.json"), "utf8"));
-const ROOT_MANIFEST = JSON.parse(fs.readFileSync(path.join(GEO, "manifest.json"), "utf8"));
 
 const fail = (msg) => { console.error(`build-geo-rasters: ${msg}`); process.exit(1); };
 const log = (msg) => console.log(msg);

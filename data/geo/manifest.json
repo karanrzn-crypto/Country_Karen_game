@@ -253,6 +253,11 @@
   "reports/landcover-validation.json": {
    "sha256": "b576eda6b71735e1e474a4ee12e5a4357793f756f3047b0215ddc35a7430e1ce",
    "bytes": 4134
+  },
+  "districts-source-decision.json": {
+   "sha256": "3f51229e2e37fa173cd02de4b6384dd4943ca965bb9f864d2a032e84a845552c",
+   "bytes": 2724,
+   "candidates": 5
   }
  }
 }
