@@ -21,11 +21,16 @@ import {
 } from "../vitest.base.ts";
 
 describe("TC-0002 Vitest base config (WBS-006022)", () => {
-  it("timeout default is 30 s", () => {
+  it("timeout default is 30 s (x5 under the coverage stage's instrumentation)", () => {
     const config = defineBaseTestConfig();
     // vitest 5 spells the default test timeout `testTimeout`
     const testOptions = config.test as { testTimeout?: number } | undefined;
-    expect(testOptions?.testTimeout).toBe(30_000);
+    // uninstrumented runs carry the documented 30 s default; the coverage
+    // stage (FARMANDEH_COVERAGE=1, set by scripts/run-coverage.mjs) scales
+    // it x5 — the PERF-SMOKE sensitivity pattern (a timing/timeout claim
+    // under v8 instrumentation is not evidence)
+    const expected = process.env.FARMANDEH_COVERAGE ? 150_000 : 30_000;
+    expect(testOptions?.testTimeout).toBe(expected);
   });
 
   it("default include covers every package tests directory", () => {
