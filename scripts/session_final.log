@@ -1,0 +1,13 @@
+[session] boot: assembling the base map view (4,589 provinces, real MapLibre over SwiftShader)…
+[session] boot ok — maplibre 6.22.0, 4589 provinces, 252 countries
+  PASS  render-provinces-4500 (4589) committed provinces rendered (>= 4500); layers ready: 
+  PASS  recolour-100-one-update (4589/4589) first batch 18ms, one setLayerColors update, getFeatureState readback
+[session] pointer path: real drags + wheel zooms…
+  PASS  pan-zoom-pointer (-18.463deg/0.36zoom) 2 drags + 2 wheel clicks, camera moved and settled through camera-changed
+[session] keyboard path: arrow pans, zoom steps, Home reset…
+  PASS  pan-zoom-keyboard (6 moves) 6 presses (Home reset, 2 pan, +, -, Home) through setCamera — deterministic from the boot camera; settled through camera-changed
+[session] scripted session: 300s of mixed pointer/keyboard/recolour ops…
+  PASS  zero-unhandled-5min (0 errors / 0 rejections) over 300s (182 ops, 27 recolour batches)
+  PASS  recolour-spot-readbacks (13500/13500)
+[session] artifact: /home/z/my-project/game-v2/apps/desktop/artifacts/base-map-session.json
+[session] VERDICT: PASS
