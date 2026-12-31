@@ -29,3 +29,25 @@ data/geo/tiers/*.geojson
 # WBS-008027: plain borders materialisation stays untracked like the other
 # plain datasets; the versioned .br artifact IS committed (P05 wave 5)
 data/geo/borders.geojson
+
+# P05 wave 8 (WBS-008024/008025): raster raw inputs + heavy intermediates stay
+# untracked per the FND-P5 large-data policy — the versioned artifacts are the
+# committed manifests (per-tile sha256 ledgers) + the land-cover tile binaries;
+# raw downloads are re-fetchable from data/geo/source-register.json origins.
+data/geo/raw/etopo/
+data/geo/raw/cci/C3S-LC-L4-LCCS-Map-300m-P1Y-2020-v2.1.1.nc
+data/geo/raw/cci/land_cover_lccs_class_2020_v2_1_1.nc
+data/geo/raw/cci/.scratch-bands/
+# the .substitute-census.json sidecar (37 deterministic counts) IS committed —
+# relock-geo-rasters.mjs needs it to re-emit the land-cover manifest
+# the elevation tile BINARIES (283 MB) stay untracked (FND-P5): the terrain
+# manifest is the per-tile byte ledger and scripts/recover_terrain_tiles.py
+# re-derives them byte-identically from the pinned ETOPO input
+data/geo/terrain/tiles/
+# build-state sidecar (resume progress) never enters git
+data/geo/.rasters-progress.json
+
+
+# python bytecode
+__pycache__/
+*.pyc

@@ -1,0 +1,35 @@
+ETOPO 2022 — public-domain status statement (audit LA-2026-006)
+===============================================================
+(record archived for data/geo/source-register.json; the elevation raster
+pipeline input of WBS-008024)
+
+PRODUCT
+  ETOPO_2022_v1_30s_N90W180_surface (surface elevation GeoTIFF, 30
+  arc-second global grid), ETOPO 2022 v1 (2022-09 release)
+  https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/30s/30s_surface_elev_gtif/ETOPO_2022_v1_30s_N90W180_surface.tif
+  sha256 8630abc401cc6bdd30b507a68d3eb9eda5b65f5636f7199e4b1eefd476b5a9e2
+
+COPYRIGHT TAG — verbatim from the pinned file (TIFFTAG_COPYRIGHT)
+  DOC/NOAA/NESDIS/NCEI > National Centers for Environmental Information,
+  NESDIS, NOAA, U.S. Department of Commerce
+  (companion tags, also verbatim: TIFFTAG_IMAGEDESCRIPTION
+  'Topography-Bathymetry; EGM2008 height', TIFFTAG_DATETIME '20220929123913',
+  AREA_OR_POINT 'Area')
+
+NOAA STATEMENT
+  ETOPO 2022 is produced by NOAA's National Centers for Environmental
+  Information (NCEI), a US Government agency. As a work of the United States
+  Government, it is not subject to copyright protection in the United States
+  (17 U.S.C. 105). NOAA/NCEI distributes the dataset freely and requires
+  attribution of the source: "National Centers for Environmental
+  Information, NESDIS, NOAA, U.S. Department of Commerce".
+  https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/
+
+LICENCE VERDICT (ADR-0010 entry 9)
+  approved L9 (public domain / US Government work; 17 U.S.C. 105)
+
+USE IN THIS PIPELINE (WBS-008024)
+  Surface elevation only — the land tiles store the rint of the float32
+  source; no bathymetry is kept (cells outside the committed province land
+  extent carry the -32768 sentinel). Cell size 30 arc-sec (~928 m
+  equatorial) is inside the spec's proposed 0.25-1 km target band.

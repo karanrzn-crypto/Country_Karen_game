@@ -1,0 +1,37 @@
+Copernicus ESA CCI land cover — licence and attribution statement
+=================================================================
+(record archived for audit LA-2026-007, data/geo/source-register.json)
+
+PRODUCT
+  land_cover_lccs_class_2020_v2_1_1 (lccs_class, 300 m global grid, year 2020)
+  version 2.1.1
+  Pinned distribution mirror: GLADE / Zenodo, DOI 10.5281/zenodo.21085632
+    https://zenodo.org/records/21085632/files/land_cover_lccs_class_2020_v2_1_1.nc?download=1
+    md5  f163c07e5770d698104bd48232c83567  (verified against the pinned download)
+    sha256 c41fddc61da1fc4c5a83f4c57f0dc1c224acc55217da9b33bc5bb3b578fbd2ad
+  Upstream: the original Copernicus C3S product hosted on Microsoft
+  Planetary Computer (the mirror republishes it):
+    https://landcoverdata.blob.core.windows.net/esa-cci-lc/netcdf/C3S-LC-L4-LCCS-Map-300m-P1Y-2020-v2.1.1.nc
+    sha256 8ab65ee6c5671c9a7a92e4b315a5b8efd858e6d3210bef2cb3a3e67f775f5be0
+    bytes   2,343,958,010
+
+LICENCE
+  CC-BY-4.0 (distribution licence of the pinned mirror copy; upstream
+  Copernicus free-full-open-use policy). Full legalcode archived at
+  data/geo/raw/licences/cc-by-4.0-legalcode.txt.
+
+ATTRIBUTION STRING (recorded for the AUTO-062 NOTICE member)
+  Contains modified Copernicus Climate Change Service information (2020).
+  Land cover: ESA Climate Change Initiative — Land Cover project,
+  C3S-LC-L4-LCCS-Map-300m-P1Y-2020-v2.1.1, resampled to the 30 arc-second
+  terrain grid by 3x3 exact-block majority onto a fixed 18-class game legend.
+
+USE IN THIS PIPELINE (WBS-008025)
+  The Zenodo mirror became unreachable from the build network (HTTP 403
+  unusual-traffic, domain-wide, 2026-12-30). The pipeline input was rebuilt
+  from the ORIGINAL Copernicus C3S product on Microsoft Planetary Computer
+  and proven data-equivalent: the 37-value source census matches exactly over
+  all 8,398,080,000 cells, and the derived raster products reproduce the
+  recorded wave-8 numbers (scripts/extract_cci_substitute.py). The raw source
+  classes are never stored; the game ships the fixed 18-class legend
+  (data/geo/landcover/legend.json).

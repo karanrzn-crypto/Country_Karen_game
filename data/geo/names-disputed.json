@@ -1,0 +1,266 @@
+{
+  "type": "farmandeh/geo-names-disputed@1",
+  "rows": [
+    {
+      "neId": 1159309397,
+      "standardName": "Xocavənd",
+      "note": "part of Nagorno-Karabakh",
+      "disputed": true,
+      "hatch": true,
+      "aliases": [
+        {
+          "name": "Xocavand Rayonu",
+          "sourceField": "gn_name"
+        },
+        {
+          "name": "Xocavand Rayonu",
+          "sourceField": "gns_name"
+        },
+        {
+          "name": "Khojavend",
+          "sourceField": "name_alt"
+        },
+        {
+          "name": "Khojavend",
+          "sourceField": "name_en"
+        },
+        {
+          "name": "شهرستان خواجهوند",
+          "sourceField": "name_fa"
+        }
+      ]
+    },
+    {
+      "neId": 1159309399,
+      "standardName": "Lankaran",
+      "note": "part of Nagorno-Karabakh",
+      "disputed": true,
+      "hatch": true,
+      "aliases": [
+        {
+          "name": "Lacin Rayonu",
+          "sourceField": "gn_name"
+        },
+        {
+          "name": "Lacin Rayonu",
+          "sourceField": "gns_name"
+        },
+        {
+          "name": "Shusha",
+          "sourceField": "name_alt"
+        },
+        {
+          "name": "لنکران",
+          "sourceField": "name_fa"
+        }
+      ]
+    },
+    {
+      "neId": 1159312137,
+      "standardName": "Kəlbəcər",
+      "note": "partly in Nagorno-Karabakh",
+      "disputed": true,
+      "hatch": true,
+      "aliases": [
+        {
+          "name": "Kalbacar Rayonu",
+          "sourceField": "gn_name"
+        },
+        {
+          "name": "Kalbacar Rayonu",
+          "sourceField": "gns_name"
+        },
+        {
+          "name": "Kalbajar",
+          "sourceField": "name_alt"
+        },
+        {
+          "name": "Kalbajar",
+          "sourceField": "name_en"
+        },
+        {
+          "name": "شهرستان کلبجر",
+          "sourceField": "name_fa"
+        }
+      ]
+    },
+    {
+      "neId": 1159312143,
+      "standardName": "Şuşa",
+      "note": "part of Nagorno-Karabakh",
+      "disputed": true,
+      "hatch": true,
+      "aliases": [
+        {
+          "name": "Susa Rayonu",
+          "sourceField": "gn_name"
+        },
+        {
+          "name": "Susa Rayonu",
+          "sourceField": "gns_name"
+        },
+        {
+          "name": "Shusha",
+          "sourceField": "name_alt"
+        },
+        {
+          "name": "Susa",
+          "sourceField": "name_en"
+        },
+        {
+          "name": "سوسا",
+          "sourceField": "name_fa"
+        }
+      ]
+    },
+    {
+      "neId": 1159312145,
+      "standardName": "Tərtər",
+      "note": "partially in Nagorno-Karabakh",
+      "disputed": true,
+      "hatch": true,
+      "aliases": [
+        {
+          "name": "Tartar Rayon",
+          "sourceField": "gn_name"
+        },
+        {
+          "name": "Tartar Rayonu",
+          "sourceField": "gns_name"
+        },
+        {
+          "name": "Tartar",
+          "sourceField": "name_alt"
+        },
+        {
+          "name": "Tartar",
+          "sourceField": "name_en"
+        },
+        {
+          "name": "شهرستان ترتر",
+          "sourceField": "name_fa"
+        }
+      ]
+    },
+    {
+      "neId": 1159312147,
+      "standardName": "Xocalı",
+      "note": "part of Nagorno-Karabakh",
+      "disputed": true,
+      "hatch": true,
+      "aliases": [
+        {
+          "name": "Xankandi Sahari",
+          "sourceField": "gn_name"
+        },
+        {
+          "name": "Xankandi Sahari",
+          "sourceField": "gns_name"
+        },
+        {
+          "name": "Khojali",
+          "sourceField": "name_alt"
+        },
+        {
+          "name": "Khojali",
+          "sourceField": "name_en"
+        },
+        {
+          "name": "شهرستان خوجالی",
+          "sourceField": "name_fa"
+        }
+      ]
+    },
+    {
+      "neId": 1159314191,
+      "standardName": "HaZafon",
+      "note": "Also administers Golan",
+      "disputed": true,
+      "hatch": true,
+      "aliases": [
+        {
+          "name": "Northern District",
+          "sourceField": "gn_name"
+        },
+        {
+          "name": "HaZafon, Mehoz",
+          "sourceField": "gns_name"
+        },
+        {
+          "name": "Northern",
+          "sourceField": "name_alt"
+        },
+        {
+          "name": "Northern",
+          "sourceField": "name_en"
+        },
+        {
+          "name": "استان شمال",
+          "sourceField": "name_fa"
+        }
+      ]
+    },
+    {
+      "neId": 1159315903,
+      "standardName": "Stepanakert",
+      "note": "part of Nagorno-Karabakh",
+      "disputed": true,
+      "hatch": true,
+      "aliases": [
+        {
+          "name": "Xocali Rayonu",
+          "sourceField": "gn_name"
+        },
+        {
+          "name": "Xocali Rayonu",
+          "sourceField": "gns_name"
+        },
+        {
+          "name": "Khojali",
+          "sourceField": "name_alt"
+        },
+        {
+          "name": "استپاناکرت",
+          "sourceField": "name_fa"
+        },
+        {
+          "name": "Xankandi",
+          "sourceField": "woe_name"
+        }
+      ]
+    },
+    {
+      "neId": 1159317285,
+      "standardName": "Şuşa",
+      "note": "part of Nagorno-Karabakh",
+      "disputed": true,
+      "hatch": true,
+      "aliases": [
+        {
+          "name": "Susa Sahari",
+          "sourceField": "gn_name"
+        },
+        {
+          "name": "Shusha",
+          "sourceField": "name_en"
+        },
+        {
+          "name": "شهرستان شوشا",
+          "sourceField": "name_fa"
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "interimRule": "AUTO-045 hatch display hint (the pattern itself is ART WBS-009039)",
+    "finalPolicyOpen": {
+      "question": "OQ-004",
+      "decidedHere": false
+    }
+  },
+  "source": {
+    "file": "raw/ne_10m_admin_1_states_provinces.geojson",
+    "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+    "crossLock": "claims.json dispute-note rows (farmandeh/geo-claims@1)"
+  }
+}

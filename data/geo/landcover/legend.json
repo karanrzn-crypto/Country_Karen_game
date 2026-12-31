@@ -1,0 +1,194 @@
+{
+  "type": "farmandeh/geo-landcover-legend@1",
+  "version": 1,
+  "noDataValue": 0,
+  "note": "frozen 18-class game legend decoupled from source versioning; the raw CCI source classes are never stored",
+  "anchors": {
+    "Amazon forest": 4,
+    "Sahara bare": 16,
+    "Greenland ice sheet": 17
+  },
+  "classes": [
+    {
+      "id": 1,
+      "nameEn": "Rainfed cropland",
+      "nameFa": "کشاورزی دیم",
+      "colourToken": "art.tint.landcover.cropland",
+      "sourceClasses": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": 2,
+      "nameEn": "Irrigated cropland",
+      "nameFa": "کشاورزی آبی",
+      "colourToken": "art.tint.landcover.cropland",
+      "sourceClasses": [
+        20
+      ]
+    },
+    {
+      "id": 3,
+      "nameEn": "Cropland mosaic",
+      "nameFa": "آمیختهٔ کشاورزی-طبیعی",
+      "colourToken": "art.tint.landcover.cropland",
+      "sourceClasses": [
+        30,
+        40
+      ]
+    },
+    {
+      "id": 4,
+      "nameEn": "Evergreen broadleaf forest",
+      "nameFa": "جنگل پهن‌برگ همیشه‌سبز",
+      "colourToken": "art.tint.landcover.forest",
+      "sourceClasses": [
+        50
+      ]
+    },
+    {
+      "id": 5,
+      "nameEn": "Deciduous broadleaf forest",
+      "nameFa": "جنگل پهن‌برگ خزان‌دار",
+      "colourToken": "art.tint.landcover.forest",
+      "sourceClasses": [
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "id": 6,
+      "nameEn": "Needleleaf forest",
+      "nameFa": "جنگل سوزنی‌برگ",
+      "colourToken": "art.tint.landcover.forest",
+      "sourceClasses": [
+        70,
+        71,
+        72,
+        80,
+        81,
+        82
+      ]
+    },
+    {
+      "id": 7,
+      "nameEn": "Mixed forest",
+      "nameFa": "جنگل آمیخته",
+      "colourToken": "art.tint.landcover.forest",
+      "sourceClasses": [
+        90
+      ]
+    },
+    {
+      "id": 8,
+      "nameEn": "Woody-grass mosaic",
+      "nameFa": "آمیختهٔ درخت-علفی",
+      "colourToken": "art.tint.landcover.grass-shrub",
+      "sourceClasses": [
+        100,
+        110
+      ]
+    },
+    {
+      "id": 9,
+      "nameEn": "Shrubland",
+      "nameFa": "درختچه‌زار",
+      "colourToken": "art.tint.landcover.grass-shrub",
+      "sourceClasses": [
+        120,
+        121,
+        122
+      ]
+    },
+    {
+      "id": 10,
+      "nameEn": "Grassland",
+      "nameFa": "علفزار",
+      "colourToken": "art.tint.landcover.grass-shrub",
+      "sourceClasses": [
+        130
+      ]
+    },
+    {
+      "id": 11,
+      "nameEn": "Lichen and moss",
+      "nameFa": "گلسنگ و خزه",
+      "colourToken": "art.tint.landcover.grass-shrub",
+      "sourceClasses": [
+        140
+      ]
+    },
+    {
+      "id": 12,
+      "nameEn": "Sparse vegetation",
+      "nameFa": "پوشش پراکنده",
+      "colourToken": "art.tint.landcover.desert-bare",
+      "sourceClasses": [
+        150,
+        151,
+        152,
+        153
+      ]
+    },
+    {
+      "id": 13,
+      "nameEn": "Freshwater wetland",
+      "nameFa": "تالاب آب شیرین",
+      "colourToken": "art.tint.landcover.wetland",
+      "sourceClasses": [
+        160
+      ]
+    },
+    {
+      "id": 14,
+      "nameEn": "Saline wetland",
+      "nameFa": "تالاب شور",
+      "colourToken": "art.tint.landcover.wetland",
+      "sourceClasses": [
+        170,
+        180
+      ]
+    },
+    {
+      "id": 15,
+      "nameEn": "Urban and built-up",
+      "nameFa": "شهری و ساخت‌یافته",
+      "colourToken": "art.tint.landcover.urban",
+      "sourceClasses": [
+        190
+      ]
+    },
+    {
+      "id": 16,
+      "nameEn": "Bare area",
+      "nameFa": "سطح لخت (بیابان)",
+      "colourToken": "art.tint.landcover.desert-bare",
+      "sourceClasses": [
+        200,
+        201,
+        202
+      ]
+    },
+    {
+      "id": 17,
+      "nameEn": "Snow and ice",
+      "nameFa": "برف و یخ",
+      "colourToken": "art.tint.landcover.snow-ice",
+      "sourceClasses": [
+        220
+      ]
+    },
+    {
+      "id": 18,
+      "nameEn": "Water body",
+      "nameFa": "پهنهٔ آبی",
+      "colourToken": "art.tint.landcover.water",
+      "sourceClasses": [
+        210
+      ]
+    }
+  ]
+}

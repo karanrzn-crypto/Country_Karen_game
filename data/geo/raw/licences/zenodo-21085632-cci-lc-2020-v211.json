@@ -1,0 +1,25 @@
+{
+  "note": "reconstruction of the Zenodo record metadata for the pinned GLADE mirror of the CCI land-cover product. The zenodo.org domain is 403-blocked from the build network (unusual-traffic, domain-wide, documented 2026-12-30), so the record JSON could not be re-fetched verbatim; the pins below were verified against the pinned download before the block and are carried on data/geo/source-register.json (LA-2026-007).",
+  "doi": "10.5281/zenodo.21085632",
+  "record": "https://zenodo.org/records/21085632",
+  "file": {
+    "name": "land_cover_lccs_class_2020_v2_1_1.nc",
+    "download": "https://zenodo.org/records/21085632/files/land_cover_lccs_class_2020_v2_1_1.nc?download=1",
+    "md5": "f163c07e5770d698104bd48232c83567",
+    "sha256": "c41fddc61da1fc4c5a83f4c57f0dc1c224acc55217da9b33bc5bb3b578fbd2ad"
+  },
+  "product": {
+    "id": "C3S-LC-L4-LCCS-Map-300m-P1Y-2020-v2.1.1",
+    "title": "ESA CCI / Copernicus C3S land cover map, 300 m, yearly, 2020, v2.1.1 (lccs_class)",
+    "variable": "lccs_class",
+    "grid": "0.002777778 degree (10 arc-second nominal ~300 m) global EPSG:4326, north-first",
+    "licence": "CC-BY-4.0"
+  },
+  "substituteOrigin": {
+    "url": "https://landcoverdata.blob.core.windows.net/esa-cci-lc/netcdf/C3S-LC-L4-LCCS-Map-300m-P1Y-2020-v2.1.1.nc",
+    "sha256": "8ab65ee6c5671c9a7a92e4b315a5b8efd858e6d3210bef2cb3a3e67f775f5be0",
+    "bytes": 2343958010,
+    "host": "Microsoft Planetary Computer (esa-cci-lc-netcdf container)",
+    "equivalenceProof": "the 37-value source census over all 8,398,080,000 cells matches the pinned mirror class-for-class (scripts/extract_cci_substitute.py census + in-pipeline band census 30/33/35/36/36/37/37/37)"
+  }
+}

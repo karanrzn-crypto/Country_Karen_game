@@ -1,0 +1,118 @@
+{
+  "budget": {
+    "limitMB": 1500,
+    "pass": true,
+    "rawMB": 1031.76,
+    "storedMB": 283.25
+  },
+  "etopoNodataInsideExtent": 0,
+  "landCells": 308472144,
+  "maxElevationM": 8354,
+  "minElevationM": -2908,
+  "rowLandTileCounts": [
+    0,
+    35,
+    79,
+    139,
+    206,
+    274,
+    335,
+    393,
+    442,
+    488,
+    532,
+    575,
+    618,
+    661,
+    706,
+    745,
+    788,
+    825,
+    867,
+    908,
+    949,
+    988,
+    1026,
+    1055,
+    1077,
+    1090,
+    1102,
+    1112,
+    1124,
+    1128,
+    1133,
+    1165,
+    1222,
+    1289,
+    1361,
+    1433
+  ],
+  "spotChecks": [
+    {
+      "label": "Everest summit cone",
+      "lat": 27.9881,
+      "lon": 86.925,
+      "pass": true,
+      "recordedM": 8354,
+      "storedM": 8354
+    },
+    {
+      "label": "Damavand",
+      "lat": 35.955,
+      "lon": 52.1094,
+      "pass": true,
+      "recordedM": 5427,
+      "storedM": 5427
+    },
+    {
+      "label": "Dead Sea shore",
+      "lat": 31.55,
+      "lon": 35.47,
+      "pass": true,
+      "recordedM": -427,
+      "storedM": -427
+    },
+    {
+      "label": "Mont Blanc",
+      "lat": 45.8326,
+      "lon": 6.8652,
+      "pass": true,
+      "recordedM": 4448,
+      "storedM": 4448
+    },
+    {
+      "label": "Kilimanjaro",
+      "lat": -3.0674,
+      "lon": 37.3556,
+      "pass": true,
+      "recordedM": 5758,
+      "storedM": 5758
+    },
+    {
+      "label": "Aconcagua",
+      "lat": -32.6532,
+      "lon": -70.0114,
+      "pass": true,
+      "recordedM": 6666,
+      "storedM": 6666
+    },
+    {
+      "label": "Tehran",
+      "lat": 35.69,
+      "lon": 51.42,
+      "pass": true,
+      "recordedM": 1157,
+      "storedM": 1157
+    },
+    {
+      "label": "Uluru",
+      "lat": -25.3444,
+      "lon": 131.0363,
+      "pass": true,
+      "recordedM": 798,
+      "storedM": 798
+    }
+  ],
+  "tileCount": 1433,
+  "type": "farmandeh/geo-terrain-validation@1"
+}
