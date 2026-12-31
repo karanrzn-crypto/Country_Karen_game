@@ -38,9 +38,9 @@
     },
     {
       "package": "packages/sim-data/geo",
-      "linesPct": 95.28,
-      "branchesPct": 84.85,
-      "files": 21,
+      "linesPct": 95.07,
+      "branchesPct": 84.5,
+      "files": 23,
       "skipped": false,
       "failures": []
     },
