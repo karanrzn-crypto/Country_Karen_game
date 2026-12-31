@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "RenderMap interface + MapLibre implementation + PixiJS fallback (AUTO-053) + display CRS conversion (ADR-0002; owner GEO). Empty shell scaffolded by WBS-001056; no game logic, no external dependencies (boundary per task).",
+  "description": "RenderMap interface + MapLibre implementation + PixiJS fallback (AUTO-053) + display CRS conversion (ADR-0002; owner GEO). Engine-free foundation landed by P05 wave 10: tile cache with keyed invalidation (WBS-008030), layer/style registry (WBS-008031), GEO.013 picking (WBS-008032), map event hub (WBS-008033). No game logic, no external dependencies (boundary per task).",
   "dependencies": {
     "@farmandeh/contracts": "workspace:*"
   }
