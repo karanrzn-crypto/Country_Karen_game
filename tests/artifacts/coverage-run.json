@@ -22,8 +22,8 @@
     },
     {
       "package": "packages/render-map",
-      "linesPct": 99.52,
-      "branchesPct": 92.96,
+      "linesPct": 98.33,
+      "branchesPct": 91.74,
       "files": 4,
       "skipped": false,
       "failures": []
@@ -38,9 +38,9 @@
     },
     {
       "package": "packages/sim-data/geo",
-      "linesPct": 94.7,
-      "branchesPct": 84.07,
-      "files": 23,
+      "linesPct": 94.79,
+      "branchesPct": 84.17,
+      "files": 24,
       "skipped": false,
       "failures": []
     },

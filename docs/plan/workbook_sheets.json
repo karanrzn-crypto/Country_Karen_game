@@ -87848,9 +87848,9 @@
    "GEO",
    "P05",
    "UT",
-   "The map layer/style API — the 30-case contract test (WBS-008031)",
-   "contract: 30 numbered cases over registerLayer/replace, batch setLayerColors (atomic unknown-ID and colour-format refusals with offending indices), setSymbols (kind check, 2,000 ceiling, malformed/duplicate refusals), unregister, query, the (zIndex, id) snapshot order, stats, input copying and the JSON round-trip",
-   "30 of 30 contract cases pass; unknown-ID rejection is atomic (nothing applied); the draw order is (zIndex asc, id asc) regardless of registration order; every public output is plain data (JSON round-trip equal)",
+   "The map layer/style API — the 34-case contract test (WBS-008031; 30 at wave-10 close + 4 post-close isolation cases)",
+   "contract: 30 numbered cases over registerLayer/replace, batch setLayerColors (atomic unknown-ID and colour-format refusals with offending indices), setSymbols (kind check, ceiling, malformed/duplicate refusals), unregister, query, the (zIndex, id) snapshot order, stats, input copying and the JSON round-trip + 4 post-close isolation cases: the caller's geometry mutation after register leaves the registry unchanged, the caller's symbol mutation after setSymbols likewise, the snapshot's geometry is frozen (mutation throws, registry intact) and a multi-layer colour batch reports the total live assignments across every touched layer",
+   "34 of 34 contract cases pass; unknown-ID rejection is atomic (nothing applied); the draw order is (zIndex asc, id asc) regardless of registration order; every public output is plain data (JSON round-trip equal); registered geometries/symbols are isolated deep copies and snapshots share frozen private copies only",
    "Y",
    "PASS",
    "2026-12-31",
@@ -87883,6 +87883,34 @@
    "PASS",
    "2026-12-31",
    "packages/render-map/tests/events.test.ts"
+  ],
+  [
+   "TC-0445",
+   "WBS-008034",
+   "GEO",
+   "P05",
+   "UT,DA",
+   "The map tuning parameter file — the single source of every GEO tuning value (WBS-008034)",
+   "unit+data-audit: the byte-equality lock (committed JSON == the frozen TS constant); the manifest pin (sha256/bytes/census); the schema check over all 6 families and 16 parameters; the 11 seeded mutations; the lod/candidate-grid derivation locks value-for-value; THE PARAMETER AUDIT (zero hard-coded tuning values in consumer source, required options in render-map); validator purity on deep clones",
+   "the committed file passes the schema 100% (16 parameters, each with unit + proposed value); every mutation fails and names its check; the consumers derive from MAP_CONFIG and the audit finds no tuning literal outside map-config.ts",
+   "Y",
+   "PASS",
+   "2026-12-31",
+   "packages/sim-data/geo/tests/map-config.test.ts"
+  ],
+  [
+   "TC-0446",
+   "WBS-008034",
+   "GEO",
+   "P05",
+   "UT",
+   "The render-map wiring of the committed map-config — required options driven by the file (WBS-008034)",
+   "unit: the committed values drive the real modules — the cache cap (2049 puts -> the cap holds, 1 capacity eviction, the LRU key gone); the symbol ceiling (limit ok, limit+1 refused RM-LAYER-SYMBOL-LIMIT); the z band (bounds accepted, one past the top refused RM-LAYER-BAD-Z-INDEX); the misconfigured registry (inverted band -> every operation RM-LAYER-BAD-CONFIG, snapshot empty); the GEO.013 tolerances (11.9 px catch, exact 12 inclusive, 12.1 falls to the city tier); the six-parameter census",
+   "every tuning option behaves exactly as the committed file says — the wiring is total (no parameter is a dead letter) and no default exists to drift",
+   "Y",
+   "PASS",
+   "2026-12-31",
+   "packages/render-map/tests/map-config-wiring.test.ts"
   ]
  ],
  "11_TRACEABILITY": [
@@ -96069,6 +96097,17 @@
    "P05 wave 10 — the map render foundation block (WBS-008030, WBS-008031, WBS-008032, WBS-008033 — 4 tasks): the vector/tile cache with keyed invalidation (zoom-tier + tile-coordinate keys, every put declares its provinces, one-province change evicts exactly the listed tiles — at most 4 per tier on the acceptance tiling — with canonical eviction reports, LRU-by-access-order, a 98% hit rate over the 1,000-step replay and 0 stale tiles in 1,000 changes), the layer/style API (typed register/replace, atomic batch colour updates with unknown-ID rejection and offending indices, the 2,000-symbol ceiling, the deterministic (zIndex, id) draw order, 30/30 contract cases, 0 engine types in public signatures), the GEO.013 picking hit-test (12/8/0 px tolerances, smallest-id tie-break, 1,000/1,000 scripted clicks, 50/50 overlap cases, even-odd holes, rect-select) and the map event hub (three stable-payload events, exactly one delivery per subscriber per emit, the mid-emit snapshot contract, refused emits deliver nothing). TC-0441/TC-0442/TC-0443/TC-0444 registered (61 tests in 4 suites, 807 ms); the render-map package leaves the empty-shell state (tsconfig cache/tests, package description updated).",
    "WBS-008030, WBS-008031, WBS-008032, WBS-008033",
    "P05/GEO: the RenderMap contract now has its engine-free foundation — cache, layer state, hit-test and events — all pure typed modules the adapter (WBS-008057) and the base world view (WBS-008058) build on. Next per the plan: the map tuning parameter file (WBS-008034, now unblocked by picking), then the MapLibre GL JS adapter (WBS-008057) and the base world map view (WBS-008058).",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-038",
+   "2026-12-31",
+   "v1.28",
+   "Wave completion",
+   "P05 wave 11 — the map tuning parameter file (WBS-008034): the single committed source of every map tuning parameter (data/geo/map-config.json, the exact serialization of the frozen MAP_CONFIG constant, manifest-pinned) — zoom domain and class thresholds, per-tier simplification tolerances, the candidate-grid spacing, the tile-cache cap, the GEO.013 picking tolerances and the layer-registry limits: 16 parameters in 6 families, each with unit and proposed value, schema-checked 100% with all 11 seeded mutations refused. The consumers derive (lod/candidate-grid import MAP_CONFIG value-for-value) or inject (the render-map modules take REQUIRED options — no defaults to drift; a misconfigured registry is the typed refused-registry RM-LAYER-BAD-CONFIG) — the parameter audit proves ZERO tuning values hard-coded in consumer source. Riding the wave, the post-close quality review of wave 10 closed four findings in layer-api/tile-cache: registered geometries and symbols are now DEEP-FROZEN PRIVATE COPIES (the documented copy guarantee holds by construction — mutating the caller's objects or a snapshot's can never corrupt the registry), the misused error codes were split into RM-LAYER-BAD-KIND/RM-LAYER-BAD-GEOMETRY, setLayerColors reports the total live assignments across every layer the batch touched, and the tile-cache documentation states the refused-cache and invalid-key counting rules precisely. TC-0445/TC-0446 registered (13 tests in 2 suites); TC-0442 grew to 34 cases.",
+   "WBS-008034",
+   "P05/GEO: every map tuning value now lives in one auditable file — P28 re-tunes the file, never the code, and the MapLibre adapter (WBS-008057, next per the plan) has its injection contract fixed: it reads this file at init and drives the cache/registry/picker options. The layer registry's isolation guarantee is now structural (frozen copies), closing the one real defect the post-close review of wave 10 found.",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]
