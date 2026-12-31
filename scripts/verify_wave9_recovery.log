@@ -1,0 +1,12 @@
+
+=== verify: type-check ===
+=== verify: type-check OK ===
+
+=== verify: lint ===
+
+/home/z/my-project/game-v2/packages/sim-data/geo/tests/sample.test.ts
+  150:22  error  LINT-DET-ORDER (WBS-002034, ADR-0004 DET-R2): unordered floating reductions are forbidden in the simulation core — .reduce with + or * makes the result depend on the array's construction order; reduce in canonical (value, id) order with an explicit loop  farmandeh/no-unordered-float-reduction
+
+✖ 1 problem (1 error, 0 warnings)
+
+verify: stage "lint" FAILED (exit 1) — stopping (fixed stage order)

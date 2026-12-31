@@ -1,0 +1,3 @@
+
+=== verify: type-check ===
+verify: stage "type-check" FAILED (exit null) — stopping (fixed stage order)

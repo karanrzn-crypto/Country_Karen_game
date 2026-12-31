@@ -1,0 +1,15 @@
+== 0. input verification ==
+  (ETOPO pin check deferred — majority-only pass)
+  ok LA-2026-007 C3S-LC-L4-LCCS-Map-300m-P1Y-2020-v2.1.1 (substitute origin, sha256 8ab65ee6c567...; the GLADE/Zenodo mirror is 403-blocked)
+  legend: 18 game classes cover the 37-value source universe
+  provinces: 4589 features with geometry
+== 1. CCI 3x3 exact-block majority pass ==
+  band 1/8 done (census classes so far: 30)
+  band 2/8 done (census classes so far: 33)
+  band 3/8 done (census classes so far: 35)
+  band 4/8 done (census classes so far: 36)
+  band 5/8 done (census classes so far: 36)
+  band 6/8 done (census classes so far: 37)
+  band 7/8 done (census classes so far: 37)
+  band 8/8 done (census classes so far: 37)
+  majority map complete; source census 8,398,080,000 cells over 37 classes

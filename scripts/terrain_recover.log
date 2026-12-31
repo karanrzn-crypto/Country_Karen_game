@@ -1,0 +1,56 @@
+== 0. input verification ==
+  ETOPO + provinces pins verified; ledger has 1433 tiles
+  provinces: 4589 features with geometry
+== 1. terrain tile pass ==
+  tile row 1/36: 0 land tiles so far, 0 mismatches
+  tile row 2/36: 35 land tiles so far, 0 mismatches
+  tile row 3/36: 79 land tiles so far, 0 mismatches
+  tile row 4/36: 139 land tiles so far, 0 mismatches
+  tile row 5/36: 206 land tiles so far, 0 mismatches
+  tile row 6/36: 274 land tiles so far, 0 mismatches
+  tile row 7/36: 335 land tiles so far, 0 mismatches
+  tile row 8/36: 393 land tiles so far, 0 mismatches
+  tile row 9/36: 442 land tiles so far, 0 mismatches
+  tile row 10/36: 488 land tiles so far, 0 mismatches
+  tile row 11/36: 532 land tiles so far, 0 mismatches
+  tile row 12/36: 575 land tiles so far, 0 mismatches
+  tile row 13/36: 618 land tiles so far, 0 mismatches
+  tile row 14/36: 661 land tiles so far, 0 mismatches
+  tile row 15/36: 706 land tiles so far, 0 mismatches
+  tile row 16/36: 745 land tiles so far, 0 mismatches
+  tile row 17/36: 788 land tiles so far, 0 mismatches
+  tile row 18/36: 825 land tiles so far, 0 mismatches
+  tile row 19/36: 867 land tiles so far, 0 mismatches
+  tile row 20/36: 908 land tiles so far, 0 mismatches
+  tile row 21/36: 949 land tiles so far, 0 mismatches
+  tile row 22/36: 988 land tiles so far, 0 mismatches
+  tile row 23/36: 1026 land tiles so far, 0 mismatches
+  tile row 24/36: 1055 land tiles so far, 0 mismatches
+  tile row 25/36: 1077 land tiles so far, 0 mismatches
+  tile row 26/36: 1090 land tiles so far, 0 mismatches
+  tile row 27/36: 1102 land tiles so far, 0 mismatches
+  tile row 28/36: 1112 land tiles so far, 0 mismatches
+  tile row 29/36: 1124 land tiles so far, 0 mismatches
+  tile row 30/36: 1128 land tiles so far, 0 mismatches
+  tile row 31/36: 1133 land tiles so far, 0 mismatches
+  tile row 32/36: 1165 land tiles so far, 0 mismatches
+  tile row 33/36: 1222 land tiles so far, 0 mismatches
+  tile row 34/36: 1289 land tiles so far, 0 mismatches
+  tile row 35/36: 1361 land tiles so far, 0 mismatches
+  tile row 36/36: 1433 land tiles so far, 0 mismatches
+  1433 land tiles written (283.25 MB stored)
+== 2. ledger verification ==
+  1433-tile ledger: ALL sha256/bytes/landCells/min/max match the committed pins
+  land cells 308,472,144; range -2908/8354 m; etopo nodata inside extent 0
+== 3. elevation spot checks ==
+  ok Everest summit cone: stored 8354 == rint(source) 8354
+  ok Damavand: stored 5427 == rint(source) 5427
+  ok Dead Sea shore: stored -427 == rint(source) -427
+  ok Mont Blanc: stored 4448 == rint(source) 4448
+  ok Kilimanjaro: stored 5758 == rint(source) 5758
+  ok Aconcagua: stored 6666 == rint(source) 6666
+  ok Tehran: stored 1157 == rint(source) 1157
+  ok Uluru: stored 798 == rint(source) 798
+  elevation: 8/8 spot cells match rint(source)
+
+recover_terrain_tiles: ALL AUDITS PASS — byte-identical to the committed ledger

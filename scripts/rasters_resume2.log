@@ -1,0 +1,18 @@
+== 0. input verification ==
+  ok LA-2026-006 ETOPO_2022_v1_30s_N90W180_surface (surface elevation GeoTIFF, 30 arc-second global grid) (sha256 8630abc401cc...)
+  ok LA-2026-007 land_cover_lccs_class_2020_v2_1_1 (lccs_class, 300 m global grid, year 2020) (sha256 c41fddc61da1...)
+  ok provinces.geojson sha256-pinned against data/geo/manifest.json
+  ok legend: 18 classes, 8 colour tokens, 37-value source universe covered exactly
+  ok provinces: 4589 features with geometry
+== 1. re-lock: rebuilding the manifests from the existing tiles ==
+  re-locked 1433 land tiles, 308,472,144 land cells
+  resume: source census sweep over the CCI grid
+  resume: source census 8,398,080,000 cells over 37 classes
+== 2. manifests + validation reports + round-trips ==
+  terrain: 1433 tiles, 283.25 MB stored / 1031.76 MB raw, 308,472,144 land cells (budget 1500 MB)
+  landcover: 1433 tiles, 36.70 MB stored / 515.88 MB raw, 308,472,144 land cells (budget 1500 MB)
+  elevation round-trips: 8/8 spot cells match
+  land-cover round-trips: 6/6 spot cells match (incl. the Caspian outside-extent sentinel)
+  reports/terrain-validation.json, landcover-validation.json; manifest pins updated
+raster stage: ALL AUDITS PASS
+EXIT=0

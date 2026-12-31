@@ -1,0 +1,34 @@
+== 0. raw input verification ==
+  ok ne_10m_admin_1_states_provinces.geojson (40.7 MB, sha256 22d0e3ad85eb...)
+  ok ne_50m_coastline.geojson (1.6 MB, sha256 271f1c4c1908...)
+  ok ne_50m_rivers_lake_centerlines.geojson (0.8 MB, sha256 f286e0ce978f...)
+  ok ne_50m_lakes.geojson (0.9 MB, sha256 d350b75978b2...)
+  ok ne_10m_populated_places_simple.geojson (4.9 MB, sha256 fd3fa867a320...)
+  ok 14 wikidata snapshots
+== 1. provinces dataset ==
+  4589 provinces (excluded 7 unnamed; 0 null geometry; 0 unnamed; 0 unsourced)
+== 2. hydrography dataset ==
+  coastline 1428 / river 462 / lake 412 (0 unsourced, 0 unmarked)
+== 3. chokepoints ==
+  14 chokepoints (0 without confidence tier)
+== 4. EPSG:3857 round-trip sweep ==
+  1,292,005 vertices swept; in-domain max error 6.363e-9 m (Kiribati); clamped (Antarctic) 770
+== 4b. settlements dataset (parent assignment) ==
+  7321 settlements assigned to 2783 provinces (source 7342; excluded 21 unassignable; 0 without parent; 0 without source/confidence)
+== 4c. borders + claims dataset ==
+  252 country features (370,791 interior edges cancelled, 68,555 shared-border edges, 0 mismatches); gap ledger 71 rows — 71 kept-as-coastline, 0 REQUIRES-RULE; country topology re-run: 0 overlaps, 3 residual gap edges (all traced); claims 196 rows (188 tilde, 9 dispute-note)
+== 5. outputs ==
+  provinces.geojson 29.4 MB -> .br 6.2 MB
+  hydrography.geojson 2.7 MB -> .br 0.7 MB
+  chokepoints.json 3608 B
+  settlements.geojson 3.0 MB -> .br 0.2 MB
+  borders.geojson 11.9 MB -> .br 2.8 MB
+  claims.json 84971 B (196 rows)
+  names-disputed.json 7578 B (9 rows, 42 sourced aliases, OQ-004 open)
+  reports/borders-validation.json
+  reports/provinces-validation.json, hydrography-validation.json, settlements-validation.json, projection-accuracy.json
+  manifest.json (preserved foreign entries: 9)
+  manifest.json
+
+build-geo-data: ALL AUDITS PASS
+EXIT=0

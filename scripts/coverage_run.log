@@ -1,0 +1,6 @@
+
+=== verify: coverage ===
+
+ RUN  v5.1.2 /home/z/my-project/game-v2
+      Coverage enabled with v8
+

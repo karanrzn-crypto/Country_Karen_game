@@ -1,0 +1,169 @@
+== 0. input verification ==
+  (ETOPO pin check deferred — majority-only pass)
+  CCI substitute-origin pin verified (8ab65ee6c5671c9a...)
+  provinces.geojson sha256-pinned against data/geo/manifest.json
+  legend: 18 game classes cover the 37-value source universe
+  provinces: 4589 features with geometry
+== 1. CCI 3x3 exact-block majority pass ==
+  band 1/8 done (census classes so far: 30)
+  band 2/8 done (census classes so far: 33)
+  band 3/8 done (census classes so far: 35)
+  band 4/8 done (census classes so far: 36)
+  band 5/8 done (census classes so far: 36)
+  band 6/8 done (census classes so far: 37)
+  band 7/8 done (census classes so far: 37)
+  band 8/8 done (census classes so far: 37)
+  majority map complete; source census 8,398,080,000 cells over 37 classes
+  census matches the extraction sidecar exactly
+build-geo-rasters: stage 'majority' complete (370s)
+== 0. input verification ==
+  ETOPO pin verified (8630abc401cc6bdd...)
+  CCI substitute-origin pin verified (8ab65ee6c5671c9a...)
+  provinces.geojson sha256-pinned against data/geo/manifest.json
+  legend: 18 game classes cover the 37-value source universe
+  provinces: 4589 features with geometry
+== 2. raster pass (36 tile rows; land mask + both tile products) ==
+  tile row 1/36 done (0 land tiles so far)
+  tile row 2/36 done (35 land tiles so far)
+  tile row 3/36 done (79 land tiles so far)
+  tile row 4/36 done (139 land tiles so far)
+  tile row 5/36 done (206 land tiles so far)
+  tile row 6/36 done (274 land tiles so far)
+  tile row 7/36 done (335 land tiles so far)
+  tile row 8/36 done (393 land tiles so far)
+  tile row 9/36 done (442 land tiles so far)
+  tile row 10/36 done (488 land tiles so far)
+  tile row 11/36 done (532 land tiles so far)
+  tile row 12/36 done (575 land tiles so far)
+  tile row 13/36 done (618 land tiles so far)
+  tile row 14/36 done (661 land tiles so far)
+  tile row 15/36 done (706 land tiles so far)
+  tile row 16/36 done (745 land tiles so far)
+  tile row 17/36 done (788 land tiles so far)
+  tile row 18/36 done (825 land tiles so far)
+  tile row 19/36 done (867 land tiles so far)
+  tile row 20/36 done (908 land tiles so far)
+  tile row 21/36 done (949 land tiles so far)
+  tile row 22/36 done (988 land tiles so far)
+  tile row 23/36 done (1026 land tiles so far)
+  tile row 24/36 done (1055 land tiles so far)
+  tile row 25/36 done (1077 land tiles so far)
+  tile row 26/36 done (1090 land tiles so far)
+  tile row 27/36 done (1102 land tiles so far)
+  tile row 28/36 done (1112 land tiles so far)
+  tile row 29/36 done (1124 land tiles so far)
+  tile row 30/36 done (1128 land tiles so far)
+  tile row 31/36 done (1133 land tiles so far)
+  tile row 32/36 done (1165 land tiles so far)
+  tile row 33/36 done (1222 land tiles so far)
+  tile row 34/36 done (1289 land tiles so far)
+  tile row 35/36 done (1361 land tiles so far)
+  tile row 36/36 done (1433 land tiles so far)
+== 3. manifests + validation reports + round-trips ==
+Traceback (most recent call last):
+  File "/home/z/my-project/game-v2/scripts/build-geo-rasters.py", line 747, in <module>
+    main()
+  File "/home/z/my-project/game-v2/scripts/build-geo-rasters.py", line 741, in main
+    stage3(legend, feats, census, terr_tiles, lc_tiles, class_census,
+  File "/home/z/my-project/game-v2/scripts/build-geo-rasters.py", line 554, in stage3
+    for label, lon, lat, want in GOLDEN_ELEV_SPOTS.items():
+        ^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 2)
+== 0. input verification ==
+  ETOPO pin verified (8630abc401cc6bdd...)
+  CCI substitute-origin pin verified (8ab65ee6c5671c9a...)
+  provinces.geojson sha256-pinned against data/geo/manifest.json
+  legend: 18 game classes cover the 37-value source universe
+  provinces: 4589 features with geometry
+== 2. raster pass (36 tile rows; land mask + both tile products) ==
+  tile row 1/36 done (0 land tiles so far)
+  tile row 2/36 done (35 land tiles so far)
+  tile row 3/36 done (79 land tiles so far)
+  tile row 4/36 done (139 land tiles so far)
+  tile row 5/36 done (206 land tiles so far)
+  tile row 6/36 done (274 land tiles so far)
+  tile row 7/36 done (335 land tiles so far)
+  tile row 8/36 done (393 land tiles so far)
+  tile row 9/36 done (442 land tiles so far)
+  tile row 10/36 done (488 land tiles so far)
+  tile row 11/36 done (532 land tiles so far)
+  tile row 12/36 done (575 land tiles so far)
+  tile row 13/36 done (618 land tiles so far)
+  tile row 14/36 done (661 land tiles so far)
+  tile row 15/36 done (706 land tiles so far)
+  tile row 16/36 done (745 land tiles so far)
+  tile row 17/36 done (788 land tiles so far)
+  tile row 18/36 done (825 land tiles so far)
+  tile row 19/36 done (867 land tiles so far)
+  tile row 20/36 done (908 land tiles so far)
+  tile row 21/36 done (949 land tiles so far)
+  tile row 22/36 done (988 land tiles so far)
+  tile row 23/36 done (1026 land tiles so far)
+  tile row 24/36 done (1055 land tiles so far)
+  tile row 25/36 done (1077 land tiles so far)
+  tile row 26/36 done (1090 land tiles so far)
+  tile row 27/36 done (1102 land tiles so far)
+  tile row 28/36 done (1112 land tiles so far)
+  tile row 29/36 done (1124 land tiles so far)
+  tile row 30/36 done (1128 land tiles so far)
+  tile row 31/36 done (1133 land tiles so far)
+  tile row 32/36 done (1165 land tiles so far)
+  tile row 33/36 done (1222 land tiles so far)
+  tile row 34/36 done (1289 land tiles so far)
+  tile row 35/36 done (1361 land tiles so far)
+  tile row 36/36 done (1433 land tiles so far)
+== 3. manifests + validation reports + round-trips ==
+  terrain: 1433 tiles, 283.25 MB stored / 1031.76 MB raw, 308,472,144 land cells (budget 1500 MB)
+  landcover: 1433 tiles, 36.34 MB stored / 515.88 MB raw, 308,472,144 land cells (budget 1500 MB)
+  elevation round-trips: 8/8 spot cells match the recorded wave-8 values
+build-geo-rasters: land-cover spot Caspian (outside extent): stored 0 != independent majority 18
+== 0. input verification ==
+  ETOPO pin verified (8630abc401cc6bdd...)
+  CCI substitute-origin pin verified (8ab65ee6c5671c9a...)
+  provinces.geojson sha256-pinned against data/geo/manifest.json
+  legend: 18 game classes cover the 37-value source universe
+  provinces: 4589 features with geometry
+== 2. raster pass (36 tile rows; land mask + both tile products) ==
+  tile row 1/36 done (0 land tiles so far)
+  tile row 2/36 done (35 land tiles so far)
+  tile row 3/36 done (79 land tiles so far)
+  tile row 4/36 done (139 land tiles so far)
+  tile row 5/36 done (206 land tiles so far)
+  tile row 6/36 done (274 land tiles so far)
+  tile row 7/36 done (335 land tiles so far)
+  tile row 8/36 done (393 land tiles so far)
+  tile row 9/36 done (442 land tiles so far)
+  tile row 10/36 done (488 land tiles so far)
+  tile row 11/36 done (532 land tiles so far)
+  tile row 12/36 done (575 land tiles so far)
+  tile row 13/36 done (618 land tiles so far)
+  tile row 14/36 done (661 land tiles so far)
+  tile row 15/36 done (706 land tiles so far)
+  tile row 16/36 done (745 land tiles so far)
+  tile row 17/36 done (788 land tiles so far)
+  tile row 18/36 done (825 land tiles so far)
+  tile row 19/36 done (867 land tiles so far)
+  tile row 20/36 done (908 land tiles so far)
+  tile row 21/36 done (949 land tiles so far)
+  tile row 22/36 done (988 land tiles so far)
+  tile row 23/36 done (1026 land tiles so far)
+  tile row 24/36 done (1055 land tiles so far)
+  tile row 25/36 done (1077 land tiles so far)
+  tile row 26/36 done (1090 land tiles so far)
+  tile row 27/36 done (1102 land tiles so far)
+  tile row 28/36 done (1112 land tiles so far)
+  tile row 29/36 done (1124 land tiles so far)
+  tile row 30/36 done (1128 land tiles so far)
+  tile row 31/36 done (1133 land tiles so far)
+  tile row 32/36 done (1165 land tiles so far)
+  tile row 33/36 done (1222 land tiles so far)
+  tile row 34/36 done (1289 land tiles so far)
+  tile row 35/36 done (1361 land tiles so far)
+  tile row 36/36 done (1433 land tiles so far)
+== 3. manifests + validation reports + round-trips ==
+  terrain: 1433 tiles, 283.25 MB stored / 1031.76 MB raw, 308,472,144 land cells (budget 1500 MB)
+  landcover: 1433 tiles, 36.34 MB stored / 515.88 MB raw, 308,472,144 land cells (budget 1500 MB)
+  elevation round-trips: 8/8 spot cells match the recorded wave-8 values
+  land-cover round-trips: 6/6 spot cells match (incl. the Caspian outside-extent sentinel)
+  manifests + validation reports written
+build-geo-rasters: stage 'tiles' complete (84s)

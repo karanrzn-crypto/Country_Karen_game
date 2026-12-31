@@ -1,0 +1,62 @@
+== 1. pinned input verification ==
+  ok LA-2026-006 ETOPO_2022_v1_30s_N90W180_surface (surface elevation GeoTIFF, 30 arc-second global grid) (sha256 8630abc401cc...)
+  ok LA-2026-007 land_cover_lccs_class_2020_v2_1_1 (lccs_class, 300 m global grid, year 2020) (sha256 c41fddc61da1...)
+== 2. legend generation (from the TS constant) ==
+  legend.json 3734 B — 18 classes, 8 colour tokens, 37-value source universe covered exactly
+== 3. python raster stage ==
+== 0. input verification ==
+  ok LA-2026-006 ETOPO_2022_v1_30s_N90W180_surface (surface elevation GeoTIFF, 30 arc-second global grid) (sha256 8630abc401cc...)
+  ok LA-2026-007 land_cover_lccs_class_2020_v2_1_1 (lccs_class, 300 m global grid, year 2020) (sha256 c41fddc61da1...)
+  ok provinces.geojson sha256-pinned against data/geo/manifest.json
+  ok legend: 18 classes, 8 colour tokens, 37-value source universe covered exactly
+  ok provinces: 4589 features with geometry
+== 1. raster pass (36 tile rows; CCI 3x3 exact-block majority + land mask + both tile products) ==
+  tile row 1/36 done (0 land tiles so far)
+  tile row 2/36 done (35 land tiles so far)
+  tile row 3/36 done (79 land tiles so far)
+  tile row 4/36 done (139 land tiles so far)
+  tile row 5/36 done (206 land tiles so far)
+  tile row 6/36 done (274 land tiles so far)
+  tile row 7/36 done (335 land tiles so far)
+  tile row 8/36 done (393 land tiles so far)
+  tile row 9/36 done (442 land tiles so far)
+  tile row 10/36 done (488 land tiles so far)
+  tile row 11/36 done (532 land tiles so far)
+  tile row 12/36 done (575 land tiles so far)
+  tile row 13/36 done (618 land tiles so far)
+  tile row 14/36 done (661 land tiles so far)
+  tile row 15/36 done (706 land tiles so far)
+  tile row 16/36 done (745 land tiles so far)
+  tile row 17/36 done (788 land tiles so far)
+  tile row 18/36 done (825 land tiles so far)
+  tile row 19/36 done (867 land tiles so far)
+  tile row 20/36 done (908 land tiles so far)
+  tile row 21/36 done (949 land tiles so far)
+  tile row 22/36 done (988 land tiles so far)
+  tile row 23/36 done (1026 land tiles so far)
+  tile row 24/36 done (1055 land tiles so far)
+  tile row 25/36 done (1077 land tiles so far)
+  tile row 26/36 done (1090 land tiles so far)
+  tile row 27/36 done (1102 land tiles so far)
+  tile row 28/36 done (1112 land tiles so far)
+  tile row 29/36 done (1124 land tiles so far)
+  tile row 30/36 done (1128 land tiles so far)
+  tile row 31/36 done (1133 land tiles so far)
+  tile row 32/36 done (1165 land tiles so far)
+  tile row 33/36 done (1222 land tiles so far)
+  tile row 34/36 done (1289 land tiles so far)
+  tile row 35/36 done (1361 land tiles so far)
+  tile row 36/36 done (1433 land tiles so far)
+  majority map complete; source census 8,398,080,000 cells over 37 classes
+== 2. manifests + validation reports + round-trips ==
+  terrain: 1433 tiles, 283.25 MB stored / 1031.76 MB raw, 308,472,144 land cells (budget 1500 MB)
+  landcover: 1433 tiles, 36.70 MB stored / 515.88 MB raw, 308,472,144 land cells (budget 1500 MB)
+  elevation round-trips: 8/8 spot cells match
+  land-cover round-trips: 6/6 spot cells match (incl. the Caspian outside-extent sentinel)
+Traceback (most recent call last):
+  File "/home/z/my-project/game-v2/scripts/build-geo-rasters.py", line 528, in <module>
+    with open(os.path.join(TILES_T, t["file"]), "rb") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/z/my-project/game-v2/data/geo/terrain/tiles/tiles/r01c15.bin'
+build-geo-rasters: the python raster stage exited 1
+EXIT=1

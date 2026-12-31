@@ -1,0 +1,11 @@
+== 1. pinned input verification ==
+  ok LA-2026-006 ETOPO_2022_v1_30s_N90W180_surface (surface elevation GeoTIFF, 30 arc-second global grid) (sha256 8630abc401cc...)
+  ok LA-2026-007 land_cover_lccs_class_2020_v2_1_1 (lccs_class, 300 m global grid, year 2020) (sha256 c41fddc61da1...)
+== 2. legend generation (from the TS constant) ==
+  legend.json 4506 B — 18 classes, 8 colour tokens, 37-value source universe covered exactly
+== 3. python raster stage ==
+== 0. input verification ==
+  ETOPO + CCI + provinces sha256 pins verified
+  legend: 18 game classes cover the 37-value source universe
+  provinces: 4589 features with geometry
+== 1. CCI 3x3 exact-block majority pass ==
