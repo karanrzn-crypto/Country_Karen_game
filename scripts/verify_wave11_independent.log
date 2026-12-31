@@ -1,0 +1,14 @@
+
+=== verify: type-check ===
+=== verify: type-check OK ===
+
+=== verify: lint ===
+=== verify: lint OK ===
+
+=== verify: boundary ===
+
+✔ no dependency violations found (225 modules, 316 dependencies cruised)
+
+=== verify: boundary OK ===
+
+=== verify: unit ===
