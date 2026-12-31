@@ -18,3 +18,7 @@ tsconfig.json
 # اعتبارنامهٔ پوش — هرگز در گیت نباشد (push protection GH013)
 scripts/.token
 *.token
+
+# python bytecode
+__pycache__/
+*.pyc
