@@ -1,0 +1,1356 @@
+
+=== verify: type-check ===
+=== verify: type-check OK ===
+
+=== verify: lint ===
+=== verify: lint OK ===
+
+=== verify: boundary ===
+
+✔ no dependency violations found (237 modules, 333 dependencies cruised)
+
+=== verify: boundary OK ===
+
+=== verify: unit ===
+PASS packages/sim-core/fixtures/lint/no-date-violation.fixture.ts: 1 error(s) [LINT-DET-DATE fired: true]
+PASS packages/sim-core/fixtures/lint/no-random-violation.fixture.ts: 1 error(s) [LINT-DET-RAND fired: true]
+PASS packages/sim-core/fixtures/lint/clean.fixture.ts: 0 error(s) (expected clean)
+PASS packages/test-utils/fixtures/lint/test-utils-no-random.fixture.ts: 1 error(s) [LINT-DET-RAND fired: true]
+PASS packages/sim-core/fixtures/lint/performance-now-violation.fixture.ts: 1 error(s) [LINT-DET-DATE fired: true]
+PASS packages/sim-core/fixtures/lint/map-set-iteration-violation.fixture.ts: 2 error(s) [LINT-DET-ORDER fired: true]
+PASS packages/sim-core/fixtures/lint/float-reduction-violation.fixture.ts: 1 error(s) [LINT-DET-ORDER fired: true]
+PASS sim-core src baseline: 73 file(s), 0 with errors (M02 baseline)
+LINT RULE TEST: 5 seeded violations fire (Date.now, Math.random, performance.now, Map/Set iteration, float reduction) + clean fixture 0 errors + 20/20 approved patterns 0 false positives + sim-core M02 baseline 0 errors — PASS
+rule set: 163 rules (expected 163) — OK
+modules cruised: 15 (7 fixtures + followed targets); all 7 fixtures present: true
+violations fired: 5/5 — v-ui-to-simcore.fixture.ts, v-ui-to-data-scenario.fixture.ts, v-rendermap-to-ui.fixture.ts, v-geo-to-simcore.fixture.ts, v-geotools-to-simcore.fixture.ts
+false positives on clean fixtures: 0
+unexpected extra violations: 0
+BOUNDARY RULE TEST: 5/5 violations detected + 4/4 clean fixtures pass — PASS
+workspace check: 14 members, 14 in matrix
+workspace check: structure OK — PASS (14 members, matrix-clean, deps within pinned stack, exact versions only)
+doc link check: 108 markdown files, 224 internal references checked (4 known forward references, tracked in scripts/doc-link-allowlist.json)
+doc link check: 0 broken links — PASS
+PASS injected low-coverage sample fails the gate (1 of 1) — lines=50% branches=40% failures=2
+PASS clean 100/100 sample passes
+PASS boundary 80.0/70.0 passes (>= threshold)
+PASS empty shell package is skipped
+PASS ungated package reports without failing (default thresholds null)
+PASS every row carries lines% AND branches% (aggregated across files)
+COVERAGE GATE TEST: 6 cases green — injected low-coverage sample fails 1 of 1, clean/boundary/empty/ungated classified correctly
+unit-kernel-report: OK — PASS verdict, 0 failures / 0 skipped, 30/30 P04 KRN tasks, evidence present, raw totals agree (166 tests / 27 files)
+PASS 10 of 10 injected red suites fail the stage (0 ignored) — failures=10/10, exit codes=[1,1,1,1,1,1,1,1,1,1]
+PASS green suite passes within the budget — exit=0
+PASS green suite under a 0.000001-minute budget fails with BUDGET BREACH — exit=1
+FAST STAGE TEST: 10/10 injected red tests fail the stage, green passes, budget breach fails — PASS
+=== verify: unit OK ===
+
+=== verify: fast-test ===
+
+ RUN  v5.1.2 /home/z/my-project/game-v2
+
+ ✓ packages/render-map/tests/maplibre-adapter.test.ts (35 tests) 24ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/maplibre-adapter.test.ts seed=20261226
+stdout | packages/sim-data/geo/tests/spatial-index.test.ts > TC-0421 spatial index — committed dataset locks (WBS-008050) > PB: p95 point-query time over the 100,000 points is within the 1 ms budget
+[TC-0421][PB] point queries n=100000 p50=0.0005ms p95=0.0599ms p99=0.0852ms max=1.0962ms budget=1ms(p95,proposed)
+
+ ✓ packages/sim-data/geo/tests/spatial-index.test.ts (21 tests) 13854ms
+   ✓ TC-0421 spatial index — committed dataset locks (WBS-008050) (8)
+     ✓ locks the report characterization of the committed dataset build 595ms
+     ✓ PROPERTY: 100,000 seeded random points match brute force in 100% of cases 11026ms
+     ✓ PB: p95 point-query time over the 100,000 points is within the 1 ms budget 1539ms
+     ✓ PROPERTY: 200 seeded random bbox queries match the brute-force scan (incl. wrapped boxes) 501ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/spatial-index.test.ts seed=20261226
+stdout | packages/render-map/tests/zoom-controller.test.ts > TC-0449 zoom transition controller (WBS-008059) > keeps the province id of a fixed pick identical across 1,000 random zoom changes (seeded, seed logged)
+[test-utils][seed] zoom-controller.test.ts (TC-0449 identity walk) seed=3655125434
+
+ ✓ packages/render-map/tests/zoom-controller.test.ts (12 tests) 57ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/zoom-controller.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/borders.test.ts (19 tests) 27354ms
+   ✓ TC-0424 borders dataset locks (WBS-008027) (7)
+     ✓ the committed dataset re-derives byte-identically from the committed provinces 17189ms
+     ✓ acceptance 3 (GEO.017): every province-level inter-country border edge matches — 0 mismatches 4427ms
+     ✓ the topology re-run over the country dataset shows 0 overlaps and fully traced residual gaps 5707ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/borders.test.ts seed=20261226
+ ✓ packages/render-map/tests/layer-api.test.ts (34 tests) 16ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/layer-api.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/raster-records.test.ts (20 tests | 1 skipped) 97ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/raster-records.test.ts seed=20261226
+ ✓ apps/desktop/tests/geo-api-contract.test.ts (30 tests) 58ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/geo-api-contract.test.ts seed=20261226
+ ✓ packages/render-map/tests/picking.test.ts (12 tests) 38ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/picking.test.ts seed=20261226
+ ✓ packages/tools/geo/tests/diagnostics.test.ts (6 tests) 59848ms
+   ✓ TC-0435 geo diagnostics report — the committed dataset (WBS-008041) (2)
+     ✓ locks the dataset numbers and cross-checks the tier sizes against the committed lod report 29581ms
+     ✓ the COMMAND writes the same report the generator produces (run log) 30258ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/geo/tests/diagnostics.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/lod.test.ts (10 tests) 39644ms
+   ✓ TC-0419 tier generation — committed dataset locks (WBS-008020) (2)
+     ✓ locks the four tiers, the >= 50% coarse reduction and the shared-edge acceptance 38356ms
+     ✓ the committed tier blobs are byte-identical to a fresh regeneration (hermetic lock) 1179ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/lod.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/topology.test.ts (10 tests) 10420ms
+   ✓ TC-0416 topology validator — committed dataset locks (WBS-008018) (2)
+     ✓ Iran's 31 provinces validate completely clean 728ms
+     ✓ locks the full 4,589-province topology (closed rings, 0 overlaps, 71 known gaps) 9678ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/topology.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/settlements-dataset.test.ts (8 tests) 6103ms
+   ✓ TC-0423 settlement dataset locks (WBS-008048) (8)
+     ✓ has 0 settlements without a parent province ID (and every parent exists) 902ms
+     ✓ CROSS-CHECK: an independent even-odd scan agrees on a 500-row seeded sample 2217ms
+     ✓ re-passes the WBS-008049 record model over the whole dataset 2685ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/settlements-dataset.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.streams.test.ts > TC-0023 seeded Philox PRNG streams (WBS-002019) > PT-10000: distinct keys share 0 of their first 1000 words (rule 2) + restore reproduces (rule 3)
+[test-utils][seed] property=prng-stream-independence-and-restore cases=10000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.streams.test.ts (9 tests) 11623ms
+   ✓ TC-0023 seeded Philox PRNG streams (WBS-002019) (9)
+     ✓ PT-10000: distinct keys share 0 of their first 1000 words (rule 2) + restore reproduces (rule 3) 11579ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.streams.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/simplify.test.ts (17 tests) 8771ms
+   ✓ TC-0418 simplification — committed dataset locks (WBS-008019) (3)
+     ✓ locks the arc registry and the 10 km coarse tier acceptance 8489ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/simplify.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.conservation.test.ts > TC-0031 conservation check (WBS-002026) > PT: 100 000 balanced steps (2000 cases x 50, checked after every step) — 0 false alarms
+[test-utils][seed] property=conservation-balanced-100k-steps cases=2000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.conservation.test.ts > TC-0031 conservation check (WBS-002026) > flags 1000 of 1000 injected 1e-6 relative errors (PT-1000)
+[test-utils][seed] property=conservation-injected-drift-1000 cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.conservation.test.ts (6 tests) 1174ms
+   ✓ TC-0031 conservation check (WBS-002026) (6)
+     ✓ PT: 100 000 balanced steps (2000 cases x 50, checked after every step) — 0 false alarms 1151ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.conservation.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.soa.test.ts (14 tests) 2983ms
+   ✓ TC-0050 SoA chunk serializer in stable ID order (WBS-004016) (14)
+     ✓ serialises 4500 provinces x 20 float64 columns bitwise-identically in 10 of 10 seeded runs 2829ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.soa.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.snapshot.test.ts (8 tests) 713ms
+   ✓ TC-0040 view snapshot + delta (WBS-002030) (8)
+     ✓ delta payload for 200 000 entities with 1% changed is at most 1 MB 701ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.snapshot.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.prng-ids.test.ts > TC-0027 PRNG streams x stable ids (WBS-002036) > A: PT-500 streams of different systems/entities share 0 of 256 words
+[test-utils][seed] property=prng-cross-stream-independence cases=500 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.prng-ids.test.ts > TC-0027 PRNG streams x stable ids (WBS-002036) > B: PT-2000 PRNG-driven churn keeps ids unique, resolvable and never recycled
+[test-utils][seed] property=ids-under-prng-churn-unique-and-never-recycled cases=2000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.prng-ids.test.ts > TC-0027 PRNG streams x stable ids (WBS-002036) > C: PT-1000 same script on two stores -> bit-identical replay
+[test-utils][seed] property=prng-script-replay-determinism cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.prng-ids.test.ts (3 tests) 890ms
+   ✓ TC-0027 PRNG streams x stable ids (WBS-002036) (3)
+     ✓ B: PT-2000 PRNG-driven churn keeps ids unique, resolvable and never recycled 387ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.prng-ids.test.ts seed=20261226
+stdout | packages/sim-core/tests/ai/roundtrip.property.test.ts > TC-0077 AI state round-trip property (WBS-034033) > round-trips 1000 of 1000 seeded random states byte-equal (seed logged)
+[test-utils][seed] TC-0077 ai-state round-trip property seed=20261228
+[TC-0077] property seed: 20261228
+
+ ✓ packages/sim-core/tests/ai/roundtrip.property.test.ts (2 tests) 1100ms
+   ✓ TC-0077 AI state round-trip property (WBS-034033) (2)
+     ✓ round-trips 1000 of 1000 seeded random states byte-equal (seed logged) 1094ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/roundtrip.property.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/save-roundtrip.test.ts (3 tests) 1880ms
+   ✓ TC-0434 GEO save/load round-trip through the SAV container (WBS-008062) (3)
+     ✓ the geo registrations feed a REAL SAV registry and SaveApi 639ms
+     ✓ ROUND-TRIP: 4,589 province layer records + ledger survive with 0 field differences and an identical state hash in 10 of 10 runs 1161ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/save-roundtrip.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.ledger.property.test.ts > TC-0036 ledger conservation property suite (WBS-002037) > PT-10 000: conservation holds after every step; failures change nothing
+[test-utils][seed] property=ledger-conservation-10000-sequences cases=10000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.ledger.property.test.ts (2 tests) 496ms
+   ✓ TC-0036 ledger conservation property suite (WBS-002037) (2)
+     ✓ PT-10 000: conservation holds after every step; failures change nothing 493ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.ledger.property.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.hash.replay.test.ts (3 tests) 538ms
+   ✓ TC-0041 hash replay goldens (WBS-002039) (3)
+     ✓ 200 of 200 seeded runs match the stored golden hashes at 12 checkpoints each 535ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.hash.replay.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/no-world-read.test.ts (4 tests) 957ms
+   ✓ TC-0083 no-world-read lint rule + mutation test (WBS-034040) (4)
+     ✓ fails 100% of the 5 seeded forbidden imports with the tagged rule error 559ms
+     ✓ shows 0 violations in the current ai/ tree (and 0 Math.random uses) 382ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/no-world-read.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.registry.test.ts > TC-0025 stable ids and dense index (WBS-002018) > PT-10000: random add/remove sequences match the oracle exactly
+[test-utils][seed] property=registry-oracle-consistency cases=10000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.registry.test.ts > TC-0025 stable ids and dense index (WBS-002018) > PT-10000: allocate/remove stress on the registry alone (ids never recycle)
+[test-utils][seed] property=registry-standalone-id-uniqueness cases=10000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.registry.test.ts (5 tests) 313ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.registry.test.ts seed=20261226
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > 10000 of 10000 random op sequences keep all earlier records unchanged (only appends persist)
+[test-utils][seed] property=evt-archive-append-only cases=10000 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-1-unfrozen-storage cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-1-unfrozen-storage" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-2-live-interior-array cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-2-live-interior-array" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-3-duplicate-accepted cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-3-duplicate-accepted" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-4-read-reordering cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-4-read-reordering" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-5-silent-append-drop cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-5-silent-append-drop" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+ ✓ packages/sim-core/tests/events/archive.append.property.test.ts (2 tests) 330ms
+   ✓ TC-0091 the append-only property run (WBS-036029) (2)
+     ✓ 10000 of 10000 random op sequences keep all earlier records unchanged (only appends persist) 323ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/archive.append.property.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/serialize.test.ts (12 tests) 687ms
+   ✓ TC-0432 geo payload serializer — territory layers (WBS-008039) (6)
+     ✓ ROUND-TRIP: the committed dataset's 4,589 province records survive with 0 field differences 647ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/serialize.test.ts seed=20261226
+stdout | packages/sim-data/geo/tests/graph-query.test.ts > TC-0426 graph queries — committed dataset locks + property (WBS-008052) > PROPERTY: hop distance matches a reference BFS on 200 seeded random pairs (100%)
+[TC-0426][PT] 200 seeded pairs: reachable=66 unreachable=134
+
+ ✓ packages/sim-data/geo/tests/graph-query.test.ts (11 tests) 375ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/graph-query.test.ts seed=20261226
+ ✓ packages/render-map/tests/tile-cache.test.ts (10 tests) 127ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/tile-cache.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/candidate-grid.test.ts (6 tests) 3959ms
+   ✓ TC-0439 candidate grid — the per-province 5 km lattice (WBS-008029) (6)
+     ✓ geographically uniform spacing: adjacent pairs measure 5 km at any latitude (independent haversine) 548ms
+     ✓ dataset lock: 60 committed provinces yield cells, every centre inside (independent ray-cast), first query under 50 ms 3384ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/candidate-grid.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/sample.test.ts (7 tests) 2969ms
+   ✓ TC-0438 sampling — dataset locks against the reference (WBS-008053) (4)
+     ✓ province aggregates match the reference within 1% for the 10 reference provinces 627ms
+     ✓ 1,000 repeated point queries return identical results (determinism) 2067ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/sample.test.ts seed=20261226
+ ✓ apps/desktop/tests/base-map-view.test.ts (6 tests) 1531ms
+   ✓ TC-0448c base-map-view — the assembly over a recording engine (6)
+     ✓ ONE BATCHED RECOLOUR (acceptance): the real 4,589-province dataset recolours 100% in a single scripted update 1522ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/base-map-view.test.ts seed=20261226
+ ✓ packages/render-map/tests/zoom-identity-lock.test.ts (7 tests) 1690ms
+   ✓ TC-0450 zoom identity sweep lock (WBS-008060) (7)
+     ✓ the per-scene tier vertex counts agree with the committed tier artifacts (order-paired with the source provinces) 1637ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/zoom-identity-lock.test.ts seed=20261226
+ ✓ apps/desktop/tests/bind-maplibre-engine.test.ts (15 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/bind-maplibre-engine.test.ts seed=20261226
+ ✓ apps/desktop/tests/base-map-data.test.ts (12 tests) 3197ms
+   ✓ TC-0448b base-map-data — the committed datasets as validated layers (12)
+     ✓ REAL DATASET: the committed provinces and borders build 4,589 + 252 validated features 395ms
+     ✓ REAL DATASET: every province id is a unique String(neId) and every geometry is polygonal 444ms
+     ✓ is deterministic: two builds of the real datasets are deep-equal 2210ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/base-map-data.test.ts seed=20261226
+stdout | packages/sim-data/geo/tests/geometry.invariants.test.ts > TC-0429 geometry invariants — 10,000-case property (WBS-008037) > PROPERTY: 10,000 seeded subsets pass all 4 invariants after simplification
+[TC-0429][PT] seed=875618263 pool=31 provinces of Iran tolerance=10km cases=10000
+[TC-0429][PT] cases with >= 1 shared border: 6024/10000
+
+ ✓ packages/sim-data/geo/tests/geometry.invariants.test.ts (2 tests) 23974ms
+   ✓ TC-0429 geometry invariants — 10,000-case property (WBS-008037) (2)
+     ✓ PROPERTY: 10,000 seeded subsets pass all 4 invariants after simplification 23887ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/geometry.invariants.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/adjacency.test.ts (9 tests) 8996ms
+   ✓ TC-0417 adjacency graph — committed dataset locks (WBS-008021) (3)
+     ✓ locks the full-world graph: 10,769 pairs, 261 islands, symmetric, deterministic 8983ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/adjacency.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/projection.roundtrip.test.ts (3 tests) 1032ms
+   ✓ TC-0414 EPSG:3857 round-trip over all provinces (WBS-008036) (3)
+     ✓ sweeps >= 4,300 province features and every in-domain vertex returns within 1 mm 495ms
+     ✓ derives the same per-class maxima as the committed accuracy report 411ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/projection.roundtrip.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/loader-errors.test.ts (6 tests) 786ms
+   ✓ TC-0428 loader errors — committed dataset locks (WBS-008040) (1)
+     ✓ loads all 4,589 provinces, 252 borders and 196 claims rows clean (0 errors) 778ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/loader-errors.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/hydro-validate.test.ts (10 tests) 337ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/hydro-validate.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/claims.test.ts (8 tests) 552ms
+   ✓ TC-0425 claims dataset locks (WBS-008027) (5)
+     ✓ every claims row's neId that is in the province dataset really exists there 533ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/claims.test.ts seed=20261226
+ ✓ apps/desktop/tests/keyboard-camera.test.ts (10 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/keyboard-camera.test.ts seed=20261226
+ ✓ packages/render-map/tests/map-config-wiring.test.ts (6 tests) 25ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/map-config-wiring.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/measure.reference.test.ts (8 tests) 532ms
+   ✓ TC-0411 authalic areas of the 10 reference provinces (WBS-008035 + WBS-008051 reconciliation basis) (1)
+     ✓ matches pyproj on all 10 reference provinces within 0.1 percent 526ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/measure.reference.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.commands.test.ts > TC-0028 command bus + results (WBS-002022/002023) > gives every one of 100 malformed payloads a stage-1 rejection
+[test-utils][seed] property=malformed-payloads-rejected cases=22 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.commands.test.ts > TC-0028 command bus + results (WBS-002022/002023) > yields exactly 1 result for each of 500 fixture commands (PT-500)
+[test-utils][seed] property=fixture-commands-single-result cases=500 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.commands.test.ts > TC-0028 command bus + results (WBS-002022/002023) > never skips a stage in 5000 random envelopes (stages 1..k contiguous)
+[test-utils][seed] property=no-stage-skips-5000 cases=5000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.commands.test.ts (12 tests) 44ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.commands.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/settlements-source.test.ts (5 tests) 113ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/settlements-source.test.ts seed=20261226
+ ✓ packages/render-map/tests/events.test.ts (9 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/events.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/districts-decision.test.ts (4 tests) 6ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/districts-decision.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/derive.test.ts (5 tests) 1149ms
+   ✓ TC-0413 derived attributes over the full dataset (WBS-008051) (5)
+     ✓ derives area+centroid+bbox for 100 percent of provinces with 0 negative areas 1096ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/derive.test.ts seed=20261226
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-10 cases=10 seed=20261226
+
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-100 cases=100 seed=20261226
+
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-1000 cases=1000 seed=20261226
+
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-5000 cases=5000 seed=20261226
+
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-100000 cases=100000 seed=20261226
+
+ ✓ packages/test-utils/tests/property-wrap.test.ts (3 tests) 109ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/property-wrap.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/geo-data.datasets.test.ts (6 tests) 563ms
+   ✓ TC-0412 provinces dataset locks (WBS-008016) (3)
+     ✓ holds 4300..4700 named, sourced, non-null-geometry features 478ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/geo-data.datasets.test.ts seed=20261226
+stdout | packages/test-utils/tests/snapshot-hash.test.ts > TC-0005 canonical state hash (WBS-006025) > 1000 of 1000 single-field mutations change the hash (seeded, via property wrapper for the seed trail)
+[test-utils][seed] property=state-hash mutation driver cases=1000 seed=20261226
+
+ ✓ packages/test-utils/tests/snapshot-hash.test.ts (5 tests) 324ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/snapshot-hash.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.noise.test.ts (5 tests) 274ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.noise.test.ts seed=20261226
+stdout | packages/sim-core/tests/ai/save.aic-chunks.test.ts > TC-0076 AI state through the SAV contract (WBS-034032) > decodes a 1000-actor fixture in under 500 ms (proposed budget, hook.loadTime)
+[TC-0076] 1000-actor decode: 42.9 ms (budget 500 ms)
+
+ ✓ packages/sim-core/tests/ai/save.aic-chunks.test.ts (6 tests) 182ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/save.aic-chunks.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.statehash.test.ts > TC-0035 state hash (WBS-002029) > PT: property — random states rehash identically after serialisation round-trips
+[test-utils][seed] property=statehash-determinism cases=200 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.statehash.test.ts (7 tests) 182ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.statehash.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.container.test.ts (9 tests) 192ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.container.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.schema.test.ts > TC-0021 entity schema validators (WBS-002016) > PT-2000: generated schemas classify exactly like the generator ground truth
+[test-utils][seed] property=schema-classification-matches-ground-truth cases=2000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.schema.test.ts > TC-0021 entity schema validators (WBS-002016) > PT-2000: injected defects are always caught by their own code (never accepted)
+[test-utils][seed] property=schema-injected-defects-always-caught cases=2000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.schema.test.ts (7 tests) 122ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.schema.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/ids.alloc.test.ts (5 tests) 109ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/ids.alloc.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.transfer.test.ts > TC-0030 atomic transfer (WBS-002025) > PT: 10 000 random transfers — failures change 0 balances, successes write 1 record each
+[test-utils][seed] property=transfer-atomicity-10000 cases=2000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.transfer.test.ts (6 tests) 97ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.transfer.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.modifiers.property.test.ts > TC-0042 modifier property suite (WBS-002042) > PT: 2000 of 2000 modifier sets — order independence, cap enforcement, breakdown equality
+[test-utils][seed] property=modifier-property-suite-2000 cases=2000 seed=20260334
+
+stdout | packages/sim-core/tests/kernel.modifiers.property.test.ts > TC-0042 modifier property suite (WBS-002042) > expiry removes 100% of expired modifiers at the expiry tick — and only at it
+[test-utils][seed] property=modifier-expiry-at-tick-1000 cases=1000 seed=20260335
+
+ ✓ packages/sim-core/tests/kernel.modifiers.property.test.ts (3 tests) 95ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.modifiers.property.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.ordered.test.ts > TC-0026 ID-ordered iteration (WBS-002021) > PT-2000: random churn — iteration output equals the sorted oracle
+[test-utils][seed] property=ordered-iteration-matches-sorted-oracle cases=2000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.ordered.test.ts (6 tests) 87ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.ordered.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.modifiers.test.ts > TC-0033 modifier aggregation (WBS-002027) > PT-2000: totals are identical under input shuffling (order independence)
+[test-utils][seed] property=modifier-order-independence-2000 cases=2000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.modifiers.test.ts (7 tests) 99ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.modifiers.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.invariants.test.ts (4 tests) 64ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.invariants.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.compression.test.ts (6 tests) 108ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.compression.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.soa.test.ts > TC-0024 SoA store allocator (WBS-002017) > PT-1000: random operation sequences keep the invariants
+[test-utils][seed] property=soa-random-sequences-invariants cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.soa.test.ts (8 tests) 86ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.soa.test.ts seed=20261226
+ ✓ packages/test-utils/tests/fixtures-registry.test.ts (5 tests) 59ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/fixtures-registry.test.ts seed=20261226
+ ✓ packages/tools/evidence/tests/bundle.test.ts (6 tests) 78ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/evidence/tests/bundle.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.header.test.ts (7 tests) 123ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.header.test.ts seed=20261226
+stdout | packages/sim-core/tests/events/schema.link.test.ts > TC-0086 causal links + the acyclic guard (WBS-036020) > property run (1000 cases): random edge sequences stay acyclic and every reverse directed link is refused
+[test-utils][seed] property=evt-link-acyclic cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/events/schema.link.test.ts (5 tests) 41ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.link.test.ts seed=20261226
+ ✓ packages/test-utils/tests/fixtures-loader.test.ts (5 tests) 71ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/fixtures-loader.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.systems.test.ts > TC-0039 system registry + DAG (WBS-002031) > PT: cycle fixtures rejected in 50 of 50 cases (E-REG-CYCLE — the ONLY cycle code)
+[test-utils][seed] property=system-registry-cycle-rejection-50 cases=50 seed=20260331
+
+stdout | packages/sim-core/tests/kernel.systems.test.ts > TC-0039 system registry + DAG (WBS-002031) > PT: topological order IDENTICAL across 200 random registration orders
+[test-utils][seed] property=system-registry-topo-order-stability-200 cases=200 seed=20260332
+
+stdout | packages/sim-core/tests/kernel.systems.test.ts > TC-0039 system registry + DAG (WBS-002031) > PT: 0 systems accepted with an undeclared access in 100 fixtures (E-REG-UNDECLARED)
+[test-utils][seed] property=system-registry-undeclared-access-100 cases=100 seed=20260333
+
+ ✓ packages/sim-core/tests/kernel.systems.test.ts (6 tests) 47ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.systems.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/actor-streams.test.ts (6 tests) 52ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/actor-streams.test.ts seed=20261226
+stdout | packages/sim-core/tests/save/corruption.test.ts > TC-0054 corruption detection — 3 damage classes x 100 cases (WBS-004019) > class 1 — PT-100: truncation at any byte is refused with a NAMED error (100/100, 0 undetected)
+[test-utils][seed] property=corruption-truncation-100 cases=100 seed=20261229
+
+stdout | packages/sim-core/tests/save/corruption.test.ts > TC-0054 corruption detection — 3 damage classes x 100 cases (WBS-004019) > class 2 — PT-100: bit flips are refused and payload flips name their chunk
+[test-utils][seed] property=corruption-bitflips-100 cases=100 seed=20261230
+
+stdout | packages/sim-core/tests/save/corruption.test.ts > TC-0054 corruption detection — 3 damage classes x 100 cases (WBS-004019) > class 3 — PT-100: a reordered chunk table is refused (100/100, both reorder variants)
+[test-utils][seed] property=corruption-reordered-table-100 cases=100 seed=20261231
+
+ ✓ packages/sim-core/tests/save/corruption.test.ts (5 tests) 61ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save/corruption.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.detmath.test.ts > TC-0022 deterministic math helpers (WBS-002020) > PT-1000: detLog(detExp(x)) round-trips within 1e-12 relative on [-30, 30]
+[test-utils][seed] property=detmath-exp-log-round-trip cases=1000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.detmath.test.ts > TC-0022 deterministic math helpers (WBS-002020) > PT-1000: detExp(a+b) === detExp(a)*detExp(b) within 1e-12 relative on safe magnitudes
+[test-utils][seed] property=detmath-exp-additivity cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.detmath.test.ts (10 tests) 22ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.detmath.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/bus.test.ts (5 tests) 31ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/bus.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/schema.archive.test.ts (6 tests) 43ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.archive.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.serialization.test.ts (6 tests) 30ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.serialization.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.views.test.ts (4 tests) 35ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.views.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/id-stability.golden.test.ts (4 tests) 24ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/id-stability.golden.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.invariants.test.ts (4 tests) 21ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.invariants.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.invariants.test.ts > TC-0034 invariant registry + day-end checker (WBS-002028) > creates a violation record for 50 of 50 injected faults (PT-50)
+[test-utils][seed] property=invariant-faults-recorded-50 cases=50 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.invariants.test.ts (7 tests) 32ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.invariants.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.chunktable.test.ts (5 tests) 28ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.chunktable.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/territory-layers.test.ts (8 tests) 24ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/territory-layers.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.api.test.ts (8 tests) 22ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.api.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save/migration.golden.test.ts (5 tests) 24ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save/migration.golden.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.atomic-write.test.ts (10 tests) 17ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.atomic-write.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.registry.test.ts (6 tests) 17ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.registry.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.diagnostics.test.ts (8 tests) 15ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.diagnostics.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.commands.test.ts (18 tests) 19ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.commands.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.scheduler.test.ts (6 tests) 18ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.scheduler.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.save-roundtrip.test.ts (2 tests) 25ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.save-roundtrip.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.api.contract.test.ts (10 tests) 19ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.api.contract.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.serde.test.ts (6 tests) 17ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.serde.test.ts seed=20261226
+stdout | packages/sim-core/tests/save/migrate.test.ts > TC-0055 migration chain runner (WBS-004020) > PT-50: a 5-version chain runs each step exactly once, in order, from every start version
+[test-utils][seed] property=migration-chain-50-start-versions cases=50 seed=20261227
+
+stdout | packages/sim-core/tests/save/migrate.test.ts > TC-0055 migration chain runner (WBS-004020) > PT-50: removing one migrator refuses the run with ERR_MISSING_MIGRATOR naming the slot
+[test-utils][seed] property=migration-chain-50-missing-steps cases=50 seed=20261228
+
+ ✓ packages/sim-core/tests/save/migrate.test.ts (7 tests) 16ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save/migrate.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.commands.golden.test.ts (2 tests) 14ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.commands.golden.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.memory.test.ts (9 tests) 14ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.memory.test.ts seed=20261226
+ ✓ packages/tools/catalog/tests/generate.test.ts (5 tests) 16ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/catalog/tests/generate.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.validators.test.ts (4 tests) 17ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.validators.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.accounts.test.ts > TC-0029 ledger accounts (WBS-002024) > throws on unknown units / bad families / duplicates (50 of 50 cases)
+[test-utils][seed] property=unknown-unit-throws-50 cases=50 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.accounts.test.ts (5 tests) 12ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.accounts.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.delay.test.ts (3 tests) 13ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.delay.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.actor.test.ts (6 tests) 13ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.actor.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/api-queries.test.ts (7 tests) 14ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/api-queries.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/schema.test.ts (9 tests) 12ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/schema.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/settlement.test.ts (15 tests) 12ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/settlement.test.ts seed=20261226
+ ✓ packages/test-utils/tests/seed.test.ts (6 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/seed.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/schema.event.test.ts (4 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.event.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.goal.test.ts (7 tests) 14ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.goal.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.records.test.ts (7 tests) 12ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.records.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.anchor.test.ts (4 tests) 12ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.anchor.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.staleness.test.ts (3 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.staleness.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/ids.test.ts (11 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/ids.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.trace.test.ts (5 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.trace.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/map-config.test.ts (7 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/map-config.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/schema-contract.test.ts (16 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/schema-contract.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/api-anchor.test.ts (4 tests) 11ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/api-anchor.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/observe-adapter.test.ts (5 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/observe-adapter.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/schema.envelope.test.ts (4 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.envelope.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/commands-submit.test.ts (6 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/commands-submit.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/schema.series.test.ts (4 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.series.test.ts seed=20261226
+ ✓ packages/test-utils/tests/api-surface.test.ts (3 tests) 5ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/api-surface.test.ts seed=20261226
+ ✓ packages/tools/evidence/tests/checklist.test.ts (3 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/evidence/tests/checklist.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/names.test.ts (7 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/names.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.errors.test.ts (8 tests) 14ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.errors.test.ts seed=20261226
+ ✓ packages/tools/flaky/tests/flaky.test.ts (8 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/flaky/tests/flaky.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/api.intake.test.ts (2 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/api.intake.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/api.observer-filter.test.ts (5 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/api.observer-filter.test.ts seed=20261226
+ ✓ packages/tools/regression/tests/link.test.ts (5 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/regression/tests/link.test.ts seed=20261226
+ ✓ packages/test-utils/tests/snapshot-golden.test.ts (4 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/snapshot-golden.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.tunables.test.ts (4 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.tunables.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.anchor.test.ts (3 tests) 6ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.anchor.test.ts seed=20261226
+ ✓ packages/test-utils/tests/perf-hooks.test.ts (4 tests) 2052ms
+   ✓ TC-0010 performance hooks (WBS-006038) (4)
+     ✓ 1000-call overhead microbenchmark: below 5% (proposed), interleaved batches, min of 7 rounds + warm-up (PERF-SMOKE-v3) 2045ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/perf-hooks.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.personality.test.ts (7 tests) 6ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.personality.test.ts seed=20261226
+ ✓ packages/test-utils/tests/mutation-inject.test.ts (6 tests) 6ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/mutation-inject.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.observers.test.ts (3 tests) 6ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.observers.test.ts seed=20261226
+ ✓ packages/test-utils/tests/vitest-base.test.ts (4 tests) 5ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/vitest-base.test.ts seed=20261226
+ ✓ packages/test-utils/tests/invariants-registry.test.ts (4 tests) 6ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/invariants-registry.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/anchors.test.ts (3 tests) 5ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/anchors.test.ts seed=20261226
+
+ Test Files  136 passed (136)
+      Tests  1001 passed | 1 skipped (1002)
+   Start at  18:23:35
+   Duration  281.82s (tests 93%, import 6%, transform 1%)
+
+    Isolate  136 workers spawned · ~98ms startup each (spawn + environment, per file)
+             at least ~13.21s faster with isolate: false — reuses workers across files instead of one per file
+
+fast-test: exit=0 duration=282.1s budget=10min verdict=PASS
+=== verify: fast-test OK ===
+
+=== verify: coverage ===
+
+ RUN  v5.1.2 /home/z/my-project/game-v2
+      Coverage enabled with v8
+
+ ✓ packages/tools/geo/tests/diagnostics.test.ts (6 tests | 1 skipped) 102601ms
+   ✓ TC-0435 geo diagnostics report — the committed dataset (WBS-008041) (2)
+     ✓ locks the dataset numbers and cross-checks the tier sizes against the committed lod report 102588ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/geo/tests/diagnostics.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/lod.test.ts (10 tests) 62261ms
+   ✓ TC-0419 tier generation — committed dataset locks (WBS-008020) (2)
+     ✓ locks the four tiers, the >= 50% coarse reduction and the shared-edge acceptance 59715ms
+     ✓ the committed tier blobs are byte-identical to a fresh regeneration (hermetic lock) 2347ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/lod.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/borders.test.ts (19 tests) 74558ms
+   ✓ TC-0424 borders dataset locks (WBS-008027) (7)
+     ✓ the committed dataset re-derives byte-identically from the committed provinces 37083ms
+     ✓ acceptance 3 (GEO.017): every province-level inter-country border edge matches — 0 mismatches 4972ms
+     ✓ the topology re-run over the country dataset shows 0 overlaps and fully traced residual gaps 32461ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/borders.test.ts seed=20261226
+stdout | packages/sim-data/geo/tests/geometry.invariants.test.ts > TC-0429 geometry invariants — 10,000-case property (WBS-008037) > PROPERTY: 10,000 seeded subsets pass all 4 invariants after simplification
+[TC-0429][PT] seed=875618263 pool=31 provinces of Iran tolerance=10km cases=10000
+[TC-0429][PT] cases with >= 1 shared border: 6024/10000
+
+ ✓ packages/sim-data/geo/tests/geometry.invariants.test.ts (2 tests) 39378ms
+   ✓ TC-0429 geometry invariants — 10,000-case property (WBS-008037) (2)
+     ✓ PROPERTY: 10,000 seeded subsets pass all 4 invariants after simplification 39286ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/geometry.invariants.test.ts seed=20261226
+stdout | packages/sim-data/geo/tests/spatial-index.test.ts > TC-0421 spatial index — committed dataset locks (WBS-008050) > PB: p95 point-query time over the 100,000 points is within the 1 ms budget
+[TC-0421][PB] point queries n=100000 p50=0.0012ms p95=0.3322ms p99=0.3401ms max=1.9732ms budget=1ms(p95,proposed)
+
+ ✓ packages/sim-data/geo/tests/spatial-index.test.ts (21 tests) 94365ms
+   ✓ TC-0421 spatial index — committed dataset locks (WBS-008050) (8)
+     ✓ locks the report characterization of the committed dataset build 744ms
+     ✓ is deterministic: two builds over the dataset are byte-identical 354ms
+     ✓ PROPERTY: 100,000 seeded random points match brute force in 100% of cases 83441ms
+     ✓ PB: p95 point-query time over the 100,000 points is within the 1 ms budget 7699ms
+     ✓ PROPERTY: 200 seeded random bbox queries match the brute-force scan (incl. wrapped boxes) 1753ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/spatial-index.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.streams.test.ts > TC-0023 seeded Philox PRNG streams (WBS-002019) > PT-10000: distinct keys share 0 of their first 1000 words (rule 2) + restore reproduces (rule 3)
+[test-utils][seed] property=prng-stream-independence-and-restore cases=10000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.streams.test.ts (9 tests) 15055ms
+   ✓ TC-0023 seeded Philox PRNG streams (WBS-002019) (9)
+     ✓ PT-10000: distinct keys share 0 of their first 1000 words (rule 2) + restore reproduces (rule 3) 15005ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.streams.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/topology.test.ts (10 tests) 43907ms
+   ✓ TC-0416 topology validator — committed dataset locks (WBS-008018) (2)
+     ✓ Iran's 31 provinces validate completely clean 833ms
+     ✓ locks the full 4,589-province topology (closed rings, 0 overlaps, 71 known gaps) 43062ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/topology.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/adjacency.test.ts (9 tests) 11335ms
+   ✓ TC-0417 adjacency graph — committed dataset locks (WBS-008021) (3)
+     ✓ locks the full-world graph: 10,769 pairs, 261 islands, symmetric, deterministic 11321ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/adjacency.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/simplify.test.ts (17 tests) 11402ms
+   ✓ TC-0418 simplification — committed dataset locks (WBS-008019) (3)
+     ✓ locks the arc registry and the 10 km coarse tier acceptance 11219ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/simplify.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/settlements-dataset.test.ts (8 tests) 35084ms
+   ✓ TC-0423 settlement dataset locks (WBS-008048) (8)
+     ✓ has 0 settlements without a parent province ID (and every parent exists) 798ms
+     ✓ CROSS-CHECK: the point-in-province result matches the spatial index for 100% of rows 443ms
+     ✓ CROSS-CHECK: an independent even-odd scan agrees on a 500-row seeded sample 31053ms
+     ✓ re-passes the WBS-008049 record model over the whole dataset 2748ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/settlements-dataset.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/candidate-grid.test.ts (6 tests) 9945ms
+   ✓ TC-0439 candidate grid — the per-province 5 km lattice (WBS-008029) (6)
+     ✓ geographically uniform spacing: adjacent pairs measure 5 km at any latitude (independent haversine) 650ms
+     ✓ dataset lock: 60 committed provinces yield cells, every centre inside (independent ray-cast), first query under 50 ms 9261ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/candidate-grid.test.ts seed=20261226
+ ✓ apps/desktop/tests/base-map-data.test.ts (12 tests) 9590ms
+   ✓ TC-0448b base-map-data — the committed datasets as validated layers (12)
+     ✓ REAL DATASET: the committed provinces and borders build 4,589 + 252 validated features 690ms
+     ✓ REAL DATASET: every province id is a unique String(neId) and every geometry is polygonal 769ms
+     ✓ REAL DATASET: the first committed province record survives the build byte-faithfully (a spot ring) 419ms
+     ✓ is deterministic: two builds of the real datasets are deep-equal 7701ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/base-map-data.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.soa.test.ts (14 tests) 4062ms
+   ✓ TC-0050 SoA chunk serializer in stable ID order (WBS-004016) (14)
+     ✓ serialises 4500 provinces x 20 float64 columns bitwise-identically in 10 of 10 seeded runs 3663ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.soa.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/sample.test.ts (7 tests) 7310ms
+   ✓ TC-0438 sampling — dataset locks against the reference (WBS-008053) (4)
+     ✓ point queries match the reference at 100 of 100 coordinates (60 sampled / 20 tile-absent / 5 sentinel / 15 refusals) 604ms
+     ✓ province aggregates match the reference within 1% for the 10 reference provinces 718ms
+     ✓ 1,000 repeated point queries return identical results (determinism) 5950ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/sample.test.ts seed=20261226
+ ✓ packages/test-utils/tests/perf-hooks.test.ts (4 tests | 1 skipped) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/perf-hooks.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/save-roundtrip.test.ts (3 tests) 2502ms
+   ✓ TC-0434 GEO save/load round-trip through the SAV container (WBS-008062) (3)
+     ✓ the geo registrations feed a REAL SAV registry and SaveApi 662ms
+     ✓ ROUND-TRIP: 4,589 province layer records + ledger survive with 0 field differences and an identical state hash in 10 of 10 runs 1744ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/save-roundtrip.test.ts seed=20261226
+ ✓ packages/render-map/tests/zoom-identity-lock.test.ts (7 tests) 1725ms
+   ✓ TC-0450 zoom identity sweep lock (WBS-008060) (7)
+     ✓ the per-scene tier vertex counts agree with the committed tier artifacts (order-paired with the source provinces) 1698ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/zoom-identity-lock.test.ts seed=20261226
+ ✓ apps/desktop/tests/base-map-view.test.ts (6 tests) 2614ms
+   ✓ TC-0448c base-map-view — the assembly over a recording engine (6)
+     ✓ ONE BATCHED RECOLOUR (acceptance): the real 4,589-province dataset recolours 100% in a single scripted update 2603ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/base-map-view.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.conservation.test.ts > TC-0031 conservation check (WBS-002026) > PT: 100 000 balanced steps (2000 cases x 50, checked after every step) — 0 false alarms
+[test-utils][seed] property=conservation-balanced-100k-steps cases=2000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.conservation.test.ts > TC-0031 conservation check (WBS-002026) > flags 1000 of 1000 injected 1e-6 relative errors (PT-1000)
+[test-utils][seed] property=conservation-injected-drift-1000 cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.conservation.test.ts (6 tests) 4223ms
+   ✓ TC-0031 conservation check (WBS-002026) (6)
+     ✓ PT: 100 000 balanced steps (2000 cases x 50, checked after every step) — 0 false alarms 4161ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.conservation.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/derive.test.ts (5 tests) 1686ms
+   ✓ TC-0413 derived attributes over the full dataset (WBS-008051) (5)
+     ✓ derives area+centroid+bbox for 100 percent of provinces with 0 negative areas 1554ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/derive.test.ts seed=20261226
+stdout | packages/sim-core/tests/ai/roundtrip.property.test.ts > TC-0077 AI state round-trip property (WBS-034033) > round-trips 1000 of 1000 seeded random states byte-equal (seed logged)
+[test-utils][seed] TC-0077 ai-state round-trip property seed=20261228
+[TC-0077] property seed: 20261228
+
+ ✓ packages/sim-core/tests/ai/roundtrip.property.test.ts (2 tests) 2393ms
+   ✓ TC-0077 AI state round-trip property (WBS-034033) (2)
+     ✓ round-trips 1000 of 1000 seeded random states byte-equal (seed logged) 2388ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/roundtrip.property.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/projection.roundtrip.test.ts (3 tests) 1370ms
+   ✓ TC-0414 EPSG:3857 round-trip over all provinces (WBS-008036) (3)
+     ✓ sweeps >= 4,300 province features and every in-domain vertex returns within 1 mm 760ms
+     ✓ derives the same per-class maxima as the committed accuracy report 453ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/projection.roundtrip.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/no-world-read.test.ts (4 tests) 1175ms
+   ✓ TC-0083 no-world-read lint rule + mutation test (WBS-034040) (4)
+     ✓ fails 100% of the 5 seeded forbidden imports with the tagged rule error 524ms
+     ✓ shows 0 violations in the current ai/ tree (and 0 Math.random uses) 637ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/no-world-read.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.prng-ids.test.ts > TC-0027 PRNG streams x stable ids (WBS-002036) > A: PT-500 streams of different systems/entities share 0 of 256 words
+[test-utils][seed] property=prng-cross-stream-independence cases=500 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.prng-ids.test.ts > TC-0027 PRNG streams x stable ids (WBS-002036) > B: PT-2000 PRNG-driven churn keeps ids unique, resolvable and never recycled
+[test-utils][seed] property=ids-under-prng-churn-unique-and-never-recycled cases=2000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.prng-ids.test.ts > TC-0027 PRNG streams x stable ids (WBS-002036) > C: PT-1000 same script on two stores -> bit-identical replay
+[test-utils][seed] property=prng-script-replay-determinism cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.prng-ids.test.ts (3 tests) 3317ms
+   ✓ TC-0027 PRNG streams x stable ids (WBS-002036) (3)
+     ✓ B: PT-2000 PRNG-driven churn keeps ids unique, resolvable and never recycled 2406ms
+     ✓ C: PT-1000 same script on two stores -> bit-identical replay 622ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.prng-ids.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/loader-errors.test.ts (6 tests) 818ms
+   ✓ TC-0428 loader errors — committed dataset locks (WBS-008040) (1)
+     ✓ loads all 4,589 provinces, 252 borders and 196 claims rows clean (0 errors) 800ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/loader-errors.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.snapshot.test.ts (8 tests) 3378ms
+   ✓ TC-0040 view snapshot + delta (WBS-002030) (8)
+     ✓ delta payload for 200 000 entities with 1% changed is at most 1 MB 3364ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.snapshot.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/serialize.test.ts (12 tests) 736ms
+   ✓ TC-0432 geo payload serializer — territory layers (WBS-008039) (6)
+     ✓ ROUND-TRIP: the committed dataset's 4,589 province records survive with 0 field differences 703ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/serialize.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/geo-data.datasets.test.ts (6 tests) 569ms
+   ✓ TC-0412 provinces dataset locks (WBS-008016) (3)
+     ✓ holds 4300..4700 named, sourced, non-null-geometry features 496ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/geo-data.datasets.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/claims.test.ts (8 tests) 547ms
+   ✓ TC-0425 claims dataset locks (WBS-008027) (5)
+     ✓ every claims row's neId that is in the province dataset really exists there 526ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/claims.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.hash.replay.test.ts (3 tests) 1585ms
+   ✓ TC-0041 hash replay goldens (WBS-002039) (3)
+     ✓ 200 of 200 seeded runs match the stored golden hashes at 12 checkpoints each 1579ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.hash.replay.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/measure.reference.test.ts (8 tests) 610ms
+   ✓ TC-0411 authalic areas of the 10 reference provinces (WBS-008035 + WBS-008051 reconciliation basis) (1)
+     ✓ matches pyproj on all 10 reference provinces within 0.1 percent 603ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/measure.reference.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.ledger.property.test.ts > TC-0036 ledger conservation property suite (WBS-002037) > PT-10 000: conservation holds after every step; failures change nothing
+[test-utils][seed] property=ledger-conservation-10000-sequences cases=10000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.ledger.property.test.ts (2 tests) 1724ms
+   ✓ TC-0036 ledger conservation property suite (WBS-002037) (2)
+     ✓ PT-10 000: conservation holds after every step; failures change nothing 1720ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.ledger.property.test.ts seed=20261226
+stdout | packages/sim-data/geo/tests/graph-query.test.ts > TC-0426 graph queries — committed dataset locks + property (WBS-008052) > PROPERTY: hop distance matches a reference BFS on 200 seeded random pairs (100%)
+[TC-0426][PT] 200 seeded pairs: reachable=66 unreachable=134
+
+ ✓ packages/sim-data/geo/tests/graph-query.test.ts (11 tests) 587ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/graph-query.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/hydro-validate.test.ts (10 tests) 747ms
+   ✓ TC-0427 hydro validation — committed dataset locks (WBS-008056) (2)
+     ✓ holds the committed chokepoints: 12 straits on water, 2 canals exempt, 0 issues 410ms
+     ✓ holds the committed coastlines: 1,404 closed marks all really closed, 24 open marks, 0 mismatches 310ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/hydro-validate.test.ts seed=20261226
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > 10000 of 10000 random op sequences keep all earlier records unchanged (only appends persist)
+[test-utils][seed] property=evt-archive-append-only cases=10000 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-1-unfrozen-storage cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-1-unfrozen-storage" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-2-live-interior-array cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-2-live-interior-array" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-3-duplicate-accepted cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-3-duplicate-accepted" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-4-read-reordering cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-4-read-reordering" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][seed] property=evt-archive-mutation-5-silent-append-drop cases=300 seed=20261226
+
+stdout | packages/sim-core/tests/events/archive.append.property.test.ts > TC-0091 the append-only property run (WBS-036029) > the injected corruption paths fail the property in 100% of the 5 seeded mutations
+[test-utils][property] "evt-archive-mutation-5-silent-append-drop" FAILED seed=20261226 cases=300 shrunk counterexample=[{"op":"append","idx":0,"value":0}] numShrinks=10
+
+ ✓ packages/sim-core/tests/events/archive.append.property.test.ts (2 tests) 943ms
+   ✓ TC-0091 the append-only property run (WBS-036029) (2)
+     ✓ 10000 of 10000 random op sequences keep all earlier records unchanged (only appends persist) 933ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/archive.append.property.test.ts seed=20261226
+stdout | packages/test-utils/tests/snapshot-hash.test.ts > TC-0005 canonical state hash (WBS-006025) > 1000 of 1000 single-field mutations change the hash (seeded, via property wrapper for the seed trail)
+[test-utils][seed] property=state-hash mutation driver cases=1000 seed=20261226
+
+ ✓ packages/test-utils/tests/snapshot-hash.test.ts (5 tests) 540ms
+   ✓ TC-0005 canonical state hash (WBS-006025) (5)
+     ✓ same object under 10000 random key orders hashes identically (0 mismatches) 463ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/snapshot-hash.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.registry.test.ts > TC-0025 stable ids and dense index (WBS-002018) > PT-10000: random add/remove sequences match the oracle exactly
+[test-utils][seed] property=registry-oracle-consistency cases=10000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.registry.test.ts > TC-0025 stable ids and dense index (WBS-002018) > PT-10000: allocate/remove stress on the registry alone (ids never recycle)
+[test-utils][seed] property=registry-standalone-id-uniqueness cases=10000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.registry.test.ts (5 tests) 1150ms
+   ✓ TC-0025 stable ids and dense index (WBS-002018) (5)
+     ✓ PT-10000: random add/remove sequences match the oracle exactly 657ms
+     ✓ PT-10000: allocate/remove stress on the registry alone (ids never recycle) 484ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.registry.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.noise.test.ts (5 tests) 380ms
+   ✓ TC-0066 seeded estimate noise (WBS-035021) (5)
+     ✓ stays within the configured bound in 100% of 10 000 draws 341ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.noise.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.container.test.ts (9 tests) 258ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.container.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.statehash.test.ts > TC-0035 state hash (WBS-002029) > PT: property — random states rehash identically after serialisation round-trips
+[test-utils][seed] property=statehash-determinism cases=200 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.statehash.test.ts (7 tests) 330ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.statehash.test.ts seed=20261226
+stdout | packages/sim-core/tests/ai/save.aic-chunks.test.ts > TC-0076 AI state through the SAV contract (WBS-034032) > decodes a 1000-actor fixture in under 500 ms (proposed budget, hook.loadTime)
+[TC-0076] 1000-actor decode: 127.2 ms (budget 500 ms)
+
+ ✓ packages/sim-core/tests/ai/save.aic-chunks.test.ts (6 tests) 401ms
+   ✓ TC-0076 AI state through the SAV contract (WBS-034032) (6)
+     ✓ decodes a 1000-actor fixture in under 500 ms (proposed budget, hook.loadTime) 366ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/save.aic-chunks.test.ts seed=20261226
+ ✓ packages/render-map/tests/tile-cache.test.ts (10 tests) 163ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/tile-cache.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.header.test.ts (7 tests) 117ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.header.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.schema.test.ts > TC-0021 entity schema validators (WBS-002016) > PT-2000: generated schemas classify exactly like the generator ground truth
+[test-utils][seed] property=schema-classification-matches-ground-truth cases=2000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.schema.test.ts > TC-0021 entity schema validators (WBS-002016) > PT-2000: injected defects are always caught by their own code (never accepted)
+[test-utils][seed] property=schema-injected-defects-always-caught cases=2000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.schema.test.ts (7 tests) 255ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.schema.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/settlements-source.test.ts (5 tests) 122ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/settlements-source.test.ts seed=20261226
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-10 cases=10 seed=20261226
+
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-100 cases=100 seed=20261226
+
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-1000 cases=1000 seed=20261226
+
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-5000 cases=5000 seed=20261226
+
+stdout | packages/test-utils/tests/property-wrap.test.ts > TC-0007 property wrapper (WBS-006027) > accepts any count from 10 to 100000; rejects outside
+[test-utils][seed] property=cases-100000 cases=100000 seed=20261226
+
+ ✓ packages/test-utils/tests/property-wrap.test.ts (3 tests) 983ms
+   ✓ TC-0007 property wrapper (WBS-006027) (3)
+     ✓ accepts any count from 10 to 100000; rejects outside 954ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/property-wrap.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/ids.alloc.test.ts (5 tests) 230ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/ids.alloc.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.compression.test.ts (6 tests) 124ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.compression.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.modifiers.test.ts > TC-0033 modifier aggregation (WBS-002027) > PT-2000: totals are identical under input shuffling (order independence)
+[test-utils][seed] property=modifier-order-independence-2000 cases=2000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.modifiers.test.ts (7 tests) 158ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.modifiers.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/raster-records.test.ts (20 tests | 1 skipped) 156ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/raster-records.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.transfer.test.ts > TC-0030 atomic transfer (WBS-002025) > PT: 10 000 random transfers — failures change 0 balances, successes write 1 record each
+[test-utils][seed] property=transfer-atomicity-10000 cases=2000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.transfer.test.ts (6 tests) 241ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.transfer.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.modifiers.property.test.ts > TC-0042 modifier property suite (WBS-002042) > PT: 2000 of 2000 modifier sets — order independence, cap enforcement, breakdown equality
+[test-utils][seed] property=modifier-property-suite-2000 cases=2000 seed=20260334
+
+stdout | packages/sim-core/tests/kernel.modifiers.property.test.ts > TC-0042 modifier property suite (WBS-002042) > expiry removes 100% of expired modifiers at the expiry tick — and only at it
+[test-utils][seed] property=modifier-expiry-at-tick-1000 cases=1000 seed=20260335
+
+ ✓ packages/sim-core/tests/kernel.modifiers.property.test.ts (3 tests) 182ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.modifiers.property.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.ordered.test.ts > TC-0026 ID-ordered iteration (WBS-002021) > PT-2000: random churn — iteration output equals the sorted oracle
+[test-utils][seed] property=ordered-iteration-matches-sorted-oracle cases=2000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.ordered.test.ts (6 tests) 198ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.ordered.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.soa.test.ts > TC-0024 SoA store allocator (WBS-002017) > PT-1000: random operation sequences keep the invariants
+[test-utils][seed] property=soa-random-sequences-invariants cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.soa.test.ts (8 tests) 124ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.soa.test.ts seed=20261226
+ ✓ packages/tools/evidence/tests/bundle.test.ts (6 tests) 119ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/evidence/tests/bundle.test.ts seed=20261226
+ ✓ packages/test-utils/tests/fixtures-loader.test.ts (5 tests) 78ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/fixtures-loader.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.invariants.test.ts (4 tests) 138ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.invariants.test.ts seed=20261226
+stdout | packages/sim-core/tests/save/corruption.test.ts > TC-0054 corruption detection — 3 damage classes x 100 cases (WBS-004019) > class 1 — PT-100: truncation at any byte is refused with a NAMED error (100/100, 0 undetected)
+[test-utils][seed] property=corruption-truncation-100 cases=100 seed=20261229
+
+stdout | packages/sim-core/tests/save/corruption.test.ts > TC-0054 corruption detection — 3 damage classes x 100 cases (WBS-004019) > class 2 — PT-100: bit flips are refused and payload flips name their chunk
+[test-utils][seed] property=corruption-bitflips-100 cases=100 seed=20261230
+
+stdout | packages/sim-core/tests/save/corruption.test.ts > TC-0054 corruption detection — 3 damage classes x 100 cases (WBS-004019) > class 3 — PT-100: a reordered chunk table is refused (100/100, both reorder variants)
+[test-utils][seed] property=corruption-reordered-table-100 cases=100 seed=20261231
+
+ ✓ packages/sim-core/tests/save/corruption.test.ts (5 tests) 69ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save/corruption.test.ts seed=20261226
+ ✓ packages/test-utils/tests/fixtures-registry.test.ts (5 tests) 116ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/fixtures-registry.test.ts seed=20261226
+ ✓ apps/desktop/tests/geo-api-contract.test.ts (30 tests) 86ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/geo-api-contract.test.ts seed=20261226
+stdout | packages/render-map/tests/zoom-controller.test.ts > TC-0449 zoom transition controller (WBS-008059) > keeps the province id of a fixed pick identical across 1,000 random zoom changes (seeded, seed logged)
+[test-utils][seed] zoom-controller.test.ts (TC-0449 identity walk) seed=3655125434
+
+ ✓ packages/render-map/tests/zoom-controller.test.ts (12 tests) 55ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/zoom-controller.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/actor-streams.test.ts (6 tests) 70ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/actor-streams.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.systems.test.ts > TC-0039 system registry + DAG (WBS-002031) > PT: cycle fixtures rejected in 50 of 50 cases (E-REG-CYCLE — the ONLY cycle code)
+[test-utils][seed] property=system-registry-cycle-rejection-50 cases=50 seed=20260331
+
+stdout | packages/sim-core/tests/kernel.systems.test.ts > TC-0039 system registry + DAG (WBS-002031) > PT: topological order IDENTICAL across 200 random registration orders
+[test-utils][seed] property=system-registry-topo-order-stability-200 cases=200 seed=20260332
+
+stdout | packages/sim-core/tests/kernel.systems.test.ts > TC-0039 system registry + DAG (WBS-002031) > PT: 0 systems accepted with an undeclared access in 100 fixtures (E-REG-UNDECLARED)
+[test-utils][seed] property=system-registry-undeclared-access-100 cases=100 seed=20260333
+
+ ✓ packages/sim-core/tests/kernel.systems.test.ts (6 tests) 55ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.systems.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.commands.test.ts > TC-0028 command bus + results (WBS-002022/002023) > gives every one of 100 malformed payloads a stage-1 rejection
+[test-utils][seed] property=malformed-payloads-rejected cases=22 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.commands.test.ts > TC-0028 command bus + results (WBS-002022/002023) > yields exactly 1 result for each of 500 fixture commands (PT-500)
+[test-utils][seed] property=fixture-commands-single-result cases=500 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.commands.test.ts > TC-0028 command bus + results (WBS-002022/002023) > never skips a stage in 5000 random envelopes (stages 1..k contiguous)
+[test-utils][seed] property=no-stage-skips-5000 cases=5000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.commands.test.ts (12 tests) 129ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.commands.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/schema.archive.test.ts (6 tests) 54ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.archive.test.ts seed=20261226
+stdout | packages/sim-core/tests/events/schema.link.test.ts > TC-0086 causal links + the acyclic guard (WBS-036020) > property run (1000 cases): random edge sequences stay acyclic and every reverse directed link is refused
+[test-utils][seed] property=evt-link-acyclic cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/events/schema.link.test.ts (5 tests) 93ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.link.test.ts seed=20261226
+ ✓ packages/render-map/tests/picking.test.ts (12 tests) 50ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/picking.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.views.test.ts (4 tests) 40ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.views.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.invariants.test.ts > TC-0034 invariant registry + day-end checker (WBS-002028) > creates a violation record for 50 of 50 injected faults (PT-50)
+[test-utils][seed] property=invariant-faults-recorded-50 cases=50 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.invariants.test.ts (7 tests) 35ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.invariants.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/bus.test.ts (5 tests) 55ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/bus.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.serialization.test.ts (6 tests) 52ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.serialization.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.chunktable.test.ts (5 tests) 31ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.chunktable.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.save-roundtrip.test.ts (2 tests) 21ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.save-roundtrip.test.ts seed=20261226
+ ✓ packages/render-map/tests/map-config-wiring.test.ts (6 tests) 30ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/map-config-wiring.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save/migration.golden.test.ts (5 tests) 23ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save/migration.golden.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/id-stability.golden.test.ts (4 tests) 35ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/id-stability.golden.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/territory-layers.test.ts (8 tests) 31ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/territory-layers.test.ts seed=20261226
+ ✓ packages/render-map/tests/maplibre-adapter.test.ts (35 tests) 32ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/maplibre-adapter.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.api.test.ts (8 tests) 27ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.api.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.detmath.test.ts > TC-0022 deterministic math helpers (WBS-002020) > PT-1000: detLog(detExp(x)) round-trips within 1e-12 relative on [-30, 30]
+[test-utils][seed] property=detmath-exp-log-round-trip cases=1000 seed=20261226
+
+stdout | packages/sim-core/tests/kernel.detmath.test.ts > TC-0022 deterministic math helpers (WBS-002020) > PT-1000: detExp(a+b) === detExp(a)*detExp(b) within 1e-12 relative on safe magnitudes
+[test-utils][seed] property=detmath-exp-additivity cases=1000 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.detmath.test.ts (10 tests) 60ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.detmath.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.invariants.test.ts (4 tests) 31ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.invariants.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.commands.test.ts (18 tests) 21ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.commands.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.api.contract.test.ts (10 tests) 20ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.api.contract.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.scheduler.test.ts (6 tests) 21ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.scheduler.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.serde.test.ts (6 tests) 21ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.serde.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.registry.test.ts (6 tests) 24ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.registry.test.ts seed=20261226
+ ✓ packages/sim-core/tests/save.atomic-write.test.ts (10 tests) 25ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save.atomic-write.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.validators.test.ts (4 tests) 22ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.validators.test.ts seed=20261226
+ ✓ packages/render-map/tests/layer-api.test.ts (34 tests) 23ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/layer-api.test.ts seed=20261226
+ ✓ packages/tools/catalog/tests/generate.test.ts (5 tests) 17ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/catalog/tests/generate.test.ts seed=20261226
+stdout | packages/sim-core/tests/save/migrate.test.ts > TC-0055 migration chain runner (WBS-004020) > PT-50: a 5-version chain runs each step exactly once, in order, from every start version
+[test-utils][seed] property=migration-chain-50-start-versions cases=50 seed=20261227
+
+stdout | packages/sim-core/tests/save/migrate.test.ts > TC-0055 migration chain runner (WBS-004020) > PT-50: removing one migrator refuses the run with ERR_MISSING_MIGRATOR naming the slot
+[test-utils][seed] property=migration-chain-50-missing-steps cases=50 seed=20261228
+
+ ✓ packages/sim-core/tests/save/migrate.test.ts (7 tests) 21ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/save/migrate.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.diagnostics.test.ts (8 tests) 22ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.diagnostics.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.memory.test.ts (9 tests) 18ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.memory.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/api-queries.test.ts (7 tests) 15ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/api-queries.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.commands.golden.test.ts (2 tests) 18ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.commands.golden.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.goal.test.ts (7 tests) 12ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.goal.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.errors.test.ts (8 tests) 14ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.errors.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.actor.test.ts (6 tests) 15ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.actor.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.delay.test.ts (3 tests) 16ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.delay.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/schema.test.ts (9 tests) 15ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/schema.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/settlement.test.ts (15 tests) 15ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/settlement.test.ts seed=20261226
+stdout | packages/sim-core/tests/kernel.accounts.test.ts > TC-0029 ledger accounts (WBS-002024) > throws on unknown units / bad families / duplicates (50 of 50 cases)
+[test-utils][seed] property=unknown-unit-throws-50 cases=50 seed=20261226
+
+ ✓ packages/sim-core/tests/kernel.accounts.test.ts (5 tests) 17ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.accounts.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.anchor.test.ts (4 tests) 12ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.anchor.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.records.test.ts (7 tests) 13ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.records.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/api-anchor.test.ts (4 tests) 11ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/api-anchor.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/schema-contract.test.ts (16 tests) 11ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/schema-contract.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/schema.event.test.ts (4 tests) 14ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.event.test.ts seed=20261226
+ ✓ packages/test-utils/tests/seed.test.ts (6 tests) 13ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/seed.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.staleness.test.ts (3 tests) 11ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.staleness.test.ts seed=20261226
+ ✓ packages/render-map/tests/events.test.ts (9 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/render-map/tests/events.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/ids.test.ts (11 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/ids.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.trace.test.ts (5 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.trace.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/observe-adapter.test.ts (5 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/observe-adapter.test.ts seed=20261226
+ ✓ apps/desktop/tests/bind-maplibre-engine.test.ts (15 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/bind-maplibre-engine.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/names.test.ts (7 tests) 11ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/names.test.ts seed=20261226
+ ✓ packages/tools/flaky/tests/flaky.test.ts (8 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/flaky/tests/flaky.test.ts seed=20261226
+ ✓ packages/sim-core/tests/kernel.tunables.test.ts (4 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/kernel.tunables.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/schema.envelope.test.ts (4 tests) 15ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.envelope.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/map-config.test.ts (7 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/map-config.test.ts seed=20261226
+ ✓ packages/tools/evidence/tests/checklist.test.ts (3 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/evidence/tests/checklist.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/commands-submit.test.ts (6 tests) 19ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/commands-submit.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/api.observer-filter.test.ts (5 tests) 15ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/api.observer-filter.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/schema.series.test.ts (4 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/schema.series.test.ts seed=20261226
+ ✓ packages/test-utils/tests/snapshot-golden.test.ts (4 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/snapshot-golden.test.ts seed=20261226
+ ✓ packages/tools/regression/tests/link.test.ts (5 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/tools/regression/tests/link.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/api.intake.test.ts (2 tests) 9ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/api.intake.test.ts seed=20261226
+ ✓ apps/desktop/tests/keyboard-camera.test.ts (10 tests) 10ms
+[test-utils][seed] file=/home/z/my-project/game-v2/apps/desktop/tests/keyboard-camera.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.anchor.test.ts (3 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.anchor.test.ts seed=20261226
+ ✓ packages/sim-core/tests/ai/schema.personality.test.ts (7 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/ai/schema.personality.test.ts seed=20261226
+ ✓ packages/test-utils/tests/mutation-inject.test.ts (6 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/mutation-inject.test.ts seed=20261226
+ ✓ packages/test-utils/tests/invariants-registry.test.ts (4 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/invariants-registry.test.ts seed=20261226
+ ✓ packages/sim-data/geo/tests/districts-decision.test.ts (4 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-data/geo/tests/districts-decision.test.ts seed=20261226
+ ✓ packages/sim-core/tests/knowledge.observers.test.ts (3 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/knowledge.observers.test.ts seed=20261226
+ ✓ packages/sim-core/tests/events/anchors.test.ts (3 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/sim-core/tests/events/anchors.test.ts seed=20261226
+ ✓ packages/test-utils/tests/api-surface.test.ts (3 tests) 7ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/api-surface.test.ts seed=20261226
+ ✓ packages/test-utils/tests/vitest-base.test.ts (4 tests) 8ms
+[test-utils][seed] file=/home/z/my-project/game-v2/packages/test-utils/tests/vitest-base.test.ts seed=20261226
+
+ Test Files  136 passed (136)
+      Tests  999 passed | 3 skipped (1002)
+   Start at  18:28:17
+   Duration  604.82s (tests 96%, import 3%)
+
+    Isolate  136 workers spawned · ~99ms startup each (spawn + environment, per file)
+             at least ~13.38s faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   91.91 |    84.89 |    96.6 |   93.04 |                   
+ apps/desktop/src  |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...esktop/src/map |   97.27 |    92.04 |   97.95 |   98.95 |                   
+  base-map-data.ts |    95.4 |    90.74 |     100 |   97.26 | 144,158           
+  base-map-view.ts |   96.15 |    91.11 |     100 |     100 | 149-171           
+  ...bre-engine.ts |     100 |    90.47 |     100 |     100 | 124-135           
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  ...ard-camera.ts |   98.27 |    94.64 |    90.9 |     100 | 146-149,222       
+ .../contracts/src |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...a-scenario/src |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...render-map/src |   96.78 |    93.68 |   95.65 |   97.87 |                   
+  events.ts        |     100 |    93.75 |     100 |     100 | 116,156           
+  index.ts         |       0 |        0 |       0 |       0 |                   
+  layer-api.ts     |   96.68 |    95.16 |     100 |   98.43 | 261,388           
+  ...re-adapter.ts |   95.94 |     92.4 |      90 |   96.69 | ...88-689,711-712 
+  picking.ts       |   97.93 |    91.89 |     100 |     100 | 156,234-236,246   
+  ...controller.ts |    96.9 |     95.4 |     100 |   97.59 | 204,244           
+ ...s/sim-core/src |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...ore/src/ai/api |   95.23 |     92.5 |     100 |   94.23 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  queries.ts       |   94.73 |     92.5 |     100 |   93.47 | 170,248,275       
+ ...rc/ai/commands |     100 |      100 |     100 |     100 |                   
+  submit.ts        |     100 |      100 |     100 |     100 |                   
+ ...src/ai/observe |     100 |      100 |     100 |     100 |                   
+  adapter.ts       |     100 |      100 |     100 |     100 |                   
+ ...ore/src/ai/rng |     100 |      100 |     100 |     100 |                   
+  actorStreams.ts  |     100 |      100 |     100 |     100 |                   
+ ...re/src/ai/save |   70.37 |    85.71 |    62.5 |   67.12 |                   
+  serialize.ts     |   70.37 |    85.71 |    62.5 |   67.12 | ...58,172,327-339 
+ .../src/ai/schema |   91.14 |    85.23 |   97.35 |   92.44 |                   
+  actor.ts         |   87.23 |    79.71 |    97.5 |    87.5 | ...39-740,804-805 
+  goal.ts          |   88.93 |    86.41 |   97.29 |   90.41 | ...13,804,846,875 
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  invariants.ts    |   91.39 |    85.86 |     100 |   96.26 | ...54,170,176,283 
+  memory.ts        |   94.07 |    86.66 |   95.65 |   95.27 | ...29,287,304,346 
+  personality.ts   |   96.29 |       80 |     100 |      96 | 148               
+  tables.ts        |   89.43 |       76 |      95 |   89.18 | ...51,293,320-322 
+  trace.ts         |   97.67 |    97.24 |     100 |   98.37 | 333-338           
+ ...ore/src/events |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...src/events/api |   92.98 |    91.17 |     100 |   92.98 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  intake.ts        |   89.18 |    89.28 |     100 |   89.18 | 103,173-175       
+  ...ver-filter.ts |     100 |      100 |     100 |     100 |                   
+ ...src/events/bus |      94 |    98.61 |   68.75 |   93.93 |                   
+  bus.ts           |      94 |    98.61 |   68.75 |   93.93 | ...28-230,269-273 
+ ...src/events/ids |    92.1 |    88.57 |    90.9 |    92.1 |                   
+  alloc.ts         |    92.1 |    88.57 |    90.9 |    92.1 | 106,133,155       
+ .../events/schema |   96.07 |    94.34 |     100 |   96.06 |                   
+  archive.ts       |   95.12 |    88.76 |     100 |   95.06 | 127,151,287,315   
+  envelope.ts      |   97.22 |    97.82 |     100 |   97.22 | 65                
+  event.ts         |   92.85 |     92.8 |     100 |   92.85 | ...94-499,506,636 
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  link.ts          |     100 |    97.87 |     100 |     100 | 125               
+  series.ts        |     100 |      100 |     100 |     100 |                   
+ ...ore/src/kernel |   88.65 |    72.64 |   98.34 |   89.23 |                   
+  detmath.ts       |   95.65 |    89.47 |     100 |     100 | 78-79,149,151     
+  ordered.ts       |     100 |       70 |     100 |     100 | 43-79             
+  registry.ts      |    81.3 |    65.67 |   96.66 |   80.75 | ...27,432,449,456 
+  schema.ts        |   92.95 |    93.75 |   83.33 |    94.2 | 165,200-201,238   
+  serde.ts         |   86.56 |    49.47 |     100 |   87.45 | ...23,468,477,484 
+  soa.ts           |   94.11 |     87.8 |     100 |   93.75 | 40-41,108,147,181 
+  streams.ts       |    90.1 |    59.37 |     100 |   91.46 | 60-63,69-70,244   
+  tunables.ts      |     100 |    95.34 |     100 |     100 | 156,165           
+ ...src/kernel/api |   97.12 |    93.79 |     100 |   98.72 |                   
+  index.ts         |   97.12 |    93.79 |     100 |   98.72 | 206,489           
+ ...ernel/commands |   86.27 |    88.98 |     100 |   86.36 |                   
+  bus.ts           |   91.09 |    92.36 |     100 |   91.48 | ...90-392,404,407 
+  results.ts       |   74.13 |    83.13 |     100 |   73.68 | ...69,272,275,278 
+ ...el/diagnostics |   88.31 |    82.39 |     100 |   87.83 |                   
+  log.ts           |   88.31 |    82.39 |     100 |   87.83 | ...62,365,371,375 
+ .../kernel/errors |   92.18 |    81.25 |     100 |   92.18 |                   
+  taxonomy.ts      |   92.18 |    81.25 |     100 |   92.18 | 65,68,73,81,260   
+ ...rc/kernel/hash |   86.95 |    60.97 |     100 |   89.47 |                   
+  stateHash.ts     |   86.95 |    60.97 |     100 |   89.47 | 70-73,78-80,194   
+ ...nel/invariants |   92.77 |    91.93 |      75 |    92.4 |                   
+  registry.ts      |   92.77 |    91.93 |      75 |    92.4 | ...39,178,201,216 
+ .../kernel/ledger |   89.39 |    81.31 |     100 |   88.71 |                   
+  accounts.ts      |   89.88 |    82.05 |     100 |   89.12 | ...09,512,519,524 
+  conservation.ts  |    92.3 |    71.87 |     100 |      92 | ...58,188-190,215 
+  transfer.ts      |   86.98 |     82.9 |     100 |   86.23 | ...59,262,265,355 
+ ...rnel/modifiers |   89.75 |    82.03 |   91.66 |   88.74 |                   
+  aggregate.ts     |   89.75 |    82.03 |   91.66 |   88.74 | ...50,353,356,408 
+ ...kernel/systems |   91.63 |    79.86 |      90 |   92.13 |                   
+  registry.ts      |    91.3 |    77.87 |   94.44 |   91.79 | ...20,429,438,450 
+  scheduler.ts     |    92.5 |    87.09 |   83.33 |   93.05 | ...48,178,187,274 
+ ...c/kernel/views |   84.01 |    72.05 |     100 |   84.42 |                   
+  snapshot.ts      |   84.01 |    72.05 |     100 |   84.42 | ...49,461,474-478 
+ .../src/knowledge |   91.91 |    86.89 |   97.87 |   92.15 |                   
+  config.ts        |      68 |    65.38 |      75 |      68 | ...98,310-318,330 
+  delay.ts         |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  invariants.ts    |   92.59 |    85.71 |     100 |      96 | 70                
+  noise.ts         |   89.47 |    85.71 |     100 |   89.47 | 92,111            
+  observers.ts     |   94.73 |    91.66 |     100 |   94.73 | 63                
+  records.ts       |     100 |      100 |     100 |     100 |                   
+  staleness.ts     |     100 |      100 |     100 |     100 |                   
+  store.ts         |   98.06 |    90.74 |     100 |   98.63 | 96,195            
+  validators.ts    |     100 |      100 |     100 |     100 |                   
+  views.ts         |   88.88 |       75 |     100 |   88.88 | 85                
+ ...-core/src/save |   94.14 |    85.77 |   98.86 |   95.31 |                   
+  atomic-write.ts  |     100 |      100 |     100 |     100 |                   
+  checksum.ts      |     100 |      100 |     100 |     100 |                   
+  chunkTable.ts    |   95.94 |    94.64 |     100 |   95.71 | 65,68,71          
+  commands.ts      |   92.18 |    82.14 |   91.66 |    91.8 | 49,239,311-314    
+  compression.ts   |     100 |    93.75 |     100 |     100 | 130               
+  container.ts     |   94.94 |    89.04 |     100 |   95.69 | 139,159,170,418   
+  header.ts        |   94.73 |    93.58 |     100 |   96.51 | 140,150,275       
+  index.ts         |   97.87 |     75.6 |     100 |   97.77 | 188               
+  migrate.ts       |     100 |    96.77 |     100 |     100 | 296               
+  registry.ts      |   96.42 |    96.49 |     100 |   96.29 | 160,168           
+  soa.ts           |   88.23 |     68.1 |     100 |   91.22 | ...55-160,293,380 
+ ...c/save/domains |   91.82 |    58.33 |    93.1 |   95.74 |                   
+  aic.ts           |   92.45 |    56.25 |   95.23 |   97.84 | 109,128           
+  knw.ts           |   90.56 |     62.5 |    87.5 |   91.66 | 79,116,176-177    
+ ...m-data/geo/src |   92.65 |    83.77 |   98.56 |   94.43 |                   
+  adjacency.ts     |   98.05 |    93.58 |     100 |   99.21 | 316               
+  api.ts           |   76.47 |    63.04 |     100 |   75.75 | ...17,220,223,226 
+  borders.ts       |    91.3 |    78.07 |   97.43 |   93.34 | ...1159,1168-1169 
+  ...idate-grid.ts |   88.79 |    81.08 |     100 |   92.55 | 247-253           
+  claims.ts        |   97.29 |    72.07 |     100 |   98.21 | 181               
+  derive.ts        |   91.81 |    75.86 |     100 |   96.66 | 178-180           
+  ...s-decision.ts |   86.79 |    73.07 |     100 |      86 | ...00,208,237,241 
+  graph-query.ts   |   96.19 |    91.83 |     100 |   96.77 | 101,129,140       
+  ...o-validate.ts |   82.22 |    67.88 |     100 |   85.34 | ...74,384-393,422 
+  ids.ts           |   95.95 |    92.96 |     100 |   96.17 | ...75,509,515,520 
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  loader-errors.ts |   97.76 |     90.3 |     100 |     100 | ...46-557,563-595 
+  lod.ts           |   88.05 |    78.84 |     100 |   86.44 | 261,265,330-336   
+  map-config.ts    |   98.63 |    86.95 |     100 |   98.63 | 248               
+  measure.ts       |   95.83 |     87.5 |     100 |   98.85 | 169               
+  names.ts         |   96.47 |    80.19 |     100 |   98.55 | 225               
+  ...er-records.ts |   95.03 |    88.95 |     100 |   97.85 | 237,264,267       
+  sample.ts        |   88.58 |    75.57 |     100 |   89.78 | ...32,361-368,374 
+  schema.ts        |   85.98 |    82.26 |     100 |   89.92 | ...60,763,766,769 
+  serialize.ts     |   88.57 |    83.33 |   95.45 |   88.65 | ...01,304,307,420 
+  settlement.ts    |     100 |       99 |     100 |     100 | 293               
+  simplify.ts      |   90.13 |       80 |   89.47 |   92.44 | ...1038,1042-1043 
+  spatial-index.ts |   98.93 |       97 |     100 |   98.63 | 430-431,628       
+  ...ory-layers.ts |   92.77 |    91.17 |     100 |   95.89 | 215,235,330       
+  topology.ts      |    95.3 |    89.07 |     100 |   98.29 | 409-410,549-551   
+ ...test-utils/src |      95 |    81.25 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+  seed.ts          |   94.87 |    81.25 |     100 |     100 | 63,79-88          
+ ...s/src/fixtures |   87.34 |    81.33 |     100 |   89.85 |                   
+  loader.ts        |   83.33 |    80.32 |     100 |   87.23 | ...35-138,158,161 
+  registry.ts      |      96 |    85.71 |     100 |   95.45 | 56                
+ ...src/invariants |   94.44 |    92.85 |     100 |   96.96 |                   
+  registry.ts      |   94.44 |    92.85 |     100 |   96.96 | 117               
+ ...s/src/mutation |   93.82 |    78.57 |   93.54 |   98.38 |                   
+  inject.ts        |   93.82 |    78.57 |   93.54 |   98.38 | 167               
+ ...utils/src/perf |   97.14 |      100 |   88.88 |   97.14 |                   
+  hooks.ts         |   97.14 |      100 |   88.88 |   97.14 | 160               
+ ...s/src/property |   96.87 |    92.85 |     100 |   96.66 |                   
+  wrap.ts          |   96.87 |    92.85 |     100 |   96.66 | 67                
+ ...s/src/snapshot |    81.6 |     67.9 |     100 |   89.18 |                   
+  golden.ts        |   96.15 |    88.23 |     100 |     100 | 94-104            
+  hash.ts          |    75.4 |     62.5 |     100 |      84 | 58,86-93          
+ ...ls/catalog/src |    98.8 |    89.61 |     100 |     100 |                   
+  index.ts         |    98.8 |    89.61 |     100 |     100 | ...66-170,172,240 
+ ...s/evidence/src |   99.09 |    95.65 |     100 |   99.03 |                   
+  bundle.ts        |    98.7 |    95.45 |     100 |   98.64 | 179               
+  checklist.ts     |     100 |       96 |     100 |     100 | 88                
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...ools/flaky/src |   93.82 |    91.66 |     100 |   94.36 |                   
+  index.ts         |   93.82 |    91.66 |     100 |   94.36 | 134,196,232,247   
+ .../tools/geo/src |   61.64 |    48.57 |   71.42 |      65 |                   
+  cli.ts           |       0 |        0 |       0 |       0 | 23-40             
+  diagnostics.ts   |    73.8 |     62.5 |   64.28 |   81.81 | 103-108,206       
+  index.ts         |       0 |      100 |     100 |       0 | 34                
+  loader.ts        |    87.5 |       50 |     100 |    92.3 | 37                
+ ...tools/perf/src |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+ ...regression/src |     100 |      100 |     100 |     100 |                   
+  index.ts         |     100 |      100 |     100 |     100 |                   
+ packages/ui/src   |       0 |        0 |       0 |       0 |                   
+  index.ts         |       0 |        0 |       0 |       0 |                   
+-------------------|---------|----------|---------|---------|-------------------
+coverage gate (WBS-006031): line and branch percentage per package
+package                              lines%  branch%  verdict
+-------------------------------------------------------------------
+apps/desktop                           99.0     92.0  PASS
+packages/contracts                      0.0      0.0  skipped (no covered source files yet)
+packages/data-scenario                  0.0      0.0  skipped (no covered source files yet)
+packages/render-map                    97.9     93.7  PASS
+packages/sim-core                      91.4     84.5  PASS
+packages/sim-data/geo                  94.4     83.8  PASS
+packages/test-utils                    94.4     80.2  PASS
+packages/tools/catalog                100.0     89.6  PASS
+packages/tools/evidence                99.0     95.7  PASS
+packages/tools/flaky                   94.4     91.7  PASS
+packages/tools/perf                     0.0      0.0  skipped (no covered source files yet)
+packages/tools/regression             100.0    100.0  PASS
+packages/ui                             0.0      0.0  skipped (no covered source files yet)
+coverage gate: PASS
+=== verify: coverage OK ===
+
+verify: ALL 6 SELECTED STAGE(S) GREEN (type-check, lint, boundary, unit, fast-test, coverage)
+EXIT:0

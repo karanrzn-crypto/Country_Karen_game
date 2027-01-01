@@ -1,0 +1,1610 @@
+{
+ "geo": {
+  "authalicLatitude": {
+   "module": "./measure.ts",
+   "kind": "value"
+  },
+  "authalicPolygonAreaKm2": {
+   "module": "./measure.ts",
+   "kind": "value"
+  },
+  "vincentyDistanceKm": {
+   "module": "./measure.ts",
+   "kind": "value"
+  },
+  "WGS84_AUTHALIC_RADIUS_M": {
+   "module": "./measure.ts",
+   "kind": "value"
+  },
+  "WGS84_FLATTENING": {
+   "module": "./measure.ts",
+   "kind": "value"
+  },
+  "WGS84_INVERSE_FLATTENING": {
+   "module": "./measure.ts",
+   "kind": "value"
+  },
+  "WGS84_SEMI_MAJOR_M": {
+   "module": "./measure.ts",
+   "kind": "value"
+  },
+  "WGS84_SEMI_MINOR_M": {
+   "module": "./measure.ts",
+   "kind": "value"
+  },
+  "GeoJsonMultiPolygon": {
+   "module": "./measure.ts",
+   "kind": "type"
+  },
+  "GeoJsonPolygon": {
+   "module": "./measure.ts",
+   "kind": "type"
+  },
+  "GeoJsonPolygonGeometry": {
+   "module": "./measure.ts",
+   "kind": "type"
+  },
+  "LonLat": {
+   "module": "./measure.ts",
+   "kind": "type"
+  },
+  "MeasureError": {
+   "module": "./measure.ts",
+   "kind": "type"
+  },
+  "MeasureResult": {
+   "module": "./measure.ts",
+   "kind": "type"
+  },
+  "deriveProvinceAttributes": {
+   "module": "./derive.ts",
+   "kind": "value"
+  },
+  "DerivedProvinceAttributes": {
+   "module": "./derive.ts",
+   "kind": "type"
+  },
+  "DeriveResult": {
+   "module": "./derive.ts",
+   "kind": "type"
+  },
+  "COUNTRY_ISO_MAX": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "COUNTRY_RESERVED_BASE": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "IdAllocator": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "MappingRecordWriter": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "MAX_ID": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "MIN_ID": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "SHARE_WEIGHT_SUM_TOLERANCE": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "checkMappingConsistency": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "formatStableId": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "parseStableId": {
+   "module": "./ids.ts",
+   "kind": "value"
+  },
+  "IdAllocatorState": {
+   "module": "./ids.ts",
+   "kind": "type"
+  },
+  "IdError": {
+   "module": "./ids.ts",
+   "kind": "type"
+  },
+  "IdNamespace": {
+   "module": "./ids.ts",
+   "kind": "type"
+  },
+  "IdResult": {
+   "module": "./ids.ts",
+   "kind": "type"
+  },
+  "MappingError": {
+   "module": "./ids.ts",
+   "kind": "type"
+  },
+  "MappingEventType": {
+   "module": "./ids.ts",
+   "kind": "type"
+  },
+  "MappingRecord": {
+   "module": "./ids.ts",
+   "kind": "type"
+  },
+  "MappingRecordInput": {
+   "module": "./ids.ts",
+   "kind": "type"
+  },
+  "MappingResult": {
+   "module": "./ids.ts",
+   "kind": "type"
+  },
+  "DEFAULT_VERTEX_TOLERANCE_DEG": {
+   "module": "./topology.ts",
+   "kind": "value"
+  },
+  "validateFeatureRings": {
+   "module": "./topology.ts",
+   "kind": "value"
+  },
+  "validateTopology": {
+   "module": "./topology.ts",
+   "kind": "value"
+  },
+  "TopologyErrorCode": {
+   "module": "./topology.ts",
+   "kind": "type"
+  },
+  "TopologyFeature": {
+   "module": "./topology.ts",
+   "kind": "type"
+  },
+  "TopologyIssue": {
+   "module": "./topology.ts",
+   "kind": "type"
+  },
+  "TopologyOptions": {
+   "module": "./topology.ts",
+   "kind": "type"
+  },
+  "TopologyReport": {
+   "module": "./topology.ts",
+   "kind": "type"
+  },
+  "buildAdjacencyGraph": {
+   "module": "./adjacency.ts",
+   "kind": "value"
+  },
+  "AdjacencyError": {
+   "module": "./adjacency.ts",
+   "kind": "type"
+  },
+  "AdjacencyFeature": {
+   "module": "./adjacency.ts",
+   "kind": "type"
+  },
+  "AdjacencyGraph": {
+   "module": "./adjacency.ts",
+   "kind": "type"
+  },
+  "AdjacencyNode": {
+   "module": "./adjacency.ts",
+   "kind": "type"
+  },
+  "AdjacencyOptions": {
+   "module": "./adjacency.ts",
+   "kind": "type"
+  },
+  "AdjacencyReport": {
+   "module": "./adjacency.ts",
+   "kind": "type"
+  },
+  "AdjacencyResult": {
+   "module": "./adjacency.ts",
+   "kind": "type"
+  },
+  "KM_PER_DEGREE_LATITUDE": {
+   "module": "./simplify.ts",
+   "kind": "value"
+  },
+  "simplifyFeatures": {
+   "module": "./simplify.ts",
+   "kind": "value"
+  },
+  "verifySharedEdgeIntegrity": {
+   "module": "./simplify.ts",
+   "kind": "value"
+  },
+  "SharedEdgeIntegrityReport": {
+   "module": "./simplify.ts",
+   "kind": "type"
+  },
+  "SimplifyError": {
+   "module": "./simplify.ts",
+   "kind": "type"
+  },
+  "SimplifyErrorCode": {
+   "module": "./simplify.ts",
+   "kind": "type"
+  },
+  "SimplifyFeature": {
+   "module": "./simplify.ts",
+   "kind": "type"
+  },
+  "SimplifyOptions": {
+   "module": "./simplify.ts",
+   "kind": "type"
+  },
+  "SimplifyResult": {
+   "module": "./simplify.ts",
+   "kind": "type"
+  },
+  "SimplifyStats": {
+   "module": "./simplify.ts",
+   "kind": "type"
+  },
+  "buildTierJson": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "generateLodTiers": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "lodTierNameOfClass": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "lodZoomClassOfZoom": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "selectLodTier": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "utf8ByteLength": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "LOD_TIER_BY_CLASS": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "LOD_TIER_TOLERANCES_KM": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "LOD_ZOOM_CLASS_BOUNDARIES": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "LOD_ZOOM_MAX": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "LOD_ZOOM_MIN": {
+   "module": "./lod.ts",
+   "kind": "value"
+  },
+  "LodClassResult": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "LodError": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "LodErrorCode": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "LodGenerationOptions": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "LodGenerationResult": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "LodTier": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "LodTierName": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "LodTierResult": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "LodTierSizeRow": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "LodZoomClass": {
+   "module": "./lod.ts",
+   "kind": "type"
+  },
+  "buildSpatialIndex": {
+   "module": "./spatial-index.ts",
+   "kind": "value"
+  },
+  "DEFAULT_SPATIAL_CELL_SIZE_DEG": {
+   "module": "./spatial-index.ts",
+   "kind": "value"
+  },
+  "LAT_DOMAIN": {
+   "module": "./spatial-index.ts",
+   "kind": "value"
+  },
+  "LON_DOMAIN": {
+   "module": "./spatial-index.ts",
+   "kind": "value"
+  },
+  "SpatialBboxResult": {
+   "module": "./spatial-index.ts",
+   "kind": "type"
+  },
+  "SpatialIndex": {
+   "module": "./spatial-index.ts",
+   "kind": "type"
+  },
+  "SpatialIndexError": {
+   "module": "./spatial-index.ts",
+   "kind": "type"
+  },
+  "SpatialIndexFeature": {
+   "module": "./spatial-index.ts",
+   "kind": "type"
+  },
+  "SpatialIndexOptions": {
+   "module": "./spatial-index.ts",
+   "kind": "type"
+  },
+  "SpatialIndexReport": {
+   "module": "./spatial-index.ts",
+   "kind": "type"
+  },
+  "SpatialIndexResult": {
+   "module": "./spatial-index.ts",
+   "kind": "type"
+  },
+  "SpatialPointResult": {
+   "module": "./spatial-index.ts",
+   "kind": "type"
+  },
+  "SETTLEMENT_CLASSES": {
+   "module": "./settlement.ts",
+   "kind": "value"
+  },
+  "validateSettlementBatch": {
+   "module": "./settlement.ts",
+   "kind": "value"
+  },
+  "validateSettlementRecord": {
+   "module": "./settlement.ts",
+   "kind": "value"
+  },
+  "SettlementClass": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementError": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementFlags": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementFlagsInput": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementFootprintInput": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementGeometry": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementPointInput": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementRecord": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementRecordInput": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementValidationOptions": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementValidationResult": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "SettlementBatchResult": {
+   "module": "./settlement.ts",
+   "kind": "type"
+  },
+  "collectIntercountryBorderEdges": {
+   "module": "./borders.ts",
+   "kind": "value"
+  },
+  "dissolveProvincesByCountry": {
+   "module": "./borders.ts",
+   "kind": "value"
+  },
+  "POCKET_SLIVER_MAX_KM2": {
+   "module": "./borders.ts",
+   "kind": "value"
+  },
+  "validateBorderDataset": {
+   "module": "./borders.ts",
+   "kind": "value"
+  },
+  "validateSharedBorders": {
+   "module": "./borders.ts",
+   "kind": "value"
+  },
+  "BorderDatasetReport": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "BorderProvinceFeature": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "BorderSourceRecord": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "CountryBorderDatasetFeature": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "CountryBorderFeature": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "CountryGeometry": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "DissolveError": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "DissolveErrorCode": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "DissolveOptions": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "DissolveResult": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "DissolveStats": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "ExcludedCountryRow": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "GapDispositionRow": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "SharedBorderFeature": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "SharedBorderReport": {
+   "module": "./borders.ts",
+   "kind": "type"
+  },
+  "deriveClaimMarkers": {
+   "module": "./claims.ts",
+   "kind": "value"
+  },
+  "DISPUTE_NOTE_VALUES": {
+   "module": "./claims.ts",
+   "kind": "value"
+  },
+  "validateClaimsTable": {
+   "module": "./claims.ts",
+   "kind": "value"
+  },
+  "ClaimDerivationError": {
+   "module": "./claims.ts",
+   "kind": "type"
+  },
+  "ClaimDerivationOptions": {
+   "module": "./claims.ts",
+   "kind": "type"
+  },
+  "ClaimDerivationResult": {
+   "module": "./claims.ts",
+   "kind": "type"
+  },
+  "ClaimMarker": {
+   "module": "./claims.ts",
+   "kind": "type"
+  },
+  "ClaimRow": {
+   "module": "./claims.ts",
+   "kind": "type"
+  },
+  "ClaimSourceFeature": {
+   "module": "./claims.ts",
+   "kind": "type"
+  },
+  "ClaimsTableReport": {
+   "module": "./claims.ts",
+   "kind": "type"
+  },
+  "buildGraphQueryIndex": {
+   "module": "./graph-query.ts",
+   "kind": "value"
+  },
+  "GraphQueryError": {
+   "module": "./graph-query.ts",
+   "kind": "type"
+  },
+  "GraphQueryErrorCode": {
+   "module": "./graph-query.ts",
+   "kind": "type"
+  },
+  "GraphQueryIndex": {
+   "module": "./graph-query.ts",
+   "kind": "type"
+  },
+  "GraphQueryIndexReport": {
+   "module": "./graph-query.ts",
+   "kind": "type"
+  },
+  "GraphQueryIndexResult": {
+   "module": "./graph-query.ts",
+   "kind": "type"
+  },
+  "HopPathResult": {
+   "module": "./graph-query.ts",
+   "kind": "type"
+  },
+  "HopResult": {
+   "module": "./graph-query.ts",
+   "kind": "type"
+  },
+  "NeighbourResult": {
+   "module": "./graph-query.ts",
+   "kind": "type"
+  },
+  "validateHydrography": {
+   "module": "./hydro-validate.ts",
+   "kind": "value"
+  },
+  "HydroChokepointRecord": {
+   "module": "./hydro-validate.ts",
+   "kind": "type"
+  },
+  "HydroCoastlineRecord": {
+   "module": "./hydro-validate.ts",
+   "kind": "type"
+  },
+  "HydroCensus": {
+   "module": "./hydro-validate.ts",
+   "kind": "type"
+  },
+  "HydroErrorCode": {
+   "module": "./hydro-validate.ts",
+   "kind": "type"
+  },
+  "HydroIssue": {
+   "module": "./hydro-validate.ts",
+   "kind": "type"
+  },
+  "HydroLandProvince": {
+   "module": "./hydro-validate.ts",
+   "kind": "type"
+  },
+  "HydroValidationOptions": {
+   "module": "./hydro-validate.ts",
+   "kind": "type"
+  },
+  "HydroValidationReport": {
+   "module": "./hydro-validate.ts",
+   "kind": "type"
+  },
+  "loadBorderRecords": {
+   "module": "./loader-errors.ts",
+   "kind": "value"
+  },
+  "loadClaimRecords": {
+   "module": "./loader-errors.ts",
+   "kind": "value"
+  },
+  "loadProvinceRecords": {
+   "module": "./loader-errors.ts",
+   "kind": "value"
+  },
+  "validateBorderRecord": {
+   "module": "./loader-errors.ts",
+   "kind": "value"
+  },
+  "validateClaimRecord": {
+   "module": "./loader-errors.ts",
+   "kind": "value"
+  },
+  "validateProvinceRecord": {
+   "module": "./loader-errors.ts",
+   "kind": "value"
+  },
+  "BorderRecord": {
+   "module": "./loader-errors.ts",
+   "kind": "type"
+  },
+  "ClaimTableRecord": {
+   "module": "./loader-errors.ts",
+   "kind": "type"
+  },
+  "LoaderBatchResult": {
+   "module": "./loader-errors.ts",
+   "kind": "type"
+  },
+  "LoaderError": {
+   "module": "./loader-errors.ts",
+   "kind": "type"
+  },
+  "LoaderErrorCode": {
+   "module": "./loader-errors.ts",
+   "kind": "type"
+  },
+  "LoaderSingleResult": {
+   "module": "./loader-errors.ts",
+   "kind": "type"
+  },
+  "ProvinceRecord": {
+   "module": "./loader-errors.ts",
+   "kind": "type"
+  },
+  "roundTripTerritoryRecord": {
+   "module": "./territory-layers.ts",
+   "kind": "value"
+  },
+  "serializeTerritoryRecord": {
+   "module": "./territory-layers.ts",
+   "kind": "value"
+  },
+  "validateTerritoryBatch": {
+   "module": "./territory-layers.ts",
+   "kind": "value"
+  },
+  "validateTerritoryLayers": {
+   "module": "./territory-layers.ts",
+   "kind": "value"
+  },
+  "TerritoryBatchResult": {
+   "module": "./territory-layers.ts",
+   "kind": "type"
+  },
+  "TerritoryError": {
+   "module": "./territory-layers.ts",
+   "kind": "type"
+  },
+  "TerritoryErrorCode": {
+   "module": "./territory-layers.ts",
+   "kind": "type"
+  },
+  "TerritoryLayerInput": {
+   "module": "./territory-layers.ts",
+   "kind": "type"
+  },
+  "TerritoryLayerRecord": {
+   "module": "./territory-layers.ts",
+   "kind": "type"
+  },
+  "TerritoryValidationOptions": {
+   "module": "./territory-layers.ts",
+   "kind": "type"
+  },
+  "TerritoryValidationResult": {
+   "module": "./territory-layers.ts",
+   "kind": "type"
+  },
+  "BORDER_RECORD_VERSION": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "GEO_RECORD_KINDS": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "GEO_RECORD_SCHEMA": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "GEO_SCHEMA_CONTRACT": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "GEO_SCHEMA_VERSION": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "PROVINCE_RECORD_VERSION": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "SETTLEMENT_RECORD_VERSION": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "checkSchemaContract": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "checkSchemaDocument": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "recordVersionOf": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "validateGeoRecord": {
+   "module": "./schema.ts",
+   "kind": "value"
+  },
+  "GeoRecordKind": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "GeoRecordSchema": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "GeoSchemaContract": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "GeoSchemaDocument": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "GeoSchemaError": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "GeoSchemaErrorCode": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "GeoSchemaField": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "GeoSchemaValidationOptions": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "GeoValidatedRecord": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "SchemaContractMutableStateEntry": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "SchemaContractRecordType": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "SchemaContractSerializerEntry": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "SchemaContractStatus": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "SchemaContractValidatorEntry": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "SchemaPrimitive": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "SchemaType": {
+   "module": "./schema.ts",
+   "kind": "type"
+  },
+  "GEO_QUERY_API_ENTRIES": {
+   "module": "./api.ts",
+   "kind": "value"
+  },
+  "GEO_QUERY_API_VERSION": {
+   "module": "./api.ts",
+   "kind": "value"
+  },
+  "checkQueryApiEntries": {
+   "module": "./api.ts",
+   "kind": "value"
+  },
+  "provinceById": {
+   "module": "./api.ts",
+   "kind": "value"
+  },
+  "GeoApiError": {
+   "module": "./api.ts",
+   "kind": "type"
+  },
+  "GeoApiErrorCode": {
+   "module": "./api.ts",
+   "kind": "type"
+  },
+  "ProvinceByIdResult": {
+   "module": "./api.ts",
+   "kind": "type"
+  },
+  "QueryApiEntry": {
+   "module": "./api.ts",
+   "kind": "type"
+  },
+  "GEO_MAPPING_CHUNK_ID": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "GEO_TERRITORY_CHUNK_ID": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "MAPPING_LEDGER_PAYLOAD_VERSION": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "TERRITORY_LAYERS_PAYLOAD_VERSION": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "buildMappingChunkRegistration": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "buildTerritoryChunkRegistration": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "deserializeMappingLedger": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "deserializeTerritoryLayers": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "serializeMappingLedger": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "serializeTerritoryLayers": {
+   "module": "./serialize.ts",
+   "kind": "value"
+  },
+  "GeoChunkRegistration": {
+   "module": "./serialize.ts",
+   "kind": "type"
+  },
+  "MappingChunkSink": {
+   "module": "./serialize.ts",
+   "kind": "type"
+  },
+  "MappingChunkSource": {
+   "module": "./serialize.ts",
+   "kind": "type"
+  },
+  "MappingLedgerState": {
+   "module": "./serialize.ts",
+   "kind": "type"
+  },
+  "SerializeError": {
+   "module": "./serialize.ts",
+   "kind": "type"
+  },
+  "SerializeErrorCode": {
+   "module": "./serialize.ts",
+   "kind": "type"
+  },
+  "SerializeResult": {
+   "module": "./serialize.ts",
+   "kind": "type"
+  },
+  "TerritoryChunkSink": {
+   "module": "./serialize.ts",
+   "kind": "type"
+  },
+  "TerritoryChunkSource": {
+   "module": "./serialize.ts",
+   "kind": "type"
+  },
+  "CCI_LCCS_CLASS_UNIVERSE": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "ELEVATION_NO_DATA": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "LANDCOVER_COLOUR_TOKENS": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "LANDCOVER_LEGEND": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "LANDCOVER_LEGEND_VERSION": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "LANDCOVER_NO_DATA": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "RASTER_TILE_GRID": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "RASTER_TILE_HEADER_BYTES": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "decodeRasterTileHeader": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "inflateElevationTile": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "inflateLandCoverTile": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "validateLandCoverLegendFile": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "validateRasterManifest": {
+   "module": "./raster-records.ts",
+   "kind": "value"
+  },
+  "LandCoverClass": {
+   "module": "./raster-records.ts",
+   "kind": "type"
+  },
+  "LandCoverLegendAudit": {
+   "module": "./raster-records.ts",
+   "kind": "type"
+  },
+  "RasterErrorCode": {
+   "module": "./raster-records.ts",
+   "kind": "type"
+  },
+  "RasterManifestAudit": {
+   "module": "./raster-records.ts",
+   "kind": "type"
+  },
+  "RasterManifestTileRow": {
+   "module": "./raster-records.ts",
+   "kind": "type"
+  },
+  "RasterTile": {
+   "module": "./raster-records.ts",
+   "kind": "type"
+  },
+  "RasterTileHeader": {
+   "module": "./raster-records.ts",
+   "kind": "type"
+  },
+  "deriveDisputedNames": {
+   "module": "./names.ts",
+   "kind": "value"
+  },
+  "validateNamesTable": {
+   "module": "./names.ts",
+   "kind": "value"
+  },
+  "DisputedNameRow": {
+   "module": "./names.ts",
+   "kind": "type"
+  },
+  "DisputedNameSourceFeature": {
+   "module": "./names.ts",
+   "kind": "type"
+  },
+  "DisputedNamesError": {
+   "module": "./names.ts",
+   "kind": "type"
+  },
+  "DisputedNamesOptions": {
+   "module": "./names.ts",
+   "kind": "type"
+  },
+  "DisputedNamesResult": {
+   "module": "./names.ts",
+   "kind": "type"
+  },
+  "DisputedNamesTable": {
+   "module": "./names.ts",
+   "kind": "type"
+  },
+  "NameAlias": {
+   "module": "./names.ts",
+   "kind": "type"
+  },
+  "NamesTableReport": {
+   "module": "./names.ts",
+   "kind": "type"
+  },
+  "createRasterSampling": {
+   "module": "./sample.ts",
+   "kind": "value"
+  },
+  "ElevationSample": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "LandCoverClassRef": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "LandCoverSample": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "LandCoverShare": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "PointSample": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "ProvinceAggregateInput": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "ProvinceElevationStats": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "ProvinceRasterAggregate": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "RasterSampling": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "RasterSamplingInputs": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "RasterTileReader": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "SampleError": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "SampleErrorCode": {
+   "module": "./sample.ts",
+   "kind": "type"
+  },
+  "buildCandidateGrid": {
+   "module": "./candidate-grid.ts",
+   "kind": "value"
+  },
+  "CANDIDATE_GRID_SPACING_KM": {
+   "module": "./candidate-grid.ts",
+   "kind": "value"
+  },
+  "generateCandidateCells": {
+   "module": "./candidate-grid.ts",
+   "kind": "value"
+  },
+  "CandidateCell": {
+   "module": "./candidate-grid.ts",
+   "kind": "type"
+  },
+  "CandidateGrid": {
+   "module": "./candidate-grid.ts",
+   "kind": "type"
+  },
+  "CandidateGridCellsResult": {
+   "module": "./candidate-grid.ts",
+   "kind": "type"
+  },
+  "CandidateGridError": {
+   "module": "./candidate-grid.ts",
+   "kind": "type"
+  },
+  "CandidateGridErrorCode": {
+   "module": "./candidate-grid.ts",
+   "kind": "type"
+  },
+  "CandidateGridOptions": {
+   "module": "./candidate-grid.ts",
+   "kind": "type"
+  },
+  "CandidateGridQuery": {
+   "module": "./candidate-grid.ts",
+   "kind": "type"
+  },
+  "CandidateGridResult": {
+   "module": "./candidate-grid.ts",
+   "kind": "type"
+  },
+  "DISTRICTS_SOURCE_DECISION": {
+   "module": "./districts-decision.ts",
+   "kind": "value"
+  },
+  "validateDistrictsDecision": {
+   "module": "./districts-decision.ts",
+   "kind": "value"
+  },
+  "DistrictsDecisionIssue": {
+   "module": "./districts-decision.ts",
+   "kind": "type"
+  },
+  "DistrictsDecisionReport": {
+   "module": "./districts-decision.ts",
+   "kind": "type"
+  },
+  "DistrictsSourceBaseline": {
+   "module": "./districts-decision.ts",
+   "kind": "type"
+  },
+  "DistrictsSourceCandidate": {
+   "module": "./districts-decision.ts",
+   "kind": "type"
+  },
+  "DistrictsSourceClass": {
+   "module": "./districts-decision.ts",
+   "kind": "type"
+  },
+  "DistrictsSourceDecision": {
+   "module": "./districts-decision.ts",
+   "kind": "type"
+  },
+  "DistrictsSourceVerdict": {
+   "module": "./districts-decision.ts",
+   "kind": "type"
+  },
+  "MAP_CONFIG": {
+   "module": "./map-config.ts",
+   "kind": "value"
+  },
+  "validateMapConfig": {
+   "module": "./map-config.ts",
+   "kind": "value"
+  },
+  "MapConfig": {
+   "module": "./map-config.ts",
+   "kind": "type"
+  },
+  "MapConfigIssue": {
+   "module": "./map-config.ts",
+   "kind": "type"
+  },
+  "MapConfigParameter": {
+   "module": "./map-config.ts",
+   "kind": "type"
+  },
+  "MapConfigReport": {
+   "module": "./map-config.ts",
+   "kind": "type"
+  },
+  "MapConfigSimplification": {
+   "module": "./map-config.ts",
+   "kind": "type"
+  },
+  "MapConfigUnit": {
+   "module": "./map-config.ts",
+   "kind": "type"
+  },
+  "MapConfigZoom": {
+   "module": "./map-config.ts",
+   "kind": "type"
+  },
+  "GEO_API_VERSION": {
+   "module": "(index.ts)",
+   "kind": "value"
+  }
+ },
+ "render-map": {
+  "createTileCache": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "value"
+  },
+  "TileCache": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCacheKey": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileTier": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCacheErrorCode": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCacheError": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCacheCounters": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCacheStats": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCachePutResult": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCachePutOk": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCacheInvalidateResult": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCacheInvalidationOk": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "TileCacheOptions": {
+   "module": "../cache/tile-cache.ts",
+   "kind": "type"
+  },
+  "createLayerRegistry": {
+   "module": "./layer-api.ts",
+   "kind": "value"
+  },
+  "LayerRegistry": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerRegistryOptions": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerId": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "FeatureId": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerKind": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "GeoJsonGeometry": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerFeature": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerSpec": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "ColorUpdate": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LonLat": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "SymbolSpec": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerApiErrorCode": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerApiError": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerHandleOk": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "ColorApplyOk": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerSnapshot": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "LayerRegistryStats": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "RenderSnapshot": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "RegisterLayerResult": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "SetLayerColorsResult": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "SetSymbolsResult": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "UnregisterLayerResult": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "QueryLayerResult": {
+   "module": "./layer-api.ts",
+   "kind": "type"
+  },
+  "pick": {
+   "module": "./picking.ts",
+   "kind": "value"
+  },
+  "rectSelect": {
+   "module": "./picking.ts",
+   "kind": "value"
+  },
+  "PixelPoint": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "PickTolerances": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "PickQuery": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "PickingSymbol": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "PickingProvince": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "PickingWorld": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "PickResult": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "PickOutcome": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "RectSelectBox": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "RectSelectResult": {
+   "module": "./picking.ts",
+   "kind": "type"
+  },
+  "createMapEventHub": {
+   "module": "./events.ts",
+   "kind": "value"
+  },
+  "MapEventHub": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "ProvinceId": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "MapEventType": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "ViewCenter": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "MapEvent": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "MapEventHandler": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "Unsubscribe": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "MapEventErrorCode": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "MapEventError": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "EmitResult": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "SubscribeResult": {
+   "module": "./events.ts",
+   "kind": "type"
+  },
+  "createZoomController": {
+   "module": "./zoom-controller.ts",
+   "kind": "value"
+  },
+  "ZoomController": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "ZoomClass": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "TierName": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "ZoomBandFamily": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "ZoomControllerOptions": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "TierChangeEvent": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "ZoomControllerErrorCode": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "ZoomControllerError": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "ZoomUpdateResult": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "ZoomSnapshot": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "ZoomSnapshotResult": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "TierChangeSubscribeResult": {
+   "module": "./zoom-controller.ts",
+   "kind": "type"
+  },
+  "createMapLibreAdapter": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "value"
+  },
+  "MapLibreAdapter": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "RenderMap": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "RenderMapEvent": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "RenderMapEventType": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "CameraSpec": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "LayerHandle": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "AdapterErrorCode": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "AdapterError": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "MapLibreEngine": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "MapLibreAdapterOptions": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "MapZoomBands": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "EngineLngLat": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "EngineFeature": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "EngineFeatureCollection": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "EngineGeoJsonSource": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  },
+  "EngineStyleLayer": {
+   "module": "./maplibre-adapter.ts",
+   "kind": "type"
+  }
+ }
+}
