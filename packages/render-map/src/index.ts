@@ -4,7 +4,10 @@
  * P05 wave 10 (WBS-008030..008033): the engine-free foundation of the
  * RenderMap contract — the vector/tile cache with keyed invalidation, the
  * layer/style registry, the GEO.013 picking hit-test and the map event
- * hub. The MapLibre adapter (WBS-008057) and the base world view
+ * hub. The zoom transition controller (WBS-008059) joins the foundation:
+ * continuous camera zoom -> tier class with the hysteresis arc and the
+ * switch-rate cap, emitting tier-changed without ever touching a province
+ * identity. The MapLibre adapter (WBS-008057) and the base world view
  * (WBS-008058) build on these; engine-specific code stays inside this
  * package (single-package ownership, GEO-R11).
  */
@@ -80,6 +83,22 @@ export {
   type EmitResult,
   type SubscribeResult,
 } from "./events.ts";
+
+export {
+  createZoomController,
+  type ZoomController,
+  type ZoomClass,
+  type TierName,
+  type ZoomBandFamily,
+  type ZoomControllerOptions,
+  type TierChangeEvent,
+  type ZoomControllerErrorCode,
+  type ZoomControllerError,
+  type ZoomUpdateResult,
+  type ZoomSnapshot,
+  type ZoomSnapshotResult,
+  type TierChangeSubscribeResult,
+} from "./zoom-controller.ts";
 
 export {
   createMapLibreAdapter,
