@@ -96260,6 +96260,17 @@
    "P05/GEO: the API anchor is closed and the query/event contract is open to the 24 dependent domain tasks. Next per the dependency graph: the GEO module documentation (WBS-008063), then the GEO system test verification (WBS-008066); the pick-to-selection integration (WBS-008061) stays gated on the UIX chain (WBS-038068).",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
+  ],
+  [
+   "CHG-045",
+   "2027-01-02",
+   "v1.35",
+   "Wave completion",
+   "P05 wave 18 — the GEO module documentation (WBS-008063): two module documentation pages (docs/modules/geo-sim-data.md for @farmandeh/geo and docs/modules/geo-render-map.md for @farmandeh/render-map), each with the purpose, the COMPLETE mechanically-derived public API list (310 public names / 24 modules and 91 public names / 6 modules — 0 public functions missing, the acceptance, double-checked by a live node runtime census and an independent type scanner), the data file formats (every versioned type discriminator verified string-equal against the committed files) and the validator/build commands (all 10 paths verified on disk) with the completed standard checklist. Design rationale stays in docs/spec/GEO.md; a DOC task registers no TC row (the WBS-036031 precedent).",
+   "WBS-008063",
+   "P05/GEO: the module documentation is closed. Next per the dependency graph: the GEO system test verification (WBS-008066); the pick-to-selection integration (WBS-008061) stays gated on the UIX chain (WBS-038068).",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
   ]
  ],
  "13_PROMPT_TRACKING": [
