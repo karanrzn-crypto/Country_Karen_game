@@ -56,3 +56,6 @@ __pycache__/
 apps/desktop/scripts/session-bundle.mjs
 # WBS-008060 zoom-identity sweep page bundle (esbuild output, generated)
 apps/desktop/scripts/zoom-identity-bundle.mjs
+# P05 wave 19 (WBS-038039): the shell session page bundle (esbuild
+# output, generated from apps/desktop/scripts/shell-session-entry.tsx)
+apps/desktop/scripts/shell-session-bundle.mjs

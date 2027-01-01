@@ -20,6 +20,10 @@
  *   - approved-01..20 (the approved patterns) -> 0 errors each (no false positives)
  *   - test-utils-no-random.fixture.ts (WBS-006021) -> >=1 LINT-DET-RAND error
  *   - packages/sim-core/src product baseline  -> 0 errors (WBS-002034 M02 baseline)
+ *   Extended WBS-038061: the UIX raw-number rule fires on its violation
+ *   fixture (>=4 errors) and stays silent on the approved patterns (0
+ *   errors — the formatter call path, labels, placeholders, attribute
+ *   containers).
  * Writes the lint run log (JSON) to tests/artifacts/lint-rule-check.json.
  * Exit 0 = rules verified; 1 = assertion failure; 2 = runner crash.
  */
@@ -34,6 +38,7 @@ const FIXTURE_DIR = join(ROOT, "packages/sim-core/fixtures/lint");
 const APPROVED_DIR = join(FIXTURE_DIR, "approved");
 const TESTUTILS_FIXTURE = join(ROOT, "packages/test-utils/fixtures/lint/test-utils-no-random.fixture.ts");
 const SIM_CORE_SRC = join(ROOT, "packages/sim-core/src");
+const UI_FIXTURE_DIR = join(ROOT, "packages/ui/fixtures/lint");
 
 const CASES = [
   // WBS-001044 seeded violations
@@ -45,6 +50,9 @@ const CASES = [
   { file: join(FIXTURE_DIR, "performance-now-violation.fixture.ts"), expectRule: "no-restricted-globals", expectTag: "LINT-DET-DATE", minErrors: 1 },
   { file: join(FIXTURE_DIR, "map-set-iteration-violation.fixture.ts"), expectRule: "farmandeh/no-unordered-collection-iteration", expectTag: "LINT-DET-ORDER", minErrors: 2 },
   { file: join(FIXTURE_DIR, "float-reduction-violation.fixture.ts"), expectRule: "farmandeh/no-unordered-float-reduction", expectTag: "LINT-DET-ORDER", minErrors: 1 },
+  // WBS-038061 — the UIX raw-number rendering ban
+  { file: join(UI_FIXTURE_DIR, "raw-number-violation.fixture.tsx"), expectRule: "farmandeh/no-raw-number-rendering", expectTag: "LINT-UIX-RAW-NUMBER", minErrors: 4 },
+  { file: join(UI_FIXTURE_DIR, "raw-number-approved.fixture.tsx"), expectRule: null, expectTag: null, minErrors: 0 },
 ];
 
 try {
@@ -120,7 +128,7 @@ try {
     console.error(`LINT RULE TEST: ${failures} fixture assertion(s) failed`);
     process.exit(1);
   }
-  console.log("LINT RULE TEST: 5 seeded violations fire (Date.now, Math.random, performance.now, Map/Set iteration, float reduction) + clean fixture 0 errors + 20/20 approved patterns 0 false positives + sim-core M02 baseline 0 errors — PASS");
+  console.log("LINT RULE TEST: 5 seeded violations fire (Date.now, Math.random, performance.now, Map/Set iteration, float reduction) + clean fixture 0 errors + 20/20 approved patterns 0 false positives + sim-core M02 baseline 0 errors + UIX raw-number violation 4+ fires / approved 0 errors (WBS-038061) — PASS");
   process.exit(0);
 } catch (e) {
   console.error("LINT RULE TEST CRASHED:", e);

@@ -96,11 +96,15 @@ if (STAGES.includes("lint")) {
 }
 
 if (STAGES.includes("boundary")) {
-  // product code only; fixtures are the rule-test suite's own inputs
+  // product code only; fixtures are the rule-test suite's own inputs.
+  // P05 wave 19: .tsx sources (the React shell, packages/ui) join the
+  // cruise with the same matrix — the file-pattern extension, not a rule
+  // change (the ADR-0002 forbidden edges are path-based, format-blind).
   runStage("boundary", [{
     bin: BIN("depcruise"),
     args: [
       ...PACKAGES.map((p) => `${p}/src/**/*.ts`),
+      "packages/ui/src/**/*.tsx",
       "--config", ".dependency-cruiser.cjs",
     ],
   }]);

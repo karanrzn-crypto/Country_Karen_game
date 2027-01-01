@@ -1,0 +1,479 @@
+{
+  "scenario": "UIX-SHELL-SESSION-v1 (the real React 19 shell over the pure 5-region layout model, the loaded English catalogue, 2 window sizes, DOM-vs-model lock, collapse + RTL mirroring rows, full-viewport screenshot set)",
+  "environment": {
+    "hardwareClass": "sandbox-headless (DOM-only session — no WebGL context; the screenshot evidence is engine-true but the box measurements are layout-engine facts, not rendering-performance claims)",
+    "platform": "linux x64 (Chromium headless via Playwright, DPR 1)",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": "2",
+    "totalMemGB": "4",
+    "engine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.7499.4 Safari/537.36",
+    "buildId": "4c3cd75+shell-session",
+    "nodeVersion": "v24.24.0",
+    "harnessVersion": "shell-session-e2e/1 (WBS-038039 local port of the zoom-identity browser-runner rules)"
+  },
+  "sizes": [
+    {
+      "width": 1280,
+      "height": 720,
+      "measure": {
+        "width": 1280,
+        "height": 720,
+        "direction": "ltr",
+        "leftDock": "expanded",
+        "rightDock": "expanded",
+        "regions": [
+          {
+            "id": "top-bar",
+            "dom": {
+              "left": 0,
+              "top": 0,
+              "width": 1280,
+              "height": 48
+            },
+            "model": {
+              "inlineStart": 0,
+              "blockStart": 0,
+              "inlineSize": 1280,
+              "blockSize": 48
+            },
+            "equalsModel": true,
+            "label": "SearchScreensNotificationsPlayer country"
+          },
+          {
+            "id": "left-dock",
+            "dom": {
+              "left": 0,
+              "top": 48,
+              "width": 120,
+              "height": 632
+            },
+            "model": {
+              "inlineStart": 0,
+              "blockStart": 48,
+              "inlineSize": 120,
+              "blockSize": 632
+            },
+            "equalsModel": true,
+            "label": "Screens"
+          },
+          {
+            "id": "map",
+            "dom": {
+              "left": 120,
+              "top": 48,
+              "width": 1040,
+              "height": 632
+            },
+            "model": {
+              "inlineStart": 120,
+              "blockStart": 48,
+              "inlineSize": 1040,
+              "blockSize": 632
+            },
+            "equalsModel": true,
+            "label": "Map"
+          },
+          {
+            "id": "right-dock",
+            "dom": {
+              "left": 1160,
+              "top": 48,
+              "width": 120,
+              "height": 632
+            },
+            "model": {
+              "inlineStart": 1160,
+              "blockStart": 48,
+              "inlineSize": 120,
+              "blockSize": 632
+            },
+            "equalsModel": true,
+            "label": "Panels"
+          },
+          {
+            "id": "time-bar",
+            "dom": {
+              "left": 0,
+              "top": 680,
+              "width": 1280,
+              "height": 40
+            },
+            "model": {
+              "inlineStart": 0,
+              "blockStart": 680,
+              "inlineSize": 1280,
+              "blockSize": 40
+            },
+            "equalsModel": true,
+            "label": "DatePauseSpeedActive eventsUpcoming events"
+          }
+        ],
+        "regionCount": 5,
+        "overlappingPairs": 0,
+        "mapAreaShare": 0.7131944444444445,
+        "error": null
+      },
+      "screenshot": {
+        "file": "shell-1280x720.png",
+        "bytes": 14721,
+        "sha256": "3caf85568e7f2f3e940dbe645bc90d2e9a3880c13b3ce9e3aea8b1befcb73b09"
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "measure": {
+        "width": 1920,
+        "height": 1080,
+        "direction": "ltr",
+        "leftDock": "expanded",
+        "rightDock": "expanded",
+        "regions": [
+          {
+            "id": "top-bar",
+            "dom": {
+              "left": 0,
+              "top": 0,
+              "width": 1920,
+              "height": 48
+            },
+            "model": {
+              "inlineStart": 0,
+              "blockStart": 0,
+              "inlineSize": 1920,
+              "blockSize": 48
+            },
+            "equalsModel": true,
+            "label": "SearchScreensNotificationsPlayer country"
+          },
+          {
+            "id": "left-dock",
+            "dom": {
+              "left": 0,
+              "top": 48,
+              "width": 120,
+              "height": 992
+            },
+            "model": {
+              "inlineStart": 0,
+              "blockStart": 48,
+              "inlineSize": 120,
+              "blockSize": 992
+            },
+            "equalsModel": true,
+            "label": "Screens"
+          },
+          {
+            "id": "map",
+            "dom": {
+              "left": 120,
+              "top": 48,
+              "width": 1680,
+              "height": 992
+            },
+            "model": {
+              "inlineStart": 120,
+              "blockStart": 48,
+              "inlineSize": 1680,
+              "blockSize": 992
+            },
+            "equalsModel": true,
+            "label": "Map"
+          },
+          {
+            "id": "right-dock",
+            "dom": {
+              "left": 1800,
+              "top": 48,
+              "width": 120,
+              "height": 992
+            },
+            "model": {
+              "inlineStart": 1800,
+              "blockStart": 48,
+              "inlineSize": 120,
+              "blockSize": 992
+            },
+            "equalsModel": true,
+            "label": "Panels"
+          },
+          {
+            "id": "time-bar",
+            "dom": {
+              "left": 0,
+              "top": 1040,
+              "width": 1920,
+              "height": 40
+            },
+            "model": {
+              "inlineStart": 0,
+              "blockStart": 1040,
+              "inlineSize": 1920,
+              "blockSize": 40
+            },
+            "equalsModel": true,
+            "label": "DatePauseSpeedActive eventsUpcoming events"
+          }
+        ],
+        "regionCount": 5,
+        "overlappingPairs": 0,
+        "mapAreaShare": 0.8037037037037037,
+        "error": null
+      },
+      "screenshot": {
+        "file": "shell-1920x1080.png",
+        "bytes": 19607,
+        "sha256": "13d11dd6e121f7653a9eeb99ff2c174411ffd3b1eb42f2a8e0ea0a3ed6ee5e7a"
+      }
+    }
+  ],
+  "extras": {
+    "collapsed": {
+      "width": 1280,
+      "height": 720,
+      "direction": "ltr",
+      "leftDock": "collapsed",
+      "rightDock": "expanded",
+      "regions": [
+        {
+          "id": "top-bar",
+          "dom": {
+            "left": 0,
+            "top": 0,
+            "width": 1280,
+            "height": 48
+          },
+          "model": {
+            "inlineStart": 0,
+            "blockStart": 0,
+            "inlineSize": 1280,
+            "blockSize": 48
+          },
+          "equalsModel": true,
+          "label": "SearchScreensNotificationsPlayer country"
+        },
+        {
+          "id": "left-dock",
+          "dom": {
+            "left": 0,
+            "top": 48,
+            "width": 44,
+            "height": 632
+          },
+          "model": {
+            "inlineStart": 0,
+            "blockStart": 48,
+            "inlineSize": 44,
+            "blockSize": 632
+          },
+          "equalsModel": true,
+          "label": "Screens"
+        },
+        {
+          "id": "map",
+          "dom": {
+            "left": 44,
+            "top": 48,
+            "width": 1116,
+            "height": 632
+          },
+          "model": {
+            "inlineStart": 44,
+            "blockStart": 48,
+            "inlineSize": 1116,
+            "blockSize": 632
+          },
+          "equalsModel": true,
+          "label": "Map"
+        },
+        {
+          "id": "right-dock",
+          "dom": {
+            "left": 1160,
+            "top": 48,
+            "width": 120,
+            "height": 632
+          },
+          "model": {
+            "inlineStart": 1160,
+            "blockStart": 48,
+            "inlineSize": 120,
+            "blockSize": 632
+          },
+          "equalsModel": true,
+          "label": "Panels"
+        },
+        {
+          "id": "time-bar",
+          "dom": {
+            "left": 0,
+            "top": 680,
+            "width": 1280,
+            "height": 40
+          },
+          "model": {
+            "inlineStart": 0,
+            "blockStart": 680,
+            "inlineSize": 1280,
+            "blockSize": 40
+          },
+          "equalsModel": true,
+          "label": "DatePauseSpeedActive eventsUpcoming events"
+        }
+      ],
+      "regionCount": 5,
+      "overlappingPairs": 0,
+      "mapAreaShare": 0.7653125,
+      "error": null
+    },
+    "rtl": {
+      "width": 1280,
+      "height": 720,
+      "direction": "rtl",
+      "leftDock": "expanded",
+      "rightDock": "expanded",
+      "regions": [
+        {
+          "id": "top-bar",
+          "dom": {
+            "left": 0,
+            "top": 0,
+            "width": 1280,
+            "height": 48
+          },
+          "model": {
+            "inlineStart": 0,
+            "blockStart": 0,
+            "inlineSize": 1280,
+            "blockSize": 48
+          },
+          "equalsModel": true,
+          "label": "SearchScreensNotificationsPlayer country"
+        },
+        {
+          "id": "left-dock",
+          "dom": {
+            "left": 1160,
+            "top": 48,
+            "width": 120,
+            "height": 632
+          },
+          "model": {
+            "inlineStart": 0,
+            "blockStart": 48,
+            "inlineSize": 120,
+            "blockSize": 632
+          },
+          "equalsModel": false,
+          "label": "Screens"
+        },
+        {
+          "id": "map",
+          "dom": {
+            "left": 120,
+            "top": 48,
+            "width": 1040,
+            "height": 632
+          },
+          "model": {
+            "inlineStart": 120,
+            "blockStart": 48,
+            "inlineSize": 1040,
+            "blockSize": 632
+          },
+          "equalsModel": true,
+          "label": "Map"
+        },
+        {
+          "id": "right-dock",
+          "dom": {
+            "left": 0,
+            "top": 48,
+            "width": 120,
+            "height": 632
+          },
+          "model": {
+            "inlineStart": 1160,
+            "blockStart": 48,
+            "inlineSize": 120,
+            "blockSize": 632
+          },
+          "equalsModel": false,
+          "label": "Panels"
+        },
+        {
+          "id": "time-bar",
+          "dom": {
+            "left": 0,
+            "top": 680,
+            "width": 1280,
+            "height": 40
+          },
+          "model": {
+            "inlineStart": 0,
+            "blockStart": 680,
+            "inlineSize": 1280,
+            "blockSize": 40
+          },
+          "equalsModel": true,
+          "label": "DatePauseSpeedActive eventsUpcoming events"
+        }
+      ],
+      "regionCount": 5,
+      "overlappingPairs": 0,
+      "mapAreaShare": 0.7131944444444445,
+      "error": null
+    }
+  },
+  "checks": [
+    {
+      "name": "five-regions",
+      "result": "pass",
+      "measured": "5@1280, 5@1920",
+      "note": "the shell rendered EXACTLY the 5 top-level regions at both required sizes"
+    },
+    {
+      "name": "zero-overlaps",
+      "result": "pass",
+      "measured": "0, 0 overlapping pairs",
+      "note": "0 overlapping regions at 1280x720 and 1920x1080"
+    },
+    {
+      "name": "map-dominance-70",
+      "result": "pass",
+      "measured": "71.32%, 80.37%",
+      "note": "the map region holds at least 70% of the window area in the default layout"
+    },
+    {
+      "name": "dom-equals-model",
+      "result": "pass",
+      "measured": "5/5, 5/5 boxes equal",
+      "note": "every region's DOM box equals the pure layout model's logical box (the CSS logical-property lock)"
+    },
+    {
+      "name": "screenshot-set-2",
+      "result": "pass",
+      "measured": "shell-1280x720.png:14721B, shell-1920x1080.png:19607B",
+      "note": "one full-viewport screenshot per size, sha256 + bytes recorded"
+    },
+    {
+      "name": "collapse-toggle",
+      "result": "pass",
+      "measured": "leftDock=collapsed overlaps=0 mapShare=76.53%",
+      "note": "the real collapse control path: the dock shrinks to its rail, the map share only grows, still 0 overlaps"
+    },
+    {
+      "name": "rtl-mirroring",
+      "result": "pass",
+      "measured": "left-dock@right-edge, right-dock@left-edge, map box identical (1040x632)",
+      "note": "direction=rtl mirrors the docks through the CSS logical properties while the map box stays identical (UIX#I18n rules 1+7)"
+    },
+    {
+      "name": "engine-clean",
+      "result": "pass",
+      "measured": "0 page errors",
+      "note": "0 window errors, 0 unhandled rejections, 0 console errors over the whole session"
+    }
+  ],
+  "verdict": "PASS"
+}

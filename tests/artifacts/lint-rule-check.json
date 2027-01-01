@@ -1,5 +1,5 @@
 {
-  "ranAt": "2027-01-01T19:26:29.946Z",
+  "ranAt": "2027-01-01T20:03:54.568Z",
   "cases": [
     {
       "file": "packages/sim-core/fixtures/lint/no-date-violation.fixture.ts",
@@ -75,6 +75,30 @@
       "messages": [
         "farmandeh/no-unordered-float-reduction: LINT-DET-ORDER (WBS-002034, ADR-0004 DET-R2): unordered floating reductions are..."
       ]
+    },
+    {
+      "file": "packages/ui/fixtures/lint/raw-number-violation.fixture.tsx",
+      "ok": true,
+      "errorCount": 4,
+      "rules": [
+        "farmandeh/no-raw-number-rendering",
+        "farmandeh/no-raw-number-rendering",
+        "farmandeh/no-raw-number-rendering",
+        "farmandeh/no-raw-number-rendering"
+      ],
+      "messages": [
+        "farmandeh/no-raw-number-rendering: LINT-UIX-RAW-NUMBER (WBS-038061): raw number renderings are forbidden in...",
+        "farmandeh/no-raw-number-rendering: LINT-UIX-RAW-NUMBER (WBS-038061): raw number renderings are forbidden in...",
+        "farmandeh/no-raw-number-rendering: LINT-UIX-RAW-NUMBER (WBS-038061): raw number renderings are forbidden in...",
+        "farmandeh/no-raw-number-rendering: LINT-UIX-RAW-NUMBER (WBS-038061): raw number renderings are forbidden in..."
+      ]
+    },
+    {
+      "file": "packages/ui/fixtures/lint/raw-number-approved.fixture.tsx",
+      "ok": true,
+      "errorCount": 0,
+      "rules": [],
+      "messages": []
     },
     {
       "file": "packages/sim-core/fixtures/lint/approved/approved-01-ordered-loop-sum.fixture.ts",

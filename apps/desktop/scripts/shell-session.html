@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- apps/desktop/scripts/shell-session.html — the host page of the
+     WBS-038039 shell session (the driver bundles shell-session-entry.tsx
+     into shell-session-bundle.mjs and serves this page). -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>UIX shell session (WBS-038039)</title>
+    <style>
+      /* the shell consumes no hardcoded colours: the session page (the
+         harness, not a component) sets the neutral region palette through
+         the CSS custom properties the shell reads */
+      :root {
+        --uix-shell-region-bg: #ffffff;
+        color: #333333;
+      }
+      html, body { margin: 0; padding: 0; }
+      /* the region outline comes from currentColor inside the shell */
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="shell-session-bundle.mjs"></script>
+  </body>
+</html>

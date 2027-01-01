@@ -107,6 +107,13 @@ const PINNED_TOOLS = new Set([
   // enabled ONLY in the dev-only leaf packages' tsconfigs, never in
   // sim-core/contracts/data-scenario (the sim keeps types: []).
   "vitest", "fast-check", "@vitest/coverage-v8", "@types/node",
+  // P05 wave 19 (WBS-038039): the type companions of the PINNED_RUNTIME
+  // react/react-dom (the same-version DefinitelyTyped surface the React
+  // shell's .tsx sources type-check against; react ships no bundled types).
+  // Same rule as @types/node: enabled ONLY where the runtime dep is
+  // consumed — packages/ui and apps/desktop tsconfigs, never in the sim
+  // packages (sim-core/contracts/data-scenario keep types: []).
+  "@types/react", "@types/react-dom",
 ]);
 for (const [name, ver] of Object.entries({ ...root.dependencies, ...root.devDependencies })) {
   if (RANGE.test(ver)) errors.push(`root: floating version range ${name}@${ver} (CS-12)`);

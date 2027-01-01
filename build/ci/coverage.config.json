@@ -3,7 +3,7 @@
   "provider": "v8",
   "reporter": ["json-summary", "text"],
   "reportsDirectory": "coverage",
-  "sourceInclude": ["packages/**/src/**/*.ts", "apps/desktop/src/**/*.ts"],
+  "sourceInclude": ["packages/**/src/**/*.ts", "packages/**/src/**/*.tsx", "apps/desktop/src/**/*.ts"],
   "summaryFile": "coverage/coverage-summary.json",
   "members": [
     "apps/desktop",

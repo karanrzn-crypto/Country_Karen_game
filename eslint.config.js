@@ -44,10 +44,15 @@ export default defineConfig([
     // WBS-008060: same pattern for the zoom-identity sweep page bundle
     // (generated from apps/desktop/scripts/zoom-identity-entry.ts)
     "apps/desktop/scripts/zoom-identity-bundle.mjs",
+    // P05 wave 19 (WBS-038039): the esbuild-bundled shell session page
+    // (generated from apps/desktop/scripts/shell-session-entry.tsx)
+    "apps/desktop/scripts/shell-session-bundle.mjs",
   ]),
   js.configs.recommended,
   {
-    files: ["**/*.ts"],
+    // P05 wave 19: .tsx sources (the React shell) parse with the SAME
+    // babel parser + the jsx grammar plugin alongside typescript.
+    files: ["**/*.ts", "**/*.tsx"],
     languageOptions: {
       sourceType: "module",
       parser: babelParser,
@@ -55,7 +60,7 @@ export default defineConfig([
         requireConfigFile: false,
         babelOptions: {
           // built-in babel parser grammar plugins (no runtime transform)
-          parserOpts: { plugins: ["typescript"] },
+          parserOpts: { plugins: ["typescript", "jsx"] },
         },
       },
     },
@@ -133,6 +138,19 @@ export default defineConfig([
     files: ["packages/sim-core/src/ai/**/*.ts", "packages/sim-core/fixtures/lint/ai-world-read-*.fixture.ts"],
     rules: {
       "farmandeh/no-world-read-in-ai": "error",
+    },
+  },
+  {
+    // LINT-UIX-RAW-NUMBER (WBS-038061 acceptance: "lint finds 0 raw number
+    // renderings in components" — the Consistency rule UIX#Consistency:
+    // every number a component renders flows through the formatter module).
+    // Scoped to the React component sources of the UI package; fixtures
+    // under packages/ui/fixtures/lint are asserted by
+    // scripts/test-lint-rules.mjs (violation + approved patterns).
+    files: ["packages/ui/src/**/*.tsx", "packages/ui/fixtures/lint/raw-number-*.fixture.tsx"],
+    plugins: { farmandeh: farmandehRules },
+    rules: {
+      "farmandeh/no-raw-number-rendering": "error",
     },
   },
   {

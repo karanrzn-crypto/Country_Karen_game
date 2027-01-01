@@ -16,7 +16,8 @@ export default defineBaseTestConfig({
     provider: "v8",
     reporter: ["json-summary", "text"],
     reportsDirectory: "coverage",
-    // measure SOURCE files of workspace packages, not the tests themselves
-    include: ["packages/**/src/**/*.ts", "apps/desktop/src/**/*.ts"],
+    // measure SOURCE files of workspace packages, not the tests themselves;
+    // P05 wave 19: .tsx sources (the React shell) join the measurement
+    include: ["packages/**/src/**/*.ts", "packages/**/src/**/*.tsx", "apps/desktop/src/**/*.ts"],
   },
 });

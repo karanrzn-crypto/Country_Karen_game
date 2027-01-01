@@ -87995,6 +87995,62 @@
    "PASS",
    "2027-01-02",
    "apps/desktop/tests/geo-api-contract.test.ts"
+  ],
+  [
+   "TC-0453",
+   "WBS-038043",
+   "UIX",
+   "P05",
+   "UT,PT",
+   "The Zustand view-model stores fed by read-only Worker snapshots/deltas with sequence checks (WBS-038043)",
+   "unit+property: 11 cases at packages/ui/tests/view-model.test.ts — the acceptance property (snapshot + 1000 random deltas x 100 seeded runs reproduce the reference state with 0 differences, the reference an INDEPENDENT reducer compared field-by-field after EVERY delta), the out-of-order rejection (replays + gaps across seeded shuffles, 100% rejected, codes by name), the resync rule (a gap flags needsResync; a fresh snapshot clears it), the no-delta-before-snapshot rule, the version handshake, atomicity of refused messages, the frozen-input rule, the frozen stored views, the 9 typed UIX-VM-* refusal codes, NaN round-trips",
+   "11 of 11 cases pass; 100,000 deltas with 0 differences; 100% out-of-order rejection",
+   "Y",
+   "PASS",
+   "2027-01-02",
+   "packages/ui/tests/view-model.test.ts"
+  ],
+  [
+   "TC-0454",
+   "WBS-038061",
+   "UIX",
+   "P05",
+   "UT,PT",
+   "The consistent number/unit/date/GAU formatters + the raw-number lint rule (WBS-038061)",
+   "unit: the frozen 120-row reference table (EXACTLY 40 number + 28 unit + 30 date + 22 GAU cases, 120 of 120 exact strings) + the non-finite and argument refusal locks (codes by name) + the frozen 7-symbol unit set + the 1000-repeat determinism lock (no host-locale leakage); the lint half: the LINT-UIX-RAW-NUMBER rule over the ui tsx sources (the violation fixture fires 4, the approved patterns 0, the product Shell.tsx clean)",
+   "120 of 120 reference cases exact; every refusal typed; 0 raw number renderings in components",
+   "Y",
+   "PASS",
+   "2027-01-02",
+   "packages/ui/tests/format.test.ts"
+  ],
+  [
+   "TC-0455",
+   "WBS-038062",
+   "UIX",
+   "P05",
+   "UT",
+   "The externalized string catalogue with the English base and the key completeness check (WBS-038062)",
+   "unit: 10 cases — the base complete against itself (0 missing), the seeded missing key fails 20/20 (each trial a different key, the report names exactly it), extra keys informational, the key naming pattern (9 bad keys refused), non-string/empty values refused, atomic loading, the frozen canonical order, resolveString hit/miss, the pattern helper agreement, the shell label surface present",
+   "10 of 10 cases pass; 0 missing English keys; 20/20 seeded missing keys caught",
+   "Y",
+   "PASS",
+   "2027-01-02",
+   "packages/ui/tests/i18n-catalog.test.ts"
+  ],
+  [
+   "TC-0456",
+   "WBS-038039",
+   "UIX",
+   "P05",
+   "UT,SS",
+   "The top-level 5-region shell: the pure layout model + the browser session artifact lock (WBS-038039)",
+   "unit (10 cases, shell-layout.test.ts): the exact boxes at both sizes, the 0-overlap and full-partition invariants, the >= 70% map dominance arithmetic, the collapse variants, the min-window and bad-state refusals, the tuning constants; session (8 cases, shell-session-lock.test.ts): the committed artifact re-verified — the 5-region census at both sizes, 0 overlaps, the map share arithmetic, the DOM boxes equal the model RECOMPUTED through computeShellLayout, the 2 screenshots (PNG magic + IHDR = viewport + sha256 recomputed), the collapse and RTL rows, the catalogue labels rendered per region",
+   "18 of 18 cases pass (10 model + 8 session); the artifact's 8 checks all PASS",
+   "Y",
+   "PASS",
+   "2027-01-02",
+   "packages/ui/tests/shell-layout.test.ts + packages/ui/tests/shell-session-lock.test.ts"
   ]
  ],
  "11_TRACEABILITY": [
@@ -96269,6 +96325,17 @@
    "P05 wave 18 — the GEO module documentation (WBS-008063): two module documentation pages (docs/modules/geo-sim-data.md for @farmandeh/geo and docs/modules/geo-render-map.md for @farmandeh/render-map), each with the purpose, the COMPLETE mechanically-derived public API list (310 public names / 24 modules and 91 public names / 6 modules — 0 public functions missing, the acceptance, double-checked by a live node runtime census and an independent type scanner), the data file formats (every versioned type discriminator verified string-equal against the committed files) and the validator/build commands (all 10 paths verified on disk) with the completed standard checklist. Design rationale stays in docs/spec/GEO.md; a DOC task registers no TC row (the WBS-036031 precedent).",
    "WBS-008063",
    "P05/GEO: the module documentation is closed. Next per the dependency graph: the GEO system test verification (WBS-008066); the pick-to-selection integration (WBS-008061) stays gated on the UIX chain (WBS-038068).",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-046",
+   "2027-01-02",
+   "v1.36",
+   "Wave completion",
+   "P05 wave 19 — the UIX chain opening: four P0 tasks. WBS-038043 the Zustand view-model stores (snapshot/delta envelopes with sequence checks, atomic typed-refusal application, the acceptance property 100x1000 deltas 0 differences); WBS-038061 the consistent formatters (the 120-row frozen reference table + the LINT-UIX-RAW-NUMBER rule); WBS-038062 the string catalogue (the English base restructured to the spec-exact key names + the completeness check); WBS-038039 the top-level shell (the React 19 five-region component over the pure logical-coordinate layout model, the browser session evidence with screenshots at both required sizes). Infrastructure amendments: the @types/react 19.2.18 + @types/react-dom 19.2.7 exact-pinned type companions (the @types/node precedent, enabled ONLY in the ui + desktop tsconfigs), the .tsx parse/coverage/boundary extension, and the 44th test file joins the fast-test suite.",
+   "WBS-038039, WBS-038043, WBS-038061, WBS-038062",
+   "P05/UIX: the shell skeleton, the view-model subscription base, the formatting path and the i18n base are in place — 8 downstream UIX tasks unblock (038040/038041/038042/038049/038044/038045/038055/038060 among them) and the chain to the UI API freeze (WBS-038068) is open. Next per the dependency graph: the panel docking/resize/persistence (WBS-038040) and the navigation router (WBS-038041).",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]

@@ -33,6 +33,8 @@
     "@farmandeh/sim-core": "workspace:*",
     "@farmandeh/test-utils": "workspace:*",
     "@types/node": "24.19.5",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
     "@vitest/coverage-v8": "5.1.2",
     "dependency-cruiser": "17.4.2",
     "esbuild": "0.28.2",
