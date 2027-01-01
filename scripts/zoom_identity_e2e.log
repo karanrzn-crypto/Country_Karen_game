@@ -1,0 +1,90 @@
+[zoom-identity] boot: assembling the sweep page (4,589 provinces, real MapLibre over SwiftShader)…
+[zoom-identity] boot ok — sample: 20 provinces from 1933 candidates (seed 0x5f3759df)
+  [scene 01/80] zi-1159309789-c1-5f3759df pick=province:1159309789 tier=world outline=11/11 px=257 shot=170721B
+  [scene 02/80] zi-1159310009-c1-5f3759df pick=province:1159310009 tier=world outline=13/13 px=405 shot=170986B
+  [scene 03/80] zi-1159311179-c1-5f3759df pick=province:1159311179 tier=world outline=13/13 px=254 shot=170701B
+  [scene 04/80] zi-1159313645-c1-5f3759df pick=province:1159313645 tier=world outline=13/13 px=233 shot=170091B
+  [scene 05/80] zi-1159313649-c1-5f3759df pick=province:1159313649 tier=world outline=13/13 px=319 shot=169972B
+  [scene 06/80] zi-1159309777-c1-5f3759df pick=province:1159309777 tier=world outline=13/13 px=488 shot=170405B
+  [scene 07/80] zi-1730014023-c1-5f3759df pick=province:1730014023 tier=world outline=13/13 px=340 shot=170322B
+  [scene 08/80] zi-1159312655-c1-5f3759df pick=province:1159312655 tier=world outline=13/13 px=244 shot=170660B
+  [scene 09/80] zi-1159313853-c1-5f3759df pick=province:1159313853 tier=world outline=13/13 px=483 shot=169883B
+  [scene 10/80] zi-1159311473-c1-5f3759df pick=province:1159311473 tier=world outline=13/13 px=208 shot=169770B
+  [scene 11/80] zi-1159311379-c1-5f3759df pick=province:1159311379 tier=world outline=13/13 px=287 shot=169837B
+  [scene 12/80] zi-1159308877-c1-5f3759df pick=province:1159308877 tier=world outline=13/13 px=449 shot=170061B
+  [scene 13/80] zi-1159315003-c1-5f3759df pick=province:1159315003 tier=world outline=13/13 px=320 shot=169676B
+  [scene 14/80] zi-1159317327-c1-5f3759df pick=province:1159317327 tier=world outline=13/13 px=156 shot=169892B
+  [scene 15/80] zi-1159311199-c1-5f3759df pick=province:1159311199 tier=world outline=13/13 px=117 shot=169864B
+  [scene 16/80] zi-1159315525-c1-5f3759df pick=province:1159315525 tier=world outline=13/13 px=354 shot=169173B
+  [scene 17/80] zi-1159312111-c1-5f3759df pick=province:1159312111 tier=world outline=13/13 px=208 shot=171075B
+  [scene 18/80] zi-1159315215-c1-5f3759df pick=province:1159315215 tier=world outline=13/13 px=323 shot=170457B
+  [scene 19/80] zi-1159310123-c1-5f3759df pick=province:1159310123 tier=world outline=13/13 px=104 shot=170541B
+  [scene 20/80] zi-1159310055-c1-5f3759df pick=province:1159310055 tier=world outline=13/13 px=267 shot=169944B
+  [scene 21/80] zi-1159309789-c2-5f3759df pick=province:1159309789 tier=regional (SWITCHED) outline=11/11 px=152 shot=46621B
+  [scene 22/80] zi-1159310009-c2-5f3759df pick=province:1159310009 tier=regional outline=13/13 px=247 shot=71642B
+  [scene 23/80] zi-1159311179-c2-5f3759df pick=province:1159311179 tier=regional outline=13/13 px=223 shot=44219B
+  [scene 24/80] zi-1159313645-c2-5f3759df pick=province:1159313645 tier=regional outline=13/13 px=199 shot=37119B
+  [scene 25/80] zi-1159313649-c2-5f3759df pick=province:1159313649 tier=regional outline=13/13 px=224 shot=34374B
+  [scene 26/80] zi-1159309777-c2-5f3759df pick=province:1159309777 tier=regional outline=13/13 px=243 shot=55597B
+  [scene 27/80] zi-1730014023-c2-5f3759df pick=province:1730014023 tier=regional outline=13/13 px=217 shot=53153B
+  [scene 28/80] zi-1159312655-c2-5f3759df pick=province:1159312655 tier=regional outline=13/13 px=201 shot=41954B
+  [scene 29/80] zi-1159313853-c2-5f3759df pick=province:1159313853 tier=regional outline=13/13 px=213 shot=70642B
+  [scene 30/80] zi-1159311473-c2-5f3759df pick=province:1159311473 tier=regional outline=13/13 px=213 shot=39567B
+  [scene 31/80] zi-1159311379-c2-5f3759df pick=province:1159311379 tier=regional outline=13/13 px=190 shot=37272B
+  [scene 32/80] zi-1159308877-c2-5f3759df pick=province:1159308877 tier=regional outline=13/13 px=218 shot=81933B
+  [scene 33/80] zi-1159315003-c2-5f3759df pick=province:1159315003 tier=regional outline=13/13 px=249 shot=67464B
+  [scene 34/80] zi-1159317327-c2-5f3759df pick=province:1159317327 tier=regional outline=13/13 px=223 shot=61731B
+  [scene 35/80] zi-1159311199-c2-5f3759df pick=province:1159311199 tier=regional outline=13/13 px=198 shot=63022B
+  [scene 36/80] zi-1159315525-c2-5f3759df pick=province:1159315525 tier=regional outline=13/13 px=206 shot=48430B
+  [scene 37/80] zi-1159312111-c2-5f3759df pick=province:1159312111 tier=regional outline=13/13 px=224 shot=79938B
+  [scene 38/80] zi-1159315215-c2-5f3759df pick=province:1159315215 tier=regional outline=13/13 px=200 shot=26546B
+  [scene 39/80] zi-1159310123-c2-5f3759df pick=province:1159310123 tier=regional outline=13/13 px=206 shot=64004B
+  [scene 40/80] zi-1159310055-c2-5f3759df pick=province:1159310055 tier=regional outline=13/13 px=188 shot=58986B
+  [scene 41/80] zi-1159309789-c3-5f3759df pick=province:1159309789 tier=province (SWITCHED) outline=6/6 px=86 shot=15577B
+  [scene 42/80] zi-1159310009-c3-5f3759df pick=province:1159310009 tier=province outline=8/8 px=124 shot=20910B
+  [scene 43/80] zi-1159311179-c3-5f3759df pick=province:1159311179 tier=province outline=9/9 px=158 shot=18843B
+  [scene 44/80] zi-1159313645-c3-5f3759df pick=province:1159313645 tier=province outline=11/11 px=159 shot=15083B
+  [scene 45/80] zi-1159313649-c3-5f3759df pick=province:1159313649 tier=province outline=8/8 px=124 shot=15610B
+  [scene 46/80] zi-1159309777-c3-5f3759df pick=province:1159309777 tier=province outline=9/9 px=130 shot=20907B
+  [scene 47/80] zi-1730014023-c3-5f3759df pick=province:1730014023 tier=province outline=9/9 px=154 shot=15595B
+  [scene 48/80] zi-1159312655-c3-5f3759df pick=province:1159312655 tier=province outline=8/8 px=124 shot=10734B
+  [scene 49/80] zi-1159313853-c3-5f3759df pick=province:1159313853 tier=province outline=8/8 px=130 shot=20131B
+  [scene 50/80] zi-1159311473-c3-5f3759df pick=province:1159311473 tier=province outline=13/13 px=203 shot=14247B
+  [scene 51/80] zi-1159311379-c3-5f3759df pick=province:1159311379 tier=province outline=10/10 px=145 shot=12085B
+  [scene 52/80] zi-1159308877-c3-5f3759df pick=province:1159308877 tier=province outline=9/9 px=138 shot=25581B
+  [scene 53/80] zi-1159315003-c3-5f3759df pick=province:1159315003 tier=province outline=11/11 px=163 shot=14046B
+  [scene 54/80] zi-1159317327-c3-5f3759df pick=province:1159317327 tier=province outline=12/12 px=199 shot=27930B
+  [scene 55/80] zi-1159311199-c3-5f3759df pick=province:1159311199 tier=province outline=13/13 px=202 shot=24743B
+  [scene 56/80] zi-1159315525-c3-5f3759df pick=province:1159315525 tier=province outline=9/9 px=130 shot=16223B
+  [scene 57/80] zi-1159312111-c3-5f3759df pick=province:1159312111 tier=province outline=12/12 px=187 shot=28312B
+  [scene 58/80] zi-1159315215-c3-5f3759df pick=province:1159315215 tier=province outline=8/8 px=112 shot=14028B
+  [scene 59/80] zi-1159310123-c3-5f3759df pick=province:1159310123 tier=province outline=13/13 px=193 shot=40809B
+  [scene 60/80] zi-1159310055-c3-5f3759df pick=province:1159310055 tier=province outline=7/7 px=98 shot=10252B
+  [scene 61/80] zi-1159309789-c4-5f3759df pick=province:1159309789 tier=city (SWITCHED) outline=7/7 px=98 shot=14754B
+  [scene 62/80] zi-1159310009-c4-5f3759df pick=province:1159310009 tier=city outline=8/8 px=125 shot=13920B
+  [scene 63/80] zi-1159311179-c4-5f3759df pick=province:1159311179 tier=city outline=7/7 px=121 shot=15541B
+  [scene 64/80] zi-1159313645-c4-5f3759df pick=province:1159313645 tier=city outline=7/7 px=110 shot=14015B
+  [scene 65/80] zi-1159313649-c4-5f3759df pick=province:1159313649 tier=city outline=8/8 px=127 shot=15466B
+  [scene 66/80] zi-1159309777-c4-5f3759df pick=province:1159309777 tier=city outline=8/8 px=112 shot=17720B
+  [scene 67/80] zi-1730014023-c4-5f3759df pick=province:1730014023 tier=city outline=7/7 px=120 shot=11574B
+  [scene 68/80] zi-1159312655-c4-5f3759df pick=province:1159312655 tier=city outline=7/7 px=115 shot=11062B
+  [scene 69/80] zi-1159313853-c4-5f3759df pick=province:1159313853 tier=city outline=7/7 px=99 shot=13446B
+  [scene 70/80] zi-1159311473-c4-5f3759df pick=province:1159311473 tier=city outline=7/7 px=111 shot=12932B
+  [scene 71/80] zi-1159311379-c4-5f3759df pick=province:1159311379 tier=city outline=7/7 px=103 shot=10559B
+  [scene 72/80] zi-1159308877-c4-5f3759df pick=province:1159308877 tier=city outline=7/7 px=106 shot=11569B
+  [scene 73/80] zi-1159315003-c4-5f3759df pick=province:1159315003 tier=city outline=8/8 px=116 shot=10307B
+  [scene 74/80] zi-1159317327-c4-5f3759df pick=province:1159317327 tier=city outline=8/8 px=122 shot=14282B
+  [scene 75/80] zi-1159311199-c4-5f3759df pick=province:1159311199 tier=city outline=7/7 px=112 shot=15851B
+  [scene 76/80] zi-1159315525-c4-5f3759df pick=province:1159315525 tier=city outline=7/7 px=106 shot=13474B
+  [scene 77/80] zi-1159312111-c4-5f3759df pick=province:1159312111 tier=city outline=7/7 px=113 shot=12216B
+  [scene 78/80] zi-1159315215-c4-5f3759df pick=province:1159315215 tier=city outline=7/7 px=92 shot=10102B
+  [scene 79/80] zi-1159310123-c4-5f3759df pick=province:1159310123 tier=city outline=7/7 px=96 shot=7779B
+  [scene 80/80] zi-1159310055-c4-5f3759df pick=province:1159310055 tier=city outline=7/7 px=97 shot=10585B
+[zoom-identity] verdict:
+  PASS  identity-20-of-20 (20/20) the fixed-pole pick returned the same stable province id at all 4 zoom classes
+  PASS  screenshot-set-4-each (80 shots / 20 provinces) 4 PNG files per province, valid headers, recorded sha256, unique scene ids
+  PASS  outline-every-level (80/80) 0 zoom levels without a rendered outline (>= 85% of the sampled anchors hit)
+  PASS  tier-per-class (80/80) the active tier at every scene is the tier of the camera's zoom class
+  PASS  engine-clean (0e/0r/0re/0cr) 0 window errors, 0 unhandled rejections, 0 render-errors, 0 controller refusals over the sweep
+[zoom-identity] artifact: /home/z/my-project/game-v2/packages/render-map/tests/artifacts/zoom-identity/session.json (+ 80 PNGs in shots/)
+[zoom-identity] VERDICT: PASS
