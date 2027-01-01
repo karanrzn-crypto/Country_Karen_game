@@ -92,6 +92,13 @@
  *    out-of-grid refusals) and per-province mean/min/max elevation plus
  *    land-cover class shares over exactly the cell centres inside the
  *    province polygon (even-odd scanline, the raster build's own rule).
+ *  - API — the published query + map-event API contract (WBS-008065,
+ *    P05 wave 17): the frozen GEO_QUERY_API_ENTRIES publication record
+ *    (8 typed entries, 0 untyped — checkQueryApiEntries is the machine
+ *    check) and the thin provinceById lookup (miss-as-answer, typed
+ *    bad-id refusals). The #api spec anchor (docs/spec/GEO.md) is the
+ *    human-readable mirror; the 30-case contract suite locks it at the
+ *    composition edge (apps/desktop/tests).
  *
  * Version stamp: GEO_API_VERSION=1. Adding exports is backward compatible;
  * changing a published shape bumps this version and is recorded in the
@@ -335,6 +342,16 @@ import {
   type SchemaPrimitive,
   type SchemaType,
 } from "./schema.ts";
+import {
+  GEO_QUERY_API_ENTRIES,
+  GEO_QUERY_API_VERSION,
+  checkQueryApiEntries,
+  provinceById,
+  type GeoApiError,
+  type GeoApiErrorCode,
+  type ProvinceByIdResult,
+  type QueryApiEntry,
+} from "./api.ts";
 import {
   GEO_MAPPING_CHUNK_ID,
   GEO_TERRITORY_CHUNK_ID,
@@ -681,6 +698,20 @@ export type {
   SchemaContractValidatorEntry,
   SchemaPrimitive,
   SchemaType,
+};
+
+// ---- api group (WBS-008065, the published query + event API anchor) --------------
+export {
+  GEO_QUERY_API_ENTRIES,
+  GEO_QUERY_API_VERSION,
+  checkQueryApiEntries,
+  provinceById,
+};
+export type {
+  GeoApiError,
+  GeoApiErrorCode,
+  ProvinceByIdResult,
+  QueryApiEntry,
 };
 
 // ---- serialize group (WBS-008039) ------------------------------------------------

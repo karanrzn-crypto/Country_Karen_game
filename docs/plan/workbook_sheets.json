@@ -87981,6 +87981,20 @@
    "PASS",
    "2027-01-02",
    "packages/sim-data/geo/tests/schema-contract.test.ts"
+  ],
+  [
+   "TC-0452",
+   "WBS-008065",
+   "GEO",
+   "P05",
+   "IT,UT,DA",
+   "The GEO query + map-event API contract — the published #api entries locked at the composition edge: province by ID, containing province, neighbours, hop distance, sampling and the selection event (WBS-008065)",
+   "integration: EXACTLY 30 numbered cases (5 per acceptance entry) at apps/desktop/tests where @farmandeh/geo and @farmandeh/render-map legitimately meet — case 1 of every entry locks the PUBLICATION (the frozen GEO_QUERY_API_ENTRIES row, typed: true, home module, the whole list passing checkQueryApiEntries with >= 6 entries and 0 untyped); cases 2-5 lock the BEHAVIOURAL contract: provinceById (found / miss-null / typed bad-id / purity / caller-owned record), queryProvinceAt (inside / sea-null / even-odd holes / out-of-domain typed refusal), neighboursOf (ascending list / unknown + non-uint32 refusals / island empty / order normalisation), hopDistance (self 0 / adjacent 1 / chain 3 / unreachable null / unknown refusal), raster sampling (point shape with explicit unknowns / the independent 5-degree tile-id mapping / out-of-grid refusal / the 3600-cell aggregate with shares summing to 1), the selection event (exactly one delivery per subscriber in order / JSON-round-trip payload / empty-id typed refusal with zero deliveries / the mid-emit unsubscribe snapshot rule)",
+   "30 of 30 cases pass; the entry list passes the machine check (8 entries, 0 untyped); every typed refusal code asserted by name; every deterministic-order claim asserted structurally",
+   "Y",
+   "PASS",
+   "2027-01-02",
+   "apps/desktop/tests/geo-api-contract.test.ts"
   ]
  ],
  "11_TRACEABILITY": [
@@ -96233,6 +96247,17 @@
    "P05 wave 16 — the schema contract sign-off anchor (WBS-008064): the deep-frozen GEO_SCHEMA_CONTRACT in packages/sim-data/geo/src/schema.ts opens the GEO schema to other domains — each of the 3 consolidated record types (province / settlement / border) with its VALIDATOR status (the uniform validateGeoRecord gate over the strict per-record validators) and its SERIALIZER status (the canonical committed GeoJSON form + manifest sha256/bytes pin + the all-or-nothing strict reader), the mutable-state serializer annex (serialize.ts payloads) and the open-items ledger — 3 of 3 ready on both axes, 0 open schema items. checkSchemaContract() machine-checks the acceptance and is mutation-tested (6 corruption families each caught on the matching scope). TC-0451 registered (16 tests). The anchor adds NO new behaviour — every contract claim references existing test-locked modules.",
    "WBS-008064",
    "P05/GEO: the schema anchor is closed and the schema contract is now open to the 13 dependent domain tasks. Next per the dependency graph: the query + map-event API contract anchor (WBS-008065, the pre-declared #api spec anchor), then the GEO module documentation (WBS-008063).",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-044",
+   "2027-01-02",
+   "v1.34",
+   "Wave completion",
+   "P05 wave 17 — the query + map-event API contract anchor (WBS-008065): the pre-declared #api spec anchor lands in docs/spec/GEO.md (### API) with 8 typed entries (province by ID, containing province, bbox intersection, neighbours, hop distance, hop path, raster sampling, the map/selection events — 0 untyped) plus the 5 contract rules; the machine-readable publication record GEO_QUERY_API_ENTRIES (frozen, packages/sim-data/geo/src/api.ts) with checkQueryApiEntries as the machine check and the one thin provinceById lookup (pure, typed refusals, miss-as-answer); TC-0452 registered — EXACTLY 30 numbered contract cases at the composition edge (apps/desktop/tests) where the geo queries and the render-map event hub meet, 5 cases per acceptance entry. The anchor adds no new behaviour beyond the thin lookup — every other entry already existed in its owning test-locked module.",
+   "WBS-008065",
+   "P05/GEO: the API anchor is closed and the query/event contract is open to the 24 dependent domain tasks. Next per the dependency graph: the GEO module documentation (WBS-008063), then the GEO system test verification (WBS-008066); the pick-to-selection integration (WBS-008061) stays gated on the UIX chain (WBS-038068).",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]
