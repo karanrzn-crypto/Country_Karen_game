@@ -1,0 +1,15 @@
+export {
+  createZoomController,
+  type ZoomController,
+  type ZoomClass,
+  type TierName,
+  type ZoomBandFamily,
+  type ZoomControllerOptions,
+  type TierChangeEvent,
+  type ZoomControllerErrorCode,
+  type ZoomControllerError,
+  type ZoomUpdateResult,
+  type ZoomSnapshot,
+  type ZoomSnapshotResult,
+  type TierChangeSubscribeResult,
+} from "./zoom-controller.ts";
