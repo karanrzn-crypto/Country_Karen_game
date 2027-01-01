@@ -93,8 +93,11 @@ export const EN_CATALOG: Readonly<Record<string, string>> = Object.freeze({
   "uix.shell.time-bar.speed": "Speed",
   "uix.shell.time-bar.active-events": "Active events",
   "uix.shell.time-bar.upcoming-events": "Upcoming events",
-  // the stale-data banner (UIX#Data-flow resync rule)
+  // the stale-data banner (UIX#Data-flow resync rule) + the two reason
+  // variants (WBS-038045 — the 4th segment is the state variant)
   "uix.shell.stale-data": "Stale data — resynchronising…",
+  "uix.shell.stale-data.seq-gap": "Stale data — a message was lost; resynchronising…",
+  "uix.shell.stale-data.worker-restart": "Stale data — the simulation restarted; resynchronising…",
 });
 
 /** The English base keys in the canonical ascending order. */

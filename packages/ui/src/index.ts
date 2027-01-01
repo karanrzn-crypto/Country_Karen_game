@@ -1,7 +1,7 @@
 /**
  * @farmandeh/ui — the React/Zustand shell package (ADR-0002; owner UIX).
  *
- * P05 wave 19 opens the package's public surface with four modules:
+ * P05 wave 19 opened the package's public surface with four modules:
  *   state/viewModel  the read-only view-model stores fed by Worker
  *                    snapshots/deltas with sequence checks (WBS-038043);
  *   format           the consistent number/unit/date/GAU formatters
@@ -10,6 +10,15 @@
  *                    base + the completeness check (WBS-038062);
  *   shell            the top-level 5-region shell component + its pure
  *                    layout model (WBS-038039).
+ * P05 wave 20 adds the navigation chain:
+ *   nav/router       the screen-group/panel navigation router with the
+ *                    back/forward history (WBS-038041);
+ *   state/resync     the stale-snapshot detection + resync controller
+ *                    (WBS-038045);
+ *   commands/client  the Command Bus client — shape-validated command
+ *                    packets, exactly one result each (WBS-038046);
+ *   map/navigation   the pan/zoom/keyboard map input controller on the
+ *                    GEO.API camera (WBS-038049).
  * No game logic here: the UI owns layout, subscription and display only
  * (FND#truth-vs-ui — the simulation truth stays in the Worker).
  */
@@ -86,3 +95,87 @@ export type {
 
 export { Shell, SHELL_LABEL_KEYS, shellRegionDomId } from "./shell/Shell.tsx";
 export type { ShellCatalog, ShellLabelKey, ShellProps } from "./shell/Shell.tsx";
+
+export {
+  NAVIGATION_ROOTS,
+  SCREEN_GROUPS,
+  MIN_ROUTER_SCREEN_GROUPS,
+  PANEL_TYPES,
+  MAP_LOCATION,
+  RouterRefusal,
+  screen,
+  panel,
+  checkLocation,
+  routerReducer,
+  initialRouterState,
+  runRouterScript,
+  checkReachability,
+} from "./nav/router.ts";
+export type {
+  NavigationRootId,
+  ScreenGroup,
+  PanelType,
+  MapLocation,
+  ScreenLocation,
+  PanelLocation,
+  NavLocation,
+  RouterRefusalCode,
+  RouterState,
+  RouterAction,
+  ReachabilityReport,
+} from "./nav/router.ts";
+
+export {
+  RESYNC_LABEL_KEYS,
+  ResyncRefusal,
+  createResyncController,
+} from "./state/resync.ts";
+export type {
+  ResyncRefusalCode,
+  StaleReason,
+  SnapshotRequestChannel,
+  SnapshotRequestMessage,
+  StalenessStatus,
+  ResyncLabelKey,
+  ResyncController,
+} from "./state/resync.ts";
+
+export {
+  ISSUER_KINDS,
+  COMMAND_STATUSES,
+  CommandClientRefusal,
+  createCommandBusClient,
+} from "./commands/client.ts";
+export type {
+  CommandClientRefusalCode,
+  IssuerKind,
+  CommandDraft,
+  CommandEnvelope,
+  CommandStatus,
+  CommandResult,
+  PayloadFieldKind,
+  PayloadFieldDescriptor,
+  UiCommandTypeSchema,
+  CommandChannel,
+  CommandMessage,
+  CommandBusClient,
+} from "./commands/client.ts";
+
+export {
+  ZOOM_CLASSES,
+  ZOOM_CLASS_TIERS,
+  PAN_DEGREES_PER_100PX,
+  PAN_STEP_PX,
+  LATITUDE_LIMIT,
+  HANDLED_KEYS,
+  MapNavigationRefusal,
+  createMapNavigation,
+} from "./map/navigation.ts";
+export type {
+  MapNavigationRefusalCode,
+  ZoomClass,
+  HandledKey,
+  MapCameraPort,
+  NavigationState,
+  MapNavigation,
+} from "./map/navigation.ts";
