@@ -1,0 +1,1 @@
+docs(P05 wave 14): CHG-041 ledger — WBS-008059 -> COMPLETED & VERIFIED with evidence + P05-RV-14 verdicts + the changelog row (v1.31) + the executed-test registration TC-0449 in 10_TEST_CATALOG (workbook only; rides on the wave-14 feat commit); wbs_all.json and tasks_by_system/GEO.json digests regenerated — 945/2705 (34.9%), P05: 41/94, GEO: 60/77
