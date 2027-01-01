@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>WBS-008060 zoom-identity sweep page</title>
+  <link rel="stylesheet" href="/node_modules/maplibre-gl/dist/maplibre-gl.css" />
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; }
+    #map { position: absolute; inset: 0; }
+    /* the scene-ID overlay — inside the driver's 800x500 screenshot clip
+       (clip origin 240,150) so every artifact image is self-describing */
+    #scene-id {
+      position: fixed;
+      left: 250px;
+      top: 158px;
+      z-index: 10;
+      padding: 4px 8px;
+      background: rgba(13, 27, 42, 0.85);
+      color: #ffd166;
+      font: 12px/1.4 ui-monospace, "DejaVu Sans Mono", monospace;
+      border: 1px solid #ffd166;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="scene-id">booting…</div>
+  <script type="module" src="./zoom-identity-bundle.mjs"></script>
+</body>
+</html>

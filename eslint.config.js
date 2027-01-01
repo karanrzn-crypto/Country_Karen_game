@@ -41,6 +41,9 @@ export default defineConfig([
     // apps/desktop/scripts/session-entry.ts — the source is linted, the
     // bundle is a build product with the inlined engine)
     "apps/desktop/scripts/session-bundle.mjs",
+    // WBS-008060: same pattern for the zoom-identity sweep page bundle
+    // (generated from apps/desktop/scripts/zoom-identity-entry.ts)
+    "apps/desktop/scripts/zoom-identity-bundle.mjs",
   ]),
   js.configs.recommended,
   {

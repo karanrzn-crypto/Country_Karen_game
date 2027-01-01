@@ -54,3 +54,5 @@ __pycache__/
 
 # WBS-008058 session bundle (esbuild output, generated)
 apps/desktop/scripts/session-bundle.mjs
+# WBS-008060 zoom-identity sweep page bundle (esbuild output, generated)
+apps/desktop/scripts/zoom-identity-bundle.mjs

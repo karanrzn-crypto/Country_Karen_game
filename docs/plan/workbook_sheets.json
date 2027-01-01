@@ -87953,6 +87953,20 @@
    "PASS",
    "2026-01-01",
    "packages/render-map/tests/zoom-controller.test.ts"
+  ],
+  [
+   "TC-0450",
+   "WBS-008060",
+   "GEO",
+   "P05",
+   "UT,SS",
+   "The zoom-identity sweep lock — province identity continuity across the 4 zoom classes: the committed E2E artifact + screenshot set re-validated independently of the driver's verdict (WBS-008060)",
+   "artifact lock over the committed packages/render-map/tests/artifacts/zoom-identity/: the 5-field report with the frozen scenario seed + environment honesty; the 20x4 identity census (kind=province, id===expectedId at all 4 classes); the screenshot set (80 files, 4 per province, PNG magic + IHDR 800x500, recorded sha256 recomputed on every file, frozen scene-id format); the outline rule (every scene pass, >= 3 sampled anchors, >= 85% hit, pixelsMatched > 0); the tier chain (tier per class, controllerEvents === 3, switches exactly world->regional->province->city); the committed-tier cross-check (per-scene tier vertex counts vs data/geo/tiers/*.geojson.br order-paired with the source provinces, brotli-decompressed in the test); the artifact's own 5 named checks all pass",
+   "identity 20 of 20; 80 unique scene ids / 80 files / 4 per province, hashes all matched; 0 levels without a rendered outline; tier-per-class 80/80 with the 3 controller switches; every tier vertex count equals the committed tier artifact's",
+   "Y",
+   "PASS",
+   "2027-01-01",
+   "packages/render-map/tests/zoom-identity-lock.test.ts"
   ]
  ],
  "11_TRACEABILITY": [
@@ -96183,6 +96197,17 @@
    "P05 wave 14 — the zoom transition controller (WBS-008059): the tier-switching state machine between the continuous camera zoom (0..22) and the four geometry tiers — the hysteresis arc (switch up immediately at the band's upper edge; switch down only more than 0.2 zoom levels below the lower edge, so the dead band [b−0.2, b) keeps the current tier and a camera hovering at a boundary cannot thrash the view), the switch-rate cap (at most 4 applied switches in any 1,000 ms window; the excess DEFERRED never dropped — pendingSwitch in the snapshot, applied at the next window-room update recomputed from the current zoom, a moved-back camera cancels it, a settled camera re-feeds to flush it), tier-changed events with the full hub discipline (subscription order over a snapshot, idempotent unsubscribe, one event per switch per subscriber, plain-data payloads), and ZERO identity changes (GEO-R12: the payload carries classes/tier names only, the pick path untouched — the province id of a fixed pick is identical across 1,000 random zoom changes, 1,000/1,000, seeded and logged). Every tuning value injected as a required constructor option: the five zoom-family values from the committed data/geo/map-config.json (WBS-008034 wiring, zero hard-coded values in the source — audited), the arc (0.2) and the rate (4/second) as the ASM-GEO-06 proposals the task carries. The refused-cache pattern throughout: construction never throws; RM-ZOOM-BAD-CONFIG/-ZOOM/-TIME/-HANDLER with the event channel functional under misconfiguration. TC-0449 = 12 tests (the 133rd fast-test file) incl. both full-domain sweep directions with independent oracles, the boundary dead-band matrix, the deferral/cancellation semantics, the identity walk and determinism. Independent review P05-RV-14 PASS (R1..R4: the hand-derived boundary matrix; the identity walk re-run with a fresh seed through an independent rectangle hit-test with 1,000/1,000 cross-implementation agreement; the 200-update adversarial oscillation holding every window <= 4; the wiring audit). The session began with the SEVENTH working-tree loss: both repos fast-forwarded from the pushed tips, node_modules re-provisioned (pnpm --frozen-lockfile), the raster artifacts re-validated (ALL AUDITS PASS) and a full 6-stage verify re-run green on the restored tree before any new work (evidence commit 428a1c1).",
    "WBS-008059",
    "P05/GEO: the zoom transition controller is in — the M03 map stack now has the tier-switching brain between the camera and the geometry; next per the plan: the province identity continuity test (WBS-008060 — the scripted zoom sweep over the 4 classes picking the same province at each level, 20/20 stable ids) and the pick-to-selection integration (WBS-008061); the final engine decision stays queued for the reference machine (ADR-0007). 2 remaining P03 tasks still need the Windows reference machine.",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-042",
+   "2027-01-01",
+   "v1.32",
+   "Wave completion",
+   "P05 wave 15 — the zoom-identity sweep (WBS-008060): the scripted Playwright zoom sweep over the 4 GEO zoom classes on the REAL MapLibre map (SwiftShader, pre-reference) picks the same 20 seeded provinces at every level through the adapter's own GEO.013 pick and compares stable ids — 20 of 20 identical across world/regional/province/city, with the zoom transition controller switching the province layer's tier geometry at the class boundaries (3 applied switches, tier-per-class 80/80 scenes). The screenshot set: 4 PNG files per province (80 unique frozen-format scene ids, sha256-recorded, IHDR 800x500) and 0 zoom levels without a rendered outline — the amber highlight outline is pixel-verified on the live canvas at every scene along the active tier's boundary polyline (>= 85% of the sampled anchors, measured 100%). TC-0450 registered (the artifact lock suite, 7 tests); three in-wave findings closed (the sample-position vs source-index tier pairing, the per-scene addLayer re-sync lagging the presented frame — redesigned to the colour-only outline swap — and the single-segment anchor offsets leaving the segment at endpoints — redesigned to the boundary-polyline walk).",
+   "WBS-008060",
+   "P05/GEO: the zoom-identity acceptance is closed with real-map evidence — identity, screenshots and outline all locked. Next per the plan: the pick-to-selection integration (WBS-008061), then the engine decision gates on the reference machine (ADR-0007) and the 2 remaining P03 Windows-reference tasks.",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]
