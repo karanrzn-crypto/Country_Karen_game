@@ -33,6 +33,16 @@
  * empty enum, duplicate field name, dangling object) so tests and the
  * diagnostics tool can machine-verify "0 untyped fields".
  *
+ * The schema CONTRACT sign-off (WBS-008064) closes the schema anchor:
+ * GEO_SCHEMA_CONTRACT lists every consolidated record type with its
+ * validator status (the uniform gate + the underlying per-record
+ * validator) and its serializer status (the canonical committed form +
+ * its manifest pin + the strict reader), plus the mutable-state
+ * serializer annex and the open-items ledger — 3 of 3 types ready,
+ * 0 open schema items at sign-off. checkSchemaContract() is the
+ * machine check of the acceptance. The anchor adds NO new behaviour:
+ * every claim references existing, test-locked modules.
+ *
  * Storage encoding and migrations are owned by SAV (ADR-0006); this
  * module owns only the record shapes, their validators and the document.
  *
@@ -529,4 +539,241 @@ export function validateGeoRecord(
 /** The frozen record version of a kind (the document's single source). */
 export function recordVersionOf(kind: GeoRecordKind): number {
   return GEO_RECORD_SCHEMA.recordTypes[kind].version;
+}
+
+// ---------------------------------------------------------------------------
+// The schema contract sign-off (WBS-008064) — NO new behaviour
+// ---------------------------------------------------------------------------
+
+/** The sign-off status vocabulary of the contract (closed set: "ready"). */
+export type SchemaContractStatus = "ready";
+
+/** One record type's VALIDATOR status: what validates it and what locks it. */
+export interface SchemaContractValidatorEntry {
+  readonly status: SchemaContractStatus;
+  /** the uniform consolidated gate every consumer enters through */
+  readonly gate: string;
+  /** the underlying per-record validator the gate delegates to */
+  readonly underlying: string;
+  /** the green test-catalog ids that lock the validator claim */
+  readonly locks: readonly string[];
+}
+
+/** One record type's SERIALIZER status: its canonical committed form + reader. */
+export interface SchemaContractSerializerEntry {
+  readonly status: SchemaContractStatus;
+  /** the canonical committed serialized form of the record family */
+  readonly canonicalForm: string;
+  /** where the form's sha256/bytes/count are pinned */
+  readonly manifestPin: string;
+  /** what reads the canonical form back in (the strict loader) */
+  readonly reader: string;
+  /** the green test-catalog ids that lock the canonical-form claim */
+  readonly locks: readonly string[];
+}
+
+/** One record type's contract row: kind + frozen version + both statuses. */
+export interface SchemaContractRecordType {
+  readonly recordKind: GeoRecordKind;
+  /** equals GEO_RECORD_SCHEMA.recordTypes[kind].version (checker-enforced) */
+  readonly version: number;
+  readonly validator: SchemaContractValidatorEntry;
+  readonly serializer: SchemaContractSerializerEntry;
+}
+
+/** The mutable-state serializer annex (serialize.ts — NOT a base-data kind). */
+export interface SchemaContractMutableStateEntry {
+  readonly status: SchemaContractStatus;
+  /** the byte-stable payload serializer of the mutable geo state */
+  readonly module: string;
+  /** what it serialises (the two payload families) */
+  readonly payloads: readonly string[];
+  readonly locks: readonly string[];
+}
+
+/**
+ * The GEO schema contract — the signed-off record that OPENS the schema
+ * to other domains (WBS-008064): every consolidated record type with its
+ * validator and serializer status, the mutable-state serializer annex and
+ * the open-items ledger (empty at sign-off; an item here means the
+ * contract is NOT ready). Frozen like the document it references.
+ */
+export interface GeoSchemaContract {
+  readonly contractVersion: number;
+  /** equals GEO_SCHEMA_VERSION (checker-enforced — no drift) */
+  readonly schemaVersion: number;
+  readonly signedOffBy: string;
+  readonly signedOffDate: string;
+  readonly recordTypes: Readonly<Record<GeoRecordKind, SchemaContractRecordType>>;
+  readonly mutableStateSerializer: SchemaContractMutableStateEntry;
+  /** ZERO at sign-off — the acceptance's "0 open schema items" */
+  readonly openSchemaItems: readonly string[];
+}
+
+const UNIFORM_GATE = "validateGeoRecord (schema.ts — the uniform consolidated gate)";
+
+/**
+ * The signed-off schema contract (WBS-008064). Every claim below is
+ * cross-checked by checkSchemaContract() against the frozen document and
+ * re-verified by TC-0451 + the independent review P05-RV-16.
+ */
+export const GEO_SCHEMA_CONTRACT: GeoSchemaContract = deepFreeze({
+  contractVersion: 1,
+  schemaVersion: GEO_SCHEMA_VERSION,
+  signedOffBy: "P05-RV-16",
+  signedOffDate: "2027-01-02",
+  recordTypes: {
+    province: {
+      recordKind: "province",
+      version: PROVINCE_RECORD_VERSION,
+      validator: {
+        status: "ready",
+        gate: UNIFORM_GATE,
+        underlying: "validateProvinceRecord (loader-errors.ts, WBS-008040 strict loader)",
+        locks: ["TC-0431", "TC-0428"],
+      },
+      serializer: {
+        status: "ready",
+        canonicalForm:
+          "data/geo/provinces.geojson — the canonical GeoJSON Feature envelope (4,589 features, WBS-008016); the brotli .br variant is the git-committed artifact",
+        manifestPin:
+          "data/geo/manifest.json outputs[provinces.geojson] and outputs[provinces.geojson.br] — sha256 + bytes + feature count; the test helper re-verifies the decompressed-text sha256 on every load",
+        reader: "loadProvinceRecords (loader-errors.ts) — all-or-nothing batches over the canonical rows",
+        locks: ["TC-0412"],
+      },
+    },
+    settlement: {
+      recordKind: "settlement",
+      version: SETTLEMENT_RECORD_VERSION,
+      validator: {
+        status: "ready",
+        gate: UNIFORM_GATE,
+        underlying: "validateSettlementRecord / validateSettlementBatch (settlement.ts, the GEO.043 validator, WBS-008049)",
+        locks: ["TC-0431"],
+      },
+      serializer: {
+        status: "ready",
+        canonicalForm:
+          "data/geo/settlements.geojson — the canonical GeoJSON Feature envelope (7,321 features, WBS-008048) with the exactly-one-parent resolution baked in; the brotli .br variant is the git-committed artifact",
+        manifestPin:
+          "data/geo/manifest.json outputs[settlements.geojson] and outputs[settlements.geojson.br] — sha256 + bytes; the test helper re-verifies the decompressed-text sha256 on every load",
+        reader: "validateSettlementBatch (settlement.ts) over the canonical rows — the dataset re-lock re-validates every row",
+        locks: ["TC-0423", "TC-0420"],
+      },
+    },
+    border: {
+      recordKind: "border",
+      version: BORDER_RECORD_VERSION,
+      validator: {
+        status: "ready",
+        gate: UNIFORM_GATE,
+        underlying: "validateBorderRecord (loader-errors.ts, WBS-008040 strict loader)",
+        locks: ["TC-0431", "TC-0428"],
+      },
+      serializer: {
+        status: "ready",
+        canonicalForm:
+          "data/geo/borders.geojson — the canonical GeoJSON Feature envelope (252 dissolved country borders, WBS-008027); the brotli .br variant is the git-committed artifact",
+        manifestPin:
+          "data/geo/manifest.json outputs[borders.geojson] and outputs[borders.geojson.br] — sha256 + bytes; the test helper re-verifies the decompressed-text sha256 on every load",
+        reader: "loadBorderRecords (loader-errors.ts) — all-or-nothing batches over the canonical rows",
+        locks: ["TC-0424"],
+      },
+    },
+  },
+  mutableStateSerializer: {
+    status: "ready",
+    module: "serialize.ts (WBS-008039) — the byte-stable payload serializer of the MUTABLE geo state",
+    payloads: [
+      "territory layers — u32-LE version-prefixed canonical JSON (GEO/territory-layers chunk registration)",
+      "id-mapping ledger — u32-LE version-prefixed canonical JSON (GEO/id-mapping chunk registration)",
+    ],
+    locks: ["TC-0434"],
+  },
+  openSchemaItems: [],
+});
+
+/**
+ * Structural self-check of the schema contract: exactly the three frozen
+ * record kinds, every validator and serializer status "ready", every
+ * version equal to the frozen document's, the mutable-state annex ready,
+ * every lock list non-empty, every descriptive string non-empty, and ZERO
+ * open schema items. Returns the violation list (empty = the contract is
+ * signed off and complete — the WBS-008064 acceptance's machine check).
+ */
+export function checkSchemaContract(
+  contract: GeoSchemaContract = GEO_SCHEMA_CONTRACT,
+): { scope: string; detail: string }[] {
+  const violations: { scope: string; detail: string }[] = [];
+  const nonEmpty = (value: unknown): boolean => typeof value === "string" && value.length > 0;
+
+  if (!Number.isInteger(contract?.contractVersion) || contract.contractVersion < 1) {
+    violations.push({ scope: "contract", detail: "contractVersion must be an integer >= 1" });
+  }
+  if (contract?.schemaVersion !== GEO_SCHEMA_VERSION) {
+    violations.push({
+      scope: "contract",
+      detail: `schemaVersion ${String(contract?.schemaVersion)} does not equal the frozen GEO_SCHEMA_VERSION ${GEO_SCHEMA_VERSION}`,
+    });
+  }
+  if (!nonEmpty(contract?.signedOffBy) || !nonEmpty(contract?.signedOffDate)) {
+    violations.push({ scope: "contract", detail: "signedOffBy and signedOffDate must be non-empty" });
+  }
+
+  for (const kind of GEO_RECORD_KINDS) {
+    const rt: SchemaContractRecordType | undefined = contract?.recordTypes?.[kind];
+    if (rt === undefined) {
+      violations.push({ scope: `contract.${kind}`, detail: "record type missing from the contract" });
+      continue;
+    }
+    if (rt.recordKind !== kind) {
+      violations.push({ scope: `contract.${kind}`, detail: "recordKind does not match its key" });
+    }
+    const frozenVersion = GEO_RECORD_SCHEMA.recordTypes[kind].version;
+    if (rt.version !== frozenVersion) {
+      violations.push({
+        scope: `contract.${kind}`,
+        detail: `version ${String(rt.version)} does not equal the frozen document's ${frozenVersion}`,
+      });
+    }
+    for (const [fieldName, entry] of [["validator", rt.validator], ["serializer", rt.serializer]] as const) {
+      if (entry?.status !== "ready") {
+        violations.push({ scope: `contract.${kind}.${fieldName}`, detail: `status must be "ready", got "${String(entry?.status)}"` });
+      }
+      if (entry?.locks === undefined || entry.locks.length === 0) {
+        violations.push({ scope: `contract.${kind}.${fieldName}`, detail: "locks must list at least one green test-catalog id" });
+      }
+      for (const lock of entry?.locks ?? []) {
+        if (!nonEmpty(lock)) violations.push({ scope: `contract.${kind}.${fieldName}`, detail: "a lock id is empty" });
+      }
+    }
+    if (!nonEmpty(rt.validator?.gate) || !nonEmpty(rt.validator?.underlying)) {
+      violations.push({ scope: `contract.${kind}.validator`, detail: "gate and underlying must be non-empty" });
+    }
+    if (!nonEmpty(rt.serializer?.canonicalForm) || !nonEmpty(rt.serializer?.manifestPin) || !nonEmpty(rt.serializer?.reader)) {
+      violations.push({ scope: `contract.${kind}.serializer`, detail: "canonicalForm, manifestPin and reader must be non-empty" });
+    }
+  }
+
+  const mutable = contract?.mutableStateSerializer;
+  if (mutable?.status !== "ready") {
+    violations.push({ scope: "contract.mutableStateSerializer", detail: `status must be "ready", got "${String(mutable?.status)}"` });
+  }
+  if (!nonEmpty(mutable?.module)) {
+    violations.push({ scope: "contract.mutableStateSerializer", detail: "module must be non-empty" });
+  }
+  if (mutable?.payloads === undefined || mutable.payloads.length === 0) {
+    violations.push({ scope: "contract.mutableStateSerializer", detail: "payloads must list at least one payload family" });
+  }
+  if (mutable?.locks === undefined || mutable.locks.length === 0) {
+    violations.push({ scope: "contract.mutableStateSerializer", detail: "locks must list at least one green test-catalog id" });
+  }
+
+  if (contract?.openSchemaItems === undefined || contract.openSchemaItems.length !== 0) {
+    violations.push({
+      scope: "contract.openSchemaItems",
+      detail: `the contract is signed off with 0 open schema items, found ${String(contract?.openSchemaItems?.length ?? "missing")}`,
+    });
+  }
+  return violations;
 }

@@ -76,7 +76,11 @@
  *    the consolidated document over the province / settlement / border
  *    record shapes (one version field each, 0 untyped fields), its
  *    structural self-check and the uniform per-record validator with the
- *    version and kind gates (GEO-SCHEMA-*).
+ *    version and kind gates (GEO-SCHEMA-*); PLUS the signed-off schema
+ *    CONTRACT (WBS-008064): every record type's validator + serializer
+ *    status (3 of 3 ready, 0 open schema items) behind the machine check
+ *    checkSchemaContract — the anchor that opens the schema to other
+ *    domains, adding no new behaviour.
  *  - SERIALIZE — the byte-stable payload serializer of the mutable geo
  *    state (WBS-008039): the territory layers and the id-mapping ledger
  *    as u32-version-prefixed canonical JSON payloads, the typed decode
@@ -306,20 +310,28 @@ import {
   BORDER_RECORD_VERSION,
   GEO_RECORD_KINDS,
   GEO_RECORD_SCHEMA,
+  GEO_SCHEMA_CONTRACT,
   GEO_SCHEMA_VERSION,
   PROVINCE_RECORD_VERSION,
   SETTLEMENT_RECORD_VERSION,
+  checkSchemaContract,
   checkSchemaDocument,
   recordVersionOf,
   validateGeoRecord,
   type GeoRecordKind,
   type GeoRecordSchema,
+  type GeoSchemaContract,
   type GeoSchemaDocument,
   type GeoSchemaError,
   type GeoSchemaErrorCode,
   type GeoSchemaField,
   type GeoSchemaValidationOptions,
   type GeoValidatedRecord,
+  type SchemaContractMutableStateEntry,
+  type SchemaContractRecordType,
+  type SchemaContractSerializerEntry,
+  type SchemaContractStatus,
+  type SchemaContractValidatorEntry,
   type SchemaPrimitive,
   type SchemaType,
 } from "./schema.ts";
@@ -638,14 +650,16 @@ export type {
   TerritoryValidationResult,
 };
 
-// ---- schema group (WBS-008055) --------------------------------------------------
+// ---- schema group (WBS-008055 + the WBS-008064 contract anchor) -------------------
 export {
   BORDER_RECORD_VERSION,
   GEO_RECORD_KINDS,
   GEO_RECORD_SCHEMA,
+  GEO_SCHEMA_CONTRACT,
   GEO_SCHEMA_VERSION,
   PROVINCE_RECORD_VERSION,
   SETTLEMENT_RECORD_VERSION,
+  checkSchemaContract,
   checkSchemaDocument,
   recordVersionOf,
   validateGeoRecord,
@@ -653,12 +667,18 @@ export {
 export type {
   GeoRecordKind,
   GeoRecordSchema,
+  GeoSchemaContract,
   GeoSchemaDocument,
   GeoSchemaError,
   GeoSchemaErrorCode,
   GeoSchemaField,
   GeoSchemaValidationOptions,
   GeoValidatedRecord,
+  SchemaContractMutableStateEntry,
+  SchemaContractRecordType,
+  SchemaContractSerializerEntry,
+  SchemaContractStatus,
+  SchemaContractValidatorEntry,
   SchemaPrimitive,
   SchemaType,
 };

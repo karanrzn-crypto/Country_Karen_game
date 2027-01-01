@@ -87967,6 +87967,20 @@
    "PASS",
    "2027-01-01",
    "packages/render-map/tests/zoom-identity-lock.test.ts"
+  ],
+  [
+   "TC-0451",
+   "WBS-008064",
+   "GEO",
+   "P05",
+   "UT,DA",
+   "The GEO schema contract sign-off lock — the 3 record types with validator + serializer status, 3 of 3 ready, 0 open schema items, machine-checked and cross-verified against the reality it claims (WBS-008064)",
+   "unit + data: the frozen GEO_SCHEMA_CONTRACT census (exactly the 3 kinds, both status axes, 0 open items, sign-off record, checkSchemaContract zero violations, row versions equal the frozen document's); the validator claims LIVE (the uniform gate accepts 1 good record per kind stamping kind+version, rejects 1 seeded bad record per kind); the serializer claims PINNED (the three canonical .br forms exist, the manifest carries sha256+bytes pins, the mutable annex ready with 2 payload families); the checker's mutation sensitivity (not-ready statuses on 3/3 kinds both axes, version drift, open item, missing record type, empty locks, schemaVersion drift — each caught)",
+   "16 tests green: 3/3 kinds with validator+serializer rows; 3/3 ready on both axes; 0 open schema items; 3/3 good accepted + 3/3 bad rejected; 6/6 manifest pins present; all seeded corruptions caught",
+   "Y",
+   "PASS",
+   "2027-01-02",
+   "packages/sim-data/geo/tests/schema-contract.test.ts"
   ]
  ],
  "11_TRACEABILITY": [
@@ -96208,6 +96222,17 @@
    "P05 wave 15 — the zoom-identity sweep (WBS-008060): the scripted Playwright zoom sweep over the 4 GEO zoom classes on the REAL MapLibre map (SwiftShader, pre-reference) picks the same 20 seeded provinces at every level through the adapter's own GEO.013 pick and compares stable ids — 20 of 20 identical across world/regional/province/city, with the zoom transition controller switching the province layer's tier geometry at the class boundaries (3 applied switches, tier-per-class 80/80 scenes). The screenshot set: 4 PNG files per province (80 unique frozen-format scene ids, sha256-recorded, IHDR 800x500) and 0 zoom levels without a rendered outline — the amber highlight outline is pixel-verified on the live canvas at every scene along the active tier's boundary polyline (>= 85% of the sampled anchors, measured 100%). TC-0450 registered (the artifact lock suite, 7 tests); three in-wave findings closed (the sample-position vs source-index tier pairing, the per-scene addLayer re-sync lagging the presented frame — redesigned to the colour-only outline swap — and the single-segment anchor offsets leaving the segment at endpoints — redesigned to the boundary-polyline walk).",
    "WBS-008060",
    "P05/GEO: the zoom-identity acceptance is closed with real-map evidence — identity, screenshots and outline all locked. Next per the plan: the pick-to-selection integration (WBS-008061), then the engine decision gates on the reference machine (ADR-0007) and the 2 remaining P03 Windows-reference tasks.",
+   "Z.ai agent (autonomous, changeable)",
+   "Applied"
+  ],
+  [
+   "CHG-043",
+   "2027-01-02",
+   "v1.33",
+   "Wave completion",
+   "P05 wave 16 — the schema contract sign-off anchor (WBS-008064): the deep-frozen GEO_SCHEMA_CONTRACT in packages/sim-data/geo/src/schema.ts opens the GEO schema to other domains — each of the 3 consolidated record types (province / settlement / border) with its VALIDATOR status (the uniform validateGeoRecord gate over the strict per-record validators) and its SERIALIZER status (the canonical committed GeoJSON form + manifest sha256/bytes pin + the all-or-nothing strict reader), the mutable-state serializer annex (serialize.ts payloads) and the open-items ledger — 3 of 3 ready on both axes, 0 open schema items. checkSchemaContract() machine-checks the acceptance and is mutation-tested (6 corruption families each caught on the matching scope). TC-0451 registered (16 tests). The anchor adds NO new behaviour — every contract claim references existing test-locked modules.",
+   "WBS-008064",
+   "P05/GEO: the schema anchor is closed and the schema contract is now open to the 13 dependent domain tasks. Next per the dependency graph: the query + map-event API contract anchor (WBS-008065, the pre-declared #api spec anchor), then the GEO module documentation (WBS-008063).",
    "Z.ai agent (autonomous, changeable)",
    "Applied"
   ]
